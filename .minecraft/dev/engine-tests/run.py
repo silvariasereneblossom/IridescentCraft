@@ -661,6 +661,8 @@ def run_loot(ctx, suite, snap=None):
     cmd = [sys.executable, "-I", "-B", os.path.join(DEV, "audit_loot.py"), "--summary", "--mods", ctx.jars.mods, "--repo", ctx.pack]
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
     out = r.stdout + r.stderr
+    if r.returncode == 2:
+        raise RunnerError(out.strip())
     m = re.search(r"^\[loot-audit\] (.*)$", out, re.M)
     hm = re.search(r"LootJS\.modifiers handlers\s+(.*)$", out, re.M)
     mm = re.search(r"modifiers registered\s+(\d+)", out)

@@ -30,7 +30,8 @@ Exit code: 1 when the ENGINE section is non-empty (a script fails to load, a Loo
 handler or one of its icraft.section blocks throws, a builder has no actions: each of these drops
 modifiers in the game without a word in the loot itself), when a finding is not listed in
 dev/loot_audit/accepted.txt, or when a line of accepted.txt matches no finding any more (the finding
-was fixed: delete the line); 0 otherwise. The handlers run behind the pack's real event guard
+was fixed: delete the line); 2 when a jar of the mod index is not in the instance (nothing was judged); 0
+otherwise. The handlers run behind the pack's real event guard
 (kubejs/server_scripts/00_icraft_guard.js), so a throw is reported as GUARD_FAILED.
 
 Needs: Python 3.10+, a JDK (javac/java on PATH), and the PrismLauncher instance (the only place the
@@ -55,7 +56,9 @@ import sys
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "mods"))
 sys.path.insert(0, HERE)
+from jarscan import index_jars  # noqa: E402
 from server_logs import find_server_logs  # noqa: E402  (the server's logs left this repo on 2026-10-11)
 
 AUDIT = os.path.join(HERE, "loot_audit")
@@ -297,9 +300,28 @@ def dimension_tiers(repo):
     return tiers
 
 
+def pack_jars(mods_dir, repo):
+    """The jars this tree's mod index names, out of the instance's mods folder. A jar the index does not name (a mod
+    that left the pack stays in an instance until its next clean-up) is not judged."""
+    names = index_jars(repo)
+    jars = sorted(glob.glob(os.path.join(mods_dir, "*.jar")))
+    return jars if names is None else [j for j in jars if os.path.basename(j) in names]
+
+
+def require_jars(mods_dir, repo):
+    """Exit 2 = could not run: a jar of the index is not in the instance (a mod added or updated in this tree: the
+    instance gets it at its next start). Judged without it, its tables would look deleted."""
+    missing = sorted((index_jars(repo) or set()) - {os.path.basename(j) for j in glob.glob(os.path.join(mods_dir, "*.jar"))}
+                     - {os.path.basename(j) for j in glob.glob(os.path.join(repo, "mods", "*.jar"))})
+    if missing:
+        print("[loot-audit] COULD NOT RUN: %d jar(s) of the mod index are not in %s: %s%s"
+              % (len(missing), mods_dir, ", ".join(missing[:5]), " ..." if len(missing) > 5 else ""))
+        sys.exit(2)
+
+
 def scan_dimensions_and_glms(mods_dir, repo):
     """Dimension ids + global-loot-modifier files from jars / Paxi / kubejs data (cached by listing)."""
-    jars = sorted(glob.glob(os.path.join(mods_dir, "*.jar")))
+    jars = pack_jars(mods_dir, repo)
     zips = sorted(glob.glob(os.path.join(repo, "config", "paxi", "datapacks", "*.zip")))
     sig = hashlib.sha1("|".join("%s:%d:%d" % (os.path.basename(j), os.path.getsize(j), int(os.path.getmtime(j)))
                                 for j in jars + zips).encode()).hexdigest()
@@ -1783,14 +1805,14 @@ def script_mentions(repo):
     return out
 
 
-def class_exists(mods_dir, names):
+def class_exists(mods_dir, repo, names):
     """Which Java.loadClass targets exist in no jar (mods + the srg game jar + forge)."""
     if not names:
         return {}
     want = {n.replace(".", "/") + ".class": n for n in names}
     found = set()
     libs = os.path.normpath(os.path.join(mods_dir, "..", "..", "..", "..", "libraries"))
-    jars = sorted(glob.glob(os.path.join(mods_dir, "*.jar")))
+    jars = pack_jars(mods_dir, repo)
     jars += glob.glob(os.path.join(libs, "net", "minecraft", "client", "1.20.1-*", "*-srg.jar"))
     jars += glob.glob(os.path.join(libs, "net", "minecraftforge", "forge", "1.20.1-*", "*.jar"))
     jars += glob.glob(os.path.join(libs, "net", "minecraftforge", "*", "*", "*.jar"))
@@ -1841,6 +1863,7 @@ def main():
     except AttributeError:
         pass
 
+    require_jars(args.mods, args.repo)
     logs, logs_what = boot_logs(args.repo, args.logs)
 
     accepted = set()
@@ -1858,7 +1881,7 @@ def main():
     extra["logs"], extra["logs_what"] = logs, logs_what
     extra["script_mentions"] = script_mentions(args.repo)
     not_mocked = sorted({c["name"] for c in h["load_classes"] if not c["mocked"]})
-    extra["missing_classes"] = class_exists(args.mods, not_mocked)
+    extra["missing_classes"] = class_exists(args.mods, args.repo, not_mocked)
 
     F, stats = build(truth, h, args.repo, extra, accepted)
 

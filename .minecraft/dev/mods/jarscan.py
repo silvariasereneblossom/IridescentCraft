@@ -2330,13 +2330,30 @@ def file_sha256(path):
     return h.hexdigest()
 
 
-def mod_tasks(mods_dir, repo):
+def index_jars(repo):
+    """The jar file names <repo>/mods/.index names (what the pack ships); None when there is no index."""
+    d = os.path.join(repo, 'mods', '.index')
+    if not os.path.isdir(d):
+        return None
+    names = set()
+    for f in os.listdir(d):
+        if f.endswith('.pw.toml'):
+            with open(os.path.join(d, f), encoding='utf-8') as fh:
+                m = re.search(r'''^filename\s*=\s*(?:'([^']+)'|"([^"]+)")''', fh.read(), re.M)
+            if m:
+                names.add(m.group(1) or m.group(2))
+    return names
+
+
+def mod_tasks(mods_dir, repo, only=None):
     """One task per mod jar: every *.jar of the instance `mods_dir` plus every *.jar of <repo>/mods.  A jar
     whose file name also exists in <repo>/mods is read from the repo (the committed custom jars).
     -> (tasks, instance jar names)"""
     repo_mods = os.path.join(repo, 'mods')
     repo_jars = set(f for f in os.listdir(repo_mods) if f.endswith('.jar')) if os.path.isdir(repo_mods) else set()
     inst_jars = set(f for f in os.listdir(mods_dir) if f.endswith('.jar')) if os.path.isdir(mods_dir) else set()
+    if only is not None:        # the instance keeps the jar of a mod that left the pack until its next clean-up
+        inst_jars &= only
     tasks = []
     for f in sorted(inst_jars | repo_jars):
         t = {'kind': 'mod', 'id': 'mod:' + f, 'classes': True, 'order': 2}

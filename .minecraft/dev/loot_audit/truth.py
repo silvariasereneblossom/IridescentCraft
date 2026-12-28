@@ -109,7 +109,7 @@ from collections import Counter, defaultdict, deque
 # The archive scanner (one record per jar / zip, nested jars included, with its cache) is shared with the
 # per-jar inventory: dev/mods/jarscan.py.  This file is the loot audit's MERGE of those records.
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mods'))
-from jarscan import (DirSrc, RX_PATH, RX_RL, SCANNER_VERSION, as_list, find_forge_jar,  # noqa: E402
+from jarscan import (DirSrc, RX_PATH, RX_RL, SCANNER_VERSION, as_list, find_forge_jar, index_jars,  # noqa: E402
                      find_vanilla_jar, mod_tasks, new_unit, nid, scan_all, scan_unit_data)
 
 VANILLA_DIMS = ('minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end')
@@ -1700,7 +1700,7 @@ def main():
     else:
         notes.add('missing_inputs', 'Forge universal jar not found: forge:* tags and Forge\'s vanilla loot-table '
                                     'overrides are missing from the result')
-    jar_tasks, inst_jars = mod_tasks(args.mods, args.repo)
+    jar_tasks, inst_jars = mod_tasks(args.mods, args.repo, index_jars(args.repo))
     if not inst_jars:
         notes.add('missing_inputs', 'no jars found in --mods %s' % args.mods)
     tasks.extend(jar_tasks)
