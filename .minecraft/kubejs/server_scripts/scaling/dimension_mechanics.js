@@ -64,6 +64,34 @@
 if (!icraft.lib.need('core', 'scaling/dimension_mechanics')) return
 var core = global.icraft.core
 
+// Ender Displacement's hop: move `target` to (x, its own height, z) if it can
+// stand there. Two checks:
+//   1. there is ground within 3 blocks below the spot. randomTeleport alone
+//      looks for ground all the way down and would put a player who fights on
+//      a ledge or an End City bridge at the foot of it; with no ground in
+//      reach (an island's edge, the void) the hop is skipped;
+//   2. randomTeleport itself (the chorus-fruit hop) refuses a spot inside a
+//      block or in liquid and leaves the entity where it is.
+// Returns true when the entity moved. Published for the rig's probe only.
+var enderDisplace = function (target, x, z) {
+  try {
+    var level = target.level
+    var bx = Math.floor(x), by = Math.floor(target.y), bz = Math.floor(z)
+    var ground = false
+    for (var down = 1; down <= 3 && !ground; down++) {
+      // blockIfLoaded: never loads a chunk for this (null when it is not loaded: no ground)
+      var below = core.blockIfLoaded(level, bx, by - down, bz)
+      if (below !== null && below.blockState.blocksMotion()) ground = true
+    }
+    if (!ground) return false
+    return target.randomTeleport(x, target.y, z, false) === true
+  } catch (e) {
+    core.warnOnce('dim.displacement', '[dimension_mechanics] Ender Displacement could not teleport (' + e + '): the hop is skipped')
+    return false
+  }
+}
+global.icraftEnderDisplace = enderDisplace
+
 // The Abyss bosses = the flag `abyssBoss` of the boss registry (kubejs/data/
 // icraft/registry/bosses.json); until 2026-10-13 five ids stood here.
 var isAbyssBoss = function (id) { return icraft.bosses.has(id, 'abyssBoss') }
@@ -268,12 +296,9 @@ EntityEvents.hurt(icraft.guard('scaling/dimension_mechanics', 'EntityEvents.hurt
   // ── End: Ender Displacement (15% of attacks teleport player) ──
   // Design doc: 15% chance to teleport player 2-4 blocks randomly on hit
   // Warp Shield enchant: -5% chance per level (level 3 = immune)
-  // The landing is checked since 2026-12-28 (audit A14): randomTeleport is the
-  // chorus-fruit hop. It finds the ground below the target spot and refuses a
-  // spot with no ground under it (past an island's edge) or one that would put
-  // the player inside a block or in liquid; a refused hop leaves the player
-  // where they are. Until then teleportTo moved the player 3 blocks sideways
-  // unchecked, into a wall or over the void.
+  // The landing is checked since 2026-12-28 (audit A14; enderDisplace above).
+  // Until then teleportTo moved the player 3 blocks sideways unchecked, into a
+  // wall or over the void.
   if (dim === 'minecraft:the_end') {
     // Check for Warp Shield enchantment on armor
     let warpChance = 0.15 - getArmorEnchTotalLocal(target, 'icraft:warp_shield') * 0.05
@@ -283,12 +308,7 @@ EntityEvents.hurt(icraft.guard('scaling/dimension_mechanics', 'EntityEvents.hurt
       let dz = (Math.random() - 0.5) * 6
       let newX = target.x + dx
       let newZ = target.z + dz
-      let newY = target.y
-      try {
-        target.randomTeleport(newX, newY, newZ, false)
-      } catch (e) {
-        core.warnOnce('dim.displacement', '[dimension_mechanics] Ender Displacement could not teleport (' + e + '): the hop is skipped')
-      }
+      enderDisplace(target, newX, newZ)
     }
   }
 }))

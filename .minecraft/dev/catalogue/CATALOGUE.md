@@ -890,6 +890,7 @@ own one-shot `global._*` flags.
 | `global.icraftBrokerLastDay` | `server:economy/relic_broker.js` (in a handler) | _nobody_ |
 | `global.icraftBrokerRestockTick` | `server:economy/relic_broker.js` | _nobody_ |
 | `global.icraftBrokerRestockWarned` | `server:economy/relic_broker.js` (in a handler) | _nobody_ |
+| `global.icraftEnderDisplace` | `server:scaling/dimension_mechanics.js` | _nobody_ |
 | `global.icraftEntityIdOk` | `server:loot/0_entity_id_validator.js` | _nobody_ |
 | `global.icraftEntityMod` | `server:loot/0_entity_id_validator.js` | 20 scripts (0 while loading): `server:endgame/rift_mechanics.js`, `server:loot/abyss_boss_loot.js`, `server:loot/alexsmobs_drops.js`, `server:loot/blue_skies_drops.js`, `server:loot/boss_refight_repair_floors.js`, `server:loot/boss_unique_drops.js`, ... |
 | `global.icraftIsIssMob` | `server:0_iss_guard.js` | `server:loot/unique_tier_buff.js` |
@@ -2082,6 +2083,7 @@ own one-shot `global._*` flags.
 - tick functions: `tick_dimEnvironmentalHazards` (player, every 100, offset 0), `tick_dragonsInfluence` (player, every 200, offset 0), `tick_enhancedVoidCorruption` (player, every 1200, offset 0), `tick_voidCorruptionCleanse` (server, every 20, offset 18)
 - hurt handlers: `icraft.dimension_mechanics.blue_skies` [victimPlayer]
 - registries: bosses
+- sets: `global.icraftEnderDisplace`
 - reads: `icraft.bosses` of `0_lib_registry.js`, `icraft.core` of `0_lib_core.js` (load), `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load), `global.registerPlayerTick` of `0_tick_master.js` (load), `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `scaling/mob_equipment.js`

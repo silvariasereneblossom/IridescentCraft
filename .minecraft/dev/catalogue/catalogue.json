@@ -9205,6 +9205,9 @@
      "registries": [
       "bosses"
      ],
+     "sets": [
+      "icraftEnderDisplace"
+     ],
      "ownSlots": 3,
      "names": 0,
      "reads": [
@@ -13569,6 +13572,14 @@
     {
      "script": "server:economy/relic_broker.js",
      "when": "handler"
+    }
+   ]
+  },
+  "icraftEnderDisplace": {
+   "setBy": [
+    {
+     "script": "server:scaling/dimension_mechanics.js",
+     "when": "load"
     }
    ]
   },
