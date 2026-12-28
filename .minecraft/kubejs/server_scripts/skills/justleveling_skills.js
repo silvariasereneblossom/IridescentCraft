@@ -49,7 +49,7 @@
 // │ Resourceful    │BLD20│ 8% chance to refund a crafting material              │
 // │ Treasure Sense │LCK20│ 5% chance to double-roll entity loot on kill         │
 // │ True Strength  │STR30│ Execute non-boss mobs at <= 5% HP on melee hit       │
-// │ Iron Stomach   │CON30│ Saturation I, refreshed every 5s                     │
+// │ Iron Stomach   │CON30│ Hunger drains at half speed (replaces the 15%)       │
 // │ Lion Heart     │DEF30│ DR scales with missing HP (up to 30%)                │
 // │ Excitement     │DEX30│ Speed III + Haste II for 10s on kill                 │
 // │ Mana Inferno   │MAG30│ +30% spell power (capstone)                          │
@@ -97,8 +97,9 @@
 //   * Steady Breath applied Saturation for 1.5s out of every 5s "to slow hunger
 //     by ~25%". Saturation restores a food point per TICK: that was a full
 //     hunger bar forever at CON 15. It is a 15% exhaustion rebate now (the
-//     design figure). Iron Stomach (CON 30) is documented as periodic Saturation
-//     and is left as written -- which does pin the hunger bar full.
+//     design figure). Iron Stomach (CON 30) did the same with a permanent
+//     Saturation I until 2026-12-28 (a full bar for ever); it is the same
+//     rebate now at a share that halves the drain.
 //   * Second Wind fired on a dead player waiting to respawn (0 HP < 30%).
 //   * XP refunds: see the section header further down (LinearXP).
 //   * Per-hit / per-tick `particle` and `effect` commands are direct calls.
@@ -324,14 +325,20 @@
   // Budget = everything the hunger bar holds, in exhaustion units (4 per point
   // of food or saturation). Whatever drained since the last pass, 15% of it is
   // handed back as negative exhaustion, so the next points take longer to go.
+  //
+  // A share s lengthens every point from 4 exhaustion to 4 * (1 + s), so the
+  // drain runs at 1 / (1 + s): 0.15 is about 13% slower (Steady Breath), 1.0 is
+  // half speed (Iron Stomach, which replaces Steady Breath's share, not adds).
+  // Never a Saturation effect: that one feeds a food point every tick.
   var HUNGER_REBATE = 0.15
-  var hungerRebate = function (player, key) {
+  var HUNGER_REBATE_IRON_STOMACH = 1.0
+  var hungerRebate = function (player, key, share) {
     var budget = 4 * (Number(player.foodLevel) + Number(player.saturation))
     if (!(budget >= 0) || budget === Infinity) return
     var prev = hungerBudget.hasOwnProperty(key) ? hungerBudget[key] : null
     hungerBudget[key] = budget
     if (prev === null || budget >= prev) return         // first pass, ate, or nothing drained
-    var rebate = (prev - budget) * HUNGER_REBATE
+    var rebate = (prev - budget) * share
     if (rebate > 0 && rebate <= 40) player.addExhaustion(-rebate)
   }
 
@@ -353,10 +360,11 @@
     // ── Steady Breath (CON >= 15) ──
     // Underwater: Water Breathing for 30 of every 100 ticks (no icon, no
     // particles) = roughly +40% breath. Always: 15% slower hunger drain.
+    // ── Iron Stomach (CON >= 30): the hunger bar drains at half speed ──
     try {
       if (apt.constitution >= 15) {
         if (player.isUnderWater()) player.potionEffects.add('minecraft:water_breathing', 30, 0, false, false)
-        hungerRebate(player, key)
+        hungerRebate(player, key, apt.constitution >= 30 ? HUNGER_REBATE_IRON_STOMACH : HUNGER_REBATE)
       } else if (hungerBudget.hasOwnProperty(key)) {
         delete hungerBudget[key]
       }
@@ -389,14 +397,6 @@
         player.potionEffects.add('minecraft:absorption', 120, 0, false, false)
       }
     } catch (e) { warnFailed('Overflow', e) }
-
-    // ── Iron Stomach (CON >= 30): Saturation I for 6s, every 5s ──
-    // (was `effect give <name> minecraft:saturation 6 0 true`: same effect, no command)
-    try {
-      if (apt.constitution >= 30) {
-        player.potionEffects.add('minecraft:saturation', 120, 0, false, false)
-      }
-    } catch (e) { warnFailed('Iron Stomach', e) }
   }
 
   var onSkillsTick = function (event) {
