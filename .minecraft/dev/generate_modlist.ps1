@@ -119,9 +119,19 @@ foreach ($c in $customJars) {
 }
 
 # ---- Group + sort ----
-$both   = @($mods | Where-Object { $_.Side -eq 'both' }   | Sort-Object Name)
-$client = @($mods | Where-Object { $_.Side -eq 'client' } | Sort-Object Name)
-$server = @($mods | Where-Object { $_.Side -eq 'server' } | Sort-Object Name)
+# By character code, not Sort-Object: Windows PowerShell 5.1 and PowerShell 7 disagree on where an
+# apostrophe sorts, and the page would change with the edition that wrote it.
+function Get-Side {
+    param([string]$Side)
+    $rows = @($mods | Where-Object { $_.Side -eq $Side })
+    $keys = [string[]]@($rows | ForEach-Object { $_.Name.ToLowerInvariant() + "`0" + $_.Filename })
+    $items = [object[]]$rows
+    [Array]::Sort($keys, $items, [System.StringComparer]::Ordinal)
+    return $items
+}
+$both   = @(Get-Side 'both')
+$client = @(Get-Side 'client')
+$server = @(Get-Side 'server')
 
 # ---- Render Markdown ----
 $lines = [System.Collections.Generic.List[string]]::new()

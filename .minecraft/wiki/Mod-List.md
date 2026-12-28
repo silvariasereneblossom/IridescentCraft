@@ -10,18 +10,24 @@
 Installed on both client and server -- the bulk of the pack.
 
 - **Absolutely Stuffed! Uncapped Hunger/Saturation** -- `absolutely_stuffed-1.20.1-47.3.1-1.1.jar`
-- **Ad Astra** -- `ad_astra-forge-1.20.1-1.15.20.jar` [(modrinth)](https://modrinth.com/mod/3ufwT9JF)
 - **Ad Astra: More Structures** -- `ad_astra_more_structures-1.0.0.jar` [(modrinth)](https://modrinth.com/mod/1Z4JHpyZ)
+- **Ad Astra** -- `ad_astra-forge-1.20.1-1.15.20.jar` [(modrinth)](https://modrinth.com/mod/3ufwT9JF)
 - **Ad Tetra!** -- `adtetra-2.1.0.jar` [(modrinth)](https://modrinth.com/mod/YecCeirP)
+- **APTweaks: Core** -- `adaptive_performance_tweaks_core_1.20.1-11.6.1.jar` [(modrinth)](https://modrinth.com/mod/L5xaBiBb)
+- **APTweaks: Spawn** -- `adaptive_performance_tweaks_spawn_1.20.1-11.6.1.jar` [(modrinth)](https://modrinth.com/mod/217PsbJI)
 - **Addons Lib** -- `addonslib-1.20.1-1.7.jar` [(modrinth)](https://modrinth.com/mod/cl5ec0Qm)
 - **Advanced Hook Launchers** -- `AdHooks-1.20.1-10.1.3.0-build.1919.jar`
 - **AeroBlender** -- `aeroblender-1.20.1-1.0.1-neoforge.jar` [(modrinth)](https://modrinth.com/mod/1eaq94ok)
+- **Enhanced Extinguishing** -- `aether_enhanced_extinguishing-1.20.1-1.0.0-neoforge.jar` [(modrinth)](https://modrinth.com/mod/FDrEl7QY)
+- **Protect Your Moa** -- `aether_protect_your_moa-1.20.1-1.0.0-neoforge.jar` [(modrinth)](https://modrinth.com/mod/6KeEgbxe)
+- **Treasure Reforging** -- `aether_treasure_reforging-1.20.1-1.0.1-neoforge.jar` [(modrinth)](https://modrinth.com/mod/4qIW8vBb)
+- **The Aether** -- `aether-1.20.1-1.5.2-neoforge.jar` [(modrinth)](https://modrinth.com/mod/YhmgMVyu)
 - **Aetheric Tetranomicon** -- `aetheric_tetranomicon-1.2.0-1.20.1.jar`
 - **Aethersteel** -- `Aethersteel-v5.5-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/2TgZiCcV)
 - **Akashic Tome** -- `AkashicTome-1.7-27.jar` [(modrinth)](https://modrinth.com/mod/JBthPdnp)
 - **Alex's Delight** -- `alexsdelight-1.5.jar`
-- **Alex's Mobs** -- `alexsmobs-1.22.9.jar` [(modrinth)](https://modrinth.com/mod/2cMuAZAp)
 - **Alex's Mobs Music Mod** -- `Alex's Mobs Music Mod 1.20.1 v1.1.0.jar`
+- **Alex's Mobs** -- `alexsmobs-1.22.9.jar` [(modrinth)](https://modrinth.com/mod/2cMuAZAp)
 - **Almanac** -- `almanac-1.20.x-forge-1.0.2.jar` [(modrinth)](https://modrinth.com/mod/Gi02250Z)
 - **Alternate Current** -- `alternate_current-mc1.20-1.7.0.jar` [(modrinth)](https://modrinth.com/mod/r0v8vy1s)
 - **Amber** -- `amber-forge-1.20.1-1.3.0-beta.2+1.20.1.jar` [(modrinth)](https://modrinth.com/mod/vjGZJDu5)
@@ -30,8 +36,6 @@ Installed on both client and server -- the bulk of the pack.
 - **Apothic Attributes** -- `ApothicAttributes-1.20.1-1.3.7.jar`
 - **Apothic Curios** -- `ApothicCurios-1.20.1-1.0.3e.jar`
 - **AppleSkin** -- `appleskin-forge-mc1.20.1-2.5.1.jar` [(modrinth)](https://modrinth.com/mod/EsAfCjCV)
-- **APTweaks: Core** -- `adaptive_performance_tweaks_core_1.20.1-11.6.1.jar` [(modrinth)](https://modrinth.com/mod/L5xaBiBb)
-- **APTweaks: Spawn** -- `adaptive_performance_tweaks_spawn_1.20.1-11.6.1.jar` [(modrinth)](https://modrinth.com/mod/217PsbJI)
 - **Aquaculture 2** -- `Aquaculture-1.20.1-2.5.7.jar` [(modrinth)](https://modrinth.com/mod/Vl1uNAuy)
 - **Architectury** -- `architectury-9.2.14-forge.jar` [(modrinth)](https://modrinth.com/mod/lhGA9TYQ)
 - **Area Effect Clouds 3D** -- `areaeffectcloud3d-1.0.4.jar` [(modrinth)](https://modrinth.com/mod/6uNpi7nI)
@@ -41,10 +45,11 @@ Installed on both client and server -- the bulk of the pack.
 - **Art of Forging: A Tetra Addon** -- `art_of_forging-1.8.4-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/Y9qsR64e)
 - **Artifacts** -- `artifacts-forge-9.5.16.jar` [(modrinth)](https://modrinth.com/mod/P0Mu4wcQ)
 - **Ascended Tetranomicon - Tetranomicon x Dimensional Ascension Compatibility** -- `txdacompat-1.0.3-forge-1.20.1.jar`
-- **AStages** -- `astages-2.0.0-alpha.6-1.20.1-all.jar` [(modrinth)](https://modrinth.com/mod/6wy8fmIk)
 - **AStages Pufferfish's Skills** -- `astagespufferfishskills-1.0.0-1.20.1.jar`
+- **AStages** -- `astages-2.0.0-alpha.6-1.20.1-all.jar` [(modrinth)](https://modrinth.com/mod/6wy8fmIk)
 - **Async Locator** -- `async-locator-forge-1.20-1.3.0.jar` [(modrinth)](https://modrinth.com/mod/rkN8aqci)
 - **AttributeFix** -- `AttributeFix-Forge-1.20.1-21.0.5.jar` [(modrinth)](https://modrinth.com/mod/lOOpEntO)
+- **Pufferfish's Attributes** -- `puffish_attributes-0.8.2-1.20-forge.jar` [(modrinth)](https://modrinth.com/mod/FCFcFw09)
 - **Attributizer** -- `attributizer-3.1.jar` [(modrinth)](https://modrinth.com/mod/yVoBEgR0)
 - **Bad Mobs** -- `BadMobs-1.20.1-19.0.4.jar`
 - **Balm** -- `balm-forge-1.20.1-7.3.38-all.jar` [(modrinth)](https://modrinth.com/mod/MBAkmtvl)
@@ -52,10 +57,11 @@ Installed on both client and server -- the bulk of the pack.
 - **Better Compatibility Checker** -- `BetterCompatibilityChecker-forge-4.0.8+mc1.20.1.jar`
 - **Better Copper** -- `BetterCopper 1.20.1-1.3.jar` [(modrinth)](https://modrinth.com/mod/b6GPgDjM)
 - **Better Farmer's Combat** -- `betterfarmerscombat-1.2-1.20.1.jar`
+- **Hunger Overhaul** -- `hunger_overhaul-1.4.7-forge-1.20.1.jar`
 - **Bigger Stacks** -- `biggerstacks-1.20.1-2026.02.27-all.jar` [(modrinth)](https://modrinth.com/mod/hcK0pdrI)
 - **Biome Spawn Point** -- `biomespawnpoint-1.20.1-2.4.jar` [(modrinth)](https://modrinth.com/mod/mtfbtanr)
 - **Biomes O' Plenty** -- `BiomesOPlenty-forge-1.20.1-19.0.0.96.jar` [(modrinth)](https://modrinth.com/mod/HXF82T3G)
-- **Blahaj Expanded** -- `blahaj-forge+1.20.1-0.6.2.jar` [(modrinth)](https://modrinth.com/mod/faitfqhg)
+- **UI Library Mod** -- `blockui-1.20.1-1.0.194-snapshot.jar`
 - **Blue Skies** -- `blue_skies-1.20.1-1.3.31.jar` [(modrinth)](https://modrinth.com/mod/DOSy3C4M)
 - **Blueprint** -- `blueprint-1.20.1-7.1.3.jar` [(modrinth)](https://modrinth.com/mod/VsM5EDoI)
 - **Bookshelf** -- `Bookshelf-Forge-1.20.1-20.2.15.jar` [(modrinth)](https://modrinth.com/mod/uy4Cnpcm)
@@ -69,8 +75,8 @@ Installed on both client and server -- the bulk of the pack.
 - **Cable Tiers** -- `cabletiers-1.20.1-1.2.2.jar` [(modrinth)](https://modrinth.com/mod/UsLNxQgK)
 - **Caelus API** -- `caelus-forge-3.2.0+1.20.1.jar` [(modrinth)](https://modrinth.com/mod/40FYwb4z)
 - **Canary** -- `canary-mc1.20.1-0.3.3.jar` [(modrinth)](https://modrinth.com/mod/qa2H4BS9)
+- **The Cardinal Sins** -- `Cardinal Sins 1.0.3.jar`
 - **Caster Curios Bonus** -- `CasterCuriosBonus-1.20.1-1.1.0.jar`
-- **cataclysm** -- `L_Enders_Cataclysm-3.26-laserfix.jar`
 - **Cataclysm Apotheosis Addon** -- `cataclysm_ut-53 - 1.20.1.jar` [(modrinth)](https://modrinth.com/mod/xY5jt711)
 - **Cataclysmic Combat** -- `cataclysmiccombat-1.4.1-1.20.1.jar`
 - **Celestial Artifacts** -- `celestial_artifacts-1.5.9.jar`
@@ -92,6 +98,7 @@ Installed on both client and server -- the bulk of the pack.
 - **Configurable Extra Mob Drops** -- `configurableextramobdrops-1.20.1-3.5.jar` [(modrinth)](https://modrinth.com/mod/Gch9FNn6)
 - **Connectivity Mod** -- `connectivity-1.20.1-7.6.jar`
 - **Connector Extras** -- `ConnectorExtras-1.11.2+1.20.1.jar` [(modrinth)](https://modrinth.com/mod/FYpiwiBR)
+- **Sinytra Connector** -- `Connector-1.0.0-beta.48+1.20.1.jar` [(modrinth)](https://modrinth.com/mod/u58R1TMW)
 - **CookingForBlockheads** -- `cookingforblockheads-forge-1.20.1-16.0.15.jar` [(modrinth)](https://modrinth.com/mod/vJnhuDde)
 - **CorgiLib** -- `Corgilib-Forge-1.20.1-4.0.3.4.jar` [(modrinth)](https://modrinth.com/mod/ziOp6EO8)
 - **CoroUtil** -- `coroutil-forge-1.20.1-1.3.7.jar` [(modrinth)](https://modrinth.com/mod/rLLJ1OZM)
@@ -99,14 +106,12 @@ Installed on both client and server -- the bulk of the pack.
 - **CosmeticArmorReworked** -- `cosmeticarmorreworked-1.20.1-v1a.jar`
 - **CraftingTweaks** -- `craftingtweaks-forge-1.20.1-18.2.8.jar` [(modrinth)](https://modrinth.com/mod/DMu0oBKf)
 - **CraftSlime** -- `craftslimeforge-1.0.0.jar` [(modrinth)](https://modrinth.com/mod/zQWo1cBV)
-- **Create** -- `create-1.20.1-6.0.8.jar` [(modrinth)](https://modrinth.com/mod/LNytGWDc)
-- **Create Crafts & Additions** -- `createaddition-1.20.1-1.3.3.jar` [(modrinth)](https://modrinth.com/mod/kU1G12Nn)
+- **Create: Estrogen** -- `createestrogen-1.0.1+1.20.1-forge.jar` [(modrinth)](https://modrinth.com/mod/OEAJaSuI)
 - **Create Mekanism Ore Excavation** -- `Create Mekanism Ore Excavation 1.20.1 B.1.0.jar`
 - **Create Ore Excavation** -- `createoreexcavation-1.20-1.6.5.jar` [(modrinth)](https://modrinth.com/mod/ResbpANg)
-- **Create: Estrogen** -- `createestrogen-1.0.1+1.20.1-forge.jar` [(modrinth)](https://modrinth.com/mod/OEAJaSuI)
-- **Create: Estrogen** -- `estrogen-5.0.8+1.20.1-forge.jar` [(modrinth)](https://modrinth.com/mod/HhIJW8n1)
-- **Create: Genderless** -- `creategenderless-1.1.1.jar` [(modrinth)](https://modrinth.com/mod/FtgGejHS)
 - **Create: Steam 'n' Rails** -- `Steam_Rails-1.7.2+forge-mc1.20.1.jar`
+- **Create** -- `create-1.20.1-6.0.8.jar` [(modrinth)](https://modrinth.com/mod/LNytGWDc)
+- **Create Crafts & Additions** -- `createaddition-1.20.1-1.3.3.jar` [(modrinth)](https://modrinth.com/mod/kU1G12Nn)
 - **CreativeCore** -- `CreativeCore_FORGE_v2.12.35_mc1.20.1.jar` [(modrinth)](https://modrinth.com/mod/OsZiaDHq)
 - **Creeper Overhaul** -- `creeperoverhaul-3.0.2-forge.jar` [(modrinth)](https://modrinth.com/mod/MI1LWe93)
 - **Crust** -- `crust-1.20.1-3.6.13.jar` [(modrinth)](https://modrinth.com/mod/ctPaIxnk)
@@ -132,21 +137,20 @@ Installed on both client and server -- the bulk of the pack.
 - **Dungeons Plus** -- `dungeons_plus-1.20.1-1.5.0.jar` [(modrinth)](https://modrinth.com/mod/5fNJnSba)
 - **Easy Anvils** -- `EasyAnvils-v8.0.2-1.20.1-Forge.jar` [(modrinth)](https://modrinth.com/mod/OZBR5JT5)
 - **Easy Magic** -- `EasyMagic-v8.0.1-1.20.1-Forge.jar` [(modrinth)](https://modrinth.com/mod/9hx3AbJM)
+- **Ender Dragon Fight Remastered** -- `edf-remastered-4.3.jar` [(modrinth)](https://modrinth.com/mod/HQsBdHGd)
 - **EdivadLib** -- `EdivadLib-1.20.1-2.0.1.jar` [(modrinth)](https://modrinth.com/mod/a8Jk9kpK)
 - **Elytra Slot** -- `elytraslot-forge-6.4.4+1.20.1.jar` [(modrinth)](https://modrinth.com/mod/mSQF1NpT)
 - **Enchantment Level Cap Indicator** -- `enchantmentlevelcapindicator-1.20.1-1.1.jar` [(modrinth)](https://modrinth.com/mod/82BWabBj)
 - **Enchantment Transfer** -- `enchantmenttransfer-0.0.6-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/VLBJHtK0)
 - **End Portal Recipe** -- `endportalrecipe-1.20.1-5.7.jar` [(modrinth)](https://modrinth.com/mod/VbCjkvcq)
-- **Ender Dragon Fight Remastered** -- `edf-remastered-4.3.jar` [(modrinth)](https://modrinth.com/mod/HQsBdHGd)
-- **EnderChests** -- `enderchests-forge-1.20.1-1.4.jar` [(modrinth)](https://modrinth.com/mod/gxSiDoVF)
 - **EnderStorage** -- `EnderStorage-1.20.1-2.11.0.188-universal.jar` [(modrinth)](https://modrinth.com/mod/BbrHg80P)
+- **EnderChests** -- `enderchests-forge-1.20.1-1.4.jar` [(modrinth)](https://modrinth.com/mod/gxSiDoVF)
 - **Enemy Expansion** -- `enemyexpansion-2.3.1-forge-1.20.1.jar`
 - **Enhanced Celestials** -- `Enhanced-Celestials-forge-1.20.1-5.0.3.2.jar` [(modrinth)](https://modrinth.com/mod/2rL16t1O)
-- **Enhanced Extinguishing** -- `aether_enhanced_extinguishing-1.20.1-1.0.0-neoforge.jar` [(modrinth)](https://modrinth.com/mod/FDrEl7QY)
 - **Enhanced Falling Trees** -- `efallingtrees-0.6.0-1.20+forge.jar` [(modrinth)](https://modrinth.com/mod/UJMd74i4)
 - **Ensorcellation** -- `ensorcellation-1.20.1-5.0.2.24.jar` [(modrinth)](https://modrinth.com/mod/ImlP9deQ)
 - **Epic Dungeons: A Roguelike Minecraft** -- `Epic Dungeons-0.1.04-Forge-1.19-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/iAwGa4r9)
-- **Epic RPG: Class Artifacts** -- `class-artifacts-forge-2.0.5.jar`
+- **Create: Estrogen** -- `estrogen-5.0.8+1.20.1-forge.jar` [(modrinth)](https://modrinth.com/mod/HhIJW8n1)
 - **Experienced Crops** -- `experienced_crops-1.20.1-1.1.0-forge.jar` [(modrinth)](https://modrinth.com/mod/Obi0OZ4c)
 - **Explorations** -- `explorations-forge-1.20.1-1.6.1.jar` [(modrinth)](https://modrinth.com/mod/pcGnjJ39)
 - **Explorer's Compass** -- `ExplorersCompass-1.20.1-1.3.3-forge.jar` [(modrinth)](https://modrinth.com/mod/RV1qfVQ8)
@@ -155,10 +159,10 @@ Installed on both client and server -- the bulk of the pack.
 - **Extra Storage** -- `ExtraStorage-1.20.1-4.0.7.jar` [(modrinth)](https://modrinth.com/mod/T34cBZKl)
 - **Farmer's Delight** -- `FarmersDelight-1.20.1-1.2.11.jar`
 - **Farming for Blockheads** -- `farmingforblockheads-forge-1.20.1-14.0.4.jar` [(modrinth)](https://modrinth.com/mod/4WJZr8JU)
+- **FastLeafDecay** -- `FastLeafDecay-32.jar`
+- **FastFurnace** -- `FastFurnace-1.20.1-8.0.2.jar`
 - **Fast Suite** -- `FastSuite-1.20.1-5.1.2.jar`
 - **Fast Workbench** -- `FastWorkbench-1.20.1-8.0.4.jar`
-- **FastFurnace** -- `FastFurnace-1.20.1-8.0.2.jar`
-- **FastLeafDecay** -- `FastLeafDecay-32.jar`
 - **Ferrite Core** -- `ferritecore-6.0.1-forge.jar` [(modrinth)](https://modrinth.com/mod/uXXizFIs)
 - **FindMe** -- `findme-3.2.3-forge.jar` [(modrinth)](https://modrinth.com/mod/rEuzehyH)
 - **Flux Networks** -- `FluxNetworks-1.20.1-7.2.1.15.jar`
@@ -169,17 +173,16 @@ Installed on both client and server -- the bulk of the pack.
 - **FullStack Watchdog** -- `fullstackwatchdog-1.0.1+1.19.2-forge.jar` [(modrinth)](https://modrinth.com/mod/oZiSDGCi)
 - **Furnace Recycle** -- `furnacerecycle-1.20.1-2.5.jar` [(modrinth)](https://modrinth.com/mod/HyKmtI3L)
 - **GeckoLib 4** -- `geckolib-forge-1.20.1-4.8.3.jar` [(modrinth)](https://modrinth.com/mod/8BmcQJ2H)
+- **Create: Genderless** -- `creategenderless-1.1.1.jar` [(modrinth)](https://modrinth.com/mod/FtgGejHS)
 - **GlitchCore** -- `GlitchCore-forge-1.20.1-0.0.1.1.jar` [(modrinth)](https://modrinth.com/mod/s3dmwKy5)
-- **Happy Pride Moth!** -- `pridemoths-1.8.7+1.20.1.jar` [(modrinth)](https://modrinth.com/mod/z4CDikCJ)
 - **Heracles (Odyssey Quests)** -- `Heracles-forge-1.20.1-1.1.13.jar` [(modrinth)](https://modrinth.com/mod/lo90fZoB)
-- **Hunger Overhaul** -- `hunger_overhaul-1.4.7-forge-1.20.1.jar`
 - **Icarus** -- `Icarus-Forge-2.13.1.jar` [(modrinth)](https://modrinth.com/mod/Dw7M6XKW)
 - **Iceberg** -- `Iceberg-1.20.1-forge-1.1.25.jar` [(modrinth)](https://modrinth.com/mod/5faXoLqX)
+- **Integrated Dungeons and Structures** -- `idas_forge-1.13.0+1.20.1.jar`
 - **Immersive Optimization** -- `immersive_optimization-forge-1.20.1-0.1.4.jar` [(modrinth)](https://modrinth.com/mod/vNZgQmjg)
 - **Industrial Foregoing** -- `industrial-foregoing-1.20.1-3.5.21.jar` [(modrinth)](https://modrinth.com/mod/lWxpUd04)
 - **InsaneLib** -- `insanelib-1.23.4.3.jar` [(modrinth)](https://modrinth.com/mod/USZyvOJq)
 - **Integrated API** -- `integrated_api-1.7.2+1.20.1-forge.jar`
-- **Integrated Dungeons and Structures** -- `idas_forge-1.13.0+1.20.1.jar`
 - **Integrated Stronghold** -- `integrated_stronghold-1.1.2+1.20.1-forge.jar`
 - **Iridescent Biomes** -- `iridescent_biomes-1.0.0.jar`
 - **Iridescent Codex** -- `iridescent_codex_data.jar`
@@ -195,28 +198,29 @@ Installed on both client and server -- the bulk of the pack.
 - **Iron's Patreon Library** -- `irons_patreon_lib-1.20.1-1.0.1.jar`
 - **Iron's Spells 'n Spellbooks** -- `irons_spellbooks-1.20.1-3.15.5.1.jar` [(modrinth)](https://modrinth.com/mod/s4OWxYQQ)
 - **Item Filters** -- `item-filters-forge-2001.1.0-build.59.jar`
-- **Jade** -- `Jade-1.20.1-Forge-11.13.2.jar` [(modrinth)](https://modrinth.com/mod/nvQzSEkH)
 - **Jade Addons (Neo/Forge)** -- `JadeAddons-1.20.1-Forge-5.5.0.jar` [(modrinth)](https://modrinth.com/mod/xuDOzCLy)
-- **Journeymap** -- `journeymap-1.20.1-5.10.3-forge.jar` [(modrinth)](https://modrinth.com/mod/lfHFW1mp)
-- **Jumbo Furnace** -- `jumbofurnace-1.20.1-4.0.0.5.jar` [(modrinth)](https://modrinth.com/mod/KXQSDZIy)
+- **Jade** -- `Jade-1.20.1-Forge-11.13.2.jar` [(modrinth)](https://modrinth.com/mod/nvQzSEkH)
 - **Just Enough Advancements** -- `JustEnoughAdvancements-1.20.1-5.0.1.jar` [(modrinth)](https://modrinth.com/mod/5JY3QNIB)
 - **Just Enough Items** -- `jei-1.20.1-forge-15.20.0.129.jar` [(modrinth)](https://modrinth.com/mod/u6dRKJwZ)
+- **Journeymap** -- `journeymap-1.20.1-5.10.3-forge.jar` [(modrinth)](https://modrinth.com/mod/lfHFW1mp)
+- **Jumbo Furnace** -- `jumbofurnace-1.20.1-4.0.0.5.jar` [(modrinth)](https://modrinth.com/mod/KXQSDZIy)
 - **Just Enough Resources (JER)** -- `JustEnoughResources-1.20.1-1.4.0.247.jar` [(modrinth)](https://modrinth.com/mod/uEfK2CXF)
 - **Just Leveling Fork (Iridescent)** -- `justlevelingfork-1.2.1-iridescent.1.jar`
 - **Keebsz's Battle Towers** -- `keebszs_battletowers_0.6.0-1.20.1BETA.jar`
-- **Keep My Soil Tilled** -- `keepmysoiltilled-1.20.1-2.5.jar` [(modrinth)](https://modrinth.com/mod/OC5Zubbe)
 - **KeepDurable1.20.1** -- `keepdurable1.20.1.jar`
+- **Keep My Soil Tilled** -- `keepmysoiltilled-1.20.1-2.5.jar` [(modrinth)](https://modrinth.com/mod/OC5Zubbe)
 - **Kotlin for Forge** -- `kotlinforforge-4.12.0-all.jar` [(modrinth)](https://modrinth.com/mod/ordsPcFz)
 - **Krypton** -- `krypton-0.2.3.jar` [(modrinth)](https://modrinth.com/mod/fQEb0iXm)
 - **Ksyxis** -- `Ksyxis-1.3.4.jar` [(modrinth)](https://modrinth.com/mod/2ecVyZ49)
-- **KubeJS** -- `kubejs-forge-2001.6.5-build.16.jar` [(modrinth)](https://modrinth.com/mod/umyGl7zF)
 - **KubeJS Addditions (Forge)** -- `kubejsadditions-forge-4.3.4.jar` [(modrinth)](https://modrinth.com/mod/BZemjxZb)
 - **KubeJS Ars Nouveau** -- `kubejsarsnouveau-1.2.2.jar`
 - **KubeJS Botania** -- `kubejs_botania-1.4.0-forge.jar`
-- **KubeJS Thermal** -- `kubejs-thermal-2001.1.10-build.2.jar` [(modrinth)](https://modrinth.com/mod/taN3HInZ)
 - **KubeJSDelight** -- `kubejsdelight-1.20.1-1.1.5.jar`
+- **KubeJS Thermal** -- `kubejs-thermal-2001.1.10-build.2.jar` [(modrinth)](https://modrinth.com/mod/taN3HInZ)
+- **KubeJS** -- `kubejs-forge-2001.6.5-build.16.jar` [(modrinth)](https://modrinth.com/mod/umyGl7zF)
 - **Large Ore Deposits** -- `AdLods-1.20.1-8.1.9.0-build.2084.jar`
 - **Larger Ore Veins: Deluxe** -- `larger-ore-veins-deluxe-1.2.2.jar` [(modrinth)](https://modrinth.com/mod/1bRLEs28)
+- **cataclysm** -- `L_Enders_Cataclysm-3.26-laserfix.jar`
 - **Let Me Despawn** -- `letmedespawn-1.20.x-forge-1.5.0.jar` [(modrinth)](https://modrinth.com/mod/vE2FN5qn)
 - **LibX** -- `LibX-1.20.1-5.0.14.jar` [(modrinth)](https://modrinth.com/mod/qEH6GYul)
 - **Linear Experience (Iridescent)** -- `linearxp-1.0.0-iridescent.1.jar`
@@ -232,25 +236,25 @@ Installed on both client and server -- the bulk of the pack.
 - **Macaw's Furniture** -- `mcw-furniture-3.4.1-mc1.20.1forge.jar` [(modrinth)](https://modrinth.com/mod/dtWC90iB)
 - **Macaw's Roofs** -- `mcw-roofs-2.3.2-mc1.20.1forge.jar` [(modrinth)](https://modrinth.com/mod/B8jaH3P1)
 - **Macaw's Trapdoors** -- `mcw-trapdoors-1.1.5-mc1.20.1forge.jar` [(modrinth)](https://modrinth.com/mod/n2fvCDlM)
-- **Mahou Tsukai** -- `mahoutsukai-1.20.1-v1.34.81.jar`
 - **Mahou Tsukai Combat** -- `mahou_tsukai_combat-1.0.2-forge-1.20.1.jar`
+- **Mahou Tsukai** -- `mahoutsukai-1.20.1-v1.34.81.jar`
 - **Majestic Menaces** -- `Majestic Manaces - Phase 1 (1.0) for Forge 1.20.1.jar` [(modrinth)](https://modrinth.com/mod/cenWVczF)
 - **Majrusz Library** -- `majrusz-library-forge-1.20.1-7.0.8.jar` [(modrinth)](https://modrinth.com/mod/PYQD8noM)
 - **Majrusz's Progressive Difficulty** -- `majruszs-difficulty-forge-1.20.1-1.9.10.jar` [(modrinth)](https://modrinth.com/mod/GGDBwjOg)
 - **MaxHealthFix** -- `MaxHealthFix-Forge-1.20.1-12.0.4.jar` [(modrinth)](https://modrinth.com/mod/mH8wdmqr)
-- **MCA Reborn [Fabric/Forge]** -- `minecraft-comes-alive-7.6.15+1.20.1-universal.jar`
 - **McJtyLib** -- `mcjtylib-1.20-8.0.7.jar` [(modrinth)](https://modrinth.com/mod/1Zu0uTEE)
+- **Blahaj Expanded** -- `blahaj-forge+1.20.1-0.6.2.jar` [(modrinth)](https://modrinth.com/mod/faitfqhg)
 - **Meet Your Fight** -- `meetyourfight-1.20.1-1.6.0.jar` [(modrinth)](https://modrinth.com/mod/D9r5EYDa)
-- **Mekanism** -- `Mekanism-1.20.1-10.4.16.80.jar` [(modrinth)](https://modrinth.com/mod/Ce6I4WUE)
 - **Mekanism: Ad Astra Ores** -- `mekanism-ad-astra-ores-forge-1.20.1-1.1.0.jar` [(modrinth)](https://modrinth.com/mod/KQwxMOPD)
 - **Mekanism: Generators** -- `MekanismGenerators-1.20.1-10.4.16.80.jar` [(modrinth)](https://modrinth.com/mod/OFVYKsAk)
 - **Mekanism: Ponders** -- `mekanism_ponders-1.0.2-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/yriKr10n)
+- **Mekanism** -- `Mekanism-1.20.1-10.4.16.80.jar` [(modrinth)](https://modrinth.com/mod/Ce6I4WUE)
 - **Merge Enchantments** -- `merenc-forge-1.20.[0-4]-v4.2.jar` [(modrinth)](https://modrinth.com/mod/xZUFmYJ5)
+- **MCA Reborn [Fabric/Forge]** -- `minecraft-comes-alive-7.6.15+1.20.1-universal.jar`
 - **Mobtimizations** -- `mobtimizations-forge-1.20.1-1.0.1.jar`
 - **ModernFix** -- `modernfix-forge-5.26.2+mc1.20.1.jar` [(modrinth)](https://modrinth.com/mod/nmDcB62a)
 - **Modonomicon** -- `modonomicon-1.20.1-forge-1.79.3.jar` [(modrinth)](https://modrinth.com/mod/692GClaE)
 - **Moog's End Structures** -- `mes-1.4.6-1.20.jar` [(modrinth)](https://modrinth.com/mod/r4PuRGfV)
-- **Moonlight Library** -- `moonlight-1.20-2.16.28-forge.jar` [(modrinth)](https://modrinth.com/mod/twkfQtEc)
 - **More Artifacts** -- `moreartifacts-1.5.5-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/pw7I8DWj)
 - **More Curios Slots** -- `more_curios_slots-1.3.jar` [(modrinth)](https://modrinth.com/mod/v4mOUzHT)
 - **More Dragon Eggs** -- `moredragoneggs-4.0.jar`
@@ -264,10 +268,10 @@ Installed on both client and server -- the bulk of the pack.
 - **Nature's Compass** -- `NaturesCompass-1.20.1-1.11.2-forge.jar` [(modrinth)](https://modrinth.com/mod/fPetb5Kh)
 - **Necronomicon API** -- `Necronomicon-Forge-1.6.0+1.20.1.jar` [(modrinth)](https://modrinth.com/mod/P1Kv5EAO)
 - **Neruina** -- `neruina-3.2.2+1.20.1-forge.jar` [(modrinth)](https://modrinth.com/mod/1s5x833P)
-- **Nether Skeletons** -- `netherskeletons-5.0-forge-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/M36xhGy8)
 - **Nether Zombies** -- `netherzombies(1.20.1).jar` [(modrinth)](https://modrinth.com/mod/itJQWbJV)
 - **NetherPortalFix** -- `netherportalfix-forge-1.20-13.0.1.jar` [(modrinth)](https://modrinth.com/mod/nPZr02ET)
 - **Nether's Delight** -- `nethersdelight-1.20.1-4.0.jar` [(modrinth)](https://modrinth.com/mod/Vv0RM7WN)
+- **Nether Skeletons** -- `netherskeletons-5.0-forge-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/M36xhGy8)
 - **No Chat Reports** -- `NoChatReports-FORGE-1.20.1-v2.2.2.jar` [(modrinth)](https://modrinth.com/mod/qQyHxfxd)
 - **No Hostiles Around Campfire** -- `nohostilesaroundcampfire-1.20.1-7.2.jar` [(modrinth)](https://modrinth.com/mod/EJqeyaVz)
 - **No More Nether Gold Ore** -- `no-more-nether-gold-ore-1.0.1.jar` [(modrinth)](https://modrinth.com/mod/k7JZ7nRF)
@@ -284,9 +288,9 @@ Installed on both client and server -- the bulk of the pack.
 - **Overworld Quartz** -- `overworld_quartz-1.20.1-1.1.2.jar` [(modrinth)](https://modrinth.com/mod/CKI6qOiK)
 - **Packet Fixer** -- `packetfixer-3.3.1-1.18-1.20.4-merged.jar` [(modrinth)](https://modrinth.com/mod/c7m1mi73)
 - **Pam's HarvestCraft 2 - Crops** -- `pamhc2crops-1.20-1.0.3.jar`
+- **Pam's HarvestCraft 2: Food Core** -- `pamhc2foodcore-1.20.4-1.0.5.jar` [(modrinth)](https://modrinth.com/mod/Z9OywhE4)
 - **Pam's HarvestCraft 2 - Food Extended** -- `pamhc2foodextended-1.20.4-1.0.1.jar` [(modrinth)](https://modrinth.com/mod/bdPeAbPS)
 - **Pam's HarvestCraft 2 - Trees** -- `pamhc2trees-1.20-1.0.2.jar`
-- **Pam's HarvestCraft 2: Food Core** -- `pamhc2foodcore-1.20.4-1.0.5.jar` [(modrinth)](https://modrinth.com/mod/Z9OywhE4)
 - **Patchouli** -- `Patchouli-1.20.1-85-FORGE.jar`
 - **Paxi** -- `Paxi-1.20-Forge-4.0.jar` [(modrinth)](https://modrinth.com/mod/CU0PAyzb)
 - **Pehkui** -- `Pehkui-3.8.2+1.20.1-forge.jar` [(modrinth)](https://modrinth.com/mod/t5W7Jfwy)
@@ -295,34 +299,35 @@ Installed on both client and server -- the bulk of the pack.
 - **Polymorph** -- `polymorph-forge-0.49.10+1.20.1.jar` [(modrinth)](https://modrinth.com/mod/tagwiZkJ)
 - **Pretty Beaches** -- `prettybeaches-forge-1.20-11.0.1.jar` [(modrinth)](https://modrinth.com/mod/IAJe5m4X)
 - **Pretty Pipes** -- `PrettyPipes-1.15.0-all.jar` [(modrinth)](https://modrinth.com/mod/XExdLWCQ)
+- **Happy Pride Moth!** -- `pridemoths-1.8.7+1.20.1.jar` [(modrinth)](https://modrinth.com/mod/z4CDikCJ)
 - **Progressive Bosses** -- `progressivebosses-4.3.12.jar` [(modrinth)](https://modrinth.com/mod/Zxspe0HA)
-- **Protect Your Moa** -- `aether_protect_your_moa-1.20.1-1.0.0-neoforge.jar` [(modrinth)](https://modrinth.com/mod/6KeEgbxe)
-- **Pufferfish's Attributes** -- `puffish_attributes-0.8.2-1.20-forge.jar` [(modrinth)](https://modrinth.com/mod/FCFcFw09)
 - **Pufferfish's Skills** -- `puffish_skills-0.17.3-1.20-forge.jar` [(modrinth)](https://modrinth.com/mod/hqQqvaa4)
 - **Puzzles Lib** -- `PuzzlesLib-v8.1.33-1.20.1-Forge.jar` [(modrinth)](https://modrinth.com/mod/QAGBst4M)
 - **Quark** -- `Quark-4.0-462.jar` [(modrinth)](https://modrinth.com/mod/qnQsVE2z)
 - **QuickStack** -- `quickstack-1.20.1-1.jar`
+- **Relics: Alex's Mobs Compat** -- `ramcompat-1.20.1-0.1.4.jar` [(modrinth)](https://modrinth.com/mod/uS725fXT)
 - **RAR-Compat** -- `rarcompat-1.20.1-0.5.jar` [(modrinth)](https://modrinth.com/mod/GnU07giL)
 - **Raw Netherite Reforged** -- `raw_netherite-1.0.0-forge-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/9RI5dN14)
 - **Refined Cooking** -- `refinedcooking-4.0.0.jar` [(modrinth)](https://modrinth.com/mod/AOuwe9He)
-- **Refined Storage** -- `refinedstorage-1.12.4.jar` [(modrinth)](https://modrinth.com/mod/KDvYkUg3)
 - **Refined Storage Addons** -- `refinedstorageaddons-0.10.0.jar` [(modrinth)](https://modrinth.com/mod/Z4Z5ccuT)
+- **Refined Storage** -- `refinedstorage-1.12.4.jar` [(modrinth)](https://modrinth.com/mod/KDvYkUg3)
 - **Relics** -- `relics-1.20.1-0.8.0.13.jar`
-- **Relics: Alex's Mobs Compat** -- `ramcompat-1.20.1-0.1.4.jar` [(modrinth)](https://modrinth.com/mod/uS725fXT)
 - **Repurposed Structures** -- `repurposed_structures-7.1.21+1.20.1-forge.jar` [(modrinth)](https://modrinth.com/mod/QDNS5oAT)
-- **Resourceful Lib** -- `resourcefullib-forge-1.20.1-2.1.29.jar` [(modrinth)](https://modrinth.com/mod/G1hIVOrD)
 - **Resourcefulconfig** -- `resourcefulconfig-forge-1.20.1-2.1.3.jar` [(modrinth)](https://modrinth.com/mod/M1953qlQ)
+- **Resourceful Lib** -- `resourcefullib-forge-1.20.1-2.1.29.jar` [(modrinth)](https://modrinth.com/mod/G1hIVOrD)
 - **RFToolsBase** -- `rftoolsbase-1.20-5.0.6.jar` [(modrinth)](https://modrinth.com/mod/hIO8IsD8)
 - **RFToolsBuilder** -- `rftoolsbuilder-1.20-6.0.8.jar` [(modrinth)](https://modrinth.com/mod/e0IclJLr)
 - **RFToolsDimensions** -- `rftoolsdim-1.20-11.0.10.jar` [(modrinth)](https://modrinth.com/mod/N4D9AicU)
 - **RFToolsPower** -- `rftoolspower-1.20-6.0.2.jar` [(modrinth)](https://modrinth.com/mod/YWbLuPa1)
 - **RFToolsStorage** -- `rftoolsstorage-1.20-5.0.3.jar` [(modrinth)](https://modrinth.com/mod/tx4M6qRg)
 - **Rhino** -- `rhino-forge-2001.2.3-build.10.jar` [(modrinth)](https://modrinth.com/mod/sk9knFPE)
-- **RSInfinityBooster** -- `RSInfinityBooster-1.20.1-1.0+41.jar` [(modrinth)](https://modrinth.com/mod/Sjzdj2cy)
+- **Epic RPG: Class Artifacts** -- `class-artifacts-forge-2.0.5.jar`
 - **RSRequestify** -- `rsrequestify-1.20.1-2.3.3.jar`
+- **RSInfinityBooster** -- `RSInfinityBooster-1.20.1-1.0+41.jar` [(modrinth)](https://modrinth.com/mod/Sjzdj2cy)
 - **Saturn** -- `saturn-mc1.20.1-0.1.3.jar` [(modrinth)](https://modrinth.com/mod/2eT495vq)
 - **Savage & Ravage** -- `savage_and_ravage-1.20.1-6.0.1.jar` [(modrinth)](https://modrinth.com/mod/KxOh9voD)
 - **Sebastrn Lib** -- `sebastrnlib-4.0.0.jar` [(modrinth)](https://modrinth.com/mod/a9K5upFZ)
+- **Moonlight Library** -- `moonlight-1.20-2.16.28-forge.jar` [(modrinth)](https://modrinth.com/mod/twkfQtEc)
 - **Serene Seasons** -- `SereneSeasons-forge-1.20.1-9.1.0.2.jar` [(modrinth)](https://modrinth.com/mod/e0bNACJD)
 - **ServerCore** -- `servercore-forge-1.5.2+1.20.1.jar` [(modrinth)](https://modrinth.com/mod/4WWQxlQP)
 - **ShetiPhian-Core** -- `shetiphiancore-forge-1.20.1-1.5.jar` [(modrinth)](https://modrinth.com/mod/oX7uP2kS)
@@ -330,7 +335,6 @@ Installed on both client and server -- the bulk of the pack.
 - **Simple Staves** -- `simple_staves-1.0.3-forge-1.20.1.jar`
 - **Simple Voice Chat** -- `voicechat-forge-1.20.1-2.6.14.jar` [(modrinth)](https://modrinth.com/mod/9eGKb6K1)
 - **Simply Swords** -- `simplyswords-forge-1.56.0-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/bK3Ubu9p)
-- **Sinytra Connector** -- `Connector-1.0.0-beta.48+1.20.1.jar` [(modrinth)](https://modrinth.com/mod/u58R1TMW)
 - **Sleep Hunger** -- `sleep_hunger-1.0.4-forge-1.20.1.jar`
 - **SmartBrainLib** -- `SmartBrainLib-forge-1.20.1-1.15.jar` [(modrinth)](https://modrinth.com/mod/PuyPazRT)
 - **Smelting Sand in a Blast Furnace** -- `blastingsand-forge-1.20.1-12.3.jar`
@@ -345,8 +349,8 @@ Installed on both client and server -- the bulk of the pack.
 - **Spice of Life: Carrot Edition** -- `solcarrot-1.20.1-1.15.1.jar`
 - **Stalwart Dungeons** -- `stalwart-dungeons-1.20.1-1.2.8.jar` [(modrinth)](https://modrinth.com/mod/BCLngNKp)
 - **Storage Drawers** -- `StorageDrawers-forge-1.20.1-12.14.3.jar` [(modrinth)](https://modrinth.com/mod/guitPqEi)
-- **Structory** -- `Structory_1.20.x_v1.3.5.jar` [(modrinth)](https://modrinth.com/mod/aKCwCJlY)
 - **Structory: Towers** -- `Structory_Towers_1.20.x_v1.0.7.jar` [(modrinth)](https://modrinth.com/mod/j3FONRYr)
+- **Structory** -- `Structory_1.20.x_v1.3.5.jar` [(modrinth)](https://modrinth.com/mod/aKCwCJlY)
 - **Structure Gel API** -- `structure_gel-1.20.1-2.16.2.jar` [(modrinth)](https://modrinth.com/mod/T8TGycIQ)
 - **Structurize** -- `structurize-1.20.1-1.0.809-snapshot.jar`
 - **Sunken Spires** -- `sunken-spires-1.0.jar` [(modrinth)](https://modrinth.com/mod/annHP7q0)
@@ -356,20 +360,18 @@ Installed on both client and server -- the bulk of the pack.
 - **Tectonic** -- `tectonic-3.0.17-forge-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/lWDHr9jE)
 - **TerraBlender** -- `TerraBlender-forge-1.20.1-3.0.1.10.jar` [(modrinth)](https://modrinth.com/mod/kkmrDlKT)
 - **Terramity** -- `terramity-0.9.8-forge-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/RHN9OPTT)
-- **tetra** -- `tetra-1.20.1-6.12.0.jar` [(modrinth)](https://modrinth.com/mod/YP9DjOvN)
 - **Tetra Extras** -- `tetraextras-0.1.4-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/wDvpvvcU)
+- **Tetra: Re-Enlarged** -- `tetra_re_enlarged-1.3.0.jar`
 - **Tetra tables looking neat** -- `tetra_tables--mc1.20--1.1.jar` [(modrinth)](https://modrinth.com/mod/9Tk5Ttel)
 - **Tetra Toolbooster** -- `toolbooster-1.0-1.20.1.jar`
-- **Tetra: Re-Enlarged** -- `tetra_re_enlarged-1.3.0.jar`
+- **tetra** -- `tetra-1.20.1-6.12.0.jar` [(modrinth)](https://modrinth.com/mod/YP9DjOvN)
 - **tetracelium** -- `tetracelium-1.20.1-1.3.1.jar` [(modrinth)](https://modrinth.com/mod/rTvWs5Jz)
 - **TetraClip** -- `[Forge1.20.1]TetraClip-1.0.6.jar` [(modrinth)](https://modrinth.com/mod/nJ5Q892C)
 - **Tetranomicon** -- `tetranomicon-1.6.1-1.20.1.jar`
 - **Tetra's Delight** -- `tetrasdelight-1.20.1-1.jar` [(modrinth)](https://modrinth.com/mod/TVhC6ZPD)
-- **The Aether** -- `aether-1.20.1-1.5.2-neoforge.jar` [(modrinth)](https://modrinth.com/mod/YhmgMVyu)
-- **The Cardinal Sins** -- `Cardinal Sins 1.0.3.jar`
+- **TheAbyss** -- `TATOS 1.0.5_beta.jar`
 - **The Twilight Forest** -- `twilightforest-1.20.1-4.3.2508-universal.jar`
 - **The Undergarden** -- `The_Undergarden-1.20.1-0.8.14.jar` [(modrinth)](https://modrinth.com/mod/Ejfl5qDL)
-- **TheAbyss** -- `TATOS 1.0.5_beta.jar`
 - **Thermal Cultivation** -- `thermal_cultivation-1.20.1-11.0.1.24.jar` [(modrinth)](https://modrinth.com/mod/5beJoehw)
 - **Thermal Dynamics** -- `thermal_dynamics-1.20.1-11.0.1.23.jar` [(modrinth)](https://modrinth.com/mod/t8bmWGI2)
 - **Thermal Expansion** -- `thermal_expansion-1.20.1-11.0.1.29.jar` [(modrinth)](https://modrinth.com/mod/hmD6rrUJ)
@@ -382,9 +384,7 @@ Installed on both client and server -- the bulk of the pack.
 - **Torchmaster** -- `torchmaster-20.1.9.jar` [(modrinth)](https://modrinth.com/mod/Tl8ESrhX)
 - **Townstead** -- `townstead-0.4.3+1.20.1.jar`
 - **TrashSlot** -- `trashslot-forge-1.20.1-15.1.3.jar` [(modrinth)](https://modrinth.com/mod/vRYk0bv7)
-- **Treasure Reforging** -- `aether_treasure_reforging-1.20.1-1.0.1-neoforge.jar` [(modrinth)](https://modrinth.com/mod/4qIW8vBb)
 - **Twilight Aether** -- `twilightaether-1.20.1-1.0.0.jar` [(modrinth)](https://modrinth.com/mod/bTR6zxRo)
-- **UI Library Mod** -- `blockui-1.20.1-1.0.194-snapshot.jar`
 - **Ultimate Bosses** -- `ultimate-bosses-1.0.4.jar` [(modrinth)](https://modrinth.com/mod/VLtEVAG7)
 - **Ultris: Boss Expansion** -- `ultris-v5.6.9c.jar` [(modrinth)](https://modrinth.com/mod/tA7mQv7R)
 - **Undergarden/Tetra Patch** -- `undergardenpatch-1.4.2-1.20.1.jar`
@@ -400,10 +400,10 @@ Installed on both client and server -- the bulk of the pack.
 - **Waystones** -- `waystones-forge-1.20.1-14.1.20.jar` [(modrinth)](https://modrinth.com/mod/LOpKHB2A)
 - **When Dungeons Arise** -- `DungeonsArise-1.20.x-2.1.58-release.jar` [(modrinth)](https://modrinth.com/mod/8DfbfASn)
 - **Wither Skeleton Tweaks** -- `WitherSkeletonTweaks-1.20.1-9.1.0.jar`
-- **XNet** -- `xnet-1.20-6.1.6.jar` [(modrinth)](https://modrinth.com/mod/iu1jkWqa)
 - **XNet Gases** -- `xnetgases-1.20.1-5.1.4.jar` [(modrinth)](https://modrinth.com/mod/H1x2EwLg)
-- **Xp from Crops** -- `xp_from_crops-1.0.0-forge-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/RvkVY4dn)
+- **XNet** -- `xnet-1.20-6.1.6.jar` [(modrinth)](https://modrinth.com/mod/iu1jkWqa)
 - **XP: Attribute Core** -- `attributecore-2.0.3-forge-release.jar` [(modrinth)](https://modrinth.com/mod/7tCK5Wtn)
+- **Xp from Crops** -- `xp_from_crops-1.0.0-forge-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/RvkVY4dn)
 - **YetAnotherConfigLib (YACL)** -- `yet_another_config_lib_v3-3.6.6+1.20.1-forge.jar` [(modrinth)](https://modrinth.com/mod/1eAoo2KR)
 - **YUNG's API** -- `YungsApi-1.20-Forge-4.0.6.jar` [(modrinth)](https://modrinth.com/mod/Ua7DFN59)
 - **YUNG's Better Desert Temples** -- `YungsBetterDesertTemples-1.20-Forge-3.0.3.jar` [(modrinth)](https://modrinth.com/mod/XNlO7sBv)
@@ -423,25 +423,24 @@ Installed on players' clients, never on the dedicated server. Client-only typica
 - rendering / GUI mod with no server logic, OR
 - crashes the dedicated server when loaded.
 
-- **[ETF] Entity Texture Features** -- `entity_texture_features_1.20.1-forge-7.0.13.jar` [(modrinth)](https://modrinth.com/mod/BVzZfTc1)
 - **AmbientSounds** -- `AmbientSounds_FORGE_v6.3.4_mc1.20.1.jar` [(modrinth)](https://modrinth.com/mod/fM515JnW)
 - **Auudio** -- `auudio_forge_1.0.3_MC_1.19.3.jar` [(modrinth)](https://modrinth.com/mod/FCr31KmZ)
 - **BadOptimizations** -- `BadOptimizations-2.4.1-1.20.1.jar` [(modrinth)](https://modrinth.com/mod/g96Z4WVZ)
 - **Beautiful Enchanted Books** -- `BEB-Forge-1.20.1-6.0.0.jar` [(modrinth)](https://modrinth.com/mod/pcqEicMM)
 - **Better Advancements** -- `BetterAdvancements-NeoForge-1.20.1-0.4.2.25.jar` [(modrinth)](https://modrinth.com/mod/Q2OqKxDG)
 - **Better Animations Collection** -- `BetterAnimationsCollection-v8.0.1-1.20.1-Forge.jar` [(modrinth)](https://modrinth.com/mod/OoOVj3J3)
-- **Better Treasure Map** -- `treasuredistance-1.20-1.2.jar`
 - **biomemusic mod** -- `biomemusic-1.20.1-3.5.jar`
 - **Chat Heads** -- `chat_heads-0.15.0-forge-1.20.jar` [(modrinth)](https://modrinth.com/mod/Wb5oqrBJ)
 - **Configured** -- `configured-forge-1.20.1-2.2.3.jar`
-- **ConnectedTexturesMod** -- `CTM-1.20.1-1.1.10.jar`
 - **Controlling** -- `Controlling-forge-1.20.1-12.0.2.jar` [(modrinth)](https://modrinth.com/mod/xv94TkTM)
+- **ConnectedTexturesMod** -- `CTM-1.20.1-1.1.10.jar`
 - **Cut Through** -- `CutThrough-v8.0.2-1.20.1-Forge.jar` [(modrinth)](https://modrinth.com/mod/Dk6su9JN)
 - **Default Options** -- `defaultoptions-forge-1.20.1-18.0.5.jar` [(modrinth)](https://modrinth.com/mod/WEg59z5b)
 - **Embeddium** -- `embeddium-0.3.31+mc1.20.1.jar` [(modrinth)](https://modrinth.com/mod/sk9rgfiA)
 - **EnchantmentDescriptions** -- `EnchantmentDescriptions-Forge-1.20.1-17.1.21.jar` [(modrinth)](https://modrinth.com/mod/UVtY3ZAC)
 - **Entity Model Features** -- `entity_model_features_1.20.1-forge-3.0.17.jar` [(modrinth)](https://modrinth.com/mod/4I1XuqiY)
 - **EntityCulling** -- `entityculling-forge-1.10.0-mc1.20.1.jar` [(modrinth)](https://modrinth.com/mod/NNAgCjsB)
+- **[ETF] Entity Texture Features** -- `entity_texture_features_1.20.1-forge-7.0.13.jar` [(modrinth)](https://modrinth.com/mod/BVzZfTc1)
 - **Falling Leaves (NeoForge/Forge)** -- `fallingleaves-1.20.1-2.1.2.jar` [(modrinth)](https://modrinth.com/mod/2JAUNCL4)
 - **ImmediatelyFast** -- `ImmediatelyFast-Forge-1.5.4+1.20.4.jar` [(modrinth)](https://modrinth.com/mod/5ZwdcRci)
 - **InventoryHUD+** -- `inventoryhud.forge.1.20.1-3.4.26.jar` [(modrinth)](https://modrinth.com/mod/Kp2uclYl)
@@ -450,6 +449,7 @@ Installed on players' clients, never on the dedicated server. Client-only typica
 - **Just Enough Effect Descriptions (JEED)** -- `jeed-1.20-2.2.5.jar` [(modrinth)](https://modrinth.com/mod/EO27GKs1)
 - **Just Enough Mekanism Multiblocks** -- `JustEnoughMekanismMultiblocks-1.20.1-4.17.jar`
 - **Light Overlay (Rift/Forge/Fabric)** -- `light-overlay-8.0.0-forge.jar`
+- **Walkable Mekanism Cables** -- `mek_walkable_cables-1.0.1.jar`
 - **Mouse Tweaks** -- `MouseTweaks-forge-mc1.20.1-2.25.1.jar` [(modrinth)](https://modrinth.com/mod/aC3cM3Vq)
 - **Oculus** -- `oculus-mc1.20.1-1.8.0.jar` [(modrinth)](https://modrinth.com/mod/GchcoXML)
 - **Overflowing Bars** -- `OverflowingBars-v8.0.1-1.20.1-Forge.jar` [(modrinth)](https://modrinth.com/mod/XD7XOrAF)
@@ -459,7 +459,7 @@ Installed on players' clients, never on the dedicated server. Client-only typica
 - **Stitch (formerly Athena)** -- `athena-forge-1.20.1-3.1.2.jar` [(modrinth)](https://modrinth.com/mod/b1ZV3DIJ)
 - **ToolStats** -- `ToolStats-Forge-1.20.1-16.0.10.jar` [(modrinth)](https://modrinth.com/mod/vuGFx44e)
 - **Traveler's Titles** -- `TravelersTitles-1.20-Forge-4.0.2.jar` [(modrinth)](https://modrinth.com/mod/JtifUr64)
-- **Walkable Mekanism Cables** -- `mek_walkable_cables-1.0.1.jar`
+- **Better Treasure Map** -- `treasuredistance-1.20-1.2.jar`
 
 ## Server-only (0 mods)
 
