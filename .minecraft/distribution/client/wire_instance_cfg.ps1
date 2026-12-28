@@ -52,7 +52,8 @@ $hasPostexit        = $cfg -match 'prism_postexit\.bat'
 $overrideCommandsOk = $cfg -match '(?m)^OverrideCommands=true'
 
 # Everything already wired? Skip silently (no log spam on every launch).
-if ($hasPrelaunch -and $hasPostexit -and $overrideCommandsOk) {
+$javaArgsOk = ($cfg -match '(?m)^OverrideJavaArgs=true') -and ($cfg -match '(?m)^JvmArgs=.*-noverify')
+if ($hasPrelaunch -and $hasPostexit -and $overrideCommandsOk -and $javaArgsOk) {
     exit 0
 }
 
@@ -74,6 +75,27 @@ if (-not $overrideCommandsOk) {
         $changed = $true
         Write-Host "[wire_cfg] Added missing OverrideCommands=true"
     }
+}
+
+# ---- Java arguments ---------------------------------------------------------
+# -noverify, and the switch that makes PrismLauncher read JvmArgs at all: the patched
+# JARs (Patchouli, Ars Nouveau) fail JVM verification without it. The installer writes
+# both; a git clone started without them until 2026-12-29.
+if (-not $javaArgsOk) {
+    if ($cfg -match '(?m)^OverrideJavaArgs=') {
+        $cfg = $cfg -replace '(?m)^OverrideJavaArgs=[^\r\n]*', 'OverrideJavaArgs=true'
+    } else {
+        $cfg = $cfg -replace '(\[General\])', "`$1`nOverrideJavaArgs=true"
+    }
+    if ($cfg -notmatch '(?m)^JvmArgs=.*-noverify') {
+        if ($cfg -match '(?m)^JvmArgs=') {
+            $cfg = $cfg -replace '(?m)^JvmArgs=[ ]*', 'JvmArgs=-noverify '
+        } else {
+            $cfg = $cfg -replace '(\[General\])', "`$1`nJvmArgs=-noverify"
+        }
+    }
+    $changed = $true
+    Write-Host "[wire_cfg] Set OverrideJavaArgs=true and -noverify (the patched mods need it)"
 }
 
 # ---- PreLaunchCommand ------------------------------------------------------
@@ -108,8 +130,8 @@ if (-not $hasPostexit) {
             Write-Host "[wire_cfg] PostExitCommand has custom value; leaving alone"
         }
     } else {
-        if (-not $cfg.EndsWith("`n")) { $cfg += "`n" }
-        $cfg += 'PostExitCommand="$INST_MC_DIR/prism_postexit.bat"' + "`n"
+        # Under [General]: at the end of the file it would land in the [UI] section.
+        $cfg = $cfg -replace '(\[General\])', ('$1' + "`n" + 'PostExitCommand="$$INST_MC_DIR/prism_postexit.bat"')
         $changed = $true
         Write-Host "[wire_cfg] Added PostExitCommand -> prism_postexit.bat"
     }

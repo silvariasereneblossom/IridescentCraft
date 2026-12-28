@@ -13,13 +13,13 @@ try {
     $B = "$([char]27)[38;2;91;206;250m"; $P = "$([char]27)[38;2;245;169;184m"; $W = "$([char]27)[38;2;255;255;255m"; $R = "$([char]27)[0m"
     [Console]::Write("${B}  ==========================================${R}`n")
     [Console]::Write("${P}  IridescentCraft Config Updater${R}`n")
-    [Console]::Write("${W}  Forge 1.20.1-47.4.6  ~450 mods${R}`n")
+    [Console]::Write("${W}  Forge 1.20.1-47.4.6${R}`n")
     [Console]::Write("${P}  Iridescent Edition${R}`n")
     [Console]::Write("${B}  ==========================================${R}`n")
 } catch {
     Write-Host "  =========================================="
     Write-Host "  IridescentCraft Config Updater"
-    Write-Host "  Forge 1.20.1-47.4.6  ~450 mods"
+    Write-Host "  Forge 1.20.1-47.4.6"
     Write-Host "  =========================================="
 }
 Write-Host ""
@@ -71,6 +71,7 @@ Write-Host ""
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $distDir = $scriptDir
+$tempDist = ''   # set only when this run makes the folder: the one thing the end deletes
 
 # Check if we have local distribution files
 if (-not (Test-Path "$distDir\config")) {
@@ -99,6 +100,11 @@ if (-not (Test-Path "$distDir\config")) {
         if (Test-Path $distDir) { Remove-Item $distDir -Recurse -Force }
         New-Item -ItemType Directory -Path $distDir -Force | Out-Null
 
+        # The list of the player's own settings, and their defaults
+        Copy-Item "$srcDir\sync_client.ps1" "$distDir\sync_client.ps1" -Force
+        if (Test-Path "$srcDir\player_defaults") { Copy-Item "$srcDir\player_defaults" "$distDir\player_defaults" -Recurse -Force }
+        $tempDist = $distDir
+
         # Copy only config dirs (not mods)
         foreach ($dir in @('config', 'defaultconfigs', 'kubejs')) {
             if (Test-Path "$srcDir\$dir") {
@@ -123,6 +129,15 @@ Write-Host ""
 # -- Step 3: Copy configs to instance --
 Write-Host "  [3/3] Updating instance configs..." -ForegroundColor Cyan
 
+# The player's own settings leave the overlay (they are never overwritten).
+$playerPatterns = @()
+if (Test-Path "$distDir\sync_client.ps1") { $playerPatterns = @(& "$distDir\sync_client.ps1" -ListPlayerFiles) }
+if ($playerPatterns.Count -eq 0) {
+    Write-Host "    ERROR: the list of the player's setting files is missing. Nothing was changed." -ForegroundColor Red
+    Read-Host "  Press Enter to exit"
+    exit 1
+}
+
 $updated = 0
 foreach ($dir in @('config', 'defaultconfigs', 'kubejs')) {
     if (Test-Path "$distDir\$dir") {
@@ -130,8 +145,19 @@ foreach ($dir in @('config', 'defaultconfigs', 'kubejs')) {
         if (-not (Test-Path "$instanceMC\$dir")) {
             New-Item -ItemType Directory -Path "$instanceMC\$dir" -Force | Out-Null
         }
-        Copy-Item "$distDir\$dir\*" "$instanceMC\$dir" -Recurse -Force -ErrorAction SilentlyContinue
-        $count = (Get-ChildItem "$distDir\$dir" -Recurse -File -ErrorAction SilentlyContinue).Count
+        $base = (Get-Item -LiteralPath "$distDir\$dir").FullName.TrimEnd('\')
+        $count = 0
+        foreach ($f in @(Get-ChildItem -LiteralPath $base -Recurse -File -ErrorAction SilentlyContinue)) {
+            $rel = $f.FullName.Substring($base.Length + 1)
+            $repoRel = "$dir/" + ($rel -replace '\\', '/')
+            $mine = $false
+            foreach ($p in $playerPatterns) { if ($repoRel -like $p) { $mine = $true; break } }
+            if ($mine) { continue }
+            $dest = Join-Path "$instanceMC\$dir" $rel
+            [void][System.IO.Directory]::CreateDirectory((Split-Path $dest -Parent))
+            Copy-Item -LiteralPath $f.FullName -Destination $dest -Force -ErrorAction SilentlyContinue
+            $count++
+        }
         Write-Host "    $dir ($count files)... OK"
         $updated += $count
 
@@ -155,8 +181,10 @@ foreach ($dir in @('config', 'defaultconfigs', 'kubejs')) {
     }
 }
 
+& "$distDir\sync_client.ps1" -SeedPlayerFiles "$distDir\player_defaults" -McDir $instanceMC
+
 # Cleanup temp download
-if ($distDir -like "*TEMP*") { Remove-Item $distDir -Recurse -Force -ErrorAction SilentlyContinue }
+if ($tempDist) { Remove-Item -LiteralPath $tempDist -Recurse -Force -ErrorAction SilentlyContinue }
 
 Write-Host ""
 Write-Host "  Updated $updated files." -ForegroundColor Green

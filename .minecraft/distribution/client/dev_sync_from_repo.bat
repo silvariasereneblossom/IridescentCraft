@@ -90,7 +90,7 @@ for %%D in (config defaultconfigs kubejs shaderpacks) do (
         if not exist "%LOCAL%\%%D" mkdir "%LOCAL%\%%D"
         robocopy "%REPO%\%%D" "%LOCAL%\%%D" /MIR /MT:4 /NJH /NJS /NDL /NP ^
             /XD libraries world fancymenu ^
-            /XF "voicechat-client.properties" "voicechat-microphone-test.ogg" "bookmarks.ini" "lookupHistory.ini" "cached.dat" "indigo-renderer.properties" "packetfixer.properties" "oculus.properties" "libraryferret_*.properties" "*-client.properties" "*.local"
+            /XF "voicechat-client.properties" "voicechat-microphone-test.ogg" "bookmarks.ini" "lookupHistory.ini" "cached.dat" "indigo-renderer.properties" "packetfixer.properties" "oculus.properties" "libraryferret_*.properties" "*-client.properties" "*.local" "embeddium-options.json" "embeddium-fingerprint.json" "sodium-extra-options.json" "MouseTweaks.cfg" "curios.json" "inventoryhud-client.toml" "*-volumes.properties" "username-cache.json" "jade.json" "plugins.json" "sort-order.json" "jei-client.ini"
         if errorlevel 8 set /a ROBOCOPY_EXIT=8
         echo   %%D: synced
     )

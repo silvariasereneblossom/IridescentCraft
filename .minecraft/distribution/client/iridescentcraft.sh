@@ -29,7 +29,7 @@ YELLOW='\033[33m'
 echo ""
 echo -e "${TF_BLUE}  ==========================================${RESET}"
 echo -e "${TF_PINK}  IridescentCraft Client Installer${RESET}"
-echo -e "${TF_WHITE}  Forge 1.20.1-47.4.6  ~420 mods${RESET}"
+echo -e "${TF_WHITE}  Forge 1.20.1-47.4.6${RESET}"
 echo -e "${TF_PINK}  Iridescent Edition${RESET}"
 echo -e "${TF_BLUE}  ==========================================${RESET}"
 echo ""
@@ -147,7 +147,7 @@ cat > "$STAGING/modrinth.index.json" << MRINDEX
   "game": "minecraft",
   "versionId": "1.0.0-alpha",
   "name": "IridescentCraft",
-  "summary": "Progression-focused RPG modpack with 420+ mods.",
+  "summary": "Progression-focused RPG modpack with 400+ mods.",
   "files": $FILES_JSON,
   "dependencies": {
     "minecraft": "1.20.1",
@@ -164,6 +164,12 @@ for dir in config defaultconfigs kubejs global_packs; do
         echo "    overrides/$dir... OK"
     fi
 done
+
+# The pack's defaults for the player's own settings (a new instance has none yet)
+if [ -d "$DIST_DIR/player_defaults" ]; then
+    cp -r "$DIST_DIR/player_defaults/." "$STAGING/overrides/"
+    echo "    overrides/ player defaults... OK"
+fi
 
 # Custom JARs
 if ls "$DIST_DIR"/mods/*.jar &>/dev/null; then
@@ -264,7 +270,7 @@ if [ -n "$PRISM_EXE" ]; then
     echo "    PrismLauncher should open with the import dialog."
     echo "    Click OK to import, then launch the instance."
     echo ""
-    echo "    First launch will download Forge + ~420 mods."
+    echo "    First launch will download Forge and the mods."
     echo "    This takes 5-15 minutes depending on your internet."
     echo ""
 else

@@ -37,6 +37,18 @@
 # Force flag: pass -Force to delete .icraft_last_sha and force a full
 # re-sync. Useful when the SHA marker is out of sync with disk state.
 #
+# The player's own settings ($PlayerFilePatterns below) are never overwritten and
+# never deleted by any path of this script. A default the pack wants for one of them
+# sits in distribution/client/player_defaults/ and is copied only when the player
+# has no such file yet.
+#
+# Other modes, for the installer, update_configs.ps1 and prism_prelaunch.bat:
+#   -ListPlayerFiles          print the patterns and exit
+#   -SeedPlayerFiles <dir>    copy the defaults under <dir> that the instance lacks, exit
+#   -LocalOnly                no network sync: cleanup, mod download, completeness check
+#   -McDir <dir>              the instance's .minecraft (default: found as described above)
+# Tests: .minecraft/dev/delivery/test_client_sync.ps1 (Windows PowerShell 5.1).
+#
 # Install as pre-launch command in PrismLauncher:
 #   Instance -> Settings -> Custom Commands -> Pre-launch command:
 #   "%INST_MC_DIR%\sync_client.bat"            (preferred; finalizes .new files)
@@ -44,11 +56,197 @@
 # =============================================================================
 
 param(
-    [switch]$Force
+    [switch]$Force,
+    [switch]$ListPlayerFiles,
+    [string]$SeedPlayerFiles = '',
+    [switch]$LocalOnly,
+    [string]$McDir = ''
 )
 
 $ErrorActionPreference = "Continue"
+# Windows PowerShell 5.1 redraws its progress bar for every chunk it reads, which makes a
+# large Invoke-WebRequest or Expand-Archive many times slower.
+$ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+# =============================================================================
+# The player's own settings
+# =============================================================================
+# Files a client mod writes when the PLAYER changes a setting. Relative to .minecraft,
+# forward slashes, -like wildcards. This is the one list: the installer, the config
+# updater and the git-clone prelaunch ask this script for it. Pack-made lists beside
+# them (jade/hide-*.json, voicechat/translations.properties) are not on it.
+$PlayerFilePatterns = @(
+    'config/oculus.properties',
+    'config/embeddium-options.json',
+    'config/embeddium-fingerprint.json',
+    'config/sodium-extra-options.json',
+    'config/MouseTweaks.cfg',
+    'config/InventoryHUD/curios.json',
+    'config/inventoryhud-client.toml',
+    'config/voicechat/voicechat-client.properties',
+    'config/voicechat/player-volumes.properties',
+    'config/voicechat/category-volumes.properties',
+    'config/voicechat/voicechat-volumes.properties',
+    'config/voicechat/username-cache.json',
+    'config/jade/jade.json',
+    'config/jade/plugins.json',
+    'config/jade/sort-order.json',
+    'config/jei/jei-client.ini',
+    'config/jei/world/*',
+    'options.txt',
+    'optionsshaders.txt'
+)
+$PlayerDefaultsPrefix = 'distribution/client/player_defaults/'
+
+function Test-PlayerFile([string]$Rel) {
+    $r = $Rel -replace '\\', '/'
+    foreach ($p in $PlayerFilePatterns) { if ($r -like $p) { return $true } }
+    return $false
+}
+
+# Copies every default under $From that the instance does not have. Never overwrites.
+function Copy-PlayerDefaults([string]$From, [string]$To) {
+    $n = 0
+    if (-not $From -or -not (Test-Path -LiteralPath $From)) { return $n }
+    $base = (Get-Item -LiteralPath $From).FullName.TrimEnd('\')
+    foreach ($f in @(Get-ChildItem -LiteralPath $base -Recurse -File -Force -ErrorAction SilentlyContinue)) {
+        $rel = $f.FullName.Substring($base.Length + 1)
+        if (-not (Test-PlayerFile $rel)) { continue }
+        $dest = Join-Path $To $rel
+        if (Test-Path -LiteralPath $dest) { continue }
+        $dir = Split-Path $dest -Parent
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+        try {
+            Copy-Item -LiteralPath $f.FullName -Destination $dest -Force -ErrorAction Stop
+            $n++
+        } catch {
+            Write-Host "[IridescentCraft Sync]   [WARN] could not write the default $rel : $($_.Exception.Message)" -ForegroundColor Yellow
+        }
+    }
+    return $n
+}
+
+if ($ListPlayerFiles) {
+    $PlayerFilePatterns | ForEach-Object { Write-Output $_ }
+    exit 0
+}
+if ($SeedPlayerFiles) {
+    if (-not $McDir) { $McDir = $PSScriptRoot }
+    # A git clone whose reset has just removed a file that is no longer tracked: the copy
+    # of the commit it stood on before is closer to the player's own than the default is.
+    $instRoot = Split-Path (Get-Item -LiteralPath $McDir).FullName -Parent
+    if ((Test-Path -LiteralPath (Join-Path $instRoot '.git')) -and (Get-Command git -ErrorAction SilentlyContinue)) {
+        $before = @(& git -C $instRoot -c core.quotepath=off ls-tree -r --name-only ORIG_HEAD -- .minecraft/config 2>$null)
+        foreach ($p in $before) {
+            $rel = $p.Substring('.minecraft/'.Length)
+            if (-not (Test-PlayerFile $rel)) { continue }
+            if (Test-Path -LiteralPath (Join-Path $McDir $rel)) { continue }
+            & git -C $instRoot restore --source=ORIG_HEAD --worktree -- $p 2>$null
+            if ($LASTEXITCODE -eq 0) { Write-Host "[player files] kept $rel (no longer tracked by the pack)" }
+        }
+    }
+    $seeded = Copy-PlayerDefaults $SeedPlayerFiles $McDir
+    if ($seeded -gt 0) { Write-Host "[player files] $seeded default(s) written for settings this instance did not have" }
+    exit 0
+}
+
+# -- Downloads from the repo at one commit --
+$RepoOwner = 'silvariasereneblossom'
+$RepoName  = 'IridescentCraft'
+
+# .gitattributes stores these with LF and checks them out with CRLF. A clone and the zip
+# carry CRLF; raw.githubusercontent.com serves the stored LF, and cmd.exe can lose a label
+# or part of a line in an LF batch file. So a file fetched from there is converted.
+$CrlfExtensions = @('.bat', '.cmd', '.ps1', '.psm1', '.psd1')
+function Set-RepoLineEndings([string]$Path, [string]$RepoPath) {
+    if ($CrlfExtensions -notcontains [System.IO.Path]::GetExtension($RepoPath).ToLower()) { return }
+    $latin = [System.Text.Encoding]::GetEncoding(28591)   # every byte survives the round trip
+    $text = [System.IO.File]::ReadAllText($Path, $latin)
+    $new = $text.Replace("`r`n", "`n").Replace("`n", "`r`n")
+    if ($new -cne $text) { [System.IO.File]::WriteAllText($Path, $new, $latin) }
+}
+
+# Downloads one repo file next to its target and renames it into place, so an interrupted
+# download never leaves a truncated file where a good one was. Throws on failure.
+# $Sha256: refuse a body with another hash.
+function Save-RepoFile([string]$RepoPath, [string]$Sha, [string]$Target, [string]$Sha256 = '') {
+    $dir = Split-Path $Target -Parent
+    if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    $url = "https://raw.githubusercontent.com/$RepoOwner/$RepoName/$Sha/" + (($RepoPath -split '/' | ForEach-Object { [System.Uri]::EscapeDataString($_) }) -join '/')
+    # The temporary name has no brackets: -OutFile reads [ ] as a wildcard.
+    $tmp = Join-Path $dir ('icraft_' + [guid]::NewGuid().ToString('N') + '.icrafttmp')
+    try {
+        Invoke-WebRequest -Uri $url -OutFile $tmp -UseBasicParsing -TimeoutSec 30 -ErrorAction Stop
+        if (-not (Test-Path -LiteralPath $tmp)) { throw 'nothing was downloaded' }
+        if ($Sha256) {
+            $got = (Get-FileHash -LiteralPath $tmp -Algorithm SHA256).Hash.ToLower()
+            if ($got -ne $Sha256.ToLower()) { throw "wrong hash (got $($got.Substring(0,12)), expected $($Sha256.Substring(0,12)))" }
+        }
+        Set-RepoLineEndings $tmp $RepoPath
+        Move-Item -LiteralPath $tmp -Destination $Target -Force -ErrorAction Stop
+    } finally {
+        if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
+    }
+}
+
+# -- Custom jars: custom_jars_manifest.json says which build is the right one --
+function Get-CustomJarHashes([string]$ManifestPath) {
+    $h = @{}
+    if (-not (Test-Path -LiteralPath $ManifestPath)) { return $h }
+    try {
+        $m = Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json
+        foreach ($p in $m.jars.PSObject.Properties) { if ($p.Value.sha256) { $h[$p.Name] = ([string]$p.Value.sha256).ToLower() } }
+    } catch { }
+    return $h
+}
+
+# Names of the manifest's jars that are not in mods/ (Missing) or are another build (Drifted).
+function Get-CustomJarState([string]$ManifestPath, [string]$ModsDir) {
+    $state = @{ Missing = @(); Drifted = @(); Hashes = (Get-CustomJarHashes $ManifestPath) }
+    foreach ($name in ($state.Hashes.Keys | Sort-Object)) {
+        $path = Join-Path $ModsDir $name
+        if (-not (Test-Path -LiteralPath $path)) { $state.Missing += $name; continue }
+        $got = ''
+        try { $got = (Get-FileHash -LiteralPath $path -Algorithm SHA256 -ErrorAction Stop).Hash.ToLower() } catch { continue }
+        if ($got -ne $state.Hashes[$name]) { $state.Drifted += $name }
+    }
+    return $state
+}
+
+# The manifest has to belong to the commit the instance stands on. An instance synced by
+# zip before 2026-12-29 kept the manifest of its last diff sync, and the cleanup then
+# deleted every custom jar rebuilt since, at every launch.
+function Update-CustomJarManifest([string]$Sha, [string]$McDir) {
+    $dest = Join-Path $McDir 'custom_jars_manifest.json'
+    $new = "$dest.icraftnew"
+    try {
+        Save-RepoFile '.minecraft/custom_jars_manifest.json' $Sha $new
+        if ((Get-CustomJarHashes $new).Count -eq 0) { throw 'the downloaded manifest lists no jars' }
+        Move-Item -LiteralPath $new -Destination $dest -Force -ErrorAction Stop
+        return $true
+    } catch {
+        Write-Host "[IridescentCraft Sync] Could not refresh custom_jars_manifest.json: $($_.Exception.Message)" -ForegroundColor Yellow
+        return $false
+    } finally {
+        if (Test-Path -LiteralPath $new) { Remove-Item -LiteralPath $new -Force -ErrorAction SilentlyContinue }
+    }
+}
+
+# Fetches every custom jar that is missing or another build, and swaps it in only when the
+# download has the manifest's hash.
+function Repair-CustomJars([string]$Sha, [string]$McDir) {
+    $mods = Join-Path $McDir 'mods'
+    $state = Get-CustomJarState (Join-Path $McDir 'custom_jars_manifest.json') $mods
+    foreach ($name in ($state.Missing + $state.Drifted)) {
+        try {
+            Save-RepoFile ".minecraft/mods/$name" $Sha (Join-Path $mods $name) $state.Hashes[$name]
+            Write-Host "[IridescentCraft Sync]   Custom JAR: $name" -ForegroundColor Yellow
+        } catch {
+            Write-Host "[IridescentCraft Sync]   [FAIL] custom JAR $name : $($_.Exception.Message)" -ForegroundColor Red
+        }
+    }
+}
 
 # -- H7: fail-visible sync sentinel --
 # This zip/unauth path historically fails OPEN (exit 0) on every error, so a
@@ -190,10 +388,15 @@ function Invoke-ExpectedStatePass {
         $rootFsRel = $root -replace '/', '\'
         $rootPath = Join-Path $DestRoot $rootFsRel
         if (-not (Test-Path $rootPath)) { continue }
-        $base = (Resolve-Path $DestRoot).Path
+        # Get-Item writes the path the way the FullName of its children does. Resolve-Path
+        # keeps an 8.3 short name (C:\Users\LONGNA~1), and then every relative path below
+        # was cut at the wrong place and every file looked stranded.
+        $base = (Get-Item -LiteralPath $DestRoot).FullName.TrimEnd('\')
         Get-ChildItem -LiteralPath $rootPath -Recurse -File -Force -ErrorAction SilentlyContinue | ForEach-Object {
+            if (-not $_.FullName.StartsWith("$base\", [System.StringComparison]::OrdinalIgnoreCase)) { return }
             $rel = $_.FullName.Substring($base.Length + 1) -replace '\\', '/'
             if (& $isVolatileDir $rel) { return }       # never delete runtime dirs
+            if (Test-PlayerFile $rel) { return }        # nor the player's settings
             if (-not $expected.ContainsKey($rel)) {
                 $toDelete.Add($rel) | Out-Null
             }
@@ -202,13 +405,14 @@ function Invoke-ExpectedStatePass {
 
     # -- Pass 2: walk the manifest, find missing-on-disk + hash-mismatch --
     foreach ($rel in $expected.Keys) {
+        if (Test-PlayerFile $rel) { continue }          # the player's settings are the player's
         $entry = $expected[$rel]
         $relFs = $rel -replace '/', '\'
         $target = Join-Path $DestRoot $relFs
         $isVol = $false
         if ($entry.PSObject.Properties.Name -contains 'volatile') { $isVol = [bool]$entry.volatile }
 
-        if (-not (Test-Path $target)) {
+        if (-not (Test-Path -LiteralPath $target)) {
             $toRepair.Add($rel) | Out-Null
             continue
         }
@@ -245,7 +449,7 @@ function Invoke-ExpectedStatePass {
         if ($dry) {
             Write-Host "$LogPrefix [expected-state]   would-repair $rel" -ForegroundColor DarkYellow
         } else {
-            if ($srcFile -and (Test-Path $srcFile)) {
+            if ($srcFile -and (Test-Path -LiteralPath $srcFile)) {
                 $targetDir = Split-Path $target -Parent
                 if (-not (Test-Path $targetDir)) { New-Item -ItemType Directory -Path $targetDir -Force | Out-Null }
                 Copy-Item -LiteralPath $srcFile -Destination $target -Force -ErrorAction SilentlyContinue
@@ -269,7 +473,9 @@ function Invoke-ExpectedStatePass {
 # -- Step 1: Locate the instance .minecraft directory --
 $instanceMC = $null
 
-if ($env:INST_MC_DIR -and (Test-Path $env:INST_MC_DIR)) {
+if ($McDir -and (Test-Path -LiteralPath $McDir)) {
+    $instanceMC = (Get-Item -LiteralPath $McDir).FullName
+} elseif ($env:INST_MC_DIR -and (Test-Path $env:INST_MC_DIR)) {
     $instanceMC = $env:INST_MC_DIR
 } elseif ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot 'kubejs'))) {
     # Script lives inside the instance's .minecraft
@@ -301,33 +507,19 @@ if (-not $instanceMC) {
 Write-Host "[IridescentCraft Sync] Instance: $instanceMC" -ForegroundColor DarkGray
 
 # -- Step 2: Query GitHub API for latest commit SHA --
-$apiUrl = 'https://api.github.com/repos/silvariasereneblossom/IridescentCraft/commits/main'
+$apiUrl = "https://api.github.com/repos/$RepoOwner/$RepoName/commits/main"
 $shaFile = Join-Path $instanceMC '.icraft_last_sha'
 $localSha = ''
-if (Test-Path $shaFile) { $localSha = (Get-Content $shaFile -Raw).Trim() }
+if (Test-Path -LiteralPath $shaFile) { $localSha = "$(Get-Content -LiteralPath $shaFile -Raw)".Trim() }
 
 if ($Force) {
     if ($localSha) {
         Write-Host "[IridescentCraft Sync] -Force: clearing .icraft_last_sha to trigger full re-sync." -ForegroundColor Yellow
-        Remove-Item $shaFile -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath $shaFile -Force -ErrorAction SilentlyContinue
         $localSha = ''
     } else {
         Write-Host "[IridescentCraft Sync] -Force: no SHA marker present (already a full-sync run)." -ForegroundColor Yellow
     }
-}
-
-$remoteSha = $null
-try {
-    $headers = @{ 'User-Agent' = 'IridescentCraft-Client-Sync' }
-    $resp = Invoke-RestMethod -Uri $apiUrl -Headers $headers -TimeoutSec 10
-    $remoteSha = $resp.sha
-} catch {
-    Write-Host "[IridescentCraft Sync] GitHub API unreachable: $($_.Exception.Message)" -ForegroundColor Yellow
-    Write-Host "[IridescentCraft Sync] Continuing with existing files..." -ForegroundColor Yellow
-    # H7: API call FAILED (vs. "no newer commit") -> record fail-visible. We
-    # cannot know how far behind we are without the API, so report behind=0.
-    Write-SyncSentinel -Ok $false -Reason 'fetch-failed' -Behind 0 -McDir $instanceMC
-    exit 0
 }
 
 # SHA match = no network sync needed, but we STILL want to run the local
@@ -336,18 +528,44 @@ try {
 # that need pruning. Skipping cleanup on the fast path lets stale jars
 # accumulate indefinitely while the repo is steady.
 $skipNetworkSync = $false
-if ($remoteSha -eq $localSha) {
-    Write-Host "[IridescentCraft Sync] Up to date (commit $($remoteSha.Substring(0,7))) - running local cleanup pass." -ForegroundColor Green
+$remoteSha = $null
+# The commit whose files the instance holds when the network part is over; '' when a sync
+# failed half way (then nothing is refreshed from it).
+$treeSha = ''
+if ($LocalOnly) {
     $skipNetworkSync = $true
-    # API reachable AND already current = a genuine success: clear any stale
-    # fail sentinel from a prior offline/failed launch.
     Write-SyncSentinel -Ok $true -Reason '' -Behind 0 -McDir $instanceMC
+} else {
+    try {
+        $headers = @{ 'User-Agent' = 'IridescentCraft-Client-Sync' }
+        $resp = Invoke-RestMethod -Uri $apiUrl -Headers $headers -TimeoutSec 10
+        $remoteSha = $resp.sha
+        if (-not $remoteSha) { throw 'the answer names no commit' }
+    } catch {
+        Write-Host "[IridescentCraft Sync] GitHub API unreachable: $($_.Exception.Message)" -ForegroundColor Yellow
+        Write-Host "[IridescentCraft Sync] Continuing with existing files..." -ForegroundColor Yellow
+        # H7: API call FAILED (vs. "no newer commit") -> record fail-visible. We
+        # cannot know how far behind we are without the API, so report behind=0.
+        # The local passes still run: the API limits each address to 60 calls an hour,
+        # and the mods come from elsewhere.
+        Write-SyncSentinel -Ok $false -Reason 'fetch-failed' -Behind 0 -McDir $instanceMC
+        $skipNetworkSync = $true
+        if ($localSha.Length -eq 40) { $treeSha = $localSha }
+    }
+    if ($remoteSha -and $remoteSha -eq $localSha) {
+        Write-Host "[IridescentCraft Sync] Up to date (commit $($remoteSha.Substring(0,7))) - running local cleanup pass." -ForegroundColor Green
+        $skipNetworkSync = $true
+        $treeSha = $remoteSha
+        # API reachable AND already current = a genuine success: clear any stale
+        # fail sentinel from a prior offline/failed launch.
+        Write-SyncSentinel -Ok $true -Reason '' -Behind 0 -McDir $instanceMC
+    }
 }
 
 if (-not $skipNetworkSync) {
 # -- Step 3: Diff-based sync or full zip fallback --
-$owner = 'silvariasereneblossom'
-$repo = 'IridescentCraft'
+$owner = $RepoOwner
+$repo = $RepoName
 $prefix = '.minecraft/'
 $exclude = @('world', 'logs', 'crash-reports', 'backups', 'libraries', '.cache', 'TesterLogs', 'journeymap')
 $overlayDirs = @('config', 'kubejs', 'global_packs', 'datapack_sources', 'defaultconfigs', 'patchouli_books', 'resourcepacks', 'shaderpacks')
@@ -393,89 +611,69 @@ if ($useDiff) {
         'gen_pwpack.ps1', 'packwiz-installer-bootstrap.jar', 'packwiz-installer.jar', 'pack.toml',
         'install.ps1', 'iridescentcraft.sh', 'update_configs.bat', 'update_configs.ps1', 'update_configs.sh'
     )
-    $rawBase = "https://raw.githubusercontent.com/$owner/$repo/$remoteSha"
-    $synced = 0; $removed = 0; $staged = 0; $errors = 0
+    $synced = 0; $removed = 0; $staged = 0; $errors = 0; $seeded = 0
+
+    # What this sync does with one repo path: 'skip', 'self' (staged as <name>.new),
+    # 'seed' (a default for a player's setting) or 'file' (mirrored).
+    $getKind = {
+        param([string]$repoPath)
+        if (-not $repoPath -or -not $repoPath.StartsWith($prefix)) { return 'skip' }
+        $rel = $repoPath.Substring($prefix.Length)
+        if ($selfUpdateFiles -contains $rel) { return 'self' }
+        if ($rel.StartsWith($PlayerDefaultsPrefix)) { return 'seed' }
+        if ($rootLauncherFiles -contains $rel) { return 'skip' }
+        foreach ($ex in $exclude) { if ($rel.StartsWith("$ex/")) { return 'skip' } }
+        if (Test-PlayerFile $rel) { return 'skip' }
+        foreach ($dir in ($overlayDirs + @('mods'))) { if ($rel.StartsWith("$dir/")) { return 'file' } }
+        if ($rel.Contains('/')) { return 'skip' }
+        return 'file'
+    }
+
+    # Paths the new commit has (Windows compares names without case): an old path that is
+    # one of them is not a leftover.
+    $current = @{}
+    foreach ($file in $compare.files) { if ($file.status -ne 'removed') { $current[$file.filename.ToLower()] = $true } }
+    $toDelete = @()
 
     foreach ($file in $compare.files) {
-        if (-not $file.filename.StartsWith($prefix)) { continue }
-        $relPath = $file.filename.Substring($prefix.Length)
-        if ($rootLauncherFiles -contains $relPath) { continue }
+        if ($file.status -eq 'removed') { $toDelete += $file.filename; continue }
 
-        # Skip excluded dirs
-        $skip = $false
-        foreach ($ex in $exclude) {
-            if ($relPath.StartsWith("$ex/")) { $skip = $true; break }
-        }
-        if ($skip) { continue }
-
-        # Pre-compute self-update path BEFORE the overlay filter so launcher
-        # scripts under distribution/client/ (which aren't in $overlayDirs)
-        # don't get dropped before reaching the staging block at line ~196.
-        # Pre-2026-05-12 the filter at "if (-not $inOverlay -and $relPath.Contains('/'))"
-        # silently skipped every launcher-script update on the diff path -
-        # bat-flow changes only propagated when SHA-compare caps hit and the
-        # full-zip path took over. Tester report: Dan's Magic + Simple Staves
-        # mod download stayed broken across multiple syncs.
-        $relForSelfUpdate = $file.filename.Substring('.minecraft/'.Length)
-        $isSelfUpdate = $selfUpdateFiles -contains $relForSelfUpdate
-
-        # Skip non-overlay paths (only sync dirs we care about + mods)
-        # but always let self-update files through.
-        $inOverlay = $false
-        foreach ($dir in ($overlayDirs + @('mods'))) {
-            if ($relPath.StartsWith("$dir/") -or $relPath -eq $dir) { $inOverlay = $true; break }
-        }
-        # Also allow top-level files like sync_client.ps1 + nested self-update scripts
-        if (-not $inOverlay -and -not $isSelfUpdate -and $relPath.Contains('/')) { continue }
-
-        $target = Join-Path $instanceMC $relPath
-
-        if ($file.status -eq 'removed') {
-            if (Test-Path $target) { Remove-Item $target -Force -ErrorAction SilentlyContinue; $removed++ }
-            continue
-        }
-
-        # Self-update files: stage as .new in their target location so the
-        # .bat wrapper can finalize on next launch. Target for these is the
-        # script basename at the instance root, not the nested repo path -
-        # the launcher scripts live flat in $instanceMC.
-        if ($isSelfUpdate) {
-            $scriptName = Split-Path $relForSelfUpdate -Leaf
-            $stageTarget = Join-Path $instanceMC "$scriptName.new"
+        $ok = $true
+        $kind = & $getKind $file.filename
+        if ($kind -ne 'skip') {
+            $relPath = $file.filename.Substring($prefix.Length)
+            $target = Join-Path $instanceMC $relPath
+            if ($kind -eq 'self') { $target = Join-Path $instanceMC ((Split-Path $relPath -Leaf) + '.new') }
+            if ($kind -eq 'seed') { $target = Join-Path $instanceMC $relPath.Substring($PlayerDefaultsPrefix.Length) }
+            if ($kind -eq 'seed' -and (Test-Path -LiteralPath $target)) { continue }
             try {
-                $targetDir = Split-Path $stageTarget -Parent
-                if (-not (Test-Path $targetDir)) { New-Item -ItemType Directory -Path $targetDir -Force | Out-Null }
-                Invoke-WebRequest -Uri "$rawBase/$($file.filename)" -OutFile $stageTarget -UseBasicParsing -TimeoutSec 30
-                $staged++
-                Write-Host "[IridescentCraft Sync]   [staged] $relPath" -ForegroundColor Cyan
+                Save-RepoFile $file.filename $remoteSha $target
+                if ($kind -eq 'self') {
+                    $staged++
+                    Write-Host "[IridescentCraft Sync]   [staged] $relPath" -ForegroundColor Cyan
+                } elseif ($kind -eq 'seed') { $seeded++ } else { $synced++ }
             } catch {
                 Write-Host "[IridescentCraft Sync]   [FAIL] $relPath : $($_.Exception.Message)" -ForegroundColor Red
                 $errors++
+                $ok = $false
             }
-            continue
         }
+        # A renamed file is one entry: the new path, and the old one in previous_filename.
+        # Until 2026-12-29 the old path stayed behind for good. It goes once the new file
+        # is on disk; a new path this sync does not mirror still retires the old one.
+        if ($ok -and $file.status -eq 'renamed' -and $file.previous_filename) { $toDelete += $file.previous_filename }
+    }
 
-        try {
-            $targetDir = Split-Path $target -Parent
-            if (-not (Test-Path $targetDir)) { New-Item -ItemType Directory -Path $targetDir -Force | Out-Null }
-            # Crash-safe write: download to a sidecar .icrafttmp first, then
-            # atomically replace the live file once the download is fully on
-            # disk. Invoke-WebRequest -OutFile truncates its target as the
-            # response stream opens, so writing straight to $target would
-            # leave a partial/empty file if the download is interrupted
-            # (network drop, crash, kill) - destroying the only copy. Writing
-            # to a temp and Move-Item -Force'ing into place (a rename on the
-            # same volume) means the existing file is only removed once a
-            # complete replacement exists.
-            $tmpTarget = "$target.icrafttmp"
-            Remove-Item $tmpTarget -Force -ErrorAction SilentlyContinue
-            Invoke-WebRequest -Uri "$rawBase/$($file.filename)" -OutFile $tmpTarget -UseBasicParsing -TimeoutSec 30
-            Move-Item -Path $tmpTarget -Destination $target -Force
-            $synced++
-        } catch {
-            Remove-Item "$target.icrafttmp" -Force -ErrorAction SilentlyContinue
-            Write-Host "[IridescentCraft Sync]   [FAIL] $relPath : $($_.Exception.Message)" -ForegroundColor Red
-            $errors++
+    foreach ($old in $toDelete) {
+        if ($current.ContainsKey($old.ToLower())) { continue }
+        if ((& $getKind $old) -ne 'file') { continue }
+        $target = Join-Path $instanceMC $old.Substring($prefix.Length)
+        if (Test-Path -LiteralPath $target) {
+            Remove-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
+            if (Test-Path -LiteralPath $target) {
+                Write-Host "[IridescentCraft Sync]   [FAIL] could not delete $old" -ForegroundColor Red
+                $errors++
+            } else { $removed++ }
         }
     }
 
@@ -484,15 +682,17 @@ if ($useDiff) {
     # the same diff (or fall back to full-zip if >= 300 files). Server
     # parity -- see phase0_sync.ps1 for the same guard.
     if ($errors -eq 0) {
-        Set-Content -Path $shaFile -Value $remoteSha -NoNewline -Encoding ASCII
+        Set-Content -LiteralPath $shaFile -Value $remoteSha -NoNewline -Encoding ASCII
+        $treeSha = $remoteSha
         # All changed files landed = success: clear any stale fail sentinel.
         Write-SyncSentinel -Ok $true -Reason '' -Behind 0 -McDir $instanceMC
     } else {
-        Write-Host "[IridescentCraft Sync] $errors file(s) failed to download - NOT writing SHA marker. Next launch will retry." -ForegroundColor Yellow
+        Write-Host "[IridescentCraft Sync] $errors file(s) failed - NOT writing SHA marker. Next launch will retry." -ForegroundColor Yellow
         # H7: partial download = the tree did NOT fully update -> fail-visible.
         Write-SyncSentinel -Ok $false -Reason 'sync-failed' -Behind 0 -McDir $instanceMC
     }
     $mirrorList += "$synced file(s) synced"
+    if ($seeded -gt 0)  { $mirrorList += "$seeded default setting(s) seeded" }
     if ($removed -gt 0) { $mirrorList += "$removed removed" }
     if ($staged -gt 0)  { $mirrorList += "$staged staged for next launch" }
     if ($errors -gt 0)  { $mirrorList += "$errors error(s)" }
@@ -516,11 +716,33 @@ if ($useDiff) {
         }
 
         if (Test-Path $extractDir) { Remove-Item $extractDir -Recurse -Force }
+        # The archive is main's, and main can move between the question above and this
+        # download. GitHub writes the archived commit into the zip's comment, its last 40
+        # bytes: that commit is what the marker and the jar repair below have to name.
+        $zipSha = $remoteSha
+        $fs = [System.IO.File]::OpenRead($zipFile)
+        try {
+            $tail = New-Object byte[] 40
+            [void]$fs.Seek(-40, [System.IO.SeekOrigin]::End)
+            [void]$fs.Read($tail, 0, 40)
+            $comment = [System.Text.Encoding]::ASCII.GetString($tail)
+            if ($comment -cmatch '^[0-9a-f]{40}$') { $zipSha = $comment }
+        } finally { $fs.Dispose() }
         Expand-Archive -Path $zipFile -DestinationPath $extractDir -Force
 
         $srcRoot = (Get-ChildItem $extractDir -Directory | Select-Object -First 1).FullName
         $src = Join-Path $srcRoot '.minecraft'
         if (-not (Test-Path $src)) { throw "Expected .minecraft/ folder not found in archive" }
+
+        # The player's settings leave the extracted copy before it is laid over the
+        # instance: the copy below would overwrite them.
+        foreach ($p in $PlayerFilePatterns) {
+            $dirPart = Join-Path $src ((Split-Path $p -Parent) -replace '/', '\')
+            if (-not (Test-Path -LiteralPath $dirPart)) { continue }
+            if ($p.EndsWith('/*')) { Remove-Item -LiteralPath $dirPart -Recurse -Force -ErrorAction Stop; continue }
+            $f = Join-Path $src ($p -replace '/', '\')
+            if ($p -notlike 'options*' -and (Test-Path -LiteralPath $f)) { Remove-Item -LiteralPath $f -Force -ErrorAction Stop }
+        }
 
         foreach ($dir in $overlayDirs) {
             $srcDir = Join-Path $src $dir
@@ -537,10 +759,17 @@ if ($useDiff) {
         $srcMods = Join-Path $src 'mods'
         $destMods = Join-Path $instanceMC 'mods'
         if (Test-Path $srcMods) {
-            Get-ChildItem $srcMods -Filter '*.jar' -ErrorAction SilentlyContinue | ForEach-Object {
+            if (-not (Test-Path -LiteralPath $destMods)) { New-Item -ItemType Directory -Path $destMods -Force | Out-Null }
+            Get-ChildItem -LiteralPath $srcMods -Filter '*.jar' -ErrorAction SilentlyContinue | ForEach-Object {
                 $jarName = $_.Name
+                $srcJar = $_.FullName
                 $target = Join-Path $destMods $jarName
-                if ((-not (Test-Path $target)) -or ((Get-Item $target).Length -ne $_.Length)) {
+                # By content: a rebuilt jar can have the length of the one it replaces.
+                $same = $false
+                if (Test-Path -LiteralPath $target) {
+                    $same = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -eq (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash
+                }
+                if (-not $same) {
                     $copied = $false
                     for ($attempt = 1; $attempt -le 3 -and -not $copied; $attempt++) {
                         try {
@@ -554,13 +783,13 @@ if ($useDiff) {
                             # existing JAR survives intact until a complete
                             # replacement is on disk.
                             $jarTmp = "$target.icrafttmp"
-                            Remove-Item $jarTmp -Force -ErrorAction SilentlyContinue
-                            Copy-Item $_.FullName $jarTmp -Force -ErrorAction Stop
-                            Move-Item -Path $jarTmp -Destination $target -Force -ErrorAction Stop
+                            Remove-Item -LiteralPath $jarTmp -Force -ErrorAction SilentlyContinue
+                            Copy-Item -LiteralPath $srcJar $jarTmp -Force -ErrorAction Stop
+                            Move-Item -LiteralPath $jarTmp -Destination $target -Force -ErrorAction Stop
                             $copied = $true
                             Write-Host "[IridescentCraft Sync]   Custom JAR: $jarName" -ForegroundColor Yellow
                         } catch {
-                            Remove-Item "$target.icrafttmp" -Force -ErrorAction SilentlyContinue
+                            Remove-Item -LiteralPath "$target.icrafttmp" -Force -ErrorAction SilentlyContinue
                             if ($attempt -lt 3) {
                                 Start-Sleep -Milliseconds 500
                             } else {
@@ -580,11 +809,23 @@ if ($useDiff) {
             if (-not (Test-Path $destIndex)) { New-Item -ItemType Directory -Path $destIndex -Force | Out-Null }
             Get-ChildItem "$destIndex\*.pw.toml" -ErrorAction SilentlyContinue | ForEach-Object {
                 $srcFile = Join-Path $srcIndex $_.Name
-                if (-not (Test-Path $srcFile)) { Remove-Item $_.FullName -Force }
+                if (-not (Test-Path -LiteralPath $srcFile)) { Remove-Item -LiteralPath $_.FullName -Force }
             }
             Copy-Item -Path "$srcIndex\*" -Destination $destIndex -Recurse -Force
             $mirrorList += 'mods/.index'
         }
+
+        # The manifest belongs to the jars just copied (both come from .minecraft/): with an
+        # older one the cleanup below deletes every custom jar rebuilt since. A failed copy
+        # fails the overlay.
+        $manifestSrc = Join-Path $src 'custom_jars_manifest.json'
+        if (Test-Path -LiteralPath $manifestSrc) {
+            Copy-Item -LiteralPath $manifestSrc -Destination (Join-Path $instanceMC 'custom_jars_manifest.json') -Force -ErrorAction Stop
+            $mirrorList += 'custom_jars_manifest.json'
+        }
+
+        $seeded = Copy-PlayerDefaults (Join-Path $src ($PlayerDefaultsPrefix -replace '/', '\')) $instanceMC
+        if ($seeded -gt 0) { $mirrorList += "$seeded default setting(s) seeded" }
 
     # Self-update files staged from distribution/client/ as <name>.new at
     # the instance root. The .bat wrapper finalizes them on the NEXT
@@ -644,7 +885,8 @@ if ($useDiff) {
     Invoke-ExpectedStatePass -DestRoot $instanceMC -ExtractSrc $src -LogPrefix '[IridescentCraft Sync]'
 
     # Write new SHA
-    Set-Content -Path $shaFile -Value $remoteSha -NoNewline -Encoding ASCII
+    Set-Content -LiteralPath $shaFile -Value $zipSha -NoNewline -Encoding ASCII
+    $treeSha = $zipSha
 
     # Cleanup
     Remove-Item $zipFile -Force -ErrorAction SilentlyContinue
@@ -667,20 +909,24 @@ if ($useDiff) {
 }
 } # end if (-not $skipNetworkSync)
 
-# -- Step 4a: Stale-JAR cleanup --
-# Removes mods/*.jar files that are neither in mods/.index/*.pw.toml nor in
-# the cleanup script's hardcoded custom-JAR allowlist. Catches orphans from
-# previously-managed packwiz entries (e.g., upstream justlevelingfork-1.2.1.jar
-# after the iridescent fork replaced it; legacy mod versions after a bump).
+# -- Step 4a: custom jars of this commit, then the stale-JAR cleanup --
+# First bring every custom jar to the build the manifest names (a verified download is
+# swapped in), then remove mods/*.jar files that no index entry and no manifest entry
+# names: a mod's old version after a bump, a mod that left the pack.
+if ($treeSha) {
+    [void](Update-CustomJarManifest $treeSha $instanceMC)
+    Repair-CustomJars $treeSha $instanceMC
+}
 $cleanupScript = Join-Path $instanceMC 'cleanup_stale_jars.ps1'
-if (Test-Path $cleanupScript) {
+if (Test-Path -LiteralPath $cleanupScript) {
     Write-Host "[IridescentCraft Sync] Cleaning stale JARs..." -ForegroundColor Cyan
     try {
-        $modsDir = Join-Path $instanceMC 'mods'
-        $indexDir = Join-Path $modsDir '.index'
-        & $cleanupScript -ModsDir $modsDir -IndexDir $indexDir 2>&1 | Where-Object {
-            $_ -match 'cleanup'
-        }
+        $cleanArgs = @{ ModsDir = (Join-Path $instanceMC 'mods'); IndexDir = (Join-Path $instanceMC 'mods\.index') }
+        # A custom jar that is still another build could not be replaced just now: the older
+        # build lets the game start, no jar does not. The check below names it.
+        if ((Get-Command $cleanupScript).Parameters.ContainsKey('KeepDrifted')) { $cleanArgs.KeepDrifted = $true }
+        # *>&1: the script reports with Write-Host, which 2>&1 does not carry.
+        & $cleanupScript @cleanArgs *>&1 | Where-Object { "$_" -match 'cleanup' } | ForEach-Object { Write-Host "$_" }
     } catch {
         Write-Host "[IridescentCraft Sync] Cleanup step failed (non-fatal): $($_.Exception.Message)" -ForegroundColor Yellow
     }
@@ -761,6 +1007,26 @@ if ((Test-Path $indexDir) -and (Test-Path $modsDir)) {
             if ($missing.Count -gt 15) { Write-Host "    ... and $($missing.Count - 15) more (see .icraft_sync_status.json)" -ForegroundColor Red }
             Write-SyncSentinel -Ok $false -Reason "incomplete-modset:$($missing.Count)" -Behind 0 -McDir $instanceMC
         }
+
+        # The same for the pack's own jars, by content: the manifest names each one and its
+        # build. Until 2026-12-29 a custom jar the cleanup had deleted left the status at ok.
+        $custom = Get-CustomJarState (Join-Path $instanceMC 'custom_jars_manifest.json') $modsDir
+        if ($custom.Hashes.Count -eq 0) {
+            Write-Host "[IridescentCraft Sync] custom_jars_manifest.json is missing or unreadable: the pack's own jars were NOT checked." -ForegroundColor Red
+            if ($missing.Count -eq 0) { Write-SyncSentinel -Ok $false -Reason 'custom-jar-manifest-missing' -Behind 0 -McDir $instanceMC }
+        } elseif ($custom.Missing.Count + $custom.Drifted.Count -gt 0) {
+            foreach ($j in $custom.Missing) { Write-Host "[IridescentCraft Sync] CUSTOM JAR MISSING: $j" -ForegroundColor Red }
+            foreach ($j in $custom.Drifted) { Write-Host "[IridescentCraft Sync] CUSTOM JAR OUT OF DATE: $j" -ForegroundColor Red }
+            Write-Host "[IridescentCraft Sync] The server refuses a client without the right build of these. Relaunch to retry; if it persists, send this log to Silvaria." -ForegroundColor Red
+            if ($missing.Count -eq 0) {
+                $why = "custom-jar-missing:$($custom.Missing.Count)"
+                if ($custom.Missing.Count -eq 0) { $why = "custom-jar-outdated:$($custom.Drifted.Count)" }
+                Write-SyncSentinel -Ok $false -Reason $why -Behind 0 -McDir $instanceMC
+            }
+        }
+    } else {
+        Write-Host "[IridescentCraft Sync] No mods/.index in this instance: its mods were NOT checked. Relaunch, or run the installer again." -ForegroundColor Red
+        Write-SyncSentinel -Ok $false -Reason 'mod-index-missing' -Behind 0 -McDir $instanceMC
     }
 
 # Ensure instance.cfg has the right pre-launch + JVM settings.

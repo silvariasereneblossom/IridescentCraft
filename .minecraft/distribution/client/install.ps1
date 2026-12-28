@@ -3,9 +3,19 @@
 # =============================================================================
 # Fully self-contained -- downloads all mods directly, no mrpack import.
 # Creates the PrismLauncher instance with everything ready to launch.
+# Safe to run again on an existing instance: it refreshes the pack's files and the mods,
+# and keeps the player's settings, instance.cfg (memory, window, Java) and worlds.
+# Tests: .minecraft/dev/delivery/test_client_sync.ps1 (Windows PowerShell 5.1).
 # =============================================================================
 
+param(
+    [string]$DataDir = '',   # the PrismLauncher data folder (default: found, or downloaded)
+    [switch]$Unattended           # no prompts, does not start PrismLauncher
+)
+
 $ErrorActionPreference = "Continue"
+$ProgressPreference = 'SilentlyContinue'   # 5.1's progress bar slows large downloads many times
+function Wait-Enter { if (-not $Unattended) { Read-Host "  Press Enter to exit" } }
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 # -- Banner --
@@ -15,13 +25,13 @@ try {
     $B = "$([char]27)[38;2;91;206;250m"; $P = "$([char]27)[38;2;245;169;184m"; $W = "$([char]27)[38;2;255;255;255m"; $R = "$([char]27)[0m"
     [Console]::Write("${B}  ==========================================${R}`n")
     [Console]::Write("${P}  IridescentCraft Client Installer${R}`n")
-    [Console]::Write("${W}  Forge 1.20.1-47.4.6  ~450 mods${R}`n")
+    [Console]::Write("${W}  Forge 1.20.1-47.4.6${R}`n")
     [Console]::Write("${P}  Iridescent Edition${R}`n")
     [Console]::Write("${B}  ==========================================${R}`n")
 } catch {
     Write-Host "  =========================================="
     Write-Host "  IridescentCraft Client Installer"
-    Write-Host "  Forge 1.20.1-47.4.6  ~450 mods"
+    Write-Host "  Forge 1.20.1-47.4.6"
     Write-Host "  =========================================="
 }
 Write-Host ""
@@ -29,6 +39,7 @@ Write-Host ""
 # -- Phase 1: Get distribution files --
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $distDir = $scriptDir
+$tempDist = ''   # set only when this run makes the folder: the one thing the end deletes
 
 if (-not (Test-Path "$distDir\mods\.index")) {
     Write-Host "  [1/5] Downloading distribution from GitHub..." -ForegroundColor Cyan
@@ -40,7 +51,8 @@ if (-not (Test-Path "$distDir\mods\.index")) {
 
     try {
         $wc = New-Object System.Net.WebClient
-        Write-Host "    Downloading repository (~1.3 GB, please wait)..."
+        $wc.Headers.Add('User-Agent', 'Mozilla/5.0 IridescentCraft-Installer')
+        Write-Host "    Downloading repository (large, please wait)..."
         Write-Host "    This is a one-time download. Future updates are much smaller." -ForegroundColor DarkGray
         $wc.DownloadFile('https://github.com/silvariasereneblossom/IridescentCraft/archive/refs/heads/main.zip', $repoZip)
         $wc.Dispose()
@@ -67,6 +79,7 @@ if (-not (Test-Path "$distDir\mods\.index")) {
         # Copy client distribution to temp location
         if (Test-Path $distDir) { Remove-Item $distDir -Recurse -Force }
         Copy-Item $srcDir $distDir -Recurse -Force
+        $tempDist = $distDir
 
         # Cleanup repo download
         Remove-Item $repoZip -Force -ErrorAction SilentlyContinue
@@ -82,7 +95,7 @@ if (-not (Test-Path "$distDir\mods\.index")) {
         # Cleanup partial downloads
         Remove-Item $repoZip -Force -ErrorAction SilentlyContinue
         Remove-Item $repoExtract -Recurse -Force -ErrorAction SilentlyContinue
-        Read-Host "  Press Enter to exit"
+        Wait-Enter
         exit 1
     }
 } else {
@@ -96,7 +109,9 @@ Write-Host "  [2/5] Locating PrismLauncher..." -ForegroundColor Cyan
 # Find PrismLauncher and its data directory
 $prismExe = $null
 $prismDataDir = $null
+if ($DataDir) { $prismDataDir = $DataDir }
 
+if (-not $DataDir) {
 $searchPaths = @(
     "$env:LOCALAPPDATA\Programs\PrismLauncher\prismlauncher.exe",
     "$env:ProgramFiles\PrismLauncher\prismlauncher.exe",
@@ -153,37 +168,51 @@ if (-not $prismExe) {
     }
 }
 
+}
+
 $instancesDir = "$prismDataDir\instances"
 New-Item -ItemType Directory -Path $instancesDir -Force | Out-Null
 Write-Host "    PrismLauncher data: $prismDataDir" -ForegroundColor DarkGray
 Write-Host "    Instances: $instancesDir" -ForegroundColor DarkGray
 Write-Host ""
 
-# -- Phase 3: Create instance --
-Write-Host "  [3/5] Creating IridescentCraft instance..." -ForegroundColor Cyan
-
+# -- Phase 3: Create or refresh the instance --
 $instanceDir = "$instancesDir\IridescentCraft"
 $mcDir = "$instanceDir\.minecraft"
 $modsDir = "$mcDir\mods"
 
+if (Test-Path -LiteralPath "$instanceDir\.git") {
+    Write-Host "  $instanceDir is a git clone of the pack: it updates itself at every launch" -ForegroundColor Yellow
+    Write-Host "  and this installer would mix two copies in it. Nothing was changed." -ForegroundColor Yellow
+    if ($tempDist) { Remove-Item -LiteralPath $tempDist -Recurse -Force -ErrorAction SilentlyContinue }
+    Wait-Enter
+    exit 1
+}
+
+$syncScript = "$distDir\sync_client.ps1"
+$playerPatterns = @(& $syncScript -ListPlayerFiles)
+if ($playerPatterns.Count -eq 0) {
+    Write-Host "  ERROR: $syncScript did not name the player's setting files. Nothing was changed." -ForegroundColor Red
+    Wait-Enter
+    exit 1
+}
+
+if (Test-Path -LiteralPath "$instanceDir\instance.cfg") {
+    Write-Host "  [3/5] Refreshing the IridescentCraft instance (settings and worlds are kept)..." -ForegroundColor Cyan
+} else {
+    Write-Host "  [3/5] Creating IridescentCraft instance..." -ForegroundColor Cyan
+}
 New-Item -ItemType Directory -Path $modsDir -Force | Out-Null
 
 # instance.cfg
-# OverrideCommands + PreLaunchCommand wires sync_client.bat as a per-launch
-# hook so pack updates land automatically when the user starts the instance.
-# Without this, manual setup (per wiki/protocols/8-client-sync.md) is required
-# and easy to miss — leading to testers running stale packs.
-#
-# Why .bat (not .ps1 directly): the .bat finalizes any <name>.new files
-# staged from the previous sync (sync_client.ps1.new, download_mods.ps1.new,
-# etc.) BEFORE invoking the .ps1. PowerShell holds an exclusive read-handle
-# on .ps1 files while they execute, so self-updating the script that's
-# currently running fails — the .bat wrapper is how we sidestep that lock.
-# Mirrors the server pattern (iridescentserver.bat → phase0_sync.ps1).
-#
-# OverrideJavaArgs + JvmArgs=-noverify is required from minute one because
-# our bytecode-patched JARs (Patchouli, ars_nouveau) fail JVM verification.
-# Otherwise the first launch crashes before sync_client.ps1 can auto-add it.
+# OverrideCommands + PreLaunchCommand run sync_client.bat at every launch, which keeps the
+# instance on the pack's current commit. The .bat and not the .ps1: it puts the script
+# updates the last sync staged in place before it starts the .ps1.
+# OverrideJavaArgs + JvmArgs=-noverify: the patched JARs (Patchouli, Ars Nouveau) fail
+# JVM verification without it, so the first launch would crash.
+$cfgPath = "$instanceDir\instance.cfg"
+$preLaunch = 'cmd.exe /c "$INST_MC_DIR/sync_client.bat"'
+if (-not (Test-Path -LiteralPath $cfgPath)) {
 @"
 [General]
 ConfigVersion=1.3
@@ -195,12 +224,48 @@ MinMemAlloc=4096
 iconKey=default
 name=IridescentCraft
 OverrideCommands=true
-PreLaunchCommand=cmd.exe /c "`$INST_MC_DIR/sync_client.bat"
+PreLaunchCommand=$preLaunch
 OverrideJavaArgs=true
 JvmArgs=-noverify
-"@ | Set-Content "$instanceDir\instance.cfg" -Encoding UTF8
+"@ | Set-Content -LiteralPath $cfgPath -Encoding UTF8
+} else {
+    # An existing file is the player's (memory, window, Java): only the keys the pack
+    # cannot run without are corrected, and only when they are missing or off. A
+    # pre-launch command of the player's own stays.
+    $lines = @([System.IO.File]::ReadAllLines($cfgPath))
+    $before = $lines -join "`n"
+    function Get-CfgValue([string]$Key) {
+        foreach ($l in $script:lines) { if ($l.StartsWith('[') -and $l -ne '[General]') { break }; if ($l.StartsWith("$Key=")) { return $l.Substring($Key.Length + 1) } }
+        return $null
+    }
+    function Set-CfgValue([string]$Key, [string]$Value) {
+        $out = @(); $done = $false; $inGeneral = $true
+        foreach ($l in $script:lines) {
+            if ($l.StartsWith('[')) { $inGeneral = ($l -eq '[General]') }
+            if ($inGeneral -and $l.StartsWith("$Key=")) { if (-not $done) { $out += "$Key=$Value"; $done = $true }; continue }
+            $out += $l
+            if ($l -eq '[General]' -and $null -eq (Get-CfgValue $Key)) { $out += "$Key=$Value"; $done = $true }
+        }
+        if (-not $done) { $out = @('[General]', "$Key=$Value") + $out }
+        $script:lines = $out
+    }
+    if ((Get-CfgValue 'OverrideCommands') -ne 'true') { Set-CfgValue 'OverrideCommands' 'true' }
+    $pre = Get-CfgValue 'PreLaunchCommand'
+    if (-not $pre -or $pre -match 'sync_client\.ps1') { Set-CfgValue 'PreLaunchCommand' $preLaunch }
+    if ((Get-CfgValue 'OverrideJavaArgs') -ne 'true') { Set-CfgValue 'OverrideJavaArgs' 'true' }
+    $jvm = "$(Get-CfgValue 'JvmArgs')"
+    if ($jvm -notmatch '-noverify') { Set-CfgValue 'JvmArgs' ("-noverify $jvm".Trim()) }
+    if (($lines -join "`n") -ne $before) {
+        [System.IO.File]::WriteAllLines($cfgPath, $lines, (New-Object System.Text.UTF8Encoding $false))
+        Write-Host "    instance.cfg... corrected the pre-launch command / Java arguments, kept the rest"
+    } else {
+        Write-Host "    instance.cfg... kept"
+    }
+}
 
-# mmc-pack.json
+# mmc-pack.json: written when it is missing or names another Forge version than the pack's.
+$packPath = "$instanceDir\mmc-pack.json"
+if (-not (Test-Path -LiteralPath $packPath) -or -not (Select-String -LiteralPath $packPath -Pattern '47.4.6' -SimpleMatch -Quiet)) {
 @"
 {
     "components": [
@@ -209,158 +274,86 @@ JvmArgs=-noverify
     ],
     "formatVersion": 1
 }
-"@ | Set-Content "$instanceDir\mmc-pack.json" -Encoding UTF8
+"@ | Set-Content -LiteralPath $packPath -Encoding UTF8
+}
 
 # instgroups.json
 if (-not (Test-Path "$instancesDir\instgroups.json")) {
     '{"formatVersion":1,"groups":{}}' | Set-Content "$instancesDir\instgroups.json" -Encoding UTF8
 }
 
-# Copy configs, kubejs, datapacks
+# Copy configs, kubejs and defaultconfigs file by file, into the folders and not beside
+# them: Copy-Item of a folder onto an existing one makes config\config on a second run.
+# The player's settings are left alone; a default is written only when there is none.
+function Copy-PackTree([string]$From, [string]$To, [string]$Prefix) {
+    $base = (Get-Item -LiteralPath $From).FullName.TrimEnd('\')
+    $made = @{}
+    foreach ($f in @(Get-ChildItem -LiteralPath $base -Recurse -File -Force)) {
+        $rel = $f.FullName.Substring($base.Length + 1)
+        $repoRel = "$Prefix/" + ($rel -replace '\\', '/')
+        $mine = $false
+        foreach ($p in $playerPatterns) { if ($repoRel -like $p) { $mine = $true; break } }
+        if ($mine) { continue }
+        $dest = Join-Path $To $rel
+        $dir = Split-Path $dest -Parent
+        if (-not $made.ContainsKey($dir)) { [void][System.IO.Directory]::CreateDirectory($dir); $made[$dir] = $true }
+        Copy-Item -LiteralPath $f.FullName -Destination $dest -Force
+    }
+}
 foreach ($dir in @('config', 'defaultconfigs', 'kubejs')) {
-    if (Test-Path "$distDir\$dir") {
-        Copy-Item "$distDir\$dir" "$mcDir\$dir" -Recurse -Force
+    if (Test-Path -LiteralPath "$distDir\$dir") {
+        Copy-PackTree "$distDir\$dir" "$mcDir\$dir" $dir
         Write-Host "    $dir... OK"
     }
 }
+& $syncScript -SeedPlayerFiles "$distDir\player_defaults" -McDir $mcDir
 
-# Copy sync_client scripts into the instance so PrismLauncher's pre-launch
-# command can find them via $INST_MC_DIR. Users set the pre-launch command
-# in PrismLauncher manually — see wiki/protocols/8-client-sync.md
-foreach ($syncFile in @('sync_client.ps1', 'sync_client.bat', 'download_mods.ps1', 'cleanup_stale_jars.ps1')) {
-    if (Test-Path "$distDir\$syncFile") {
-        Copy-Item "$distDir\$syncFile" "$mcDir\$syncFile" -Force
+# The scripts the pre-launch command runs, and the manifest that says which build of each
+# custom jar is the right one. Until 2026-12-29 the manifest was not copied: the cleanup
+# then judged the jars by whatever manifest the instance had.
+foreach ($syncFile in @('sync_client.ps1', 'sync_client.bat', 'download_mods.ps1', 'cleanup_stale_jars.ps1', 'custom_jars_manifest.json')) {
+    if (Test-Path -LiteralPath "$distDir\$syncFile") {
+        Copy-Item -LiteralPath "$distDir\$syncFile" -Destination "$mcDir\$syncFile" -Force
         Write-Host "    $syncFile... OK"
+    } else {
+        Write-Host "    $syncFile... MISSING from the distribution" -ForegroundColor Red
     }
 }
 
-# Copy custom JARs
-$customJars = Get-ChildItem "$distDir\mods\*.jar" -ErrorAction SilentlyContinue
-if ($customJars) {
-    foreach ($jar in $customJars) { Copy-Item $jar.FullName "$modsDir\" -Force }
-    Write-Host "    Custom JARs ($($customJars.Count))... OK"
+# The mod index: mirrored, so a mod that left the pack leaves the index too.
+$indexDir = "$modsDir\.index"
+[void][System.IO.Directory]::CreateDirectory($indexDir)
+foreach ($old in @(Get-ChildItem -LiteralPath $indexDir -Filter '*.pw.toml' -File)) {
+    if (-not (Test-Path -LiteralPath "$distDir\mods\.index\$($old.Name)")) { Remove-Item -LiteralPath $old.FullName -Force }
 }
+foreach ($toml in @(Get-ChildItem -LiteralPath "$distDir\mods\.index" -Filter '*.pw.toml' -File)) {
+    Copy-Item -LiteralPath $toml.FullName -Destination "$indexDir\$($toml.Name)" -Force
+}
+$total = @(Get-ChildItem -LiteralPath $indexDir -Filter '*.pw.toml' -File).Count
 
+# Copy custom JARs
+$customJars = @(Get-ChildItem -LiteralPath "$distDir\mods" -Filter '*.jar' -File -ErrorAction SilentlyContinue)
+foreach ($jar in $customJars) { Copy-Item -LiteralPath $jar.FullName -Destination "$modsDir\$($jar.Name)" -Force }
+Write-Host "    Custom JARs ($($customJars.Count))... OK"
 Write-Host ""
 
 # -- Phase 4: Download ALL mods --
-Write-Host "  [4/5] Downloading mods..." -ForegroundColor Cyan
+# With the scripts every launch uses, so the two cannot differ: the stale-jar cleanup, the
+# downloader (a User-Agent, a fallback address, each jar checked against its hash) and the
+# completeness check, which leaves its answer in .icraft_sync_status.json.
+Write-Host "  [4/5] Downloading mods ($total in the pack)..." -ForegroundColor Cyan
 Write-Host ""
+$oldInstDir = $env:INST_DIR
+$env:INST_DIR = $instanceDir
+& "$mcDir\sync_client.ps1" -LocalOnly -McDir $mcDir
+$env:INST_DIR = $oldInstDir
 
-$indexDir = "$distDir\mods\.index"
-$tomlFiles = Get-ChildItem "$indexDir\*.pw.toml"
-$total = $tomlFiles.Count
-$quotePattern = "['" + '"]'
-
-Write-Host "    $total mods to check."
-
-$downloaded = 0; $skipped = 0; $failed = 0; $count = 0; $failedNames = @()
-
-foreach ($toml in $tomlFiles) {
-    $count++
-    $filename = ''; $side = 'both'; $mode = ''; $url = ''; $fileId = ''
-
-    foreach ($line in Get-Content $toml.FullName) {
-        $line = $line.Trim()
-        if ($line -match "^filename\s*=\s*$quotePattern(.+)$quotePattern") { $filename = $matches[1] }
-        if ($line -match "^side\s*=\s*$quotePattern(.+)$quotePattern") { $side = $matches[1] }
-        if ($line -match "^mode\s*=\s*$quotePattern(.+)$quotePattern") { $mode = $matches[1] }
-        if ($line -match "^url\s*=\s*$quotePattern(.+)$quotePattern") { $url = $matches[1] }
-        if ($line -match '^file-id\s*=\s*(\d+)') { $fileId = $matches[1] }
-    }
-
-    if ([string]::IsNullOrEmpty($filename)) { continue }
-    if ($side -eq 'server') { $skipped++; continue }
-
-    $modPath = Join-Path $modsDir $filename
-    if (Test-Path -LiteralPath $modPath) { $skipped++; continue }
-
-    # Build download URL
-    $dlUrl = ''
-    if ($mode -eq 'url' -and $url) {
-        $dlUrl = $url
-    } elseif ($mode -eq 'metadata:curseforge' -and $fileId) {
-        $idStr = $fileId.ToString()
-        $part1 = $idStr.Substring(0, 4)
-        $part2 = $idStr.Substring(4).TrimStart('0')
-        if (-not $part2) { $part2 = '0' }
-        $dlUrl = "https://edge.forgecdn.net/files/$part1/$part2/$filename"
-    }
-
-    if ([string]::IsNullOrEmpty($dlUrl)) { $failed++; $failedNames += "$filename (no URL)"; continue }
-
-    $pct = [math]::Round(($count / $total) * 100)
-    Write-Host "    [$pct%] $filename" -NoNewline
-
-    $tmp = Join-Path $modsDir "_dl_$count.tmp"
-    $success = $false
-
-    for ($retry = 0; $retry -lt 3; $retry++) {
-        try {
-            $wc = New-Object System.Net.WebClient
-            $wc.DownloadFile($dlUrl, $tmp)
-            $wc.Dispose()
-            if ((Test-Path $tmp) -and (Get-Item $tmp).Length -gt 1000) {
-                Move-Item -LiteralPath $tmp -Destination $modPath -Force
-                $success = $true; break
-            } else {
-                if (Test-Path $tmp) { Remove-Item $tmp -Force }
-            }
-        } catch {
-            if (Test-Path $tmp) { Remove-Item $tmp -Force }
-            if ($retry -lt 2) { Start-Sleep -Seconds 1 }
-        }
-    }
-
-    if ($success) {
-        Write-Host " OK" -ForegroundColor Green
-        $downloaded++
-    } else {
-        Write-Host " FAILED" -ForegroundColor Red
-        $failed++
-        $failedNames += $filename
-    }
-}
-
-Write-Host ""
-Write-Host "    Downloaded: $downloaded" -ForegroundColor Green
-Write-Host "    Already present: $skipped" -ForegroundColor Cyan
-if ($failed -gt 0) {
-    Write-Host "    Failed: $failed (re-run to retry)" -ForegroundColor Red
-    foreach ($fn in $failedNames) { Write-Host "      - $fn" -ForegroundColor DarkRed }
-}
-
-# -- Cleanup: remove JARs that no longer have a matching TOML --
-# Build list of expected filenames from TOMLs
-$expectedFiles = @{}
-foreach ($toml in $tomlFiles) {
-    $fn = ''
-    foreach ($line in Get-Content $toml.FullName) {
-        if ($line.Trim() -match "^filename\s*=\s*$quotePattern(.+)$quotePattern") { $fn = $matches[1]; break }
-    }
-    if ($fn) { $expectedFiles[$fn] = $true }
-}
-# Add custom JARs (not in TOMLs)
-$customJarFiles = Get-ChildItem "$distDir\mods\*.jar" -ErrorAction SilentlyContinue
-foreach ($cj in $customJarFiles) { $expectedFiles[$cj.Name] = $true }
-
-$orphaned = @()
-$existingJars = Get-ChildItem "$modsDir\*.jar" -ErrorAction SilentlyContinue
-foreach ($jar in $existingJars) {
-    if (-not $expectedFiles.ContainsKey($jar.Name)) {
-        $orphaned += $jar
-    }
-}
-if ($orphaned.Count -gt 0) {
-    Write-Host ""
-    Write-Host "    Removing $($orphaned.Count) orphaned mods (no longer in pack):" -ForegroundColor Yellow
-    foreach ($o in $orphaned) {
-        Remove-Item $o.FullName -Force
-        Write-Host "      - $($o.Name)" -ForegroundColor DarkYellow
-    }
-}
-
-$totalJars = (Get-ChildItem "$modsDir\*.jar" -ErrorAction SilentlyContinue).Count
+$failed = 1
+try {
+    $status = Get-Content -LiteralPath "$mcDir\.icraft_sync_status.json" -Raw | ConvertFrom-Json
+    if ($status.ok) { $failed = 0 }
+} catch { }
+$totalJars = @(Get-ChildItem -LiteralPath $modsDir -Filter '*.jar' -File -ErrorAction SilentlyContinue).Count
 Write-Host ""
 Write-Host "    Total mods installed: $totalJars" -ForegroundColor Cyan
 Write-Host ""
@@ -369,18 +362,15 @@ Write-Host ""
 Write-Host "  [5/5] Ready!" -ForegroundColor Green
 Write-Host ""
 
-# -- What the pre-launch sync does with mods --
-# The pre-launch sync (sync_client.ps1) downloads mods with download_mods.ps1, which
-# needs no Java and no key. Its packwiz-installer path (Java, a CurseForge key in
-# .icraft_cf_token, a pack.toml no installer delivered) was retired on 2026-10-19
-# (decision list 170).
 Write-Host "  ----------------------------------------------------------------" -ForegroundColor Cyan
-Write-Host "    The FIRST launch downloads every mod and runs a completeness check;" -ForegroundColor DarkGray
-Write-Host "    it may take a few minutes and will report any still-missing mods." -ForegroundColor DarkGray
+Write-Host "    Every launch first brings the pack up to date and checks the mods." -ForegroundColor DarkGray
+Write-Host "    The first one may take a few minutes and names any missing mod." -ForegroundColor DarkGray
 Write-Host "  ----------------------------------------------------------------" -ForegroundColor Cyan
 Write-Host ""
 
-if ($prismExe) {
+if ($Unattended) {
+    Write-Host "  Unattended: PrismLauncher was not started."
+} elseif ($prismExe) {
     Write-Host "  Launching PrismLauncher..."
     Start-Process $prismExe
     Write-Host ""
@@ -393,13 +383,14 @@ if ($prismExe) {
 
 if ($failed -gt 0) {
     Write-Host ""
-    Write-Host "  Some mods failed to download. Re-run this installer to retry." -ForegroundColor Yellow
+    Write-Host "  Some mods are missing (named above). Launch the instance or re-run this installer to retry." -ForegroundColor Yellow
 }
 
 # Cleanup
-if ($distDir -like "*TEMP*") { Remove-Item $distDir -Recurse -Force -ErrorAction SilentlyContinue }
+if ($tempDist) { Remove-Item -LiteralPath $tempDist -Recurse -Force -ErrorAction SilentlyContinue }
 
 Write-Host ""
 Write-Host "  Done!" -ForegroundColor Green
 Write-Host ""
-Read-Host "  Press Enter to exit"
+Wait-Enter
+exit $failed

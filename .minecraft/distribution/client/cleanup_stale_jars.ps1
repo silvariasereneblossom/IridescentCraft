@@ -53,15 +53,20 @@
 param(
     [string]$ModsDir = 'mods',
     [string]$IndexDir = 'mods\.index',
-    [string]$ManifestPath = $null
+    [string]$ManifestPath = $null,
+    # Keep a custom jar whose hash is not the manifest's, with a warning, instead of
+    # removing it. For a caller that has already tried to replace it (sync_client.ps1): an
+    # older build starts the game, a missing one does not. A file that is not a readable
+    # zip is removed either way.
+    [switch]$KeepDrifted
 )
 
 $ErrorActionPreference = 'Continue'
 
 # Auto-detect manifest path if not passed: <ModsDir>/../custom_jars_manifest.json
 if (-not $ManifestPath) {
-    if (Test-Path $ModsDir) {
-        $modsParent = Split-Path -Parent (Resolve-Path $ModsDir).Path
+    if (Test-Path -LiteralPath $ModsDir) {
+        $modsParent = Split-Path -Parent (Resolve-Path -LiteralPath $ModsDir).Path
         if ($modsParent) {
             $ManifestPath = Join-Path $modsParent 'custom_jars_manifest.json'
         }
@@ -120,9 +125,9 @@ $customJars = @(
 
 # --- Load manifest (optional) for layer 2 hash verification + layer 2.5 keep ---
 $hashes = @{}
-if ($ManifestPath -and (Test-Path $ManifestPath)) {
+if ($ManifestPath -and (Test-Path -LiteralPath $ManifestPath)) {
     try {
-        $manifest = Get-Content $ManifestPath -Raw | ConvertFrom-Json
+        $manifest = Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json
         if ($manifest.jars) {
             foreach ($prop in $manifest.jars.PSObject.Properties) {
                 $hashes[$prop.Name] = $prop.Value.sha256.ToLower()
@@ -136,9 +141,9 @@ if ($ManifestPath -and (Test-Path $ManifestPath)) {
 # Build expected set from packwiz + manifest (keep authority) + customJars fallback
 $expected = @{}
 $pwTomlCount = 0
-if (Test-Path $IndexDir) {
-    Get-ChildItem "$IndexDir\*.pw.toml" -ErrorAction SilentlyContinue | ForEach-Object {
-        foreach ($line in Get-Content $_.FullName) {
+if (Test-Path -LiteralPath $IndexDir) {
+    Get-ChildItem -LiteralPath $IndexDir -Filter '*.pw.toml' -ErrorAction SilentlyContinue | ForEach-Object {
+        foreach ($line in Get-Content -LiteralPath $_.FullName) {
             if ($line -match "^\s*filename\s*=\s*['""](.+)['""]") {
                 $expected[$matches[1]] = $true
             }
@@ -155,12 +160,34 @@ foreach ($c in $customJars) { $expected[$c] = $true }
 
 Write-Host "  [cleanup] $pwTomlCount packwiz + $($hashes.Count) manifest + $($customJars.Count) fallback = $($expected.Count) expected | $($hashes.Count) hashed | $($denyList.Count) deny-patterns"
 
+# Removes one jar and says so only when it is gone. -LiteralPath: three jars of the index
+# carry [ ] in their name, which Remove-Item reads as a wildcard, so such a jar was logged
+# as removed and stayed (until 2026-12-29).
+function Remove-Jar([string]$Path, [string]$Message, [string]$Color) {
+    Remove-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
+    if (Test-Path -LiteralPath $Path) {
+        Write-Host "  [cleanup] COULD NOT remove (in use?): $(Split-Path $Path -Leaf)" -ForegroundColor Red
+        return $false
+    }
+    Write-Host "  [cleanup] $Message" -ForegroundColor $Color
+    return $true
+}
+
+function Test-ReadableZip([string]$Path) {
+    try {
+        Add-Type -AssemblyName System.IO.Compression.FileSystem -ErrorAction SilentlyContinue
+        $z = [System.IO.Compression.ZipFile]::OpenRead($Path)
+        try { return ($z.Entries.Count -gt 0) } finally { $z.Dispose() }
+    } catch { return $false }
+}
+
+$locked  = 0
 $forced  = 0
 $drifted = 0
 $stale   = 0
 $kept    = 0
 
-Get-ChildItem "$ModsDir\*.jar" -ErrorAction SilentlyContinue | ForEach-Object {
+Get-ChildItem -LiteralPath $ModsDir -Filter '*.jar' -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -eq '.jar' } | ForEach-Object {
     $name = $_.Name
     $path = $_.FullName
     $lowerName = $name.ToLower()
@@ -174,9 +201,7 @@ Get-ChildItem "$ModsDir\*.jar" -ErrorAction SilentlyContinue | ForEach-Object {
         }
     }
     if ($denyHit) {
-        Write-Host "  [cleanup] DENY-LIST removing: $name (matched pattern '$denyHit')" -ForegroundColor Red
-        Remove-Item $path -Force -ErrorAction SilentlyContinue
-        $forced++
+        if (Remove-Jar $path "DENY-LIST removing: $name (matched pattern '$denyHit')" 'Red') { $forced++ } else { $locked++ }
         return
     }
 
@@ -185,16 +210,19 @@ Get-ChildItem "$ModsDir\*.jar" -ErrorAction SilentlyContinue | ForEach-Object {
         $expectedHash = $hashes[$name]
         $actualHash = $null
         try {
-            $actualHash = (Get-FileHash $path -Algorithm SHA256 -ErrorAction Stop).Hash.ToLower()
+            $actualHash = (Get-FileHash -LiteralPath $path -Algorithm SHA256 -ErrorAction Stop).Hash.ToLower()
         } catch {
             Write-Host "  [cleanup] Could not hash $name : $($_.Exception.Message)" -ForegroundColor Yellow
         }
         if ($actualHash -and $actualHash -ne $expectedHash) {
-            Write-Host "  [cleanup] HASH MISMATCH removing: $name" -ForegroundColor Magenta
+            if ($KeepDrifted -and (Test-ReadableZip $path)) {
+                Write-Host "  [cleanup] HASH MISMATCH kept (no replacement at hand): $name" -ForegroundColor Magenta
+                $kept++
+                return
+            }
+            if (Remove-Jar $path "HASH MISMATCH removing: $name" 'Magenta') { $drifted++ } else { $locked++ }
             Write-Host "             local:    $($actualHash.Substring(0,16))..." -ForegroundColor Magenta
             Write-Host "             expected: $($expectedHash.Substring(0,16))..." -ForegroundColor Magenta
-            Remove-Item $path -Force -ErrorAction SilentlyContinue
-            $drifted++
             return
         }
     }
@@ -203,9 +231,7 @@ Get-ChildItem "$ModsDir\*.jar" -ErrorAction SilentlyContinue | ForEach-Object {
     if ($expected.ContainsKey($name)) {
         $kept++
     } else {
-        Write-Host "  [cleanup] Stale removing: $name" -ForegroundColor DarkYellow
-        Remove-Item $path -Force -ErrorAction SilentlyContinue
-        $stale++
+        if (Remove-Jar $path "Stale removing: $name" 'DarkYellow') { $stale++ } else { $locked++ }
     }
 }
 
@@ -215,3 +241,4 @@ if ($totalRemoved -gt 0) {
 } else {
     Write-Host "  [cleanup] No removals needed; kept $kept." -ForegroundColor Green
 }
+if ($locked -gt 0) { Write-Host "  [cleanup] $locked jar(s) could not be removed: close the game and the launcher, then relaunch." -ForegroundColor Red }

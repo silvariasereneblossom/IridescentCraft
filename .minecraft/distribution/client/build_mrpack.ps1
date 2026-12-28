@@ -127,6 +127,12 @@ foreach ($dir in $overrideDirs) {
     }
 }
 
+# The pack's defaults for the player's own settings (a new instance has none yet)
+if (Test-Path "$DistDir\player_defaults") {
+    Copy-Item "$DistDir\player_defaults\*" "$staging\overrides" -Recurse -Force
+    Write-Host "    overrides/ player defaults... OK"
+}
+
 # Copy custom JARs to overrides/mods/
 $customJars = Get-ChildItem "$DistDir\mods\*.jar" -ErrorAction SilentlyContinue
 if ($customJars) {

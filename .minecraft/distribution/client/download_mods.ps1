@@ -22,6 +22,9 @@
 # mod, the new filename is downloaded and the old one cleaned up so we
 # don't accumulate dupes).
 #
+# Every download is checked against the metafile's hash before it replaces anything, and
+# an old version goes only after its successor is on disk.
+#
 # Side filtering: skips side = 'server' entries (server-only mods).
 # =============================================================================
 
@@ -73,21 +76,29 @@ function Strip-Version([string]$filename) {
 # size >= $MinBytes), $false otherwise. Uses WebClient with explicit
 # User-Agent header -- the v1 omission of this header is what caused
 # the silent 403 failures from edge.forgecdn.net.
+# $Hash / $HashFormat: the metafile's (sha1, sha256 or sha512); a body with another hash
+# counts as a failed attempt. No hash, or a format Get-FileHash lacks: size only.
 function Try-DownloadUrl {
-    param([string]$Url, [string]$Dest, [int]$Attempts = 2)
+    param([string]$Url, [string]$Dest, [int]$Attempts = 2, [string]$Hash = '', [string]$HashFormat = '')
     for ($i = 1; $i -le $Attempts; $i++) {
         try {
             $wc = New-Object System.Net.WebClient
             $wc.Headers.Add('User-Agent', $UserAgent)
             $wc.DownloadFile($Url, $Dest)
             $wc.Dispose()
-            if ((Test-Path $Dest) -and (Get-Item $Dest).Length -ge $MinBytes) {
-                return $true
+            if ((Test-Path -LiteralPath $Dest) -and (Get-Item -LiteralPath $Dest).Length -ge $MinBytes) {
+                if ($Hash -and @('sha1', 'sha256', 'sha512') -contains $HashFormat) {
+                    $got = (Get-FileHash -LiteralPath $Dest -Algorithm $HashFormat).Hash
+                    if ($got -eq $Hash) { return $true }
+                    "  attempt $i error: wrong $HashFormat (got $got, expected $Hash)" | Out-File $logFile -Append
+                } else { return $true }
+            } else {
+                "  attempt $i error: the answer is smaller than $MinBytes bytes" | Out-File $logFile -Append
             }
-            if (Test-Path $Dest) { Remove-Item $Dest -Force -ErrorAction SilentlyContinue }
+            if (Test-Path -LiteralPath $Dest) { Remove-Item -LiteralPath $Dest -Force -ErrorAction SilentlyContinue }
         } catch {
             "  attempt $i error: $($_.Exception.Message)" | Out-File $logFile -Append
-            if (Test-Path $Dest) { Remove-Item $Dest -Force -ErrorAction SilentlyContinue }
+            if (Test-Path -LiteralPath $Dest) { Remove-Item -LiteralPath $Dest -Force -ErrorAction SilentlyContinue }
             if ($i -lt $Attempts) { Start-Sleep -Seconds 1 }
         }
     }
@@ -97,21 +108,24 @@ function Try-DownloadUrl {
 # ---- Phase 1: parse .pw.toml index ----------------------------------
 Write-Host ''
 Log-Both '[1/3] Reading mod index...' Cyan
-$tomlFiles = Get-ChildItem "$IndexDir\*.pw.toml" -ErrorAction SilentlyContinue
+$tomlFiles = Get-ChildItem -LiteralPath $IndexDir -Filter '*.pw.toml' -ErrorAction SilentlyContinue
 Log-Both "  Found $($tomlFiles.Count) .pw.toml files."
 
 # Map filename -> ordered list of candidate URLs.
 $expectedMods = @{}
+$expectedHash = @{}
 $quotePattern = "['" + '"]'
 
 foreach ($toml in $tomlFiles) {
-    $filename=''; $side='both'; $mode=''; $url=''; $projId=''; $fileId=''
-    foreach ($line in (Get-Content $toml.FullName)) {
+    $filename=''; $side='both'; $mode=''; $url=''; $projId=''; $fileId=''; $hash=''; $hashFmt=''
+    foreach ($line in (Get-Content -LiteralPath $toml.FullName)) {
         $l = $line.Trim()
         if ($l -match "^filename\s*=\s*$quotePattern(.+)$quotePattern") { $filename = $matches[1] }
         if ($l -match "^side\s*=\s*$quotePattern(.+)$quotePattern")     { $side     = $matches[1] }
         if ($l -match "^mode\s*=\s*$quotePattern(.+)$quotePattern")     { $mode     = $matches[1] }
         if ($l -match "^url\s*=\s*$quotePattern(.+)$quotePattern")      { $url      = $matches[1] }
+        if ($l -match "^hash\s*=\s*$quotePattern(.+)$quotePattern")     { $hash     = $matches[1] }
+        if ($l -match "^hash-format\s*=\s*$quotePattern(.+)$quotePattern") { $hashFmt = $matches[1].ToLower() }
         if ($l -match '^project-id\s*=\s*(\d+)')                       { $projId   = $matches[1] }
         if ($l -match '^file-id\s*=\s*(\d+)')                          { $fileId   = $matches[1] }
     }
@@ -137,17 +151,18 @@ foreach ($toml in $tomlFiles) {
     }
 
     $expectedMods[$filename] = $urls
+    $expectedHash[$filename] = @($hash, $hashFmt)
 }
 Log-Both "  $($expectedMods.Count) client-side mods expected."
 
 # ---- Phase 2: diff against on-disk jars -----------------------------
 Log-Both '[2/3] Checking installed mods...' Cyan
-$existingJars  = @(Get-ChildItem "$ModsDir\*.jar" -ErrorAction SilentlyContinue)
+$existingJars  = @(Get-ChildItem -LiteralPath $ModsDir -Filter '*.jar' -File -ErrorAction SilentlyContinue)
 $existingNames = @{}
 foreach ($j in $existingJars) { $existingNames[$j.Name] = $true }
 
 $toDownload = @()
-$toRemove   = @()
+$oldOf      = @{}   # new filename -> the older versions of the same mod on disk
 $upToDate   = 0
 
 foreach ($exp in $expectedMods.Keys) {
@@ -158,7 +173,7 @@ foreach ($exp in $expectedMods.Keys) {
         foreach ($j in $existingJars) {
             $existBase = Strip-Version $j.Name
             if ($existBase -eq $base -and $j.Name -ne $exp) {
-                if ($toRemove -notcontains $j.Name) { $toRemove += $j.Name }
+                $oldOf[$exp] = @($oldOf[$exp] | Where-Object { $_ }) + $j.Name
             }
         }
     }
@@ -166,9 +181,8 @@ foreach ($exp in $expectedMods.Keys) {
 
 Log-Both "  Up to date: $upToDate"
 Log-Both "  To download: $($toDownload.Count)"
-Log-Both "  Old versions to remove: $($toRemove.Count)"
 
-if ($toDownload.Count -eq 0 -and $toRemove.Count -eq 0) {
+if ($toDownload.Count -eq 0) {
     Log-Both '[OK] All mods are up to date.' Green
     exit 0
 }
@@ -176,14 +190,7 @@ if ($toDownload.Count -eq 0 -and $toRemove.Count -eq 0) {
 # ---- Phase 3: apply -------------------------------------------------
 Log-Both '[3/3] Applying updates...' Cyan
 
-foreach ($old in $toRemove) {
-    $p = Join-Path $ModsDir $old
-    if (Test-Path -LiteralPath $p) {
-        Remove-Item -LiteralPath $p -Force
-        Log-Both "  REMOVED: $old" Yellow
-    }
-}
-
+$removedOld = 0
 $dlOk = 0; $dlFail = 0; $failedNames = @()
 $counter = 0; $total = $toDownload.Count
 foreach ($mod in $toDownload) {
@@ -203,15 +210,15 @@ foreach ($mod in $toDownload) {
     $usedUrl = ''
 
     foreach ($u in $urls) {
-        if (Try-DownloadUrl -Url $u -Dest $tempFile -Attempts 2) {
+        if (Try-DownloadUrl -Url $u -Dest $tempFile -Attempts 2 -Hash $expectedHash[$mod][0] -HashFormat $expectedHash[$mod][1]) {
             try {
-                Move-Item -LiteralPath $tempFile -Destination $dest -Force
+                Move-Item -LiteralPath $tempFile -Destination $dest -Force -ErrorAction Stop
                 $success = $true
                 $usedUrl = $u
                 break
             } catch {
                 "  move failed: $($_.Exception.Message)" | Out-File $logFile -Append
-                if (Test-Path $tempFile) { Remove-Item $tempFile -Force -ErrorAction SilentlyContinue }
+                if (Test-Path -LiteralPath $tempFile) { Remove-Item -LiteralPath $tempFile -Force -ErrorAction SilentlyContinue }
             }
         }
     }
@@ -220,6 +227,15 @@ foreach ($mod in $toDownload) {
         $hostPart = ($usedUrl -replace '^https?://', '') -split '/' | Select-Object -First 1
         Log-Both "  [$pct%] OK: $mod (via $hostPart)" Green
         $dlOk++
+        foreach ($old in $oldOf[$mod]) {
+            if (-not $old) { continue }
+            $p = Join-Path $ModsDir $old
+            if (Test-Path -LiteralPath $p) {
+                Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue
+                Log-Both "  REMOVED: $old" Yellow
+                $removedOld++
+            }
+        }
     } else {
         Log-Both "  [$pct%] FAILED: $mod" Red
         "  URLs tried for $mod`:" | Out-File $logFile -Append
@@ -229,7 +245,7 @@ foreach ($mod in $toDownload) {
 }
 
 Write-Host ''
-Log-Both "Summary: downloaded=$dlOk, removed=$($toRemove.Count), failed=$dlFail" Cyan
+Log-Both "Summary: downloaded=$dlOk, removed=$removedOld, failed=$dlFail" Cyan
 
 if ($dlFail -gt 0) {
     Log-Both "$dlFail download(s) failed. See $logFile" Red
