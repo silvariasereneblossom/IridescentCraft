@@ -73,8 +73,12 @@ pub struct Compare {
 #[derive(Debug, Deserialize)]
 pub struct ChangedFile {
     pub filename: String,
-    /// One of: "added", "modified", "removed", "renamed", "changed"
+    /// One of: "added", "modified", "removed", "renamed", "copied", "changed"
     pub status: String,
+    /// Where the file was before, for `renamed` (and the source of a `copied`
+    /// one, which is still there).
+    #[serde(default)]
+    pub previous_filename: Option<String>,
 }
 
 fn agent() -> ureq::Agent {

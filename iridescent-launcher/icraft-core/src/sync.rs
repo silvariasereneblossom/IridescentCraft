@@ -627,6 +627,20 @@ fn diff_sync(
     remote_sha: &str,
     local_sha: &Option<String>,
 ) -> Result<()> {
+    diff_sync_with(cfg, files, remote_sha, local_sha, &|path| {
+        github::fetch_raw(GITHUB_REPO_OWNER, GITHUB_REPO_NAME, remote_sha, path)
+    })
+}
+
+/// [`diff_sync`] with the download of one repo file passed in, so a test can
+/// run it without the network.
+fn diff_sync_with(
+    cfg: &ServerConfig,
+    files: &[github::ChangedFile],
+    remote_sha: &str,
+    local_sha: &Option<String>,
+    fetch: &dyn Fn(&str) -> Result<Vec<u8>>,
+) -> Result<()> {
     log::info!(
         "[sync] new commit {} (was {}) -- {} file(s) changed",
         short_sha(remote_sha),
@@ -640,6 +654,9 @@ fn diff_sync(
     let mut staged = 0usize;
     let mut skipped = 0usize;
     let mut errors = 0usize;
+    // New paths this sync could not write. A renamed file's old copy is then
+    // the only one there is, and it stays until the retry has the new one.
+    let mut failed: Vec<&str> = Vec::new();
 
     for f in files {
         let Some(rel) = f.filename.strip_prefix(&format!("{prefix}/")) else {
@@ -655,6 +672,12 @@ fn diff_sync(
         let target = cfg.server_dir.join(rel);
 
         if f.status == "removed" {
+            // `A.js` removed and `a.js` added is one file on Windows: deleting
+            // the first would take the second with it.
+            if current_in(files, &f.filename) {
+                skipped += 1;
+                continue;
+            }
             match remove_synced_file(&cfg.server_dir, rel) {
                 Ok(true) => {
                     removed += 1;
@@ -685,13 +708,15 @@ fn diff_sync(
         if let Err(e) = ensure_parent(&dest) {
             log::warn!("[sync]   [FAIL] mkdir for {}: {}", rel, e);
             errors += 1;
+            failed.push(&f.filename);
             continue;
         }
-        match github::fetch_raw(GITHUB_REPO_OWNER, GITHUB_REPO_NAME, remote_sha, &f.filename) {
+        match fetch(&f.filename) {
             Ok(body) => {
-                if let Err(e) = fs::write(&dest, &body) {
+                if let Err(e) = write_whole(&dest, &checkout_line_endings(rel, body)) {
                     log::warn!("[sync]   [FAIL] write {}: {}", rel, e);
                     errors += 1;
+                    failed.push(&f.filename);
                 } else if !SELF_UPDATE_FILES.iter().any(|s| s == &rel) {
                     synced += 1;
                     log::debug!("[sync]   [synced] {}", rel);
@@ -699,6 +724,34 @@ fn diff_sync(
             }
             Err(e) => {
                 log::warn!("[sync]   [FAIL] download {}: {:#}", rel, e);
+                errors += 1;
+                failed.push(&f.filename);
+            }
+        }
+    }
+
+    // A renamed file's old path (audit 2026-12-28, D2). The compare API
+    // lists a rename once, under its new name, so without this the old copy
+    // stayed on disk for good: a script that moved ran twice. After the loop,
+    // so that nothing goes before its replacement is on disk.
+    for f in files.iter().filter(|f| f.status == "renamed") {
+        let Some(old) = f.previous_filename.as_deref() else { continue };
+        let Some(rel) = old.strip_prefix(&format!("{prefix}/")) else { continue };
+        if is_excluded(rel) || is_server_owned(rel) || current_in(files, old) {
+            continue;
+        }
+        if failed.contains(&f.filename.as_str()) {
+            log::warn!("[sync]   {} is kept: its new copy {} could not be written", rel, f.filename);
+            continue;
+        }
+        match remove_synced_file(&cfg.server_dir, rel) {
+            Ok(true) => {
+                removed += 1;
+                log::info!("[sync]   [renamed] {} -> {}: the old copy is deleted", rel, f.filename.strip_prefix(&format!("{prefix}/")).unwrap_or(&f.filename));
+            }
+            Ok(false) => {}
+            Err(e) => {
+                log::warn!("[sync]   [FAIL] remove {} (renamed): {}", rel, e);
                 errors += 1;
             }
         }
@@ -723,6 +776,69 @@ fn diff_sync(
         synced, removed, staged, skipped, errors
     );
     Ok(())
+}
+
+/// Does the compared commit have a file at `path`, going by its change list?
+/// Then `path` is not one to delete, whatever another entry says. On a file
+/// system that ignores case, a path that differs in case only is the same file.
+fn current_in(files: &[github::ChangedFile], path: &str) -> bool {
+    files.iter().any(|f| f.status != "removed" && same_path(&f.filename, path))
+}
+
+fn same_path(a: &str, b: &str) -> bool {
+    if cfg!(any(windows, target_os = "macos")) {
+        a.to_lowercase() == b.to_lowercase()
+    } else {
+        a == b
+    }
+}
+
+/// Write `body` to `dest` by way of a file next to it, so `dest` is the old
+/// file or the new one and never half of it.
+fn write_whole(dest: &Path, body: &[u8]) -> std::io::Result<()> {
+    let tmp = temp_beside(dest);
+    let result = fs::write(&tmp, body).and_then(|()| {
+        // The new file is another file: carry the old one's mode over (`+x`).
+        #[cfg(unix)]
+        if let Ok(old) = fs::metadata(dest) {
+            fs::set_permissions(&tmp, old.permissions())?;
+        }
+        crate::anvil::rename_retrying(&tmp, dest)
+    });
+    if result.is_err() {
+        let _ = fs::remove_file(&tmp);
+    }
+    result
+}
+
+fn temp_beside(dest: &Path) -> PathBuf {
+    dest.with_file_name(format!("{}.icrafttmp", dest.file_name().unwrap_or_default().to_string_lossy()))
+}
+
+/// Extensions the repo's `.gitattributes` checks out with CRLF. A test holds
+/// this list to that file.
+const CRLF_EXTENSIONS: &[&str] = &["bat", "cmd", "ps1", "psd1", "psm1"];
+
+/// A blob from raw.githubusercontent.com is what git stores: LF. The branch zip
+/// has gone through `.gitattributes`: CRLF for the Windows scripts, which
+/// cmd.exe needs (a `goto` in an LF batch file can miss its label). Give a file
+/// the line endings it has in the zip, so that both sync paths write the same
+/// bytes.
+fn checkout_line_endings(rel: &str, body: Vec<u8>) -> Vec<u8> {
+    let crlf = Path::new(rel)
+        .extension()
+        .is_some_and(|e| CRLF_EXTENSIONS.iter().any(|c| e.eq_ignore_ascii_case(c)));
+    if !crlf {
+        return body;
+    }
+    let mut out = Vec::with_capacity(body.len() + body.len() / 32);
+    for b in body {
+        if b == b'\n' && out.last() != Some(&b'\r') {
+            out.push(b'\r');
+        }
+        out.push(b);
+    }
+    out
 }
 
 /// Delete `rel` under `server_dir` because the pack dropped it: `Ok(true)` if a
@@ -1619,7 +1735,7 @@ mod tests {
         fs::write(new_stage.join("latest.log"), "staged").unwrap();
         fs::write(dir.join("kubejs").join("server_scripts").join("old.js"), "x").unwrap();
 
-        let removed = |path: &str| github::ChangedFile { filename: path.to_string(), status: "removed".to_string() };
+        let removed = |path: &str| github::ChangedFile { filename: path.to_string(), status: "removed".to_string(), previous_filename: None };
         let files = vec![
             removed(".minecraft/server_distribution/TesterLogs/Server Logs/latest.log"),
             removed(".minecraft/server_distribution/TesterLogs/Server Logs/kubejs/server.log"),
@@ -1660,7 +1776,7 @@ mod tests {
         fs::write(cfg.gc_log_dir().join("gc.log"), "this run").unwrap();
         fs::write(cfg.gc_log_dir().join("gc.log.0"), "last run").unwrap();
 
-        let removed = |path: &str| github::ChangedFile { filename: path.to_string(), status: "removed".to_string() };
+        let removed = |path: &str| github::ChangedFile { filename: path.to_string(), status: "removed".to_string(), previous_filename: None };
         let files = vec![removed(".minecraft/server_distribution/gc-logs/gc.log.0")];
         diff_sync(&cfg, &files, "0123456789abcdef0123456789abcdef01234567", &None).unwrap();
         assert_eq!(fs::read_to_string(cfg.gc_log_dir().join("gc.log.0")).unwrap(), "last run");
@@ -1753,5 +1869,164 @@ mod tests {
         assert_eq!(fs::read_to_string(dest.join("server.properties")).unwrap(), "white-list=false\n");
         assert_eq!(fs::read_to_string(dest.join("config").join("a.toml")).unwrap(), "a = 1\n");
         let _ = fs::remove_dir_all(&root);
+    }
+
+    const PACK: &str = ".minecraft/server_distribution";
+    const HEAD: &str = "0123456789abcdef0123456789abcdef01234567";
+
+    fn entry(status: &str, path: &str, from: Option<&str>) -> github::ChangedFile {
+        let full = |p: &str| if p.starts_with("//") { p[2..].to_string() } else { format!("{PACK}/{p}") };
+        github::ChangedFile { filename: full(path), status: status.to_string(), previous_filename: from.map(full) }
+    }
+
+    fn put(dir: &Path, rel: &str, body: &str) {
+        let p = join_rel(dir, rel);
+        fs::create_dir_all(p.parent().unwrap()).unwrap();
+        fs::write(p, body).unwrap();
+    }
+
+    /// The names on disk as they are spelled there.
+    fn names(dir: &Path) -> Vec<String> {
+        let mut v: Vec<String> = fs::read_dir(dir).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
+        v.sort();
+        v
+    }
+
+    #[test]
+    fn the_compare_answer_gives_a_renamed_files_old_path() {
+        let c: github::Compare = serde_json::from_str(
+            r#"{"status":"ahead","files":[
+                {"filename":"b.js","status":"renamed","previous_filename":"a.js"},
+                {"filename":"c.js","status":"modified"}]}"#,
+        ).unwrap();
+        assert_eq!(c.files[0].previous_filename.as_deref(), Some("a.js"));
+        assert_eq!(c.files[1].previous_filename, None);
+    }
+
+    /// D2 of the 2026-12-28 audit: the old copy of a renamed script stayed.
+    #[test]
+    fn a_renamed_file_leaves_its_old_path() {
+        let dir = scratch("renamed");
+        let cfg = ServerConfig::from_path(&dir);
+        put(&dir, "kubejs/server_scripts/old.js", "v1");
+        put(&dir, "kubejs/server_scripts/moved_out.js", "v1");
+        put(&dir, "kubejs/server_scripts/template.js", "v1");
+        put(&dir, "whitelist.json", "LIVE");
+        put(&dir, "world/a.dat", "LIVE");
+        let files = [
+            entry("renamed", "kubejs/server_scripts/sub/new.js", Some("kubejs/server_scripts/old.js")),
+            // Out of the server's part of the repo: a deletion, as far as it goes.
+            entry("renamed", "//docs/moved_out.js", Some("kubejs/server_scripts/moved_out.js")),
+            // A copy's source is still in the repo.
+            entry("copied", "kubejs/server_scripts/copy.js", Some("kubejs/server_scripts/template.js")),
+            // Never the server's own files, nor the excluded folders.
+            entry("renamed", "config/list.json", Some("whitelist.json")),
+            entry("renamed", "config/a.dat", Some("world/a.dat")),
+            // Into the server's part from elsewhere, and one already gone.
+            entry("renamed", "config/in.toml", Some("//.minecraft/config/in.toml")),
+            entry("renamed", "config/z.toml", Some("config/never_here.toml")),
+        ];
+        diff_sync_with(&cfg, &files, HEAD, &None, &|p| Ok(p.as_bytes().to_vec())).unwrap();
+        assert_eq!(names(&dir.join("kubejs").join("server_scripts")), ["copy.js", "sub", "template.js"]);
+        assert_eq!(fs::read_to_string(join_rel(&dir, "kubejs/server_scripts/sub/new.js")).unwrap(), format!("{PACK}/kubejs/server_scripts/sub/new.js"));
+        assert_eq!(fs::read_to_string(dir.join("whitelist.json")).unwrap(), "LIVE");
+        assert_eq!(fs::read_to_string(join_rel(&dir, "world/a.dat")).unwrap(), "LIVE");
+        assert_eq!(names(&dir.join("config")), ["a.dat", "in.toml", "list.json", "z.toml"]);
+        assert_eq!(fs::read_to_string(cfg.last_sha()).unwrap(), HEAD);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// `a.js` -> `b.js` while another file becomes `a.js`: that is the pack's
+    /// `a.js` now, whichever entry comes first.
+    #[test]
+    fn an_old_path_that_is_in_use_again_is_not_deleted() {
+        for reversed in [false, true] {
+            let dir = scratch(if reversed { "reused-r" } else { "reused" });
+            let cfg = ServerConfig::from_path(&dir);
+            put(&dir, "kubejs/a.js", "old a");
+            put(&dir, "kubejs/c.js", "old c");
+            let mut files = vec![
+                entry("renamed", "kubejs/b.js", Some("kubejs/a.js")),
+                entry("renamed", "kubejs/a.js", Some("kubejs/c.js")),
+            ];
+            if reversed { files.reverse(); }
+            diff_sync_with(&cfg, &files, HEAD, &None, &|p| Ok(p.as_bytes().to_vec())).unwrap();
+            assert_eq!(names(&dir.join("kubejs")), ["a.js", "b.js"]);
+            assert!(fs::read_to_string(join_rel(&dir, "kubejs/a.js")).unwrap().ends_with("/a.js"));
+            let _ = fs::remove_dir_all(&dir);
+        }
+    }
+
+    /// A rename that changes case only is one file on Windows, whether git
+    /// reports it as a rename or as a removal and an addition.
+    #[test]
+    fn a_case_only_rename_does_not_delete_the_file() {
+        let shapes: [Vec<github::ChangedFile>; 3] = [
+            vec![entry("renamed", "kubejs/readme.js", Some("kubejs/README.js"))],
+            vec![entry("removed", "kubejs/README.js", None), entry("added", "kubejs/readme.js", None)],
+            vec![entry("added", "kubejs/readme.js", None), entry("removed", "kubejs/README.js", None)],
+        ];
+        for (i, files) in shapes.iter().enumerate() {
+            let dir = scratch(&format!("case-{i}"));
+            let cfg = ServerConfig::from_path(&dir);
+            put(&dir, "kubejs/README.js", "old");
+            diff_sync_with(&cfg, files, HEAD, &None, &|_| Ok(b"new".to_vec())).unwrap();
+            let left = names(&dir.join("kubejs"));
+            assert_eq!(left.len(), 1, "{i}: {left:?}");
+            assert!(left[0].eq_ignore_ascii_case("readme.js"));
+            assert_eq!(fs::read_to_string(join_rel(&dir, "kubejs/readme.js")).unwrap(), "new", "{i}");
+            let _ = fs::remove_dir_all(&dir);
+        }
+    }
+
+    #[test]
+    fn a_rename_whose_download_fails_keeps_the_old_copy_and_is_retried() {
+        let dir = scratch("rename-fails");
+        let cfg = ServerConfig::from_path(&dir);
+        put(&dir, "kubejs/old.js", "v1");
+        put(&dir, "kubejs/kept.js", "v1");
+        let files = [entry("renamed", "kubejs/new.js", Some("kubejs/old.js")), entry("modified", "kubejs/kept.js", None)];
+        diff_sync_with(&cfg, &files, HEAD, &None, &|_| Err(anyhow!("offline"))).unwrap();
+        assert_eq!(names(&dir.join("kubejs")), ["kept.js", "old.js"]);
+        assert_eq!(fs::read_to_string(join_rel(&dir, "kubejs/kept.js")).unwrap(), "v1");
+        assert!(!cfg.last_sha().exists(), "not marked as synced: the next start does it again");
+        diff_sync_with(&cfg, &files, HEAD, &None, &|_| Ok(b"v2".to_vec())).unwrap();
+        assert_eq!(names(&dir.join("kubejs")), ["kept.js", "new.js"]);
+        assert!(cfg.last_sha().exists());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// The branch zip gives Windows scripts CRLF, raw downloads LF: both sync
+    /// paths must leave the same bytes. The rules are the repo's own.
+    #[test]
+    fn windows_scripts_are_written_with_the_line_endings_of_the_zip() {
+        let dir = scratch("eol");
+        let cfg = ServerConfig::from_path(&dir);
+        let files: Vec<_> = ["tools.bat", "sub/UPPER.PS1", "mixed.cmd", "run.sh", "kubejs/a.js", "iridescentserver.bat"]
+            .iter().map(|p| entry("modified", p, None)).collect();
+        diff_sync_with(&cfg, &files, HEAD, &None, &|p| {
+            Ok(if p.ends_with("mixed.cmd") { b"a\r\nb\nc".to_vec() } else { b"a\n\nb\n".to_vec() })
+        }).unwrap();
+        let read = |rel: &str| fs::read(join_rel(&dir, rel)).unwrap();
+        assert_eq!(read("tools.bat"), b"a\r\n\r\nb\r\n");
+        assert_eq!(read("sub/UPPER.PS1"), b"a\r\n\r\nb\r\n");
+        assert_eq!(read("mixed.cmd"), b"a\r\nb\r\nc");
+        assert_eq!(read("iridescentserver.bat.new"), b"a\r\n\r\nb\r\n", "a staged script too");
+        assert_eq!(read("run.sh"), b"a\n\nb\n");
+        assert_eq!(read("kubejs/a.js"), b"a\n\nb\n");
+        assert!(!names(&dir).iter().any(|n| n.ends_with(".icrafttmp")));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn the_crlf_extensions_are_those_of_gitattributes() {
+        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../.gitattributes");
+        let Ok(text) = fs::read_to_string(&path) else { return }; // built outside the pack repo
+        let mut listed: Vec<&str> = text.lines()
+            .filter(|l| !l.trim_start().starts_with('#') && l.split_whitespace().any(|w| w == "eol=crlf"))
+            .map(|l| l.split_whitespace().next().unwrap().strip_prefix("*.").expect("a CRLF rule that is not for an extension"))
+            .collect();
+        listed.sort_unstable();
+        assert_eq!(listed, CRLF_EXTENSIONS);
     }
 }
