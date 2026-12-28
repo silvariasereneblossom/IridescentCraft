@@ -7,6 +7,12 @@
 // Goal: Make farming require dedicated seed acquisition and make scaling
 // farms for Biofuel much harder.
 //
+// Only a FULLY GROWN crop is changed (age 7; beetroots 3). A younger one keeps
+// its own drop, the one seed / potato / carrot it was planted with. Until
+// 2026-12-28 the rules held at every age: a potato or carrot planted and broken
+// at once gave two, and a young wheat or beetroot crop lost its seed 19 times
+// in 20 (audit 2026-12-28, F3).
+//
 // DOES NOT modify grass drops — that's the seed discovery mechanism.
 // =============================================================================
 
@@ -18,6 +24,7 @@ LootJS.modifiers(icraft.guard('loot/crop_seed_reduction', 'LootJS.modifiers', ev
   // =========================================================================
   event
     .addBlockLootModifier('minecraft:wheat')
+    .matchBlockState('minecraft:wheat', { age: '7' })
     .removeLoot('minecraft:wheat_seeds')
     .addLoot(
       LootEntry.of('minecraft:wheat_seeds')
@@ -29,6 +36,7 @@ LootJS.modifiers(icraft.guard('loot/crop_seed_reduction', 'LootJS.modifiers', ev
   // =========================================================================
   event
     .addBlockLootModifier('minecraft:beetroots')
+    .matchBlockState('minecraft:beetroots', { age: '3' })
     .removeLoot('minecraft:beetroot_seeds')
     .addLoot(
       LootEntry.of('minecraft:beetroot_seeds')
@@ -51,6 +59,7 @@ LootJS.modifiers(icraft.guard('loot/crop_seed_reduction', 'LootJS.modifiers', ev
   // =========================================================================
   event
     .addBlockLootModifier('minecraft:potatoes')
+    .matchBlockState('minecraft:potatoes', { age: '7' })
     .removeLoot('minecraft:potato')
     .addLoot(LootEntry.of('minecraft:potato'))
     .addLoot(LootEntry.of('minecraft:potato'))
@@ -61,6 +70,7 @@ LootJS.modifiers(icraft.guard('loot/crop_seed_reduction', 'LootJS.modifiers', ev
 
   event
     .addBlockLootModifier('minecraft:carrots')
+    .matchBlockState('minecraft:carrots', { age: '7' })
     .removeLoot('minecraft:carrot')
     .addLoot(LootEntry.of('minecraft:carrot'))
     .addLoot(LootEntry.of('minecraft:carrot'))
@@ -109,8 +119,8 @@ LootJS.modifiers(icraft.guard('loot/crop_seed_reduction', 'LootJS.modifiers', ev
     )
 
   console.log('[IridescentCraft] Crop seed reduction loaded')
-  console.log('  - Wheat/beetroot seeds: 5% drop chance')
-  console.log('  - Potato/carrot: 2 guaranteed (1 is the Quark replant cost) + 5% extra')
+  console.log('  - Wheat/beetroot seeds: 5% drop chance from a grown crop')
+  console.log('  - Potato/carrot: 2 guaranteed from a grown crop (1 is the Quark replant cost) + 5% extra')
   console.log('  - Melon/pumpkin stem seeds: 5% drop chance')
   console.log('  - Grass seed drops: UNCHANGED (discovery mechanism)')
 }))
