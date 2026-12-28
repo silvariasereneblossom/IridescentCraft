@@ -6,6 +6,15 @@ For where systems stand today, see the [Master Design Document](master.md) and t
 
 ---
 
+## December 2026: Quests, the Codex and item texts say what the game does (28 December)
+
+- **Quest rewards can be held at the tier that pays them.** Fifteen rewards paid diamonds or manasteel to players who could not pick them up yet. They now pay gold, brass, emeralds, golden apples, mana powder and other materials of the quest's own tier. First Blood pays 50 experience points; it paid 50 levels by mistake.
+- **Quests ask for things you can get.** The first Iron's Spellbooks quest asks for a Wandering Magician Hood, the first Ars Nouveau quest for a Scribes Table, the Apotheosis quest for a Sigil of Socketing I, and the Tetra quest for a hammer you can craft. The sapphire quest moved to Tier 2, where sapphire is. The stronghold and Ancient Codex quests wait for Tier 4, and the Upgrade Orb quest for mithril.
+- **The Codex has pages for three Tier 3 dimensions**, the Undergarden, Deeper and Darker, and the Abyss, with the key each one needs. The Abyss needs Loran, which is mined in the End.
+- **Codex pages were corrected** on waystones (a warp costs experience levels), aptitudes (you buy levels with experience, then raise the passives yourself), boss materials, reforging, and the Samurai's Bushido. A new page says which tokens count toward a tier: only those in your main inventory.
+- **Items without a use say so.** The ten planetary elements, three reforging tokens, five boss materials, four old tier tokens and the Fragment of Essence have no use yet.
+- **The boss compass and Pharaoh's Feast have their pictures back.**
+
 ## October 2026: Most of the Overworld is generated again, and loot chests open as Lootr chests (25 October)
 
 - **The land outside the kept base area was generated again** from the same world seed, with the pack's current world generation: halved iron, coal, copper and quartz ore, and quartz ore back in the Overworld. It has the same shape, rivers and structures as before. Its chests are full again, its villagers are new, and its waystones are new and have to be activated again. Structures that cross the edge of the kept area are split there: the part inside the kept area is still the old one. A small area around the spot where each player last logged out was kept. The [Issue Tracker](../known-issues/tracker.md) lists what to expect.

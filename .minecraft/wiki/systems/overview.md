@@ -230,7 +230,7 @@ There are 14 class-themed curio items in the `rpgseteffects:` namespace, each wi
 
 | Item type | Source | Rate |
 |-----------|--------|------|
-| Fragment Core | Any hostile mob | 4% drop |
+| Fragment Core ("Fragment of Essence") | Any hostile mob | 4% drop, no use yet |
 | T1 Relics (movement, utility) | Overworld / Twilight Forest chests | ~0.4% per chest |
 | T2 Relics (combat, immunity) | Blue Skies chests | ~0.6% per chest |
 | T3 Relics (fire, decay) | Nether / Undergarden / Deeper Darker (Otherside) / Abyss chests | ~0.8% per chest |

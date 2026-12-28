@@ -168,5 +168,9 @@
   "critical_damage": "Critical Damage",
   "projectile_damage": "Projectile Damage",
   "beneficial_effect": "Beneficial Effect",
-  "magic_resist": "Magic Resist"
+  "magic_resist": "Magic Resist",
+  "icraft.power.class.samurai.focus.description": "Moving builds a shield, up to 10% of your max health. Once it breaks, it takes 10 seconds to recharge. You also gain Strength, from I at Tier 1 up to IV at Tier 4.",
+  "icraft.origin.samurai.description": "Disciplined and precise, the Samurai strikes to kill. Swift on their feet and deadly against unwounded foes, they are masters of the killing blow. Keep moving: movement builds a shield around you.",
+  "icraft.power.origin.witherborn.wither_touch.description": "Your hits apply Wither II for 5 seconds, arrows and spells included. Other players are spared, and creatures immune to Wither stay immune.",
+  "icraft.origin.witherborn.description": "Born of decay, the Witherborn wields the Wither itself as a weapon. Your hits inflict Wither, except on creatures immune to it. Hunger saps your strength: up to -50% damage when starving. Food provides only 25% nourishment, and hunger drains 50% faster. Keep eating or wither away."
 }

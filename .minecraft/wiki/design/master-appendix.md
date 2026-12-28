@@ -352,6 +352,7 @@ A Tech path (Mekanism + Thermal) and a Magic path (Botania + Ars Nouveau) for th
 - Moon Stone → 25% Helium-3 + 15% Titanium Dust + 50% Iron Nugget.
 - Mars Stone → 30% Ferric Oxide + 15% Cryogenic Crystal + 40% Redstone.
 - Venus / Mercury / Glacio: similar, each with unique outputs.
+- The ten extracted elements have **no use yet**: no recipe takes them.
 
 ### B.7 `recipes/cooking_conversion.js` + `recipes/if_latex_rework.js` + `recipes/waystone_recipes.js`
 
@@ -681,7 +682,7 @@ sigil_of_enhancement, sigil_of_unnaming) are available from T1. Crafting them
 is a T1 activity.
 
 The progression gate is the rarity ladder (D.1 above) plus boss-drop
-tokens for reroll operations:
+tokens for reroll operations (**planned, not built**: the tokens drop, and no station or recipe takes them yet):
 
 - Basic reroll at simple_reforging_table: needs the Tier 2 boss `basic_reforging_token`.
 - Advanced reroll at reforging_table: Tier 3 boss `advanced_reforging_token` + expensive materials.
@@ -925,19 +926,17 @@ All `kubejs:*` items, ~80 in total, by category. Source: `kubejs/startup_scripts
 
 ### E.1 Progression tokens (T1-T4)
 
-- `kubejs:tier1_token`, `kubejs:tier2_token`, `kubejs:tier3_token`, `kubejs:tier4_token`: full tier unlock tokens (from quests / boss completion paths).
-- `kubejs:t2_token_fragment`, `kubejs:t3_token_fragment`, `kubejs:t4_token_fragment`: collectible fragments (drop from T2-T4 bosses; combine into full tokens).
-- `kubejs:tier2_token_fragment`, `kubejs:tier3_token_fragment`: alternate fragment names (legacy; both work).
-- `kubejs:dimensional_progression_token_t3`: Hephaestus Forge crafting reagent.
-- `kubejs:reality_progression_token_t4`: NASA Workbench crafting reagent.
+- The tokens in use are `icraft:progression_token_t1`, `_t2` and `_t3` (the Codex pool).
+- `kubejs:tier2_token`: legacy item, no source and no use. The other `tierN_token` items and all token fragments were removed.
+- `kubejs:twilight_progression_token_t2`, `kubejs:dimensional_progression_token_t3`, `kubejs:reality_progression_token_t4`: legacy items, no source and no use.
 
 ### E.2 Boss materials (drop-only)
 
-- `kubejs:lich_soul`, `kubejs:harbinger_eye`, `kubejs:dragon_heart`, `kubejs:dragon_scale`, `kubejs:naga_scale`, `kubejs:hydra_fang`, `kubejs:ur_ghast_tear`: boss-specific drop reagents.
-- `kubejs:nether_soul_fragment` (Wither Skeleton drop), `kubejs:condensed_blaze_essence` (Blaze drop), `kubejs:ignis_core` (Ignis drop).
-- `kubejs:gaia_spirit_fragment` (Gaia Guardian).
+- `kubejs:lich_soul`, `kubejs:harbinger_eye`, `kubejs:dragon_heart`, `kubejs:dragon_scale`, `kubejs:ur_ghast_tear`: boss-specific drop reagents.
+- **No use yet** (they drop, nothing takes them): `kubejs:naga_scale`, `kubejs:hydra_fang`, `kubejs:ignis_core`, `kubejs:wither_bone`, `kubejs:gaia_spirit_fragment`.
+- `kubejs:nether_soul_fragment` (Wither Skeleton drop), `kubejs:condensed_blaze_essence` (Blaze drop).
 - `kubejs:waystone_core`: boss-drop reagent for Waystone crafting.
-- `kubejs:basic_reforging_token`, `kubejs:advanced_reforging_token`: boss-drop reforging-tier reagents.
+- `kubejs:basic_reforging_token`, `kubejs:advanced_reforging_token`, `kubejs:ultimate_reforging_token`: boss drops, no use yet.
 
 ### E.3 Endgame materials
 
@@ -1456,7 +1455,7 @@ Each class is defined by 3-5 Origins powers (in `iridescent-origins-mod/.../powe
 | Class | Key passives | Tradeoffs |
 |-------|-------------|-----------|
 | **Berserker** | +15% damage with an axe, -40% with a bow, -30% with a spell book (Brutal Strikes), Battle Trance (+5% ATK / +1 armor after 10s combat), Thick Skinned (+10% armor), Blood Fury (+20% melee below 40% HP, +40% below 20%) | −5% max HP |
-| **Samurai** | +8% speed, +10% atkspd (Bushido), Focus (3s no-attack → next hit +30% damage / +20% crit, Vorpal I-V scaling by tier via `class_passives.js`) | +5% HP only (the "agility tradeoff") |
+| **Samurai** | +8% speed, Bushido (+15% damage to a target at full health; Speed II for 3 s when it dies within 3 s of that hit), Focus (moving builds an absorption shield up to 10% of max HP, 10 s recharge once broken), Vorpal (Strength I to IV by passive tier) | +5% HP only (the "agility tradeoff") |
 | **Battlemage** | +10% melee (Arcane Strikes), +15% on every magic hit (the class spell power), +2 armor (Spell Armor), Mana Shield (Resistance I; Resistance II for a Faefolk; gear does not raise it), 1.9× mana pool (190), Arcane Cleave (+1 melee AD per 50% bonus spell power, 10 mana/hit; turns caster damage into hybrid weapon damage) and Mana Reaver (+15 mana per melee kill; sustains the cleave loop in multi-mob fights). Handled by `battlemage_mana_shield.js` + `battlemage_arcane_cleave.js`. | +5% HP |
 | **Wanderer** | +5% ATK / speed / atkspd (Jack of All Trades), +10% XP (Wanderlust), Seasoned Traveler (+5% XP and +2.5% speed per unique dimension visited, ticks via `class_passives.js`) | +5% HP |
 | **Paladin** | +3 armor / +1 toughness (Holy Armor), +10% KB resist, Healing Aura (allies in 8 blocks regen 0.5 HP/5s; self regens 1 HP/5s above 50% HP) | +10% HP; pure support tank |

@@ -56,7 +56,7 @@ Each also has a generic `spell_power 1.40`, per-mage identity stats (Elemental: 
 | Class | Key Passives | KubeJS Mechanic |
 |-------|-------------|-----------------|
 | Berserker | +15% damage with an axe, -40% with a bow or crossbow, -30% with a spell book (Brutal Strikes), +5% melee damage and +1 armor after 10 s of landing hits (Battle Trance), +10% armor (Thick Skinned), +20% melee below 40% HP and +40% below 20% (Blood Fury) | - |
-| Samurai | +8% speed, +10% attack speed (Bushido), Focus (a movement shield up to 10% of max HP, 10 s to recharge after it breaks), Vorpal (Strength I at tier 1 up to Strength IV at tier 4, by passive tier*) | `class_passives.js` |
+| Samurai | +8% speed, +15% damage to a target at full health and a short Speed II when you finish it within 3 s (Bushido), Focus (a movement shield up to 10% of max HP, 10 s to recharge after it breaks), Vorpal (Strength I at tier 1 up to Strength IV at tier 4, by passive tier*) | `class_passives.js` |
 | Battlemage | +10% melee/+15% magic (Arcane Strikes), +2 armor (Spell Armor), Mana Shield (Resistance I, Resistance II for a Faefolk), Arcane Cleave (+1 melee AD per 50% bonus spell power, costs 10 mana/hit), Mana Reaver (+15 mana per melee kill) | `battlemage_mana_shield.js`, `battlemage_arcane_cleave.js` |
 | Wanderer | +5% ATK/speed/atkspd (Jack of All Trades), +10% XP (Wanderlust), Seasoned Traveler (+5% XP/+2.5% speed per dimension visited) | `class_passives.js` |
 | Paladin | +3 armor/+1 toughness (Holy Armor), +10% KB resist, Healing Aura (0.5 HP/5s to allies in 8 blocks, 1 HP/5s self above 50%) | `class_passives.js` |

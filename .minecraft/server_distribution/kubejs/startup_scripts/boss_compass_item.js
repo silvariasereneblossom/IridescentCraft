@@ -20,7 +20,7 @@
 StartupEvents.registry("item", icraft.guard('boss_compass_item', 'StartupEvents.registry', event => {
     event.create("kubejs:boss_compass")
         .displayName("Boss Compass")
-        .texture("minecraft:item/compass")
+        .texture("minecraft:item/compass_16")
         .tooltip("Tracks tier-appropriate boss arenas.")
         .tooltip("Right-click: cycle to the next target.")
         .tooltip("Shift-right-click: clear target.")

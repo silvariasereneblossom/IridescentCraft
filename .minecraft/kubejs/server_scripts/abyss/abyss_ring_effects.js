@@ -155,14 +155,12 @@ var tickPlayer = function (player) {
     })
   }
 
-  // ── Ring of the Knight: +10% attack damage, +5% knockback resistance ──
-  // Applied as short-duration potion effects (Strength approximation)
+  // ── Ring of the Knight: Strength I (the +10% damage dealt is in the hurt handler) ──
   if (rings['kubejs:ring_of_the_knight']) {
     player.potionEffects.add('minecraft:strength', 40, 0, false, false)
   }
 
-  // ── Ring of Unorithe: +5% max health, +5% speed ──
-  // Passive stat boosts via short-duration effects
+  // ── Ring of Unorithe: Speed I and Health Boost I (its damage and life steal are in the hurt handler) ──
   if (rings['kubejs:ring_of_unorithe']) {
     player.potionEffects.add('minecraft:speed', 40, 0, false, false)
     player.potionEffects.add('minecraft:health_boost', 40, 0, false, false)

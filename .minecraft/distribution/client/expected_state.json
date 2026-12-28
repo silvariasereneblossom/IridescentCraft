@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "ed7557805",
+    "generated_from":  "07594c3c6",
     "roots":  [
                   "kubejs",
                   "config",
@@ -3016,12 +3016,12 @@
                                                            "size":  6852
                                                        },
                   "config/heracles/quests/capstones/capstone_end_bastion.json":  {
-                                                                                     "sha256":  "4af5ed318be24ab52a2d5081941514b01e5dc476385524663347f68302371650",
-                                                                                     "size":  1393
+                                                                                     "sha256":  "7f727d5b1b83ba94b20af90af2c094e2ed95c0f5677b7a7dbc07f46308a9703b",
+                                                                                     "size":  1266
                                                                                  },
                   "config/heracles/quests/capstones/capstone_end_compass.json":  {
-                                                                                     "sha256":  "2aac5702c7a3ae4da9813adb1a49a9d615b99dfcdfac12be4b3aa4b5dce79c6b",
-                                                                                     "size":  1531
+                                                                                     "sha256":  "b6489ff8131d7a7669700aa1050cdc600c7b8609adcbb902384a489f9a56a0f5",
+                                                                                     "size":  1079
                                                                                  },
                   "config/heracles/quests/capstones/capstone_ender_dragon.json":  {
                                                                                       "sha256":  "d5ed2eb61ef169aef62a9c123ee71e4495ea782a57f25c69aa2c605bb0a03044",
@@ -3044,11 +3044,11 @@
                                                                           "size":  918
                                                                       },
                   "config/heracles/quests/combat/com_first_boss.json":  {
-                                                                            "sha256":  "d2ef1254127ab56cda22992e06e4c250642b2099fdd742a134cd154f89d90dc8",
-                                                                            "size":  1446
+                                                                            "sha256":  "ab2c1c1050008315e612e6fe82e37c6fa204e612ebbef1e1da3b7b799b2703b8",
+                                                                            "size":  1445
                                                                         },
                   "config/heracles/quests/combat/com_first_miniboss.json":  {
-                                                                                "sha256":  "e4548842c9766528fdab3e3d5fd8855b00c37c28740d097564666c8a0e5e7c32",
+                                                                                "sha256":  "168272ec025d5b67d56776419699a0bba7daaf7886454836ad6ef74b1c558ff4",
                                                                                 "size":  1476
                                                                             },
                   "config/heracles/quests/combat/com_hunter_capstone.json":  {
@@ -3088,8 +3088,8 @@
                                                                             "size":  1391
                                                                         },
                   "config/heracles/quests/engineering/eng_submit.json":  {
-                                                                             "sha256":  "934b781e5a1f15d260f4a9dd91a59dfe0c17da9209fc661ac856db08e1ce4102",
-                                                                             "size":  1473
+                                                                             "sha256":  "30e9e1bb5bd465ceda8628e30f83f3c91dbe00243ce1bd752f293a28d1b34145",
+                                                                             "size":  1642
                                                                          },
                   "config/heracles/quests/engineering/eng_t1_bank.json":  {
                                                                               "sha256":  "416587caedc1c6df0136d73408afecc8d2db5b606e84c048442b6ead08bb3fbc",
@@ -3280,12 +3280,12 @@
                                                                                     "size":  1961
                                                                                 },
                   "config/heracles/quests/exploration/exp_t3_deep_dimensions.json":  {
-                                                                                         "sha256":  "9cb62a0db43a4a6bbc2c3c1bf45620c96029930a74f5ef09cf25bd302f3d7eac",
-                                                                                         "size":  1794
+                                                                                         "sha256":  "3f779f2cdfa07481300dd9beb0818a39fff51b39141671eeae21349db3578d2a",
+                                                                                         "size":  2127
                                                                                      },
                   "config/heracles/quests/exploration/exp_t4_final_frontiers.json":  {
-                                                                                         "sha256":  "ac3fdd8ff3bcc50e135d26205b346ae3026593d8403670f4083523e7286a60cf",
-                                                                                         "size":  1533
+                                                                                         "sha256":  "3884c10ec14a6e9ca68e7f0335f90da33eea80eeb6e8b69da28391181c4e6ccf",
+                                                                                         "size":  1568
                                                                                      },
                   "config/heracles/quests/groups.txt":  {
                                                             "sha256":  "c90d26651860be47ce2cd26c0817382c24e6964ac4405c8318b35350a0ba7b1a",
@@ -3320,12 +3320,12 @@
                                                                                     "size":  1690
                                                                                 },
                   "config/heracles/quests/magic/mag_submit.json":  {
-                                                                       "sha256":  "4d6915180322c0409802e93d8cf2fad1823c26a9823a565b700d310539563c8f",
-                                                                       "size":  1401
+                                                                       "sha256":  "4ed24a921d2c99a8def8bb133af7d17c2523833b4cfd6ff30f3f5d1b8ceac5e3",
+                                                                       "size":  1570
                                                                    },
                   "config/heracles/quests/main/first_blood.json":  {
-                                                                       "sha256":  "56335b49765be1c12fe6bcda32d773250c3c6aa8719d43f1854c5604877d9a54",
-                                                                       "size":  1316
+                                                                       "sha256":  "18c572ac3d03a2d752cd2357ab6acb7121e89d23a9b9c4f9510524de3fc3feb9",
+                                                                       "size":  898
                                                                    },
                   "config/heracles/quests/main/main_animals.json":  {
                                                                         "sha256":  "b8169e324ebabfedee49a24acfa89667bb72a27b00b783c16f5f499566846e30",
@@ -3352,8 +3352,8 @@
                                                                          "size":  1123
                                                                      },
                   "config/heracles/quests/main/main_enchant.json":  {
-                                                                        "sha256":  "7ac753ca0a3def340f6a3916fea077773017b67bfb1963194f9d347567d01f1d",
-                                                                        "size":  1089
+                                                                        "sha256":  "4eb9732fe5cc204ebb1cb59e5a96d3ea2edc5fa31019e8d50f13cd2ff4395ae6",
+                                                                        "size":  1191
                                                                     },
                   "config/heracles/quests/main/main_enter_nether.json":  {
                                                                              "sha256":  "74240b4c65ed2eb16dabae9d0048f0f32539413a0a9f2d64a87dd7fd8c72781e",
@@ -3372,8 +3372,8 @@
                                                                          "size":  889
                                                                      },
                   "config/heracles/quests/main/main_journey_capstone.json":  {
-                                                                                 "sha256":  "e554395f786b318f3fccc538300887ee91599a80ff0f1cb28c2784949eacddad",
-                                                                                 "size":  1179
+                                                                                 "sha256":  "783fa69250ecc219970b602d9ac65d34a1a44c152c435644e097c9b819d731a1",
+                                                                                 "size":  1184
                                                                              },
                   "config/heracles/quests/main/main_netherite.json":  {
                                                                           "sha256":  "6aad74f1393462d03ea3ffcb5043a7cd04e52e18fea4891f93c2305e4bd1d4cc",
@@ -3384,8 +3384,8 @@
                                                                         "size":  1820
                                                                     },
                   "config/heracles/quests/main/main_stronghold.json":  {
-                                                                           "sha256":  "9190d5c55fc1cf88c6b1c52d833f0aec4cffaa0bec29653344359afaa53aebd1",
-                                                                           "size":  1090
+                                                                           "sha256":  "878dc747832d7a004ce3ab662b685da1ecc0cbca3716279cbeff32dcfef13964",
+                                                                           "size":  1060
                                                                        },
                   "config/heracles/quests/main/main_tame.json":  {
                                                                      "sha256":  "f46f6ef98f323ba6d085c7f35aac8178b708dc1ecffa3a2d6404db8005c2d6d0",
@@ -3404,8 +3404,8 @@
                                                                               "size":  1436
                                                                           },
                   "config/heracles/quests/onboarding/onboarding_first_codex_open.json":  {
-                                                                                             "sha256":  "03f7bf626a88ea33328ffbc9d86e69700dd4938b907a17ee363e74d81356c4c8",
-                                                                                             "size":  1242
+                                                                                             "sha256":  "5c0880134733633586dd1d101f13833d26d163e461bdb2e79cb2d9dfde8bbc4f",
+                                                                                             "size":  1241
                                                                                          },
                   "config/heracles/quests/onboarding/onboarding_first_food.json":  {
                                                                                        "sha256":  "c23df839e8d6bd99155ba9c29f17062a059d6f3395742a668b435aa82920e9d7",
@@ -3460,8 +3460,8 @@
                                                                                                   "size":  1112
                                                                                               },
                   "config/heracles/quests/overworld_foundations/ovf_apotheosis_gem.json":  {
-                                                                                               "sha256":  "e96d03cf8c17ddd04648b7ae3441b2607523c4b72021ff1efcab0dee20192983",
-                                                                                               "size":  1111
+                                                                                               "sha256":  "0e4abfd0a03942f9592b4fe9ddedc290728b1fd4977fbc5e7822a5e9a02b2692",
+                                                                                               "size":  1161
                                                                                            },
                   "config/heracles/quests/overworld_foundations/ovf_apotheosis_salvage.json":  {
                                                                                                    "sha256":  "97ee29aade8f7ab860671d9c3eb0d6bfd1be713ccce9b2eb0dad26db933a959d",
@@ -3472,28 +3472,28 @@
                                                                                                       "size":  1123
                                                                                                   },
                   "config/heracles/quests/overworld_foundations/ovf_botania_apothecary.json":  {
-                                                                                                   "sha256":  "2ccfe3df097d55a8bee8eb1423f72fc184dc70104a65d133963149452d6a3252",
-                                                                                                   "size":  1139
+                                                                                                   "sha256":  "073c1fc47760a7623de5592809ed321c4419696c1ed2bd7dccfed7bca9d2e27a",
+                                                                                                   "size":  1160
                                                                                                },
                   "config/heracles/quests/overworld_foundations/ovf_botania_flora.json":  {
-                                                                                              "sha256":  "7dd462ab3adba0bc951c82ca1afde896cb280feff13e68ffbaccbb4fe1d5df9a",
-                                                                                              "size":  1084
+                                                                                              "sha256":  "3be7d707750ca23fe3961c8161d03367f30fb82e4b011ec8712640d854b6ddd0",
+                                                                                              "size":  1103
                                                                                           },
                   "config/heracles/quests/overworld_foundations/ovf_botania_manasteel.json":  {
                                                                                                   "sha256":  "dc43231b142a6be5378dc340401e73245d4daead5b7c745936201f7e0c6e7ab0",
                                                                                                   "size":  1239
                                                                                               },
                   "config/heracles/quests/overworld_foundations/ovf_botania_pool.json":  {
-                                                                                             "sha256":  "ba48838c44787eebaa0655296561838aa94a3717c2bec4c98350d3f45a101451",
-                                                                                             "size":  1153
+                                                                                             "sha256":  "3111044fe8fb320932e1be785a304a6443b56ee485e2ac3b10456ed41347cff0",
+                                                                                             "size":  1179
                                                                                          },
                   "config/heracles/quests/overworld_foundations/ovf_botania_runic_altar.json":  {
-                                                                                                    "sha256":  "dcd178832d7fdc11a23a4d49e307cbd354f819577ebe0cc847b1db4620b66bdb",
-                                                                                                    "size":  1208
+                                                                                                    "sha256":  "abd00a686c1301aec9c9c911639d4fe55b8388ac366595ac35b84ba308e36331",
+                                                                                                    "size":  1229
                                                                                                 },
                   "config/heracles/quests/overworld_foundations/ovf_capstone.json":  {
-                                                                                         "sha256":  "1e5c7b8ae8ade16085cfd38d458dea492c95d17d3e4f0fc04f93f73d38df5b6b",
-                                                                                         "size":  3150
+                                                                                         "sha256":  "0e22da39e08511d5d833b55f445cca0d9402db90928bb6287456f9a3eecaccb6",
+                                                                                         "size":  3139
                                                                                      },
                   "config/heracles/quests/overworld_foundations/ovf_create_andesite.json":  {
                                                                                                 "sha256":  "8c9a497f3248d15996e7ff2ee78c223544ee17016068e1ef42fd61526937865c",
@@ -3520,32 +3520,32 @@
                                                                                               "size":  1108
                                                                                           },
                   "config/heracles/quests/overworld_foundations/ovf_mowzie_frostmaw.json":  {
-                                                                                                "sha256":  "b49f7dc4adce93d6575a37ad6023b3e709509b162c39dc3b20722428b123288a",
+                                                                                                "sha256":  "8d7c22f8fef468918c8a29b2a41e9f88792f19a6e628e4016fdfe57ea552381a",
                                                                                                 "size":  1208
                                                                                             },
                   "config/heracles/quests/overworld_foundations/ovf_mowzie_sculptor.json":  {
-                                                                                                "sha256":  "38663a9dd2ee296156115ba166c3b700c7f8ab79faa49b8595b84df0cd3ec389",
+                                                                                                "sha256":  "32f2e3cbac94b0a87c69b230459631068e8a89fb2f51be37318f61446f1dce19",
                                                                                                 "size":  1251
                                                                                             },
                   "config/heracles/quests/overworld_foundations/ovf_mowzie_umvuthi.json":  {
-                                                                                               "sha256":  "ce8f295ec99e96c6da00142490245745aa4f12f59943598b523da3c54a5324f7",
-                                                                                               "size":  1189
+                                                                                               "sha256":  "2572e0d1fdb7aeb587bd6a1e191e5aeb7916b712e01e1e63b55ec10942604d06",
+                                                                                               "size":  1193
                                                                                            },
                   "config/heracles/quests/overworld_foundations/ovf_mowzie_wroughtnaut.json":  {
-                                                                                                   "sha256":  "f86553b35ae65a7685229ca1e3b32d798b19debf1fdfd3c6c2a21cf8ed3a8028",
-                                                                                                   "size":  1259
+                                                                                                   "sha256":  "c3082fe9354f8db67c2b055b437e0fbeb5c36dfcefdabc52560721010be2e833",
+                                                                                                   "size":  1258
                                                                                                },
                   "config/heracles/quests/overworld_foundations/ovf_mutant_slayer.json":  {
-                                                                                              "sha256":  "79cdb33384b016a7966a60e0035c02b0a1b51b1692375124bdfdcfb35ff95ab1",
-                                                                                              "size":  1639
+                                                                                              "sha256":  "476beadeb1e3c16a7358fe8f2c8b796f8b76e068d3edb4567da4f183bb271a24",
+                                                                                              "size":  1640
                                                                                           },
                   "config/heracles/quests/overworld_foundations/ovf_simplyswords.json":  {
                                                                                              "sha256":  "ac0a89c25aa0d3403775883da438a5193a641ef613655b596e8a950137be94a8",
                                                                                              "size":  1987
                                                                                          },
                   "config/heracles/quests/overworld_foundations/ovf_terramity_gems.json":  {
-                                                                                               "sha256":  "96a5e4f807ca47207a98506e0bc9ccd41e40ebad5519ffa907a97a2925102cb0",
-                                                                                               "size":  1133
+                                                                                               "sha256":  "bd29676285621cffbba79e2c1c2c155b77e6b3e8cf1864af634a4bf17a9fc9dd",
+                                                                                               "size":  1140
                                                                                            },
                   "config/heracles/quests/overworld_foundations/ovf_terramity_gob.json":  {
                                                                                               "sha256":  "7f50710bb9acb50b301ba730ec63bc60374cdd4af5bdaba9727f5b159dfa89a5",
@@ -3556,24 +3556,24 @@
                                                                                                   "size":  993
                                                                                               },
                   "config/heracles/quests/overworld_foundations/ovf_tetra_forge.json":  {
-                                                                                            "sha256":  "fae28ef77f4d22e9b35751bb5b1f905ba4c50b5e99c55f0ae32b0adbb60e78e5",
-                                                                                            "size":  1352
+                                                                                            "sha256":  "52a7dd6203db31f3b0332977ac497b0ba87aee583f0b4d3f0e49fbedb47537ea",
+                                                                                            "size":  1349
                                                                                         },
                   "config/heracles/quests/overworld_foundations/ovf_tetra_workbench.json":  {
-                                                                                                "sha256":  "6a69d33c6ed7137b8b0158564ef1e19a43ec63fe04b9ab47e4c7a186fb9ab730",
-                                                                                                "size":  1227
+                                                                                                "sha256":  "e5d8281eebe8ea50715931ae6310dde0dd9eb478b1e69358b2390e05f82d9572",
+                                                                                                "size":  1243
                                                                                             },
                   "config/heracles/quests/overworld_foundations/ovf_waystones.json":  {
-                                                                                          "sha256":  "6cd8f067884e045c191c7343bcecda21719b884e1fa0f0bdcc4eb1ca7edc3b01",
-                                                                                          "size":  1232
+                                                                                          "sha256":  "930343b411af18a7294aaf08c12d8bb765e1a2f0d1c33671666251d787d07391",
+                                                                                          "size":  1448
                                                                                       },
                   "config/heracles/quests/practical_magic/iss_t1_arcane_ingot.json":  {
                                                                                           "sha256":  "52ebb30a873f01fb0b6548f4666e026e142d1b2b197807956d639d6ae685f039",
                                                                                           "size":  1159
                                                                                       },
                   "config/heracles/quests/practical_magic/iss_t1_common_ink.json":  {
-                                                                                        "sha256":  "d292a59f27437f97d448725d05c9cb6ba259d5ee60613a6e16d4d6cea5f3998b",
-                                                                                        "size":  1139
+                                                                                        "sha256":  "4750690e9701c805bd4452850d9ef24eb10f92b49c7a4cf716037a19ec68db1f",
+                                                                                        "size":  1191
                                                                                     },
                   "config/heracles/quests/practical_magic/iss_t1_first_book.json":  {
                                                                                         "sha256":  "153d972cb505982d9629b9f2467fadcb994c55074c1e42bea1dbb4ae008409fb",
@@ -3588,8 +3588,8 @@
                                                                                     "size":  1293
                                                                                 },
                   "config/heracles/quests/practical_magic/iss_t1_staff.json":  {
-                                                                                   "sha256":  "2c154e55888cd5e61ed89a77d2e61fc430d49d087365a265755b1d6187b0316c",
-                                                                                   "size":  1162
+                                                                                   "sha256":  "0f90164dad542ef70a79fb314c084b02c5877e68e001013f50b1ba07accce8a9",
+                                                                                   "size":  1285
                                                                                },
                   "config/heracles/quests/practical_magic/iss_t2_arcane_anvil.json":  {
                                                                                           "sha256":  "e63e920fa10c5c3738e3854c94820d3573cdd34d145c0af202c0e4aa47dceb2e",
@@ -3612,16 +3612,16 @@
                                                                                           "size":  1071
                                                                                       },
                   "config/heracles/quests/practical_magic/iss_t2_upgrade_orb.json":  {
-                                                                                         "sha256":  "146a979524b8de67002f80a7530214309fbb41f489bee87f01525b9741925133",
-                                                                                         "size":  1115
+                                                                                         "sha256":  "45a6949c546ff78c8c3e073c4405c249f53e3681c8eb833c521a48f403782e37",
+                                                                                         "size":  1233
                                                                                      },
                   "config/heracles/quests/practical_magic/iss_t3_advanced_rune.json":  {
                                                                                            "sha256":  "f82509c2c498360da13627272d3b48a928e34d970fe8f76b94c4ab2b386d751c",
                                                                                            "size":  1098
                                                                                        },
                   "config/heracles/quests/practical_magic/iss_t3_arcane_master.json":  {
-                                                                                           "sha256":  "9193d7912cde559cbde5d611edf254316fda980f8273ea15b713b1ef5ff91e4e",
-                                                                                           "size":  2238
+                                                                                           "sha256":  "8e927708877742563e9964e85a455f04a1ceff14df442207f05d3c45b89ee210",
+                                                                                           "size":  2209
                                                                                        },
                   "config/heracles/quests/practical_magic/iss_t3_legendary_ink.json":  {
                                                                                            "sha256":  "ee63e3758c520bbdcf60122a07a67b9b439c69d596a73e9b2c1b3379b8763bc9",
@@ -3632,8 +3632,8 @@
                                                                                            "size":  1129
                                                                                        },
                   "config/heracles/quests/practical_magic/iss_t3_netherite_book.json":  {
-                                                                                            "sha256":  "49532d12983238ecb48ff45691fa551ac5e9056a945ee290b56dd69ddf156e22",
-                                                                                            "size":  1179
+                                                                                            "sha256":  "698e6f4b01a7ff2c534a0dbc4804d869275313d79becaf87f3ea2b9ac925933f",
+                                                                                            "size":  1225
                                                                                         },
                   "config/heracles/quests/practical_magic/iss_t3_pedestal.json":  {
                                                                                       "sha256":  "794482ee8dca9f666190e7916e7b4b6ef6ea716c6e5c74fbaee9e037e13b18bb",
@@ -3644,8 +3644,8 @@
                                                                                   "size":  1345
                                                                               },
                   "config/heracles/quests/practical_magic/pm_ars_notebook.json":  {
-                                                                                      "sha256":  "5c22a53a20f38c92c7262eb7ff51ea214cfd2b6f85b5e86f62bb20019b13d961",
-                                                                                      "size":  1179
+                                                                                      "sha256":  "6dc185f8342fec41ba5f8ad81782887fbcd87cfa87487d784e03adc364f1c511",
+                                                                                      "size":  1250
                                                                                   },
                   "config/heracles/quests/practical_magic/pm_capstone.json":  {
                                                                                   "sha256":  "c68dd9e483bd67623fcd4138f6e661d8e0c3fa8a33aaa41d600543c671834784",
@@ -5876,8 +5876,8 @@
                                                                           "size":  132
                                                                       },
                   "kubejs/assets/icraft/lang/en_us.json":  {
-                                                               "sha256":  "4df6e7515c00bcc78334581c8c4003b2ee5198f71767885f230f6c6b00a413b3",
-                                                               "size":  12135
+                                                               "sha256":  "82b9b4d35998541e662f3165adaa1397b46d6f4220f26c0230b1687d5fe53449",
+                                                               "size":  13121
                                                            },
                   "kubejs/assets/industrialforegoing/sounds.json":  {
                                                                         "sha256":  "f1e52e0ee0e7b87b91ae5c02629d049fed79f637e42994b537d6b32c04c8b656",
@@ -5935,6 +5935,10 @@
                                                                     "sha256":  "9bb0c762f67522f8c70a4d549de06219ff238f5b2f3643cd5705f95da081440b",
                                                                     "size":  55
                                                                 },
+                  "kubejs/assets/rpgseteffects/lang/en_us.json":  {
+                                                                      "sha256":  "02835447aac1d3928c50ab0af72cde88e7df67984ae7ce63dd0efe70d8bac19a",
+                                                                      "size":  98
+                                                                  },
                   "kubejs/assets/simple_staves/lang/en_us.json":  {
                                                                       "sha256":  "c2247a38f2c320e50e0da24f8628035be0a7e0dbcfbfbd937c21487bdae749b1",
                                                                       "size":  367
@@ -7016,8 +7020,8 @@
                                                                                      "size":  427
                                                                                  },
                   "kubejs/data/minecraft/advancements/end/root.json":  {
-                                                                           "sha256":  "c2c0c0de6961e97c712f084111ff5615886179b64647b5eb6b47e16af3b90d70",
-                                                                           "size":  534
+                                                                           "sha256":  "a24e4ba68178d1ae259feb4cdf411d71975c27f9a180911d444cff2b644062ff",
+                                                                           "size":  526
                                                                        },
                   "kubejs/data/minecraft/advancements/husbandry/obtain_netherite_hoe.json":  {
                                                                                                  "sha256":  "dce148f2d14df02bd0778e1bd9c34cf14c89ce65dcb0db18c53912ac321d06e9",
@@ -7340,8 +7344,8 @@
                                                                              "size":  9248
                                                                          },
                   "kubejs/server_scripts/abyss/abyss_ring_effects.js":  {
-                                                                            "sha256":  "a97a4e01f0be37695285a0b4905a49083f6d09de177c980be1a15477d78a404f",
-                                                                            "size":  8654
+                                                                            "sha256":  "dfa383caf613ad11b750987b41d02368efdbafc69472e58cd046fc4dd71a407c",
+                                                                            "size":  8597
                                                                         },
                   "kubejs/server_scripts/affix_overworld_strip.js":  {
                                                                          "sha256":  "06caaddb496311d3c8aafa691a0f327ee27c93c33736bd8d7bc882027c5483f0",
@@ -7800,8 +7804,8 @@
                                                                               "size":  4082
                                                                           },
                   "kubejs/server_scripts/quests/heracles_reconcile.js":  {
-                                                                             "sha256":  "d1d95bf58d023d1ebba7982204ad0eb82c4b0aa169d8be930e0d608e3f33fffd",
-                                                                             "size":  34044
+                                                                             "sha256":  "0f000b94d0dcbb70b2a9c1ba4803165b0581b1322fe3164de47e14a0c86e76ff",
+                                                                             "size":  34081
                                                                          },
                   "kubejs/server_scripts/quests/onboarding_bridge.js":  {
                                                                             "sha256":  "71ed7475624fcd3ee7997e449241f65c9b8f943ac737d63b2252aa8665555a3d",
@@ -7976,8 +7980,8 @@
                                                                     "size":  39180
                                                                 },
                   "kubejs/startup_scripts/boss_compass_item.js":  {
-                                                                      "sha256":  "67fe47e2cd590cb35a2bf95760522b7bb6671339c29bd1b5111fa02830dfd1df",
-                                                                      "size":  1889
+                                                                      "sha256":  "b751ae82dc560e10a04311b6fe05fc46b50c808dfddc8a680e82d0b5fd3911b7",
+                                                                      "size":  1892
                                                                   },
                   "kubejs/startup_scripts/cap_player_knockback.js":  {
                                                                          "sha256":  "5ce38319b55e979480e1794ee949cb943389d5dd20137187e08eb4b6da194bc2",
@@ -7992,16 +7996,16 @@
                                                                              "size":  3392
                                                                          },
                   "kubejs/startup_scripts/cursed_pyramid_items.js":  {
-                                                                         "sha256":  "f004d923338b1e61c6be112e819829d0c34f44db5b27b79438f0bc63f3e526cd",
-                                                                         "size":  1815
+                                                                         "sha256":  "c1d53074c7b8e33b2b474dfd03a0dd8cb419492e02830a5480d8dc81a79c3255",
+                                                                         "size":  1805
                                                                      },
                   "kubejs/startup_scripts/custom_enchantments.js":  {
                                                                         "sha256":  "74939763ccc99c9d744aecb6d7b21fa2636694df2e9525e108e3b54c1ac96d25",
                                                                         "size":  6156
                                                                     },
                   "kubejs/startup_scripts/custom_items.js":  {
-                                                                 "sha256":  "9f4bae2facd2d7198f440b041261ebb45f3fca8ecd5ed8c9a221f9c425c79e28",
-                                                                 "size":  17368
+                                                                 "sha256":  "9c92f2700803554c97f9cd844c79cfeb1a6a81a006d638d6d9190c6ddfec30e6",
+                                                                 "size":  17814
                                                              },
                   "kubejs/startup_scripts/deathskin_undead_bonus.js":  {
                                                                            "sha256":  "e087a961eff611facd4e0b6e9abeb400c1d820ddefb3db105e60ceccd4c5abc1",
@@ -8016,8 +8020,8 @@
                                                                            "size":  16893
                                                                        },
                   "kubejs/startup_scripts/endgame_items.js":  {
-                                                                  "sha256":  "74d50e99f3cfdc3734c2ba9962cdc612f17bc840d36716605b50c067606c3906",
-                                                                  "size":  13334
+                                                                  "sha256":  "efa149c661ca7328994e463f6344aba20dd2371313f54e93cb05d5137ef554dc",
+                                                                  "size":  13358
                                                               },
                   "kubejs/startup_scripts/example.js":  {
                                                             "sha256":  "395c96d3ddd178821db851f387e91560e606ea752177f66d2016f12bd0542b8f",
@@ -8864,7 +8868,7 @@
                                                                 "size":  353
                                                             },
                   "mods/.index/iridescent-codex.pw.toml":  {
-                                                               "sha256":  "55946194824be8a6ba4de78ddbc36951ba7cc1a95dce98da46c7b41e6507b07d",
+                                                               "sha256":  "b2f913ea0807545b40ce671474782cf4abb3f1f822e5383ebc0ce7db2600a137",
                                                                "size":  348
                                                            },
                   "mods/.index/iridescent-difficulty.pw.toml":  {

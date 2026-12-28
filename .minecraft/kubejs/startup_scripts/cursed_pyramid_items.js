@@ -15,7 +15,7 @@ StartupEvents.registry('item', icraft.guard('cursed_pyramid_items', 'StartupEven
     // Fills the entire hunger bar in one bite + a burst of buffs.
     event.create('pharaohs_feast')
         .displayName("Pharaoh's Feast")
-        .texture('minecraft:item/enchanted_golden_apple')
+        .texture('minecraft:item/golden_apple')
         .glow(true)
         .rarity('epic')
         .maxStackSize(16)

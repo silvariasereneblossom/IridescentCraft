@@ -4,7 +4,7 @@
       "item": "minecraft:end_stone"
     },
     "title": {"translate": "advancements.end.root.title"},
-    "description": {"text": "Requires Tier 4 — The End is gated until the Transcendent stage."},
+    "description": {"text": "Requires Tier 4 — The End opens at the God-Killer stage."},
     "frame": "task",
     "hidden": true,
     "show_toast": false,

@@ -635,7 +635,7 @@ The pack's tech-endgame chain is base MekaSuit (T4 entry armor) → MekaSuit Mk2
 
 ### Planetary economy
 
-Each Ad Astra planet has its own extracted-element economy. Moon Stone → Helium-3 + Titanium Dust. Mars Stone → Ferric Oxide + Cryogenic Crystal. Venus, Mercury, and Glacio each contribute their own. Recipes route through Create Crushing Wheels, so the planetary loop reuses T1 infrastructure for T4-tier rewards.
+Each Ad Astra planet has its own extracted-element economy. Moon Stone → Helium-3 + Titanium Dust. Mars Stone → Ferric Oxide + Cryogenic Crystal. Venus, Mercury, and Glacio each contribute their own. Recipes route through Create Crushing Wheels, so the planetary loop reuses T1 infrastructure. The ten elements themselves have no use yet: no recipe takes them.
 
 ### Refined Storage at T3: dual-path recipes
 
