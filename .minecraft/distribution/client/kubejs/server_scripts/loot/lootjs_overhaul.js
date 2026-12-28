@@ -400,6 +400,14 @@ LootJS.modifiers(icraft.guard('loot/lootjs_overhaul', 'LootJS.modifiers', event 
   let terramityCurioEntityStrip = event.addLootTypeModifier(LootType.ENTITY)
   terramityCurioStrip.forEach(id => terramityCurioEntityStrip.removeLoot(id))
 
+  // ── GLASS RINGS OUT OF THE PACK ── (operator ruling 3, 2026-12-28; why:
+  // recipes/recipe_audit.js I.3b). The jar rolls the Glass Ring in two tables,
+  // chests/suspicious_shrine_loot and blocks/cardboard_gun_loot, both of type
+  // chest; the entity strip is for a table that gains it later.
+  let glassRings = ['terramity:glass_ring', 'terramity:daemonium_glass_ring']
+  glassRings.forEach(id => event.addLootTypeModifier(LootType.CHEST).removeLoot(id))
+  glassRings.forEach(id => event.addLootTypeModifier(LootType.ENTITY).removeLoot(id))
+
   // Shadow Glaive — rare T2/T3 drop
   // (Dimension lists in this file no longer name 'deep_aether:the_aether':
   //  Deep Aether adds biomes/structures to aether:the_aether and registers no

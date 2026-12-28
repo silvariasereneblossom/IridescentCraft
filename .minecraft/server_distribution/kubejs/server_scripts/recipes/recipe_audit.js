@@ -339,6 +339,13 @@ ServerEvents.recipes(icraft.guard('recipes/recipe_audit', 'ServerEvents.recipes'
     'terramity:angel_feather', 'terramity:fortunes_favor',
   ] })
 
+  // I.3b: the Glass Rings are out of the pack (operator ruling 3, 2026-12-28).
+  // They cancel a death and are meant to break doing it; the pack's durability
+  // clamp keeps every item at 1 durability, so they never broke and no death
+  // counted. Loot: loot/lootjs_overhaul.js; rings a player already has:
+  // strip_infinity_ham.js; JEI: client_scripts/jei_hiding.js.
+  event.remove({ output: ['terramity:glass_ring', 'terramity:daemonium_glass_ring'] })
+
   // NOTE: Terramity has no custom enchantments in the enchantment registry.
   // "enchanter_merlin" is a boss mob entity, not an enchantment — kept.
 

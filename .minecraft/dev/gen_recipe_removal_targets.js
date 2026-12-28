@@ -18,6 +18,8 @@
 //   * X is the variable of a loop over a list of literals    [ ... ].forEach(id => ...),
 //     LIST.forEach(...), for (const id of LIST), LIST[i]     (LIST declared in the same file)
 //   * X is a template with such a variable in it             `waystones:${color}_sharestone`
+//   * X is a whole list (2026-12-28; the scripts pass lists   { output: [ ... ] }, { output: LIST },
+//     since 2026-10-30)                                      LIST.map(x => `ns:${x}`)
 //   * the list is a script global                            (global.NAME || []).forEach(...)
 //     -> the NAME goes into REMOVAL_GLOBALS and the validator reads it at run time
 // Skipped on purpose: tag outputs ('#forge:...'), regular expressions, and
@@ -99,6 +101,15 @@ for (const file of walk(SCRIPTS, []).sort()) {
     }
     const g = globalName(node); return g ? { global: g } : null
   }
+  const fillTemplate = (t, ids) => ({ ids: ids.map(x => t.quasis[0].value.cooked + x + t.quasis[1].value.cooked) })
+  // LIST.map(x => `...${x}...`)
+  const mappedList = call => {
+    const c = call.callee, fn = call.arguments[0]
+    if (c.type !== 'MemberExpression' || c.computed || c.property.name !== 'map' || !fn || fn.type !== 'ArrowFunctionExpression') return null
+    const list = listOf(c.object), t = fn.body, x = fn.params[0]
+    if (!list || !list.ids || !x || t.type !== 'TemplateLiteral' || t.expressions.length !== 1) return null
+    return t.expressions[0].type === 'Identifier' && t.expressions[0].name === x.name ? fillTemplate(t, list.ids) : null
+  }
   // what a variable ranges over, read off the enclosing loops
   const rangeOf = (name, stack) => {
     for (let i = stack.length - 1; i >= 0; i--) {
@@ -134,11 +145,13 @@ for (const file of walk(SCRIPTS, []).sort()) {
         let got = null     // { ids } | { global } | 'skip'
         if (v.type === 'Literal' && typeof v.value === 'string') got = { ids: [v.value] }     // tags and non-ids are filtered in add()
         else if (v.type === 'Literal' && v.regex) got = 'skip'                                // a pattern: nothing to look up
-        else if (v.type === 'Identifier') got = rangeOf(v.name, stack)
+        else if (v.type === 'Identifier') got = rangeOf(v.name, stack) || listOf(v)            // a loop's variable, or a whole list
+        else if (v.type === 'ArrayExpression') got = listOf(v)                                // { output: ['ns:a', 'ns:b'] }
+        else if (v.type === 'CallExpression') got = mappedList(v)                             // { output: LIST.map(x => `ns:${x}_y`) }
         else if (v.type === 'MemberExpression' && v.computed) got = listOf(v.object)          // { output: LIST[i] }
         else if (v.type === 'TemplateLiteral' && v.expressions.length === 1 && v.expressions[0].type === 'Identifier') {
           const r = rangeOf(v.expressions[0].name, stack)
-          if (r && r.ids) got = { ids: r.ids.map(x => v.quasis[0].value.cooked + x + v.quasis[1].value.cooked) }
+          if (r && r.ids) got = fillTemplate(v, r.ids)
         }
         if (got && got.ids) got.ids.forEach(id => add(rel, id))
         else if (got && got.global) globals.set(got.global, rel)

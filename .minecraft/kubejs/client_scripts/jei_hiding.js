@@ -43,6 +43,12 @@ JEIEvents.hideItems(icraft.guard('jei_hiding', 'JEIEvents.hideItems', event => {
   // instance from inventories on inventoryChanged.
   event.hide('relics:infinity_ham')
 
+  // Terramity's Glass Rings (operator ruling 3, 2026-12-28): never broke under
+  // the durability clamp, so they cancelled every death. Recipes and loot are
+  // removed; strip_infinity_ham.js (server) takes the ones players still have.
+  event.hide('terramity:glass_ring')
+  event.hide('terramity:daemonium_glass_ring')
+
   // Mutant Monsters (2026-05-14) -- strip all crafted/drop items from
   // JEI. Drops zeroed via icraft_mm_overrides datapack; recipes removed
   // in server_scripts/recipes/strip_mutant_monsters.js. Spawn eggs kept
