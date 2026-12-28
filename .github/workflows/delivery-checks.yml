@@ -16,7 +16,8 @@ name: Delivery checks
 #                  generate_modlist.ps1               wiki/Mod-List.md is what the index generates
 #   datapacks    dev/datapacks.py check: every Paxi zip is what its folder in datapack_sources/ holds,
 #                every load-order entry is shipped; and the check's own test
-#   client-sync  the client sync against a throwaway pack and instance (dev/delivery/test_client_sync.ps1)
+#   sync         the client's sync and the server's phase-0 sync, each against a throwaway folder with the
+#                network replaced (dev/delivery/test_client_sync.ps1, test_phase0_sync.ps1)
 #
 # All of it reads the checkout only: no secrets, no instance, no server. Line endings come from
 # .gitattributes, so the bytes are the same on every runner.
@@ -101,30 +102,28 @@ jobs:
         if: always()
         run: python -I .minecraft/dev/datapacks_test.py
 
-  # ---------------------------------------------------------------------------------------------
-  # CLIENT SYNC HARNESS: .minecraft/dev/delivery/test_client_sync.ps1. It must build its own pack and
-  # instance in a temp folder, and exit 0 only when every case behaves. While the file is not in the
-  # commit, this job prints a warning and passes.
-  # ---------------------------------------------------------------------------------------------
-  client-sync:
-    name: Client sync harness
+  # The scripts that carry the commit to a client and to the server, on the shell they run under there.
+  # Each test builds its own pack and instance in a temp folder; exit 1 = a check failed.
+  sync:
+    name: Client sync and server phase-0 sync
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: powershell    # Windows PowerShell 5.1
     steps:
       - name: Long paths
-        shell: powershell
         run: git config --system core.longpaths true
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
-      - name: test_client_sync.ps1 (Windows PowerShell 5.1)
-        shell: powershell
+      - name: test_client_sync.ps1
         run: |
-          $test = '.minecraft\dev\delivery\test_client_sync.ps1'
-          if (-not (Test-Path -LiteralPath $test)) {
-            Write-Host "::warning::$test is not in this commit: the client sync was not tested"
-            exit 0
-          }
-          powershell.exe -NoProfile -ExecutionPolicy Bypass -File $test
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .minecraft\dev\delivery\test_client_sync.ps1
+          exit $LASTEXITCODE
+      - name: test_phase0_sync.ps1
+        if: always()
+        run: |
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .minecraft\dev\delivery\test_phase0_sync.ps1
           exit $LASTEXITCODE
