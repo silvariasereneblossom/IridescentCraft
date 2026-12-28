@@ -1,5 +1,5 @@
 // @file kubejs/server_scripts/death_penalty.js
-// @events BlockEvents.broken, EntityEvents.death, ItemEvents.canPickUp, ItemEvents.rightClicked, PlayerEvents.inventoryChanged, PlayerEvents.loggedIn, PlayerEvents.loggedOut, ServerEvents.loaded, hurt, tick.player
+// @events BlockEvents.broken, EntityEvents.death, ItemEvents.canPickUp, ItemEvents.rightClicked, PlayerEvents.inventoryChanged, PlayerEvents.loggedIn, PlayerEvents.loggedOut, PlayerEvents.respawned, ServerEvents.loaded, hurt, tick.player
 // @registry dimensions
 // =============================================================================
 // DEATH PENALTY SYSTEM — Priority 13
@@ -58,8 +58,21 @@ const BROKEN_TAG = 'icraft_broken'
 var ARMOR_SLOTS = ['head', 'chest', 'legs', 'feet']
 
 // =============================================================================
-// SECTION 1: DEATH EVENT — Apply durability loss
+// SECTION 1: DEATH — Apply durability loss
 // =============================================================================
+
+// The penalty is taken when the player RESPAWNS from a death, not in the death event
+// (2026-12-28, audit SC-04). A handler that runs later can still cancel a death: a
+// Phantom's Spectral Undeath did, and the player paid 10 to 25 % durability and read
+// "Death penalty" for a death that did not happen. A cancelled death has no respawn.
+//   * keepData is true for the return from the End, which is no death;
+//   * the event comes from inside the entity's copy: the gear is on the new player
+//     (keepInventory), but the entity tags are not yet, and the dimension of the
+//     death is the OLD player's level. So those two are read from oldPlayer.
+PlayerEvents.respawned(icraft.guard('death_penalty', 'PlayerEvents.respawned', event => {
+  if (event.keepData) return
+  applyDeathPenalty(event.player, event.oldPlayer)
+}))
 
 EntityEvents.death(icraft.guard('death_penalty', 'EntityEvents.death', event => {
   // Unconditional entry log so we can confirm the handler fires at all.
@@ -81,23 +94,11 @@ EntityEvents.death(icraft.guard('death_penalty', 'EntityEvents.death', event => 
   } catch (e) {
     try { console.log('[death-event] entry-log threw: ' + e) } catch (_) { /* swallow-ok: the log call itself failed; there is nowhere left to say so, and a log line must never throw into its caller */ }
   }
+}))
 
-  // Player filter -- accept either the legacy `entity.player` truthy-
-  // boolean form or the documented `event.player` getter form. Keep
-  // both so we work regardless of which path KubeJS exposes.
-  var player = null
-  try {
-    if (event.player) player = event.player
-    else if (event.entity && event.entity.player) player = event.entity
-  } catch (_) {}
-  if (!player) return
-
-  var dimId = (function () {
-    try { return String(player.level.dimension().location()) } catch (_) {}
-    try { return String(player.level.dimension) } catch (_) {}
-    try { return String(player.level.dimension.toString()) } catch (_) {}
-    return 'unknown'
-  })()
+// player: the respawned one, who carries the gear. died: the entity that died.
+function applyDeathPenalty(player, died) {
+  var dimId = String(died.level.dimension)
 
   // Get loss percentage for this dimension
   let lossPct = icraft.dims.get(dimId, 'deathPenalty') || DEFAULT_LOSS
@@ -143,7 +144,7 @@ EntityEvents.death(icraft.guard('death_penalty', 'EntityEvents.death', event => 
     else if (soulboundLevel === 1) reduction = 0.50
 
     // Shulk origin: Hardened Shell — 50% reduced durability loss on death
-    if (player.tags.contains('icraft_shulk')) {
+    if (died.tags.contains('icraft_shulk')) {
       reduction = Math.min(1.0, reduction + 0.50)
     }
 
@@ -209,7 +210,9 @@ EntityEvents.death(icraft.guard('death_penalty', 'EntityEvents.death', event => 
     if (cappedLoss <= 0) {
       // Already at / past the inert ceiling. No further damage to
       // apply, but make sure the broken tag is set so the live-tick
-      // inert-state effects stay armed.
+      // inert-state effects stay armed. An item with 1 durability in all has
+      // its ceiling at damage 0: unused, it is whole, not broken.
+      if (preDamage <= 0) return
       if (!stack.nbt) stack.nbt = {}
       stack.nbt.putBoolean(BROKEN_TAG, true)
       console.log('[death-pen]   skip hurtAndBreak (already past ceiling), tagged broken')
@@ -234,7 +237,7 @@ EntityEvents.death(icraft.guard('death_penalty', 'EntityEvents.death', event => 
     // Tag broken if the post-clamp damage crosses the inert
     // threshold so the live-tick checks (zero attack damage,
     // mining cancellation, right-click block) activate.
-    if (postDamage >= inertCeiling) {
+    if (postDamage > 0 && postDamage >= inertCeiling) {
       if (!stack.nbt) stack.nbt = {}
       stack.nbt.putBoolean(BROKEN_TAG, true)
     }
@@ -261,7 +264,7 @@ EntityEvents.death(icraft.guard('death_penalty', 'EntityEvents.death', event => 
   let dimName = dimId.split(':')[1].replace(/_/g, ' ')
   let pctDisplay = Math.round(lossPct * 100)
   player.tell(Text.red(`☠ Death penalty: ${pctDisplay}% durability loss (${dimName})`))
-}))
+}
 
 
 // =============================================================================
@@ -329,6 +332,14 @@ function hasNativeBreakProtection(stack) {
   return false
 }
 
+// Worn down to the pin (1 durability left). An undamaged item never is: with a maximum of 1 the pin
+// itself is damage 0, and until 2026-12-28 every such item (aether:cold_parachute) was tagged broken
+// the moment it was picked up, and no repair could clear the tag (audit CB-09).
+function isWornOut(stack) {
+  return stack.damageValue > 0 && stack.damageValue >= stack.maxDamage - INERT_THRESHOLD
+}
+
+// true when the stack was changed and has to be put back into its slot (which is what syncs it)
 function checkAndMarkBroken(stack) {
   if (stack.isEmpty() || !stack.isDamageableItem()) return false
   if (hasNativeBreakProtection(stack)) return false
@@ -337,7 +348,12 @@ function checkAndMarkBroken(stack) {
   // at half durability, which hid the `apotheosis:durable` affix's benefit.
   // Now mirrors Tetra: pin at maxDamage - 1 = 1 dura remaining.
   var threshold = INERT_THRESHOLD
-  if (stack.damageValue < stack.maxDamage - threshold) return false
+  if (!isWornOut(stack)) {
+    // a tag on an item without a scratch is a wrong one (above) or left over from a full repair
+    if (stack.damageValue > 0 || !stack.nbt || !stack.nbt.getBoolean(BROKEN_TAG)) return false
+    stack.nbt.remove(BROKEN_TAG)
+    return true
+  }
 
   // Past threshold -- clamp AND (re-)mark broken.
   //
@@ -490,8 +506,7 @@ global.registerPlayerTick('tick_durabilityFullSweep', 10, 0)
 function isGenuinelyInert(stack) {
   if (!stack || stack.isEmpty() || !stack.nbt || !stack.isDamageableItem()) return false
   if (!stack.nbt.getBoolean(BROKEN_TAG)) return false
-  let inertPin = stack.maxDamage - INERT_THRESHOLD
-  if (stack.damageValue >= inertPin) return true  // still at/past pin
+  if (isWornOut(stack)) return true  // still at/past pin
   // Tag is stale -- item is healthier than the current threshold
   stack.nbt.remove(BROKEN_TAG)
   return false
@@ -575,7 +590,7 @@ PlayerEvents.inventoryChanged(icraft.guard('death_penalty', 'PlayerEvents.invent
     // pin point (maxDamage - INERT_THRESHOLD), the player has visibly
     // repaired the item, so clear the broken tag.
     let repairThreshold = INERT_THRESHOLD + 5
-    if (stack.damageValue < stack.maxDamage - repairThreshold) {
+    if (stack.damageValue <= 0 || stack.damageValue < stack.maxDamage - repairThreshold) {
       // Item has been repaired past the inert threshold — remove broken tag
       stack.nbt.remove(BROKEN_TAG)
     }
@@ -604,8 +619,7 @@ PlayerEvents.loggedIn(icraft.guard('death_penalty', 'PlayerEvents.loggedIn', eve
     var stack = inv.getStackInSlot(i)
     if (stack.isEmpty() || !stack.nbt || !stack.isDamageableItem()) continue
     if (!stack.nbt.getBoolean(BROKEN_TAG)) continue
-    var inertPin = stack.maxDamage - INERT_THRESHOLD
-    if (stack.damageValue < inertPin) {
+    if (!isWornOut(stack)) {
       stack.nbt.remove(BROKEN_TAG)
       cleared += 1
     }

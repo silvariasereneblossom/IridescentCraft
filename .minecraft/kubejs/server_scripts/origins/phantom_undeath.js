@@ -1,5 +1,5 @@
 // @file kubejs/server_scripts/origins/phantom_undeath.js
-// @events EntityEvents.death, tick.server
+// @events EntityEvents.death, PlayerEvents.respawned, tick.server
 // =============================================================================
 // PHANTOM — Spectral Undeath
 // =============================================================================
@@ -10,7 +10,11 @@
 //   - Mining Fatigue I for 5 minutes
 //   - Visual: Wither particle effect (darkness closing in)
 // After 5 minutes the debuffs expire and they recover naturally.
-// Cannot trigger again while debuffs are active (no infinite immortality loop).
+// Cannot trigger again for those 5 minutes (no infinite immortality loop). The
+// lock is a game time (icraft_phantom_collapse_until), not the Weakness effect:
+// until 2026-12-28 a bucket of milk took the effect, and the lock with it, and
+// the next death was cancelled again (audit A6). A death that stands ends the
+// lock: the respawned player starts afresh, without the debuffs.
 //
 // Origin detection: global.icraft.origin (0_lib_origins.js). The old
 // `execute if entity <name>[nbt=...]` probe never parsed, so this never ran
@@ -40,6 +44,14 @@
   }
 
   var COLLAPSE_TICKS = 6000  // 5 minutes
+  var UNTIL = 'icraft_phantom_collapse_until'   // world game time; saved with the player, survives a restart
+
+  // Ticks of the lock that are left, 0 when there is none. Never more than one collapse: a game time
+  // that lies further ahead was written by a world whose clock has since been set back.
+  var lockLeft = function (player) {
+    var left = Number(player.persistentData.getLong(UNTIL)) - global.icraft.core.now(player)
+    return left > 0 && left <= COLLAPSE_TICKS ? left : 0
+  }
 
   // Intercept death for Phantom players
   EntityEvents.death(icraft.guard('origins/phantom_undeath', 'EntityEvents.death', function (event) {
@@ -51,13 +63,14 @@
 
       // Already in spectral collapse: this death is real.
       var data = player.persistentData
-      if (data.getBoolean('icraft_phantom_collapsed')) return
+      if (lockLeft(player) > 0) return
 
       // Set to half a heart. From here on the death has to be cancelled.
       player.setHealth(1)
       revived = true
 
-      // Mark as collapsed
+      // Mark as collapsed (the flag only says that the player is still owed the "whole again" line)
+      data.putLong(UNTIL, global.icraft.core.now(player) + COLLAPSE_TICKS)
       data.putBoolean('icraft_phantom_collapsed', true)
 
       try {
@@ -91,7 +104,14 @@
     if (revived) event.cancel()
   }))
 
-  // Clear the collapse flag when debuffs expire (check every 10 seconds)
+  // The death stood (keepData is true only for the return from the End).
+  PlayerEvents.respawned(icraft.guard('origins/phantom_undeath', 'PlayerEvents.respawned', function (event) {
+    if (event.keepData) return
+    event.player.persistentData.remove(UNTIL)
+    event.player.persistentData.remove('icraft_phantom_collapsed')
+  }))
+
+  // Clear the collapse flag when the lock has run out (check every 10 seconds)
   global.tick_phantomUndeath = function (event) {
     event.server.players.forEach(function (player) {
       try {
@@ -100,7 +120,7 @@
         if (!data.getBoolean('icraft_phantom_collapsed')) return
         if (!isPhantom(player)) return
 
-        if (!player.potionEffects.isActive('minecraft:weakness')) {
+        if (lockLeft(player) === 0) {
           data.putBoolean('icraft_phantom_collapsed', false)
           player.tell('\u00a77Your spectral form stabilizes. You feel whole again.')
         }
