@@ -4,10 +4,12 @@
     "iss_book/front_cover"
   ],
   "improvements": [
-    "iss_book_lining_fabric/",
-    "iss_book_lining_fibre/",
-    "iss_book_lining_skin/",
-    "iss_book_dye/"
+    "tetra:iridescent_modular_spells/iss_book_lining_fabric",
+    "tetra:iridescent_modular_spells/iss_book_lining_fibre",
+    "tetra:iridescent_modular_spells/iss_book_lining_skin",
+    "tetra:iridescent_modular_spells/iss_book_dye",
+    "tetra:iridescent_modular_spells/iss_book_front_cover_hone_max_mana",
+    "tetra:iridescent_modular_spells/iss_book_front_cover_settled_max_mana"
   ],
   "variants": [
     {
@@ -30,7 +32,7 @@
         "magicCapacity": 1.0
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -53,7 +55,7 @@
         "magicCapacity": 8
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -76,7 +78,7 @@
         "magicCapacity": 3
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -99,7 +101,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -122,7 +124,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -145,7 +147,7 @@
         "magicCapacity": 5
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -168,7 +170,7 @@
         "magicCapacity": 7
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -191,7 +193,7 @@
         "magicCapacity": 7
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -214,7 +216,7 @@
         "magicCapacity": 7
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -237,7 +239,7 @@
         "magicCapacity": 4
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -260,7 +262,7 @@
         "magicCapacity": 4
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -283,7 +285,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -306,7 +308,7 @@
         "magicCapacity": 4
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -329,7 +331,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -352,7 +354,7 @@
         "magicCapacity": 4
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -375,7 +377,7 @@
         "magicCapacity": 5
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -398,7 +400,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -421,7 +423,7 @@
         "magicCapacity": 4
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -444,7 +446,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -467,7 +469,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -490,7 +492,7 @@
         "magicCapacity": 5
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -513,7 +515,7 @@
         "magicCapacity": 4
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -536,7 +538,7 @@
         "magicCapacity": 4
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -559,7 +561,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -582,7 +584,7 @@
         "magicCapacity": 4
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -605,7 +607,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -628,7 +630,7 @@
         "magicCapacity": 4
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -651,7 +653,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -674,7 +676,7 @@
         "magicCapacity": 3
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -697,7 +699,7 @@
         "magicCapacity": 4
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -720,7 +722,7 @@
         "magicCapacity": 1.0
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -743,7 +745,7 @@
         "magicCapacity": 3
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -766,7 +768,7 @@
         "magicCapacity": 7
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -789,7 +791,7 @@
         "magicCapacity": 1.0
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -812,7 +814,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -835,7 +837,7 @@
         "magicCapacity": 8
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -858,7 +860,7 @@
         "magicCapacity": 5
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -881,7 +883,7 @@
         "magicCapacity": 7
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -904,7 +906,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -927,7 +929,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -950,7 +952,7 @@
         "magicCapacity": 4
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -973,7 +975,7 @@
         "magicCapacity": 4
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -996,7 +998,7 @@
         "magicCapacity": 8
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1019,7 +1021,7 @@
         "magicCapacity": 8
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1042,7 +1044,7 @@
         "magicCapacity": 8
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1065,7 +1067,7 @@
         "magicCapacity": 5
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1088,7 +1090,7 @@
         "magicCapacity": 5
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1111,7 +1113,7 @@
         "magicCapacity": 5
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1134,7 +1136,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1157,7 +1159,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1180,7 +1182,7 @@
         "magicCapacity": 9
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1203,7 +1205,7 @@
         "magicCapacity": 8
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1226,7 +1228,7 @@
         "magicCapacity": 9
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1249,7 +1251,7 @@
         "magicCapacity": 8
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1272,7 +1274,7 @@
         "magicCapacity": 8
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1295,7 +1297,7 @@
         "magicCapacity": 8
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1318,7 +1320,7 @@
         "magicCapacity": 8
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1341,7 +1343,7 @@
         "magicCapacity": 9
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1364,7 +1366,7 @@
         "magicCapacity": 8
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1387,7 +1389,7 @@
         "magicCapacity": 8
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1410,7 +1412,7 @@
         "magicCapacity": 8
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1433,7 +1435,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1456,7 +1458,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1479,7 +1481,7 @@
         "magicCapacity": 6
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1502,7 +1504,7 @@
         "magicCapacity": 8
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1525,7 +1527,7 @@
         "magicCapacity": 9
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1548,7 +1550,7 @@
         "magicCapacity": 4
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1571,7 +1573,7 @@
         "magicCapacity": 4
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1594,7 +1596,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1617,7 +1619,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1640,7 +1642,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1663,7 +1665,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1686,7 +1688,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1709,7 +1711,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1732,7 +1734,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1755,7 +1757,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1778,7 +1780,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1801,7 +1803,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1824,7 +1826,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1847,7 +1849,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1870,7 +1872,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1893,7 +1895,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1916,7 +1918,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1939,7 +1941,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1962,7 +1964,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -1985,7 +1987,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2008,7 +2010,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2031,7 +2033,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2054,7 +2056,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2077,7 +2079,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2100,7 +2102,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2123,7 +2125,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2146,7 +2148,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2169,7 +2171,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2192,7 +2194,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2215,7 +2217,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2238,7 +2240,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2261,7 +2263,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2284,7 +2286,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2307,7 +2309,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2330,7 +2332,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2353,7 +2355,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2376,7 +2378,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2399,7 +2401,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2422,7 +2424,7 @@
         "magicCapacity": 2
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2445,7 +2447,7 @@
         "magicCapacity": 5
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2468,7 +2470,7 @@
         "magicCapacity": 5
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2491,7 +2493,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     },
     {
@@ -2514,7 +2516,7 @@
         "magicCapacity": 1
       },
       "aspects": {
-        "icraft_magic_weapon": 2
+        "icraft_spell_book": 2
       }
     }
   ]

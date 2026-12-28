@@ -59,6 +59,15 @@ THEMED_DIR  = os.path.join(ROOT, 'src/main/resources/data/tetra/materials/themed
 ARMOR_SLOTS = ('helmet', 'chestplate', 'leggings', 'boots', 'wand',
                'ars_book', 'iss_book')
 
+# Minor slots whose module is a MAJOR module only because Tetra stores
+# improvements (hones, linings) on nothing else (2026-12-28). An item is
+# repaired through its real major slots, so these need no definitions.
+HONED_MINOR_SLOTS = {
+    'wand/cap', 'wand/core', 'wand/inlay',
+    'iss_book/back_cover', 'iss_book/spine', 'iss_book/pages',
+    'ars_book/back_cover', 'ars_book/spine',
+}
+
 # Material suffix -> (item_id, count, required_hammer_tool_level).
 # Combines the values from the 19 pre-refactor repair JSONs (verified
 # correct items + counts; the only thing wrong was their moduleKey)
@@ -80,7 +89,7 @@ MATERIAL_ITEM_MAP = {
     # Deep Aether netherite-sidegrade metal (#66) — jar material, not in the
     # icraft_tetra_materials datapack auto-load, so hardcoded here.
     'stratus':      (['deep_aether:stratus_ingot'],     1, HAMMER_DIAMOND),
-    'charoite':     (['blue_skies:charoite_ingot'],     2, HAMMER_IRON),
+    'charoite':     (['blue_skies:charoite'],     2, HAMMER_IRON),
     'diopside':     (['blue_skies:diopside_gem'],       2, HAMMER_IRON),
     'elementium':   (['botania:elementium_ingot'],      2, HAMMER_IRON),
     'fiery':        (['twilightforest:fiery_ingot'],    2, HAMMER_IRON),
@@ -92,7 +101,7 @@ MATERIAL_ITEM_MAP = {
     'terrasteel':   (['botania:terrasteel_ingot'],      1, HAMMER_IRON),
     'undergarden_cloggrum':   (['undergarden:cloggrum_ingot'],   2, HAMMER_IRON),
     'undergarden_froststeel': (['undergarden:froststeel_ingot'], 2, HAMMER_IRON),
-    'undergarden_utherium':   (['undergarden:utherium_ingot'],   2, HAMMER_IRON),
+    'undergarden_utherium':   (['undergarden:utherium_crystal'],   2, HAMMER_IRON),
     # 2026-05-10: per-mod material variants for non-vanilla-tier modded armor
     # (added during the modded-armor rebalance pass; each variant has the
     # source mod's exact armor profile mapped onto our 4 default modules).
@@ -101,7 +110,7 @@ MATERIAL_ITEM_MAP = {
     'tf_ironwood':            (['twilightforest:ironwood_ingot'],2, HAMMER_IRON),
     'tf_knightmetal':         (['twilightforest:knightmetal_ingot'], 2, HAMMER_IRON),
     'tf_naga':                (['twilightforest:naga_scale'],    2, HAMMER_IRON),
-    'tf_yeti':                (['twilightforest:alpha_fur'],     2, HAMMER_IRON),
+    'tf_yeti':                (['twilightforest:alpha_yeti_fur'],     2, HAMMER_IRON),
     'ug_cloggrum':            (['undergarden:cloggrum_ingot'],   2, HAMMER_IRON),
     'ug_froststeel':          (['undergarden:froststeel_ingot'], 2, HAMMER_IRON),
     'fa_draco_arcanus':       (['forbidden_arcanus:dragon_scale'], 2, HAMMER_DIAMOND),
@@ -283,7 +292,7 @@ def emit_repair(slot, archetype, material, items, count, tools, variant_key):
         'moduleKey':     archetype_to_module_key(slot, archetype),
         'moduleVariant': variant_key,
     }
-    with open(os.path.join(out_dir, fname), 'w') as f:
+    with open(os.path.join(out_dir, fname), 'w', newline='\n') as f:
         json.dump(out, f, indent=2)
         f.write('\n')
 
@@ -325,6 +334,8 @@ def regenerate():
             if not slots:
                 continue
             module_slot_key = slots[0]
+            if module_slot_key in HONED_MINOR_SLOTS:
+                continue
             _MODULE_SLOT_MAP[(slot, archetype)] = module_slot_key
 
             for v in d.get('variants', []):

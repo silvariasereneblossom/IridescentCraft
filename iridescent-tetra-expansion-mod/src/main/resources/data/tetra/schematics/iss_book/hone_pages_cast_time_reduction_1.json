@@ -10,11 +10,20 @@
     "textureY": 240
   },
   "requirement": {
-    "type": "tetra:not",
-    "requirement": {
-      "type": "tetra:improvement",
-      "improvement": "iss_book_pages_hone_cast_time_reduction"
-    }
+    "type": "tetra:and",
+    "requirements": [
+      {
+        "type": "tetra:accepts_improvement",
+        "improvement": "iss_book_pages_hone_cast_time_reduction"
+      },
+      {
+        "type": "tetra:not",
+        "requirement": {
+          "type": "tetra:improvement",
+          "improvement": "iss_book_pages_hone_cast_time_reduction"
+        }
+      }
+    ]
   },
   "outcomes": [
     {

@@ -101,8 +101,8 @@ public final class IcraftEnchantments {
      *  JAVA side ({@code SpellbookHoneHandler}), NOT KubeJS: each level adds
      *  +1 Tetra hone progress per spell cast on the held modular item, on top
      *  of the +1 base (L3 = 4x honing speed). Lands on every #icraft:magic_weapon
-     *  member, but only bites on items that actually hone (modular wands, Ars
-     *  tomes). */
+     *  member, but only bites on items that actually hone (modular wands and
+     *  both modular spell books). */
     public static final RegistryObject<Enchantment> ATTUNEMENT = ENCHANTMENTS.register(
             "attunement",
             () -> new SimpleScalingEnchantment(Enchantment.Rarity.UNCOMMON,

@@ -13,27 +13,28 @@
     "type": "tetra:and",
     "requirements": [
       {
+        "type": "tetra:accepts_improvement",
+        "improvement": "wand_handle_hone_cooldown_reduction"
+      },
+      {
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "wand_handle_hone_cooldown_reduction",
-          "level": 1
+          "improvement": "wand_handle_hone_cooldown_reduction"
         }
       },
       {
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "wand_handle_hone_spell_power_b",
-          "level": 1
+          "improvement": "wand_handle_hone_spell_power_b"
         }
       },
       {
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "wand_handle_hone_mana_regen_c",
-          "level": 1
+          "improvement": "wand_handle_hone_mana_regen_c"
         }
       }
     ]

@@ -13,27 +13,28 @@
     "type": "tetra:and",
     "requirements": [
       {
+        "type": "tetra:accepts_improvement",
+        "improvement": "wand_inlay_hone_spell_power"
+      },
+      {
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "wand_inlay_hone_spell_power",
-          "level": 1
+          "improvement": "wand_inlay_hone_spell_power"
         }
       },
       {
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "wand_inlay_hone_crit_chance_b",
-          "level": 1
+          "improvement": "wand_inlay_hone_crit_chance_b"
         }
       },
       {
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "wand_inlay_hone_crit_damage_c",
-          "level": 1
+          "improvement": "wand_inlay_hone_crit_damage_c"
         }
       }
     ]

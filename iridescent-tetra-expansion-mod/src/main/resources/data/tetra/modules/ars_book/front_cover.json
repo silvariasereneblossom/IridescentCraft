@@ -4,9 +4,11 @@
     "ars_book/front_cover"
   ],
   "improvements": [
-    "ars_book_lining_fabric/",
-    "ars_book_lining_fibre/",
-    "ars_book_lining_skin/"
+    "tetra:iridescent_modular_spells/ars_book_lining_fabric",
+    "tetra:iridescent_modular_spells/ars_book_lining_fibre",
+    "tetra:iridescent_modular_spells/ars_book_lining_skin",
+    "tetra:iridescent_modular_spells/ars_book_front_cover_hone_max_mana",
+    "tetra:iridescent_modular_spells/ars_book_front_cover_settled_max_mana"
   ],
   "variants": [
     {

@@ -21,24 +21,14 @@
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "wand_inlay_hone_crit_chance_b",
-          "level": 5
+          "improvement": "wand_inlay_hone_spell_power"
         }
       },
       {
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "wand_inlay_hone_spell_power",
-          "level": 1
-        }
-      },
-      {
-        "type": "tetra:not",
-        "requirement": {
-          "type": "tetra:improvement",
-          "improvement": "wand_inlay_hone_crit_damage_c",
-          "level": 1
+          "improvement": "wand_inlay_hone_crit_damage_c"
         }
       }
     ]
@@ -49,7 +39,7 @@
         "hammer_dig": "minecraft:netherite"
       },
       "improvements": {
-        "wand_inlay_hone_crit_chance_b": 1
+        "wand_inlay_hone_crit_chance_b": 5
       }
     }
   ]

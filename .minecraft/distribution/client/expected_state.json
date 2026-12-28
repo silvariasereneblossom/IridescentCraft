@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "d3dea105",
+    "generated_from":  "73a14c90",
     "roots":  [
                   "kubejs",
                   "config",
@@ -5880,8 +5880,8 @@
                                                                         "size":  227
                                                                     },
                   "kubejs/assets/tetra/lang/en_us.json":  {
-                                                              "sha256":  "847e8559bcf77023ea94d8914136d0fcccaca59cfb5acc295dab4f9c305fb51b",
-                                                              "size":  10954
+                                                              "sha256":  "7f62fd3eaa7d310eb87f86fe3177ec605fbc8d728b3f11d768a0693b1b50865e",
+                                                              "size":  15428
                                                           },
                   "kubejs/assets/theabyss/sounds.json":  {
                                                              "sha256":  "f0700d0ed48415b9339be0fdc78482f52d221a9dd980e9ab748f9901c8507a38",
@@ -7692,8 +7692,8 @@
                                                                            "size":  6492
                                                                        },
                   "kubejs/server_scripts/origins/spell_book_transfer.js":  {
-                                                                               "sha256":  "a660c5445c63684704049f5ece067b8058f5bda76151ce44332903b9b9b43796",
-                                                                               "size":  9403
+                                                                               "sha256":  "35595746a46ea622e7dd63658d6836ca94f336ec0d7b28bec9e3f1e0c6350369",
+                                                                               "size":  9731
                                                                            },
                   "kubejs/server_scripts/origins/ss_unique_spellsword_scaling.js":  {
                                                                                         "sha256":  "22563ffa6d7ba8861b4a6b2b3141cbdd38b2347da6f1340f3f88c401cbb8de85",
@@ -8784,7 +8784,7 @@
                                                                 "size":  353
                                                             },
                   "mods/.index/iridescent-codex.pw.toml":  {
-                                                               "sha256":  "b31435abdea9979aad6b8e9d204d73ca86acf2c68c3ddb1e53bd3a849c9d724a",
+                                                               "sha256":  "b9c09efb91190e792cb7fbc1b65b41415c1ec246652f9b3ceb62dec930457b60",
                                                                "size":  348
                                                            },
                   "mods/.index/iridescent-difficulty.pw.toml":  {
@@ -8812,7 +8812,7 @@
                                                                 "size":  353
                                                             },
                   "mods/.index/iridescent-tetra-expansion.pw.toml":  {
-                                                                         "sha256":  "a74c19cbab990edd8745b6b4b7a11288497029c85c1a6ce6138725d18007e982",
+                                                                         "sha256":  "f1c542b1313ff4e7497f84b2cb7d20dcdd8c5aad3f7c8f9131a1b88cbab5dbfb",
                                                                          "size":  380
                                                                      },
                   "mods/.index/iron-furnaces.pw.toml":  {

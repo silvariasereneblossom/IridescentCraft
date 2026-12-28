@@ -7,34 +7,29 @@ the aspect's registered rules; mapping registered in MagicWeaponCategory.
 registerTetraAspect). Aspect-ONLY -- does NOT touch magicCapacity (that's a
 material-driven multiplier; Ship A learned that the hard way).
 
-Scope (operator-confirmed): the modular wand (cap/core/handle/inlay -- already
-done in Ship A), mage armor (runed_*/vestment_* majors), and spell-book covers.
+Scope since 2026-12-28: only modules whose enchants something reads.
+  - wand handle and Ars tome front cover: icraft_magic_weapon (all of them; the
+    readers look at the hands)
+  - Iron's book front cover: icraft_spell_book (Mana Capacity, Mana Flow,
+    Attunement; the book works from its Curios slot)
+Mage armor (runed_*/vestment_*) carried the aspect before and took enchants that
+did nothing. The minor slots of the wand and the books must not carry it: their
+modules are major modules since they hone, and would hold a second set.
 
-SURVIVES REGEN:
-  - book covers: gen_per_material_variants.py also emits the aspect (front/back
-    cover) -- this script covers the wildcard + already-committed entries.
-  - runed_*: gen_runed_modules.py copies the aspect from vestment_* (it only
-    rewrites key + primaryAttributes), so a runed regen keeps it.
-  - vestment_*: hand-maintained -- re-run THIS script if those modules are
-    ever rebuilt from scratch.
+gen_per_material_variants.py emits the same aspects for new cover variants.
 
 Idempotent. Run from the mod root (iridescent-tetra-expansion-mod/).
 """
 import json, os
 
 MODS = "src/main/resources/data/tetra/modules"
-# mage armor majors (runed + vestment, all 4 slots) + spell-book covers
-TARGETS = [
-    "boots/runed_boot_sole", "boots/vestment_boot_sole",
-    "chestplate/runed_chest", "chestplate/vestment_chest",
-    "helmet/runed_crown", "helmet/vestment_crown",
-    "leggings/runed_leg_plate", "leggings/vestment_leg_plate",
-    "ars_book/front_cover", "ars_book/back_cover",
-    "iss_book/front_cover", "iss_book/back_cover",
-]
-ASPECT = {"icraft_magic_weapon": 2}
+TARGETS = {
+    "wand/basic_handle": {"icraft_magic_weapon": 2},
+    "ars_book/front_cover": {"icraft_magic_weapon": 2},
+    "iss_book/front_cover": {"icraft_spell_book": 2},
+}
 
-for rel in TARGETS:
+for rel, ASPECT in TARGETS.items():
     p = os.path.join(MODS, rel + ".json")
     with open(p, encoding="utf-8") as f:
         d = json.load(f)

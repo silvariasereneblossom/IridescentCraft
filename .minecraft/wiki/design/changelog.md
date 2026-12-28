@@ -12,6 +12,9 @@ For where systems stand today, see the [Master Design Document](master.md) and t
 - **Lich's Phylactery Shard is worn in a charm slot**; the slot it named before did not exist. **The Cursed Sigil of Pride now takes its 4 max health.** The curse was in the text and never applied.
 - **A large XP gain is paid level by level.** A big orb used to be converted at the price of the level you started on, which gave a low-level player far too few levels. A gain at a very high level can no longer freeze the server.
 - **Mermaid's Tail, Poseidon's Respirator and the Heavy Boulder** work in the water, as their texts say; they had multiplied walking speed on land. Foxfoot Boots, Gale Leap Boots and Celestial Beast Shoes jump higher, the Eco Ring can be taken off, and Fishing Treasure holds its loot. Memory Ring, Night Owl Ring, the Newbie Umbrella and Clear Mirror, Still Water no longer drop until their effects are settled; any you own stay yours.
+- **Honing goes all the way to level 5.** On armor every hone after the first took the payment and did nothing, and wands and spell books could not be honed at all. Now armor plates, all four wand parts and every part of both modular spell books hone from 1 to 5, and an Iron's Spells book gains honing progress while you wear it.
+- **Reforging keeps your progress.** The first workbench craft on vanilla armor, wands and spell books keeps affixes, gems, name, trim, enchantments and inscribed spells, and the piece starts at full durability.
+- **The workbench offers a module only the materials it is made for.** Others were accepted before, spent, and turned into a different material. The themed Fire material is made from a Blaze Rod, since Cinder Essence belongs to Tyros. Mage armor no longer takes the wand enchants, which did nothing on it.
 
 ## December 2026: The Abyss at Tier 3, one cap for petals, two items out (28 December)
 

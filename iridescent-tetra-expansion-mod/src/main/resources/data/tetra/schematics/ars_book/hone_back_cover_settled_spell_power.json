@@ -15,7 +15,9 @@
       {
         "type": "tetra:improvement",
         "improvement": "ars_book_back_cover_hone_spell_power",
-        "level": 3
+        "level": {
+          "min": 3
+        }
       },
       {
         "type": "tetra:not",
@@ -29,7 +31,7 @@
   "outcomes": [
     {
       "requiredTools": {
-        "hammer_dig": "thermal:steel"
+        "hammer_dig": "minecraft:iron"
       },
       "improvements": {
         "ars_book_back_cover_settled_spell_power": 1

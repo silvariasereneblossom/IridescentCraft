@@ -20,24 +20,16 @@
         "type": "tetra:improvement",
         "improvement": "armor/mage_hone/leggings",
         "level": 2
-      },
-      {
-        "type": "tetra:not",
-        "requirement": {
-          "type": "tetra:improvement",
-          "improvement": "armor/mage_hone/leggings",
-          "level": 3
-        }
       }
     ]
   },
   "outcomes": [
     {
       "requiredTools": {
-        "hammer_dig": "thermal:steel"
+        "hammer_dig": "minecraft:iron"
       },
       "improvements": {
-        "armor/mage_hone/leggings": 1
+        "armor/mage_hone/leggings": 3
       }
     }
   ]

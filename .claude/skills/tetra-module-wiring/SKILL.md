@@ -54,14 +54,13 @@ Two traps cause most Tetra breakage:
   "material": { "items": ["aethersteel:aethersteel_ingot"] },
   "requiredTools": { "hammer_dig": 7 },
   "attributes": {
-    "**irons_spellbooks:spell_power": 0.1,
-    "**irons_spellbooks:max_mana": 0.1
+    "irons_spellbooks:max_mana": 10
   }
 }
 ```
 
 - `key` / `category` (`metal|gem|bone|fibre|skin|fabric|…`); `primary/secondary/tertiary` stat triad; `durability`; `integrityCost`/`integrityGain`; `magicCapacity` (**> 0 required to occupy a major-module slot**); `toolLevel`; `toolEfficiency`; `requiredTools.hammer_dig` (the forge-tier gate — integer or `minecraft:<tier>`); `tints.{glyph,texture}`; `textures[]`; `material.items[]` (the ingredient that IS the material).
-- **`attributes` MUST use `**` (MULTIPLY_TOTAL), never a single `*`.** A lone `*` (MULTIPLY_BASE with no ADDITION sibling) silently drops at runtime — this bit 7 ISS materials (task #38).
+- **A material's `attributes` use the plain key: ADDITION** (`"irons_spellbooks:max_mana": 10`, `"irons_spellbooks:spell_power": 0.05`), since the operator's rulings of 2026-10-18 and 10-19. Never `**` (MULTIPLY_TOTAL) on a material: one material fills four modules of a piece and four pieces of a set, and `**` was measured at x20 to x39 a set. Never a single `*` either: a lone `*` (MULTIPLY_BASE with no ADDITION sibling) silently drops at runtime (task #38); the only four left are the ruled `*minecraft:generic.armor`. `**` is right on an improvement (a hone level), which exists once per slot.
 
 ## Module wiring (materials → modules → variants → schematics → improvements → replacements)
 
@@ -73,15 +72,24 @@ All under `iridescent-tetra-expansion-mod\src\main\resources\data\tetra\`:
     "extract": { "primaryAttributes": { "**ars_nouveau:ars_nouveau.perk.spell_damage": 0.0105 },
                  "integrity": 0, "magicCapacity": 8 } }
   ```
-- **Schematic** (workbench recipe) aggregates by **category wildcard** — `schematics\<module>\<name>.json`:
+- **Schematic** (workbench recipe) names **exactly the materials its module has a variant for** — `schematics\<module>\<name>.json`:
   ```json
   { "slots": ["ars_book/front_cover"], "materialSlotCount": 1, "displayType": "major",
-    "outcomes": [ { "materials": ["tetra:metal/", "tetra:gem/", "tetra:bone/", "tetra:skin/"],
+    "outcomes": [ { "materials": ["tetra:metal/iron", "tetra:metal/aethersteel", "tetra:gem/diamond"],
                     "moduleKey": "ars_book/front_cover", "moduleVariant": "front_cover/" } ] }
   ```
-  A new material in an existing category is picked up by the wildcard automatically; a new module needs its own schematic.
+  - Never an open category (`"tetra:metal/"`): the workbench then offers every material of that category, other mods' included, and one without a variant silently becomes the module's FIRST variant, the material spent (audit CB-03, 2026-12-28).
+  - Which categories a schematic is meant to cover is written in `tools\schematic_material_intent.json`; `python tools\sync_schematic_materials.py` writes the exact lists from it and the module's variants (`--check` only compares). Run it after adding a variant. `audit_modules.py` fails on an open category and on a list that is out of date.
 - **Improvement** — stat bonus keyed by id+level (`improvements\…\<id>.json`): `[ { "key": "ars_book_lining_fabric", "level": 1, "attributes": { "**irons_spellbooks:mana_regen": 0.02 } } ]`.
-- **Replacement** — converts a vanilla/mod item into preset modular gear (`replacements\<item>.json`): predicate → `item` + a `modules` map of `slot: [module, module/material]`.
+- **Hone schematic** (`hone_<...>_<level>.json`), each rule learned from hones that took the payment and did nothing until 2026-12-28 (`audit_modules.py` checks them all):
+  - its `improvements` map sets the level ABSOLUTELY: a level 3 schematic must write 3, not 1;
+  - a bare number in a requirement means exactly that level; "at least 3" is `{ "min": 3 }`;
+  - the module must list the improvement file in its own `improvements` (an exact file, or a folder with a trailing `/`): one it does not resolve is dropped without a word;
+  - only a major module (`tetra:basic_major_module`) can hold an improvement; `tetra:improvement` and `tetra:accepts_improvement` never see a minor one;
+  - the item's `canGainHoneProgress` must be true;
+  - a `requiredTools` tier must exist: wood, stone, iron, gold, diamond, netherite and Tetra's own. `thermal:steel` is not one, and an unknown tier means no hammer is needed.
+- **Aspects** decide which enchants a module takes at the workbench. `icraft_magic_weapon`: the wand handle and the Ars tome's cover, which work from the hand. `icraft_spell_book`: the Iron's book cover, which works from its Curios slot and takes only the three enchants read there (tag `tetra:additions/icraft_spell_book`). Not on mage armour: nothing reads those enchants on armour.
+- **Replacement** — a variant key that does not exist in the module makes a broken conversion (`audit_modules.py` checks). The first craft keeps the source's affixes, gems, name, trim and enchantments (`SpecializedReplacementHook`, ruling 2026-12-28). It turns a vanilla/mod item into preset modular gear (`replacements\<item>.json`): predicate → `item` + a `modules` map of `slot: [module, module/material]`.
 - **Repairs** are per-variant. After adding/renaming a variant key, regenerate with `python3 tools\gen_repair_definitions.py` — **`./wsl-build.sh` runs this automatically** before gradle, so a normal build keeps repairs in sync; a hand edit that skips the build will orphan them.
 
 ## The hammer / forge-tier ladder (retiering)
@@ -128,7 +136,7 @@ The expansion jar holds per-material variants DERIVED from an `icraft_tetra_mate
 
 ## Footguns (each has cost a session)
 
-- Single `*` attribute → silent drop. Always `**`.
+- Single `*` attribute → silent drop; `**` on a material → it compounds over modules and pieces. Materials use the plain key.
 - Editing jar resources without `./wsl-build.sh` → nothing ships.
 - Editing the datapack and jar separately → silent divergence between the two rosters.
 - Renaming a variant key without regenerating repairs → unrepairable items (the build does it; a stray hand edit won't).
@@ -140,8 +148,8 @@ The expansion jar holds per-material variants DERIVED from an `icraft_tetra_mate
 
 ## Worked example — add a boss material (jar home)
 
-1. **Material:** `iridescent-tetra-expansion-mod\src\main\resources\data\tetra\materials\metal\cm_newboss.json` — key/category/stat triad, `requiredTools.hammer_dig: "minecraft:diamond"`, `magicCapacity > 0`, `**`-prefixed attributes, `material.items` = the boss-drop item id.
-2. **Wire it:** in an existing category it's already covered by the category-wildcard schematic; for a new module add a `variants[]` entry referencing `tetra:metal/cm_newboss` and a matching schematic.
+1. **Material:** `iridescent-tetra-expansion-mod\src\main\resources\data\tetra\materials\metal\cm_newboss.json` — key/category/stat triad, `requiredTools.hammer_dig: "minecraft:diamond"`, `magicCapacity > 0`, plain-key attributes (ADDITION), `material.items` = the boss-drop item id.
+2. **Wire it:** give each module it should fit a `variants[]` entry (`gen_fill_variant_gaps.py` derives them), then `python tools\sync_schematic_materials.py` puts it on the schematics' lists. Without a variant the workbench does not offer it.
 3. **Lang:** add `tetra.material.cm_newboss.name` + `.prefix` to the jar's `assets\tetra\lang\en_us.json`.
 4. **Validate:** `python3 tools\audit_modules.py` (and `lang_audit.py`).
 5. **Build + ship:** `./wsl-build.sh` (auto-runs `gen_repair_definitions.py`, deploys to the 3 distros, never the live server) → **custom-jar-release** (regen manifest, commit, push).

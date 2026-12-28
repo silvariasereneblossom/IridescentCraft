@@ -20,14 +20,6 @@
         "type": "tetra:improvement",
         "improvement": "armor/balanced_hone/chestplate",
         "level": 4
-      },
-      {
-        "type": "tetra:not",
-        "requirement": {
-          "type": "tetra:improvement",
-          "improvement": "armor/balanced_hone/chestplate",
-          "level": 5
-        }
       }
     ]
   },
@@ -37,7 +29,7 @@
         "hammer_dig": "minecraft:netherite"
       },
       "improvements": {
-        "armor/balanced_hone/chestplate": 1
+        "armor/balanced_hone/chestplate": 5
       }
     }
   ]

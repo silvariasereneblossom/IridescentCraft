@@ -8,6 +8,11 @@
 // `ISB_Spells` for ISS, the inscribed spell list) is consumed and would
 // otherwise be lost. This script bridges that gap.
 //
+// 2026-12-28 -- the conversion itself now keeps the spells (the Tetra expansion's
+// SpecializedReplacementHook and SpellbookConversion copy the source book's NBT, spells
+// included). This script reads `ISB_Spells`, a key Iron's Spells no longer writes, so it
+// finds nothing to do; removing it is on the operator's list.
+//
 // Mechanism:
 //   1. Every 2 ticks per player, snapshot the inventory slots that hold a
 //      vanilla ISS / Ars spell book WITH non-empty spell NBT. Snapshot keyed

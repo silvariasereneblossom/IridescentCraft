@@ -154,7 +154,7 @@ public class ModularSpellBookItem extends SpellBook implements IModularItem {
     public int getHoneIntegrityMultiplier(ItemStack itemStack) { return 200; }
 
     @Override
-    public boolean canGainHoneProgress(ItemStack itemStack) { return false; }
+    public boolean canGainHoneProgress(ItemStack itemStack) { return true; }
 
     @Override
     public SynergyData[] getAllSynergyData(ItemStack itemStack) { return synergies; }

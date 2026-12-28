@@ -3,7 +3,7 @@ name = 'Iridescent Codex'
 side = 'both'
 
 [download]
-hash = 'a91be4ed50eee37b6eb53dd18782f59cc46784cb29c00c56e38a082561a0152a'
+hash = 'da194feebae922fb7025dc23a116f2b67bfbb84b5511d27693edf0e7ec601d1b'
 hash-format = 'sha256'
 mode = 'url'
 url = 'https://raw.githubusercontent.com/silvariasereneblossom/IridescentCraft/main/.minecraft/distribution/client/mods/iridescent_codex_data.jar'

@@ -2,8 +2,8 @@
 """
 Fill selectable-material variant gaps across ALL module families.
 
-Why: schematics accept material CATEGORIES (e.g. "tetra:metal/"), so every
-registered material in an accepted category is selectable in the workbench.
+Why: schematics are meant to accept material CATEGORIES (e.g. "tetra:metal/";
+schematic_material_intent.json), so every registered pack material in an accepted category is selectable in the workbench.
 A selectable material with no module variant silently no-ops on extract (the
 deathskin-pages bug class, commit 7b25df073). gen_per_material_variants.py
 only covers 12 metallic armor archetypes + book spine/covers/pages, and only
@@ -28,6 +28,9 @@ Variant key stays "<archetype>/" (combine() concatenates material.key at
 runtime -- a suffixed key doubles, per lessons-learned-Tetra 2026-05-12).
 Lang entries follow the existing "tetra.variant.<arch>/<mat>" convention.
 
+Then run sync_schematic_materials.py: it adds the new variants' materials to
+the schematics.
+
 Idempotent: a material already covered (concretely or by a wildcard variant)
 is skipped. Run from the mod root; then rerun audit_modules.py (expect the
 selectable_material_no_variant category to be empty) and
@@ -40,6 +43,8 @@ import zipfile
 from collections import defaultdict
 from copy import deepcopy
 from pathlib import Path
+
+import sync_schematic_materials
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
 MOD_ROOT = _SCRIPT_DIR.parent
@@ -200,6 +205,11 @@ def main():
             mk = oc.get('moduleKey')
             if mk:
                 accepted_by_module[mk].update(oc.get('materials', []))
+    # The schematics list exact materials since 2026-12-28; the categories they
+    # stand for are in the intent file. Without it a new material shows no gap.
+    for by_module in sync_schematic_materials.load_intent().values():
+        for mk, entries in by_module.items():
+            accepted_by_module[mk].update(entries)
 
     new_lang = {}
     total = 0

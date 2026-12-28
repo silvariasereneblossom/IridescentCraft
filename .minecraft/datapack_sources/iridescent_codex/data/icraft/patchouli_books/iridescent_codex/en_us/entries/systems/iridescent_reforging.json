@@ -11,7 +11,7 @@
     {
       "type": "patchouli:text",
       "title": "How to Reforge",
-      "text": "$(bold)Put the armor in the input slot.$() The replacement happens automatically.$(br2)$(bold)Specialized armor keeps its identity:$() its school spell power, set bonus, Apotheosis affixes, enchantments and original look.$(br2)$(bold)Vanilla iron, gold, diamond and netherite$() get the modular shape with an iron-tier module pre-installed; upgrade it at the workbench."
+      "text": "$(bold)Put the armor in the input slot.$() The replacement happens automatically.$(br2)$(bold)Specialized armor keeps its identity:$() its school spell power, set bonus, Apotheosis affixes, enchantments and original look.$(br2)$(bold)Vanilla iron, gold, diamond and netherite$() get the modular shape with an iron-tier module pre-installed; upgrade it at the workbench. Affixes and gems stay."
     },
     {
       "type": "patchouli:text",
@@ -31,7 +31,7 @@
     {
       "type": "patchouli:text",
       "title": "Themed Materials",
-      "text": "Any module can be made of a $(bold)themed material$() instead. Each themed module adds:$(br2)$(thing)Fire$() (Cinder Essence), $(thing)Ice$() (Frozen Bone), $(thing)Lightning$() (Lightning Bottle), $(thing)Holy$() (Divine Pearl), $(thing)Blood$() (Blood Vial): $(item)+5%$() to that school's spell power. A full set of one school is +80%.$(br2)$(thing)Ender$() (Ender Pearl), $(thing)Nature$() (Oak Sapling), $(thing)Shadow$() (Ghast Tear): looks only"
+      "text": "Any module can be made of a $(bold)themed material$() instead. Each themed module adds:$(br2)$(thing)Fire$() (Blaze Rod), $(thing)Ice$() (Frozen Bone), $(thing)Lightning$() (Lightning Bottle), $(thing)Holy$() (Divine Pearl), $(thing)Blood$() (Blood Vial): $(item)+5%$() to that school's spell power. A full set of one school is +80%.$(br2)$(thing)Ender$() (Ender Pearl), $(thing)Nature$() (Oak Sapling), $(thing)Shadow$() (Ghast Tear): looks only"
     },
     {
       "type": "patchouli:text",
@@ -46,12 +46,12 @@
     {
       "type": "patchouli:text",
       "title": "Honing",
-      "text": "Each slot has a 5-level honing track for its signature stat:$(br2)$(thing)Helmet$(): armor toughness (+0.5 to +3.0)$(br)$(thing)Chestplate$(): armor (+0.5 to +3.0)$(br)$(thing)Leggings$(): knockback resistance (+0.02 to +0.10)$(br)$(thing)Boots$(): movement speed (+0.001 to +0.005)"
+      "text": "A plate has 5 honing levels; its build decides the stat. At level 5:$(br2)$(thing)Heavy$(): $(item)+6 armor$()$(br)$(thing)Standard$(): $(item)+5 armor$(), boots speed$(br)$(thing)Light$(): chest $(item)+2.5 attack$(), helmet arrow damage, the rest speed$(br)$(thing)Mage$(): helmet and chest $(item)+14% spell power$(), legs +40 mana, boots cooldown"
     },
     {
       "type": "patchouli:text",
       "title": "Honing, cont.",
-      "text": "Hone with the same hammer tiers as spellbooks: gold (L1), iron (L2), steel (L3), diamond (L4), netherite (L5).$(br2)At L3, apply the $(bold)settled$() schematic to lock the slot's identity and gain a small cross-stat bonus."
+      "text": "Armor gains honing progress from hits you take, wands and spell books from spells you cast. When a piece is ready, hone it at the workbench. Hammer: gold (L1), iron (L2, L3), diamond (L4), netherite (L5).$(br2)$(bold)Spell books$() hone each part. From level 3 a part also takes a $(bold)settled$() hone, a small extra bonus."
     },
     {
       "type": "patchouli:text",

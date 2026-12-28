@@ -3,7 +3,10 @@
   "slots": [
     "iss_book/core"
   ],
-  "improvements": [],
+  "improvements": [
+    "tetra:iridescent_modular_spells/iss_book_core_hone_cooldown_reduction",
+    "tetra:iridescent_modular_spells/iss_book_core_settled_cooldown_reduction"
+  ],
   "renderLayer": "higher",
   "variants": [
     {

@@ -324,7 +324,7 @@ Eight themed materials in the expansion jar, under `data/tetra/materials/themed/
 | Key | Item | Bonus per module (since 2026-10-19) |
 |---|---|---|
 | `themed/blood` | `irons_spellbooks:blood_vial` | blood spell power +5 % |
-| `themed/fire` | `irons_spellbooks:cinder_essence` | fire spell power +5 % |
+| `themed/fire` | `minecraft:blaze_rod` (Cinder Essence until 2026-12-28; it is the Tyros material's item) | fire spell power +5 % |
 | `themed/holy` | `irons_spellbooks:divine_pearl` | holy spell power +5 % |
 | `themed/ice` | `irons_spellbooks:frozen_bone` | ice spell power +5 % |
 | `themed/lightning` | `irons_spellbooks:lightning_bottle` | lightning spell power +5 % |

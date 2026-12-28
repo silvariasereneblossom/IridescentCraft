@@ -111,9 +111,18 @@ public final class MagicWeaponCategory {
     }
 
     /** The Tetra {@link ItemAspect} key carried by modules that may receive
-     *  the magic-weapon enchants at the Tetra workbench (the modular wand,
-     *  mage armor, and spell books — declared in their variant data). */
+     *  the magic-weapon enchants at the Tetra workbench: the modular wand's
+     *  handle and the Ars tome's front cover (declared in their variant data).
+     *  Only for items used from the hand, because the readers of these enchants
+     *  look at the hands. Mage armor carried it until 2026-12-28 and took
+     *  enchants that then did nothing. */
     public static final String ASPECT_KEY = "icraft_magic_weapon";
+
+    /** The aspect of the Iron's book, which works from its Curios slot. It
+     *  takes the three enchants that are read there, listed in the tag
+     *  {@code tetra:additions/icraft_spell_book}: Mana Capacity, Mana Flow and
+     *  Attunement. */
+    public static final String BOOK_ASPECT_KEY = "icraft_spell_book";
 
     /**
      * Wire the magic-weapon enchants into Tetra's <b>workbench</b> enchant
@@ -127,7 +136,7 @@ public final class MagicWeaponCategory {
      * {@code icraft_magic_weapon} aspect to {@link #get()}, every enchant
      * whose category is our magic-weapon category becomes applicable on any
      * module that declares the aspect — independent of the item (no
-     * {@code canEnchant} call), so it covers armor + books, not just the
+     * {@code canEnchant} call), so it covers the Ars tome, not just the
      * wand. Capacity to actually hold the enchant still comes from the
      * module's {@code magicCapacity} (Tetra's natural per-item cap).
      *
@@ -143,6 +152,10 @@ public final class MagicWeaponCategory {
                     aspect, get(),
                     "additions/" + ASPECT_KEY,
                     "exclusions/" + ASPECT_KEY);
+            TetraEnchantmentHelper.registerMapping(
+                    ItemAspect.get(BOOK_ASPECT_KEY), null,  // no category: the tag alone decides
+                    "additions/" + BOOK_ASPECT_KEY,
+                    "exclusions/" + BOOK_ASPECT_KEY);
         } catch (Throwable t) {
             // Tetra enchant API unavailable/moved — vanilla anvil path is
             // unaffected. Don't crash setup over a cosmetic-ish workbench gate.

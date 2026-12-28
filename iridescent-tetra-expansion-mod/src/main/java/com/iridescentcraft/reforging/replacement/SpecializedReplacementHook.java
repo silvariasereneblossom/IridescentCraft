@@ -1,11 +1,14 @@
 package com.iridescentcraft.reforging.replacement;
 
+import com.iridescentcraft.modspells.item.ModularArsSpellBookItem;
+import com.iridescentcraft.modspells.item.ModularSpellBookItem;
+import com.iridescentcraft.modspells.item.SpellbookConversion;
 import com.iridescentcraft.reforging.IridescentReforging;
 import com.iridescentcraft.reforging.item.ItemModularArmor;
+import com.iridescentcraft.reforging.item.ItemModularWand;
 import com.iridescentcraft.reforging.item.SkinNbt;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -17,6 +20,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import se.mickelus.tetra.module.ItemUpgradeRegistry;
 
 import java.util.Map;
+import java.util.Set;
 import java.util.function.BiFunction;
 
 /**
@@ -25,19 +29,19 @@ import java.util.function.BiFunction;
  * Tetra fires hooks AFTER applying a vanilla replacement (item-class swap
  * + default modules). Signature: (original, replaced) -> finalStack.
  *
- * For specialized armor (e.g., Cultist Hood), Tetra's own replacement JSON
- * swapped the item class and applied default modules — but lost identity
- * NBT (skin tag, Apotheosis affixes, enchantments). This hook restores
- * those from the original stack:
- *   - Sets tag.Skin = skin_id from SpecializedReplacementRegistry lookup
- *   - Copies tag.affix_data, tag.affixes (Apotheosis affix nbt)
- *   - Copies Enchantments list
- *   - Copies tag.rarity (Apotheosis tier marker)
+ * Tetra builds the new stack from the replacement's own item stack: of the
+ * original it keeps the damage value and the enchantments, nothing else. This
+ * hook adds, for every item of ours (armor, wand, both spell books):
+ *   - the rest of the original's NBT: Apotheosis affixes, gems and rarity,
+ *     custom name, armor trim, inscribed spells (operator's ruling
+ *     2026-12-28: a conversion keeps what the player paid for; before it,
+ *     only armor with a specialized_replacements entry kept them)
+ *   - full durability
  *
- * No-op if:
- *   - Result is not an ItemModularArmor (e.g., vanilla iron sword path)
- *   - Original's item ID has no specialized_replacements entry (vanilla
- *     iron armor → drops out, generic Tetra replacement applies as-is)
+ * and only for armor whose source has a specialized_replacements entry
+ * (e.g., Cultist Hood):
+ *   - tag.Skin = the entry's skin_id
+ *   - the source item's own attribute modifiers and durability baseline
  */
 public final class SpecializedReplacementHook {
 
@@ -54,23 +58,18 @@ public final class SpecializedReplacementHook {
 
     private static final BiFunction<ItemStack, ItemStack, ItemStack> HOOK = (original, replaced) -> {
         // Only act if the result is one of our reforged items.
-        if (replaced == null || replaced.isEmpty()) return replaced;
+        if (replaced == null || replaced.isEmpty() || !isOurs(replaced)) return replaced;
+        keepSourceNbt(original, replaced);
+        if (replaced.getItem() instanceof ModularSpellBookItem) {
+            SpellbookConversion.keepSpellSlots(original, replaced);
+        }
         if (!(replaced.getItem() instanceof ItemModularArmor)) return replaced;
 
         // Look up specialized replacement enrichment for the original's item.
         var sourceId = ForgeRegistries.ITEMS.getKey(original.getItem());
-        if (sourceId == null) {
-            IridescentReforging.LOGGER.debug(
-                    "[SpecializedReplacementHook] DIAG fired but original item has no registry key");
-            return replaced;
-        }
+        if (sourceId == null) return replaced;
         var defOpt = SpecializedReplacementRegistry.get().getForSourceItem(sourceId);
-        if (defOpt.isEmpty()) {
-            IridescentReforging.LOGGER.debug(
-                    "[SpecializedReplacementHook] DIAG fired for {} -> no specialized_replacements entry; returning unenriched",
-                    sourceId);
-            return replaced;
-        }
+        if (defOpt.isEmpty()) return replaced;
         var def = defOpt.get();
         IridescentReforging.LOGGER.debug(
                 "[SpecializedReplacementHook] DIAG enriching {} -> skin {}", sourceId, def.skinId());
@@ -79,55 +78,6 @@ public final class SpecializedReplacementHook {
         // set bonuses, display name.
         CompoundTag tag = replaced.getOrCreateTag();
         tag.putString(SkinNbt.SKIN_NBT_KEY, def.skinId());
-
-        // Copy identity-preserving NBT from original.
-        //
-        // 2026-05-20: previously enumerated only 4 keys (affix_data, affixes,
-        // Enchantments, rarity). That dropped ISS armor's stat NBT
-        // (irons_spellbooks:mana_modifier, irons_spellbooks:spell_power_modifier,
-        // and other mod-specific keys) during the replacement -- tester report
-        // "Tetra-upgraded ISS armor stats are getting replaced, not added to."
-        // Switched to copy-missing-keys: for every key in srcTag that the new
-        // replaced stack's tag doesn't already own, copy it over. Generic and
-        // resilient to future mod-specific NBT additions (no per-mod schema
-        // enumeration needed). Tetra-controlled keys (module slots, _material,
-        // integrity, honing, improvements) are written by the replacement
-        // BEFORE this hook runs, so they're already present in `tag` and
-        // skipped by the contains() guard below.
-        CompoundTag srcTag = original.getTag();
-        if (srcTag != null) {
-            // Explicit copies first -- documents the common identity keys for
-            // future readers. Generic pass below catches everything else.
-            if (srcTag.contains("affix_data", Tag.TAG_COMPOUND)) {
-                tag.put("affix_data", srcTag.getCompound("affix_data").copy());
-            }
-            if (srcTag.contains("affixes", Tag.TAG_COMPOUND)) {
-                tag.put("affixes", srcTag.getCompound("affixes").copy());
-            }
-            if (srcTag.contains("Enchantments", Tag.TAG_LIST)) {
-                tag.put("Enchantments", srcTag.getList("Enchantments", Tag.TAG_COMPOUND).copy());
-            }
-            if (srcTag.contains("rarity", Tag.TAG_STRING)) {
-                tag.putString("rarity", srcTag.getString("rarity"));
-            }
-
-            // Generic preservation: copy any source key the new stack doesn't
-            // already own. Excludes vanilla `Damage` so the upgraded item
-            // starts at full durability rather than carrying the source's
-            // wear, and excludes the Skin key we set above (defensive --
-            // shouldn't be in srcTag anyway). Tetra's module/material/honing
-            // keys are written to `tag` before this hook fires, so they're
-            // skipped by the contains() guard.
-            for (String key : srcTag.getAllKeys()) {
-                if (tag.contains(key)) continue;                // already written by Tetra or explicit copy above
-                if ("Damage".equals(key)) continue;             // start at full durability post-upgrade
-                if (SkinNbt.SKIN_NBT_KEY.equals(key)) continue;
-                Tag value = srcTag.get(key);
-                if (value != null) {
-                    tag.put(key, value.copy());
-                }
-            }
-        }
 
         // 2026-05-21: Capture mod-specific attribute modifiers from the
         // source item BEFORE the swap loses them. ISS armor (Wizard
@@ -228,6 +178,43 @@ public final class SpecializedReplacementHook {
 
         return replaced;
     };
+
+    private static boolean isOurs(ItemStack stack) {
+        return stack.getItem() instanceof ItemModularArmor
+                || stack.getItem() instanceof ItemModularWand
+                || stack.getItem() instanceof ModularSpellBookItem
+                || stack.getItem() instanceof ModularArsSpellBookItem;
+    }
+
+    /** Keys of the original that would be wrong on the new stack. */
+    private static final Set<String> NOT_KEPT = Set.of(
+            // Tetra has already copied the source's wear as an absolute number,
+            // on a maximum that is often far smaller (200 of 528 -> 200 of 140).
+            ItemStack.TAG_DAMAGE,
+            // death_penalty.js's mark for a piece at its last point of durability
+            "icraft_broken",
+            // vanilla reads this list INSTEAD of the item's own modifiers, so a
+            // copy would switch off everything the modules give
+            "AttributeModifiers",
+            SkinNbt.SKIN_NBT_KEY);
+
+    /**
+     * Copy every NBT key the new stack does not own yet. Tetra writes its own
+     * keys (modules, materials, hone counters, enchantments) before the hook
+     * runs, so those win. Generic on purpose: a list of known keys dropped the
+     * Iron's Spells stat keys once (2026-05-20).
+     */
+    private static void keepSourceNbt(ItemStack original, ItemStack replaced) {
+        CompoundTag tag = replaced.getOrCreateTag();
+        tag.remove(ItemStack.TAG_DAMAGE);  // start at full durability
+        CompoundTag source = original.getTag();
+        if (source == null) return;
+        for (String key : source.getAllKeys()) {
+            if (!tag.contains(key) && !NOT_KEPT.contains(key)) {
+                tag.put(key, source.get(key).copy());
+            }
+        }
+    }
 
     private SpecializedReplacementHook() {}
 }

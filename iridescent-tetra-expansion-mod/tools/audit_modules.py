@@ -2,7 +2,7 @@
 """
 Module + schematic structural audit for iridescent-tetra-expansion-mod.
 
-Runs 8 checks looking for fail-states like the "Emerald robe" bug
+Runs 13 checks looking for fail-states like the "Emerald robe" bug
 (base variant accepting a material the schematic restricts away from).
 
 Usage from the mod source root:
@@ -15,10 +15,14 @@ import glob
 import sys
 import os
 import zipfile
+import re
 from collections import defaultdict
+
+import sync_schematic_materials
 
 MODULES_DIR = 'src/main/resources/data/tetra/modules'
 SCHEMATICS_DIR = 'src/main/resources/data/tetra/schematics'
+REPLACEMENTS_DIR = 'src/main/resources/data/tetra/replacements'
 
 # The three material homes (see skill tetra-module-wiring). Material refs in
 # schematics/variants are "tetra:<category>/<key>" built from each material
@@ -319,6 +323,115 @@ def main():
                     f'{mod_key} -> {imp_ref} (key {sorted(keys)}) applied by no schematic'
                 )
 
+    # CHECK 9: a schematic that builds a module may not accept an open category
+    # unless the module covers it with a wildcard variant. Addon mods register
+    # about 500 materials in our categories, none of them in the registry above
+    # (their jars are not on the build box), and a material without a variant
+    # silently becomes the module's first variant (CB-03, 2026-12-28).
+    for sch_path, sch in schematics.items():
+        for oc in sch.get('outcomes', []):
+            mk = oc.get('moduleKey')
+            if not mk or mk not in modules:
+                continue
+            wild = [m for v in modules[mk].get('variants', [])
+                    for m in v.get('materials', []) if m.endswith('/')]
+            for entry in oc.get('materials', []):
+                if entry.endswith('/') and not any(entry.startswith(w) for w in wild):
+                    issues['open_category'].append(
+                        f'{sch_path} -> {mk}: {entry} also accepts every addon material')
+    for path, _, oc, want in sync_schematic_materials.planned():
+        if oc['materials'] != want:
+            issues['material_list_out_of_date'].append(
+                f'{path.stem} -> {oc["moduleKey"]}: run tools/sync_schematic_materials.py')
+
+    # CHECK 10: a hone writes its OWN level. Tetra sets the level a schematic
+    # names, it does not add one: 112 files said 1 and every hone past the first
+    # was paid for and changed nothing (CB-02). A bare number in a requirement is
+    # an exact match, so "not level 1" is true again at level 2.
+    for sch_path, sch in schematics.items():
+        m = re.search(r'/hone_\w+_([1-5])$', sch_path)
+        if not m:
+            continue
+        level = int(m.group(1))
+        req = sch.get('requirement') or {}
+        reqs = req.get('requirements', [req])
+        for oc in sch.get('outcomes', []):
+            for key, value in (oc.get('improvements') or {}).items():
+                if value != level:
+                    issues['hone_wrong_level'].append(f'{sch_path}: writes level {value} of {key}')
+                has = any(r.get('type') == 'tetra:improvement' and r.get('improvement') == key
+                          and r.get('level') == level - 1 for r in reqs)
+                barred = any(r.get('type') == 'tetra:not'
+                             and r['requirement'].get('improvement') == key
+                             and 'level' not in r['requirement'] for r in reqs)
+                if not (barred if level == 1 else has):
+                    issues['hone_wrong_requirement'].append(
+                        f'{sch_path}: must require '
+                        + ('no level of ' if level == 1 else f'level {level - 1} of ') + key)
+
+    # CHECK 11: an improvement reaches the item only when the slot's module is a
+    # MAJOR module and lists it. Tetra resolves a module's `improvements` entry
+    # as an exact file ("tetra:dir/name"), or as a folder when it ends in "/".
+    # Otherwise it drops the improvement and still takes the payment.
+    accepts = {}
+    modules_by_slot = defaultdict(list)
+    for mod_key, mod in modules.items():
+        accepts[mod_key] = set()
+        for ref in mod.get('improvements', []):
+            keys = improvement_keys(ref) if not ref.endswith('/') else set()
+            if not keys:
+                issues['improvement_ref_unresolved'].append(f'{mod_key}: {ref}')
+            accepts[mod_key] |= keys
+        for slot in mod.get('slots', []):
+            modules_by_slot[slot].append(mod_key)
+    for sch_path, sch in schematics.items():
+        gated = json.dumps(sch.get('requirement') or {})
+        for oc in sch.get('outcomes', []):
+            for key in (oc.get('improvements') or {}):
+                for slot in sch.get('slots', []):
+                    takers = [k for k in modules_by_slot[slot] if key in accepts[k]
+                              and modules[k].get('type') == 'tetra:basic_major_module']
+                    if not takers:
+                        issues['improvement_cannot_land'].append(
+                            f'{sch_path}: no major module of {slot} accepts {key}')
+                    elif len(takers) < len(modules_by_slot[slot]) and not any(
+                            t in gated for t in ('accepts_improvement', '"tetra:improvement"',
+                                                 'module')):
+                        issues['improvement_not_gated_soft'].append(
+                            f'{sch_path}: {key} is offered on every module of {slot}')
+
+    # CHECK 12: a hammer tier Tetra knows. An unknown name asks for no hammer at
+    # all (thermal:steel on 44 hones, CB-12).
+    tiers = {'minecraft:wood', 'minecraft:gold', 'minecraft:stone', 'minecraft:iron',
+             'minecraft:diamond', 'minecraft:netherite', 'tetra:maxed_forge_hammer'}
+    for sch_path, sch in schematics.items():
+        for oc in sch.get('outcomes', []):
+            for tool, tier in (oc.get('requiredTools') or {}).items():
+                if isinstance(tier, str) and tier not in tiers:
+                    issues['unknown_tool_tier'].append(f'{sch_path}: {tool} {tier}')
+
+    # CHECK 13: an armour or book conversion names variants that exist. A missing
+    # one becomes the module's first variant (CB-10).
+    variant_keys = {}
+    for mod_key, mod in modules.items():
+        keys = variant_keys[mod_key] = set()
+        for v in mod.get('variants', []):
+            if v['key'].endswith('/'):
+                for ref in v.get('materials', []):
+                    keys |= {v['key'] + r.rsplit('/', 1)[-1]
+                             for r in (registry if ref.endswith('/') else [ref])
+                             if r.startswith(ref)}
+            else:
+                keys.add(v['key'])
+    for path in sorted(glob.glob(f'{REPLACEMENTS_DIR}/**/*.json', recursive=True)):
+        with open(path, encoding='utf-8') as f:
+            data = json.load(f)
+        for rep in data if isinstance(data, list) else [data]:
+            for slot, (mod_key, variant) in (rep.get('modules') or {}).items():
+                if mod_key in variant_keys and variant not in variant_keys[mod_key]:
+                    issues['conversion_variant_missing'].append(
+                        f'{os.path.basename(path)}: {slot} -> {variant}')
+
     # CHECK 8: orphan modules (not targeted by any schematic).
     # Soft warning - tetra-side schematics may reference vanilla-named modules.
     referenced = {oc['moduleKey'] for s in schematics.values() for oc in s.get('outcomes', []) if oc.get('moduleKey')}
@@ -330,7 +443,8 @@ def main():
         print(f'Clean. Scanned {len(modules)} modules + {len(schematics)} schematics.')
         return 0
 
-    SOFT = {'unreachable_variant_soft', 'schematic_category_empty', 'no_improvement_schematic'}
+    SOFT = {'unreachable_variant_soft', 'schematic_category_empty', 'no_improvement_schematic',
+            'improvement_not_gated_soft'}
     hard_hit = False
     for cat, items in issues.items():
         tag = ' [soft]' if cat in SOFT else ''

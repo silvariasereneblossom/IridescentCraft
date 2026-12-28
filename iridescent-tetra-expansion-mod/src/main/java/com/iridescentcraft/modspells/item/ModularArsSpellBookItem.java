@@ -216,7 +216,7 @@ public class ModularArsSpellBookItem extends SpellBook implements IModularItem {
 
     @Override
     public boolean canGainHoneProgress(ItemStack itemStack) {
-        return false;
+        return true;
     }
 
     @Override

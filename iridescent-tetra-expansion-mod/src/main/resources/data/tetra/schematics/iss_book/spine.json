@@ -1,27 +1,100 @@
 {
-    "slots": [
-        "iss_book/spine"
-    ],
-    "materialSlotCount": 1,
-    "displayType": "minor",
-    "glyph": {
-        "textureLocation": "iridescent_modular_spells:textures/gui/glyphs.png",
-        "textureX": 0,
-        "textureY": 0
-    },
-    "translation": {
-        "integrity": 1
-    },
-    "outcomes": [
-        {
-            "materials": [
-                "tetra:metal/",
-                "tetra:skin/",
-                "tetra:fibre/"
-            ],
-            "countFactor": 1,
-            "moduleKey": "iss_book/spine",
-            "moduleVariant": "spine/"
-        }
-    ]
+  "slots": [
+    "iss_book/spine"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "minor",
+  "glyph": {
+    "textureLocation": "iridescent_modular_spells:textures/gui/glyphs.png",
+    "textureX": 0,
+    "textureY": 0
+  },
+  "translation": {
+    "integrity": 1
+  },
+  "outcomes": [
+    {
+      "materials": [
+        "tetra:metal/aethersteel",
+        "tetra:metal/brass",
+        "tetra:metal/charoite",
+        "tetra:metal/deorum",
+        "tetra:metal/dimlite",
+        "tetra:metal/elementium",
+        "tetra:metal/enderium",
+        "tetra:metal/fiery",
+        "tetra:metal/garnite",
+        "tetra:metal/horizonite",
+        "tetra:metal/iridium",
+        "tetra:metal/ironwood",
+        "tetra:metal/knight",
+        "tetra:metal/knightmetal",
+        "tetra:metal/lumium",
+        "tetra:metal/manasteel",
+        "tetra:metal/osmium",
+        "tetra:metal/phantom",
+        "tetra:metal/refined_obsidian",
+        "tetra:metal/signalum",
+        "tetra:metal/steel",
+        "tetra:metal/steeleaf",
+        "tetra:metal/terrasteel",
+        "tetra:metal/undergarden_cloggrum",
+        "tetra:metal/undergarden_forgotten_metal",
+        "tetra:metal/undergarden_froststeel",
+        "tetra:metal/unorithe",
+        "tetra:metal/copper",
+        "tetra:metal/iron",
+        "tetra:metal/gold",
+        "tetra:metal/netherite",
+        "tetra:metal/cm_ignitium",
+        "tetra:metal/dd_warden",
+        "tetra:metal/fa_draco_arcanus",
+        "tetra:metal/fa_mortem",
+        "tetra:metal/fa_tyr",
+        "tetra:metal/ae_slider",
+        "tetra:metal/ae_sunspirit",
+        "tetra:metal/ae_valkyrie",
+        "tetra:metal/bm_gob",
+        "tetra:metal/bm_umvuthi",
+        "tetra:metal/bm_wroughtnaut",
+        "tetra:metal/bs_alchemist",
+        "tetra:metal/bs_starlit",
+        "tetra:metal/cm_ancient_metal",
+        "tetra:metal/cm_cursium",
+        "tetra:metal/cm_ender_guard",
+        "tetra:metal/cm_leviathan",
+        "tetra:metal/cm_monstrosity",
+        "tetra:metal/cm_witherite",
+        "tetra:metal/cs_drakara",
+        "tetra:metal/da_eots",
+        "tetra:metal/iss_citadel",
+        "tetra:metal/iss_deadking",
+        "tetra:metal/iss_magehunter",
+        "tetra:metal/tf_hydra",
+        "tetra:metal/tf_knightphantom",
+        "tetra:metal/tf_minoshroom",
+        "tetra:metal/ug_forgotten_guardian",
+        "tetra:metal/vn_warden",
+        "tetra:metal/arcane_ingot",
+        "tetra:metal/stratus",
+        "tetra:skin/leather",
+        "tetra:skin/deathskin",
+        "tetra:skin/hide",
+        "tetra:skin/magebloom",
+        "tetra:skin/rotten_leather",
+        "tetra:skin/tf_arctic",
+        "tetra:skin/tf_yeti",
+        "tetra:fibre/dragon_sinew",
+        "tetra:fibre/paper",
+        "tetra:fibre/phantom_membrane",
+        "tetra:fibre/string",
+        "tetra:fibre/twisting_vine",
+        "tetra:fibre/vine",
+        "tetra:fibre/weeping_vine"
+      ],
+      "countFactor": 1,
+      "moduleKey": "iss_book/spine",
+      "moduleVariant": "spine/"
+    }
+  ]
 }

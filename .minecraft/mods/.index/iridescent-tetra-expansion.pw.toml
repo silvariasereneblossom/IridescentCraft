@@ -3,7 +3,7 @@ name = 'Iridescent Tetra Expansion'
 side = 'both'
 
 [download]
-hash = '5d26da7c7a50e580282c1eb3f62f8bd3063cb02272aba66a941878a24f97cbed'
+hash = 'cb230dc3e5724160d6e4115d520b7fc96f597f7cc363acf3334b4f2bb38592a3'
 hash-format = 'sha256'
 mode = 'url'
 url = 'https://raw.githubusercontent.com/silvariasereneblossom/IridescentCraft/main/.minecraft/mods/iridescent_tetra_expansion-1.0.0.jar'

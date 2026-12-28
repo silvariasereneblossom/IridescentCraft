@@ -1,26 +1,38 @@
 {
-    "slots": [
-        "iss_book/pages"
-    ],
-    "materialSlotCount": 1,
-    "displayType": "minor",
-    "glyph": {
-        "textureLocation": "iridescent_modular_spells:textures/gui/glyphs.png",
-        "textureX": 16,
-        "textureY": 0
-    },
-    "translation": {
-        "integrity": 1
-    },
-    "outcomes": [
-        {
-            "materials": [
-                "tetra:fibre/",
-                "tetra:skin/"
-            ],
-            "countFactor": 1,
-            "moduleKey": "iss_book/pages",
-            "moduleVariant": "pages/"
-        }
-    ]
+  "slots": [
+    "iss_book/pages"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "minor",
+  "glyph": {
+    "textureLocation": "iridescent_modular_spells:textures/gui/glyphs.png",
+    "textureX": 16,
+    "textureY": 0
+  },
+  "translation": {
+    "integrity": 1
+  },
+  "outcomes": [
+    {
+      "materials": [
+        "tetra:fibre/paper",
+        "tetra:fibre/dragon_sinew",
+        "tetra:fibre/phantom_membrane",
+        "tetra:fibre/string",
+        "tetra:fibre/twisting_vine",
+        "tetra:fibre/vine",
+        "tetra:fibre/weeping_vine",
+        "tetra:skin/leather",
+        "tetra:skin/deathskin",
+        "tetra:skin/rotten_leather",
+        "tetra:skin/tf_arctic",
+        "tetra:skin/tf_yeti",
+        "tetra:skin/hide",
+        "tetra:skin/magebloom"
+      ],
+      "countFactor": 1,
+      "moduleKey": "iss_book/pages",
+      "moduleVariant": "pages/"
+    }
+  ]
 }

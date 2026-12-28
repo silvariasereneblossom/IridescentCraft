@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "iridescent_modular_spells:mana_capacity",
+    "iridescent_modular_spells:mana_flow",
+    "iridescent_reforging:attunement"
+  ]
+}

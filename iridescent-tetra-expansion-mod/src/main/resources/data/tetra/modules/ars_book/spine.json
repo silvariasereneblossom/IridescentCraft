@@ -1,9 +1,12 @@
 {
-  "type": "tetra:basic_module",
+  "type": "tetra:basic_major_module",
   "slots": [
     "ars_book/spine"
   ],
-  "improvements": [],
+  "improvements": [
+    "tetra:iridescent_modular_spells/ars_book_spine_hone_mana_regen",
+    "tetra:iridescent_modular_spells/ars_book_spine_settled_mana_regen"
+  ],
   "variants": [
     {
       "materials": [

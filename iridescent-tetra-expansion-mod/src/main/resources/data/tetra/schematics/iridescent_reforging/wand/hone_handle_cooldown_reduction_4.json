@@ -21,24 +21,14 @@
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "wand_handle_hone_cooldown_reduction",
-          "level": 4
+          "improvement": "wand_handle_hone_spell_power_b"
         }
       },
       {
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "wand_handle_hone_spell_power_b",
-          "level": 1
-        }
-      },
-      {
-        "type": "tetra:not",
-        "requirement": {
-          "type": "tetra:improvement",
-          "improvement": "wand_handle_hone_mana_regen_c",
-          "level": 1
+          "improvement": "wand_handle_hone_mana_regen_c"
         }
       }
     ]
@@ -49,7 +39,7 @@
         "hammer_dig": "minecraft:diamond"
       },
       "improvements": {
-        "wand_handle_hone_cooldown_reduction": 1
+        "wand_handle_hone_cooldown_reduction": 4
       }
     }
   ]

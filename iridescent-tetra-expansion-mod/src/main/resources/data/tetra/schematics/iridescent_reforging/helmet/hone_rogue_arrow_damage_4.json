@@ -20,14 +20,6 @@
         "type": "tetra:improvement",
         "improvement": "armor/rogue_hone/helmet",
         "level": 3
-      },
-      {
-        "type": "tetra:not",
-        "requirement": {
-          "type": "tetra:improvement",
-          "improvement": "armor/rogue_hone/helmet",
-          "level": 4
-        }
       }
     ]
   },
@@ -37,7 +29,7 @@
         "hammer_dig": "minecraft:diamond"
       },
       "improvements": {
-        "armor/rogue_hone/helmet": 1
+        "armor/rogue_hone/helmet": 4
       }
     }
   ]

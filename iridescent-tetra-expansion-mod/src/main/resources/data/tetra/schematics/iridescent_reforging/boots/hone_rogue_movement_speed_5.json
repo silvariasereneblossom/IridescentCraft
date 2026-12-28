@@ -20,14 +20,6 @@
         "type": "tetra:improvement",
         "improvement": "armor/rogue_hone/boots",
         "level": 4
-      },
-      {
-        "type": "tetra:not",
-        "requirement": {
-          "type": "tetra:improvement",
-          "improvement": "armor/rogue_hone/boots",
-          "level": 5
-        }
       }
     ]
   },
@@ -37,7 +29,7 @@
         "hammer_dig": "minecraft:netherite"
       },
       "improvements": {
-        "armor/rogue_hone/boots": 1
+        "armor/rogue_hone/boots": 5
       }
     }
   ]

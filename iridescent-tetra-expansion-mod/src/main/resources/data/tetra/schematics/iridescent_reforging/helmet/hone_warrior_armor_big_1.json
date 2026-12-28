@@ -20,8 +20,7 @@
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "armor/warrior_hone/helmet",
-          "level": 1
+          "improvement": "armor/warrior_hone/helmet"
         }
       }
     ]

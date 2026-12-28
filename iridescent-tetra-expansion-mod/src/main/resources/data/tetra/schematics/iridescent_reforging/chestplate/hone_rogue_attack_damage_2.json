@@ -20,14 +20,6 @@
         "type": "tetra:improvement",
         "improvement": "armor/rogue_hone/chestplate",
         "level": 1
-      },
-      {
-        "type": "tetra:not",
-        "requirement": {
-          "type": "tetra:improvement",
-          "improvement": "armor/rogue_hone/chestplate",
-          "level": 2
-        }
       }
     ]
   },
@@ -37,7 +29,7 @@
         "hammer_dig": "minecraft:iron"
       },
       "improvements": {
-        "armor/rogue_hone/chestplate": 1
+        "armor/rogue_hone/chestplate": 2
       }
     }
   ]

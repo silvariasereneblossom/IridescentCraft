@@ -20,8 +20,7 @@
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "armor/balanced_hone/boots",
-          "level": 1
+          "improvement": "armor/balanced_hone/boots"
         }
       }
     ]

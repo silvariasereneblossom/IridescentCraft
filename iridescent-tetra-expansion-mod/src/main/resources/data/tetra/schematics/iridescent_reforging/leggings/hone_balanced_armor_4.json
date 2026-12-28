@@ -20,14 +20,6 @@
         "type": "tetra:improvement",
         "improvement": "armor/balanced_hone/leggings",
         "level": 3
-      },
-      {
-        "type": "tetra:not",
-        "requirement": {
-          "type": "tetra:improvement",
-          "improvement": "armor/balanced_hone/leggings",
-          "level": 4
-        }
       }
     ]
   },
@@ -37,7 +29,7 @@
         "hammer_dig": "minecraft:diamond"
       },
       "improvements": {
-        "armor/balanced_hone/leggings": 1
+        "armor/balanced_hone/leggings": 4
       }
     }
   ]

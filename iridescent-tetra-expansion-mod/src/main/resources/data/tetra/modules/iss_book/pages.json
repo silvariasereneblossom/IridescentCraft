@@ -1,9 +1,12 @@
 {
-  "type": "tetra:basic_module",
+  "type": "tetra:basic_major_module",
   "slots": [
     "iss_book/pages"
   ],
-  "improvements": [],
+  "improvements": [
+    "tetra:iridescent_modular_spells/iss_book_pages_hone_cast_time_reduction",
+    "tetra:iridescent_modular_spells/iss_book_pages_settled_cast_time_reduction"
+  ],
   "variants": [
     {
       "materials": [

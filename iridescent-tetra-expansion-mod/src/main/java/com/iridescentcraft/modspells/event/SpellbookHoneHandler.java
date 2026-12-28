@@ -13,6 +13,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import se.mickelus.tetra.items.modular.IModularItem;
+import top.theillusivec4.curios.api.CuriosApi;
 
 /**
  * Drives modular spellbook honing progression. Tetra ships {@code tickProgression}
@@ -20,13 +21,13 @@ import se.mickelus.tetra.items.modular.IModularItem;
  * items like spell books. Mirrors the {@code ArmorHoneHandler} pattern with
  * three trigger sources:
  *
- *   1. {@link SpellOnCastEvent} (Iron's Spellbooks) -> +1 tick per held
- *      {@link ModularSpellBookItem}.
+ *   1. {@link SpellOnCastEvent} (Iron's Spellbooks) -> +1 tick per held or
+ *      WORN {@link ModularSpellBookItem}.
  *   2. {@link SpellCastEvent} (Ars Nouveau) -> +1 tick per held
  *      {@link ModularArsSpellBookItem}.
  *   3. {@link TickEvent.PlayerTickEvent} every 1200 ticks (= 60s at 20 TPS)
- *      -> +1 tick per held modular spellbook of either kind. Floor for
- *      non-combat play.
+ *      -> +1 tick per held modular spellbook of either kind and per worn
+ *      Iron's book. Floor for non-combat play.
  *
  * The modular wand ({@link ItemModularWand}) is school-agnostic: it is a
  * main-hand caster stat-stick that boosts whatever spell the holder casts,
@@ -35,9 +36,9 @@ import se.mickelus.tetra.items.modular.IModularItem;
  * (ItemModularWand.computeTier), so this handler is its sole progression
  * driver -- without it the wand never advances past tier I.
  *
- * Slot scope: mainhand + offhand only. Curios slots not iterated to avoid a
- * hard dep on the Curios API at this layer; passive ticks while held cover
- * non-cast progression.
+ * Slot scope: mainhand + offhand, and the Curios slots for the Iron's book: it
+ * casts from its spellbook slot and never from the hand, so a hands-only scan
+ * would leave it without honing (books hone since the 2026-12-28 ruling).
  *
  * IModularItem.tickProgression handles the gating internally
  * (ConfigHandler.moduleProgression flag, canGainHoneProgress check, NBT
@@ -56,6 +57,7 @@ public final class SpellbookHoneHandler {
         Player player = event.getEntity();
         if (player == null || player.level().isClientSide) return;
         progressHeld(player, ModularSpellBookItem.class, 1);
+        progressWornBook(player, 1);
         progressHeld(player, ItemModularWand.class, 1);
     }
 
@@ -75,18 +77,28 @@ public final class SpellbookHoneHandler {
         if (player.level().isClientSide) return;
         if (player.tickCount % PASSIVE_TICK_INTERVAL != 0) return;
         progressHeld(player, ModularSpellBookItem.class, 1);
+        progressWornBook(player, 1);
         progressHeld(player, ModularArsSpellBookItem.class, 1);
         progressHeld(player, ItemModularWand.class, 1);
     }
 
     /**
      * Tick honing progression on every held stack whose item is an instance
-     * of {@code itemClass}. Two slots iterated: mainhand + offhand. Curios
-     * slots are skipped at this layer (no Curios dep).
+     * of {@code itemClass}. Two slots iterated: mainhand + offhand.
      */
     private static void progressHeld(Player player, Class<?> itemClass, int amount) {
         tryProgress(player, player.getMainHandItem(), itemClass, amount);
         tryProgress(player, player.getOffhandItem(), itemClass, amount);
+    }
+
+    /** The same for an Iron's book worn in a Curios slot. */
+    private static void progressWornBook(Player player, int amount) {
+        CuriosApi.getCuriosInventory(player).ifPresent(handler -> {
+            var worn = handler.getEquippedCurios();
+            for (int i = 0; i < worn.getSlots(); i++) {
+                tryProgress(player, worn.getStackInSlot(i), ModularSpellBookItem.class, amount);
+            }
+        });
     }
 
     private static void tryProgress(Player player, ItemStack stack, Class<?> itemClass, int amount) {

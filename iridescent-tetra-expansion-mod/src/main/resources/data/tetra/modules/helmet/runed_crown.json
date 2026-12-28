@@ -32,9 +32,6 @@
         "models": [],
         "magicCapacity": 1.0
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -61,9 +58,6 @@
         ],
         "models": [],
         "magicCapacity": 1.0
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -92,9 +86,6 @@
         "models": [],
         "magicCapacity": 1.0
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -121,9 +112,6 @@
         ],
         "models": [],
         "magicCapacity": 1.0
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -152,9 +140,6 @@
         "models": [],
         "magicCapacity": 1.0
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -181,9 +166,6 @@
         ],
         "models": [],
         "magicCapacity": 1.0
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -212,9 +194,6 @@
         "models": [],
         "magicCapacity": 1.0
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -241,9 +220,6 @@
         ],
         "models": [],
         "magicCapacity": 1.0
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -272,9 +248,6 @@
         "models": [],
         "magicCapacity": 1.0
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -301,9 +274,6 @@
         ],
         "models": [],
         "magicCapacity": 1.0
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -332,9 +302,6 @@
         "models": [],
         "magicCapacity": 1.0
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -361,9 +328,6 @@
         ],
         "models": [],
         "magicCapacity": 1.0
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -392,9 +356,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -421,9 +382,6 @@
         ],
         "models": [],
         "magicCapacity": 1
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -452,9 +410,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -481,9 +436,6 @@
         ],
         "models": [],
         "magicCapacity": 1
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -512,9 +464,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -541,9 +490,6 @@
         ],
         "models": [],
         "magicCapacity": 1
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -572,9 +518,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -601,9 +544,6 @@
         ],
         "models": [],
         "magicCapacity": 1
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -632,9 +572,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -661,9 +598,6 @@
         ],
         "models": [],
         "magicCapacity": 1
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -692,9 +626,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -721,9 +652,6 @@
         ],
         "models": [],
         "magicCapacity": 1
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -752,9 +680,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -781,9 +706,6 @@
         ],
         "models": [],
         "magicCapacity": 1
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -812,9 +734,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -841,9 +760,6 @@
         ],
         "models": [],
         "magicCapacity": 1
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -872,9 +788,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -901,9 +814,6 @@
         ],
         "models": [],
         "magicCapacity": 1
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -932,9 +842,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -961,9 +868,6 @@
         ],
         "models": [],
         "magicCapacity": 1
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -992,9 +896,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -1021,9 +922,6 @@
         ],
         "models": [],
         "magicCapacity": 1
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -1052,9 +950,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -1081,9 +976,6 @@
         ],
         "models": [],
         "magicCapacity": 1
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -1112,9 +1004,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -1141,9 +1030,6 @@
         ],
         "models": [],
         "magicCapacity": 1
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
@@ -1172,9 +1058,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -1202,9 +1085,6 @@
         "models": [],
         "magicCapacity": 1
       },
-      "aspects": {
-        "icraft_magic_weapon": 2
-      },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,
         "irons_spellbooks:spell_power": 0.05,
@@ -1231,9 +1111,6 @@
         ],
         "models": [],
         "magicCapacity": 1
-      },
-      "aspects": {
-        "icraft_magic_weapon": 2
       },
       "attributes": {
         "irons_spellbooks:max_mana": 10.0,

@@ -1,5 +1,5 @@
 {
-    "generated_at":  "2026-12-28T20:08:17Z",
+    "generated_at":  "2026-12-28T20:08:48Z",
     "generated_by":  "regen_custom_jars_manifest.ps1 on SILVSARHH-1 by silvariazemaitis",
     "algorithm":  "SHA-256",
     "jars":  {
@@ -16,8 +16,8 @@
                                                      "size":  8941
                                                  },
                  "iridescent_codex_data.jar":  {
-                                                   "sha256":  "a91be4ed50eee37b6eb53dd18782f59cc46784cb29c00c56e38a082561a0152a",
-                                                   "size":  553806
+                                                   "sha256":  "da194feebae922fb7025dc23a116f2b67bfbb84b5511d27693edf0e7ec601d1b",
+                                                   "size":  554182
                                                },
                  "iridescent_difficulty-0.1.0.jar":  {
                                                          "sha256":  "13a8ab38dbff5b57b07d841fac9958cf7affb755cc83cf6988190afe17e3d9fa",
@@ -40,8 +40,8 @@
                                                      "size":  55129
                                                  },
                  "iridescent_tetra_expansion-1.0.0.jar":  {
-                                                              "sha256":  "5d26da7c7a50e580282c1eb3f62f8bd3063cb02272aba66a941878a24f97cbed",
-                                                              "size":  1593191
+                                                              "sha256":  "cb230dc3e5724160d6e4115d520b7fc96f597f7cc363acf3334b4f2bb38592a3",
+                                                              "size":  1630267
                                                           },
                  "justlevelingfork-1.2.1-iridescent.1.jar":  {
                                                                  "sha256":  "18dd16a2e39c53250a19c92d167ee76f7856bb9d7119b33fd6d0ab40df71ed27",

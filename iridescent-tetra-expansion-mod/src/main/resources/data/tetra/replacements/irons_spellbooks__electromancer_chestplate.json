@@ -21,7 +21,7 @@
       ],
       "chestplate/pauldrons": [
         "chestplate/light_pauldrons",
-        "light_pauldrons/wool"
+        "light_pauldrons/arcane_cloth"
       ]
     }
   }

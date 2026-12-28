@@ -13,27 +13,28 @@
     "type": "tetra:and",
     "requirements": [
       {
+        "type": "tetra:accepts_improvement",
+        "improvement": "wand_core_hone_mana_regen_b"
+      },
+      {
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "wand_core_hone_mana_regen_b",
-          "level": 1
+          "improvement": "wand_core_hone_mana_regen_b"
         }
       },
       {
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "wand_core_hone_max_mana",
-          "level": 1
+          "improvement": "wand_core_hone_max_mana"
         }
       },
       {
         "type": "tetra:not",
         "requirement": {
           "type": "tetra:improvement",
-          "improvement": "wand_core_hone_cooldown_reduction_c",
-          "level": 1
+          "improvement": "wand_core_hone_cooldown_reduction_c"
         }
       }
     ]

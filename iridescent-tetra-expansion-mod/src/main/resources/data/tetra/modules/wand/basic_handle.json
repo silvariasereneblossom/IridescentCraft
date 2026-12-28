@@ -4,7 +4,9 @@
     "wand/handle"
   ],
   "improvements": [
-    "tetra:iridescent_reforging/wand_handle_"
+    "tetra:iridescent_reforging/wand_handle_hone_cooldown_reduction",
+    "tetra:iridescent_reforging/wand_handle_hone_mana_regen_c",
+    "tetra:iridescent_reforging/wand_handle_hone_spell_power_b"
   ],
   "variants": [
     {

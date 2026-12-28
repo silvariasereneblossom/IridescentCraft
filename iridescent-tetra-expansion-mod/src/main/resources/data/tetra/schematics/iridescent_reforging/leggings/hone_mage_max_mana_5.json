@@ -20,14 +20,6 @@
         "type": "tetra:improvement",
         "improvement": "armor/mage_hone/leggings",
         "level": 4
-      },
-      {
-        "type": "tetra:not",
-        "requirement": {
-          "type": "tetra:improvement",
-          "improvement": "armor/mage_hone/leggings",
-          "level": 5
-        }
       }
     ]
   },
@@ -37,7 +29,7 @@
         "hammer_dig": "minecraft:netherite"
       },
       "improvements": {
-        "armor/mage_hone/leggings": 1
+        "armor/mage_hone/leggings": 5
       }
     }
   ]

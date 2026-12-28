@@ -13,7 +13,7 @@
       ],
       "helmet/visor": [
         "helmet/slit_visor",
-        "slit_visor/wool"
+        "slit_visor/arcane_cloth"
       ],
       "helmet/crest": [
         "helmet/plain_crest",

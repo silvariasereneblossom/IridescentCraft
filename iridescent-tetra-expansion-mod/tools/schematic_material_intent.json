@@ -1,0 +1,496 @@
+{
+  "ars_book/back_cover_main": {
+    "ars_book/back_cover": [
+      "tetra:skin/",
+      "tetra:metal/",
+      "tetra:bone/",
+      "tetra:gem/"
+    ]
+  },
+  "ars_book/front_cover_main": {
+    "ars_book/front_cover": [
+      "tetra:skin/",
+      "tetra:metal/",
+      "tetra:bone/",
+      "tetra:gem/"
+    ]
+  },
+  "ars_book/spine": {
+    "ars_book/spine": [
+      "tetra:metal/",
+      "tetra:skin/",
+      "tetra:fibre/"
+    ]
+  },
+  "iridescent_reforging/boots/basic_boot_sole": {
+    "boots/basic_boot_sole": [
+      "tetra:metal/",
+      "tetra:skin/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/boots/cushioned_heel": {
+    "boots/cushioned_heel": [
+      "tetra:metal/",
+      "tetra:skin/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/boots/fur_boot_lining": {
+    "boots/fur_boot_lining": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/boots/heavy_boot_sole": {
+    "boots/heavy_boot_sole": [
+      "tetra:metal/",
+      "tetra:skin/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/boots/iron_lacing": {
+    "boots/iron_lacing": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/boots/leather_lacing": {
+    "boots/leather_lacing": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/boots/light_boot_sole": {
+    "boots/light_boot_sole": [
+      "tetra:metal/",
+      "tetra:skin/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/boots/padded_boot_lining": {
+    "boots/padded_boot_lining": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/boots/runed_boot_sole": {
+    "boots/runed_boot_sole": [
+      "tetra:fabric/",
+      "tetra:skin/",
+      "tetra:fibre/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/boots/silk_boot_lining": {
+    "boots/silk_boot_lining": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/boots/silk_lacing": {
+    "boots/silk_lacing": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/boots/spiked_heel": {
+    "boots/spiked_heel": [
+      "tetra:metal/",
+      "tetra:skin/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/boots/standard_heel": {
+    "boots/standard_heel": [
+      "tetra:metal/",
+      "tetra:skin/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/boots/vestment_boot_sole": {
+    "boots/vestment_boot_sole": [
+      "tetra:fabric/",
+      "tetra:skin/",
+      "tetra:fibre/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/chestplate/breastplate": {
+    "chestplate/breastplate": [
+      "tetra:metal/",
+      "tetra:gem/",
+      "tetra:bone/tf_naga",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/chestplate/chainmail_lining": {
+    "chestplate/chainmail_lining": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/chestplate/cuirass": {
+    "chestplate/cuirass": [
+      "tetra:metal/",
+      "tetra:gem/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/chestplate/decorative_trim": {
+    "chestplate/decorative_trim": [
+      "tetra:metal/",
+      "tetra:fabric/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/chestplate/gilded_trim": {
+    "chestplate/gilded_trim": [
+      "tetra:metal/",
+      "tetra:fabric/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/chestplate/heavy_pauldrons": {
+    "chestplate/heavy_pauldrons": [
+      "tetra:metal/",
+      "tetra:gem/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/chestplate/light_pauldrons": {
+    "chestplate/light_pauldrons": [
+      "tetra:metal/",
+      "tetra:gem/",
+      "tetra:bone/tf_naga",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/chestplate/padded_lining": {
+    "chestplate/padded_lining": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/chestplate/runed_chest": {
+    "chestplate/runed_chest": [
+      "tetra:fabric/",
+      "tetra:skin/",
+      "tetra:fibre/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/chestplate/scaled_chest": {
+    "chestplate/scaled_chest": [
+      "tetra:metal/",
+      "tetra:gem/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/chestplate/silk_lining": {
+    "chestplate/silk_lining": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/chestplate/simple_trim": {
+    "chestplate/simple_trim": [
+      "tetra:metal/",
+      "tetra:fabric/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/chestplate/spiked_pauldrons": {
+    "chestplate/spiked_pauldrons": [
+      "tetra:metal/",
+      "tetra:gem/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/chestplate/vestment_chest": {
+    "chestplate/vestment_chest": [
+      "tetra:fabric/",
+      "tetra:skin/",
+      "tetra:fibre/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/helmet/basic_crown": {
+    "helmet/basic_crown": [
+      "tetra:metal/",
+      "tetra:gem/",
+      "tetra:bone/tf_naga",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/helmet/chain_strap": {
+    "helmet/chain_strap": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/helmet/cloth_strap": {
+    "helmet/cloth_strap": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/helmet/feathered_crest": {
+    "helmet/feathered_crest": [
+      "tetra:metal/",
+      "tetra:fabric/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/helmet/full_visor": {
+    "helmet/full_visor": [
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/helmet/goggles": {
+    "helmet/goggles": [
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/helmet/heavy_crown": {
+    "helmet/heavy_crown": [
+      "tetra:metal/",
+      "tetra:gem/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/helmet/leather_strap": {
+    "helmet/leather_strap": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/helmet/light_crown": {
+    "helmet/light_crown": [
+      "tetra:metal/",
+      "tetra:gem/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/helmet/plain_crest": {
+    "helmet/plain_crest": [
+      "tetra:metal/",
+      "tetra:fabric/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/helmet/runed_crown": {
+    "helmet/runed_crown": [
+      "tetra:fabric/",
+      "tetra:skin/",
+      "tetra:fibre/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/helmet/slit_visor": {
+    "helmet/slit_visor": [
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/helmet/spiked_crest": {
+    "helmet/spiked_crest": [
+      "tetra:metal/",
+      "tetra:fabric/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/helmet/vestment_crown": {
+    "helmet/vestment_crown": [
+      "tetra:fabric/",
+      "tetra:skin/",
+      "tetra:fibre/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/leggings/agile_greaves": {
+    "leggings/agile_greaves": [
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/leggings/chain_belt": {
+    "leggings/chain_belt": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/leggings/cloth_cuisses": {
+    "leggings/cloth_cuisses": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/leggings/full_leg_plate": {
+    "leggings/full_leg_plate": [
+      "tetra:metal/",
+      "tetra:gem/",
+      "tetra:bone/tf_naga",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/leggings/heavy_leg_plate": {
+    "leggings/heavy_leg_plate": [
+      "tetra:metal/",
+      "tetra:gem/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/leggings/leather_belt": {
+    "leggings/leather_belt": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/leggings/light_leg_plate": {
+    "leggings/light_leg_plate": [
+      "tetra:metal/",
+      "tetra:gem/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/leggings/padded_cuisses": {
+    "leggings/padded_cuisses": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/leggings/plated_cuisses": {
+    "leggings/plated_cuisses": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/leggings/reinforced_greaves": {
+    "leggings/reinforced_greaves": [
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/leggings/runed_leg_plate": {
+    "leggings/runed_leg_plate": [
+      "tetra:fabric/",
+      "tetra:skin/",
+      "tetra:fibre/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/leggings/sash": {
+    "leggings/sash": [
+      "tetra:skin/",
+      "tetra:fabric/",
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/leggings/standard_greaves": {
+    "leggings/standard_greaves": [
+      "tetra:metal/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/leggings/vestment_leg_plate": {
+    "leggings/vestment_leg_plate": [
+      "tetra:fabric/",
+      "tetra:skin/",
+      "tetra:fibre/",
+      "tetra:themed/"
+    ]
+  },
+  "iridescent_reforging/wand/cap": {
+    "wand/basic_cap": [
+      "tetra:wood/",
+      "tetra:stone/",
+      "tetra:metal/",
+      "tetra:gem/"
+    ]
+  },
+  "iridescent_reforging/wand/core": {
+    "wand/basic_core": [
+      "tetra:wood/",
+      "tetra:stone/",
+      "tetra:metal/",
+      "tetra:gem/"
+    ]
+  },
+  "iridescent_reforging/wand/handle": {
+    "wand/basic_handle": [
+      "tetra:wood/",
+      "tetra:stone/",
+      "tetra:metal/",
+      "tetra:gem/"
+    ]
+  },
+  "iridescent_reforging/wand/inlay": {
+    "wand/basic_inlay": [
+      "tetra:wood/",
+      "tetra:stone/",
+      "tetra:metal/",
+      "tetra:gem/"
+    ]
+  },
+  "iss_book/back_cover_main": {
+    "iss_book/back_cover": [
+      "tetra:skin/",
+      "tetra:metal/",
+      "tetra:bone/",
+      "tetra:gem/"
+    ]
+  },
+  "iss_book/front_cover_main": {
+    "iss_book/front_cover": [
+      "tetra:skin/",
+      "tetra:metal/",
+      "tetra:bone/",
+      "tetra:gem/"
+    ]
+  },
+  "iss_book/pages": {
+    "iss_book/pages": [
+      "tetra:fibre/",
+      "tetra:skin/"
+    ]
+  },
+  "iss_book/spine": {
+    "iss_book/spine": [
+      "tetra:metal/",
+      "tetra:skin/",
+      "tetra:fibre/"
+    ]
+  }
+}

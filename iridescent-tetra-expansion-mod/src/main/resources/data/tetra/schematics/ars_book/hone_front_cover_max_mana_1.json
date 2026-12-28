@@ -10,11 +10,20 @@
     "textureY": 240
   },
   "requirement": {
-    "type": "tetra:not",
-    "requirement": {
-      "type": "tetra:improvement",
-      "improvement": "ars_book_front_cover_hone_max_mana"
-    }
+    "type": "tetra:and",
+    "requirements": [
+      {
+        "type": "tetra:accepts_improvement",
+        "improvement": "ars_book_front_cover_hone_max_mana"
+      },
+      {
+        "type": "tetra:not",
+        "requirement": {
+          "type": "tetra:improvement",
+          "improvement": "ars_book_front_cover_hone_max_mana"
+        }
+      }
+    ]
   },
   "outcomes": [
     {
