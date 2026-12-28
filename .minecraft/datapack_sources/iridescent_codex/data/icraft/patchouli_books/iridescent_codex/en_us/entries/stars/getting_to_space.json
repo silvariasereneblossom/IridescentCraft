@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "The Ad Astra planets and their orbits are $(bold)Tier 4$() dimensions. Reaching the Tier 4 stage lets you in; you do not need to kill the dragon first.$(br2)To launch you need a $(bold)Rocket Workbench$(), a $(bold)rocket$() and $(bold)fuel$(). None of them is cheap, and all three need Tier 4 infrastructure already in place."
+      "text": "The Ad Astra planets and their orbits are $(bold)Tier 4$() dimensions. Reaching the Tier 4 stage lets you in; you do not need to kill the dragon first.$(br2)To launch you need a $(bold)rocket$(), a $(bold)launch pad$() and $(bold)fuel$(). None of them is cheap, and all three need Tier 4 infrastructure already in place."
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Rocket Workbench$()$(br)You build every rocket at this station. Only a Tier 4 player can craft it, from Netherite, Mekanism Steel Casings and Steel Blocks.$(br2)$(bold)Fuel Refining$()$(br)Ad Astra fuel is refined with RF, and the refining takes $(italic)significant$() power: a coal generator will not cut it. Bring your Mekanism Fusion Reactor or Thermal Dynamos."
+      "text": "$(bold)Rockets$()$(br)Every rocket is built at a $(bold)crafting table$(), never at the Rocket Workbench. From the second on, each asks for stone from the world before it.$(br2)$(bold)Fuel Refining$()$(br)Ad Astra fuel is refined with RF, and the refining takes $(italic)significant$() power: a coal generator will not cut it. Bring your Mekanism Fusion Reactor or Thermal Dynamos."
     },
     {
       "type": "patchouli:text",

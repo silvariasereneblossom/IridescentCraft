@@ -53,8 +53,14 @@ ServerEvents.recipes(icraft.guard('recipes/ad_astra_gating', 'ServerEvents.recip
   // ═══ SECTION C: TIER 1 ROCKET (Moon) ═══
   // Replace iron/steel components with Netherite + Enderium
   // Requires significant material investment even for T4 players
+  // 2026-12-28: removed by ID. Ad Astra's own rocket recipes are of its type
+  // ad_astra:nasa_workbench, whose output KubeJS does not read, so the filter
+  // { output: 'ad_astra:tier_1_rocket' } matched nothing: all four rockets could
+  // still be built in the Rocket Workbench from Ad Astra's own materials, past the
+  // netherite, Aethersteel and planet stones below. With them gone the Workbench
+  // makes nothing; the rockets are crafting-table recipes.
   icraft.section('recipes/ad_astra_gating/section-c-tier-1-rocket', function () {
-  event.remove({ output: 'ad_astra:tier_1_rocket' })
+  event.remove({ id: 'ad_astra:nasa_workbench/tier_1_rocket_from_nasa_workbench' })
 
   event.shaped('ad_astra:tier_1_rocket', [
     ' N ',
@@ -72,7 +78,7 @@ ServerEvents.recipes(icraft.guard('recipes/ad_astra_gating', 'ServerEvents.recip
   // ═══ SECTION D: TIER 2 ROCKET (Mars) ═══
   // Requires Moon-specific materials + Aethersteel
   icraft.section('recipes/ad_astra_gating/section-d-tier-2-rocket', function () {
-  event.remove({ output: 'ad_astra:tier_2_rocket' })
+  event.remove({ id: 'ad_astra:nasa_workbench/tier_2_rocket_from_nasa_workbench' })
 
   event.shaped('ad_astra:tier_2_rocket', [
     ' N ',
@@ -91,7 +97,7 @@ ServerEvents.recipes(icraft.guard('recipes/ad_astra_gating', 'ServerEvents.recip
   // ═══ SECTION E: TIER 3 ROCKET (Venus/Mercury) ═══
   // Requires Mars-specific materials + Aethersteel
   icraft.section('recipes/ad_astra_gating/section-e-tier-3-rocket', function () {
-  event.remove({ output: 'ad_astra:tier_3_rocket' })
+  event.remove({ id: 'ad_astra:nasa_workbench/tier_3_rocket_from_nasa_workbench' })
 
   event.shaped('ad_astra:tier_3_rocket', [
     ' A ',
@@ -110,7 +116,7 @@ ServerEvents.recipes(icraft.guard('recipes/ad_astra_gating', 'ServerEvents.recip
   // Most expensive single craft in the pack
   // Requires materials from all inner planets + Primordial Essence
   icraft.section('recipes/ad_astra_gating/section-f-tier-4-rocket', function () {
-  event.remove({ output: 'ad_astra:tier_4_rocket' })
+  event.remove({ id: 'ad_astra:nasa_workbench/tier_4_rocket_from_nasa_workbench' })
 
   event.shaped('ad_astra:tier_4_rocket', [
     ' P ',

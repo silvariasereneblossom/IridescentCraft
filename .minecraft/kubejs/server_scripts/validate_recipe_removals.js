@@ -37,7 +37,7 @@ ServerEvents.recipes(icraft.guard('validate_recipe_removals', 'ServerEvents.reci
     global.icraftRecipeRemovalsValidated = true
 
     // BEGIN GENERATED (dev/gen_recipe_removal_targets.js) -- do not edit by hand
-    // 454 item ids from 10 script files, plus 1 list(s) read from `global` at run time.
+    // 450 item ids from 10 script files, plus 1 list(s) read from `global` at run time.
     // Regenerate, never paste:  node --expose-internals .minecraft/dev/gen_recipe_removal_targets.js
     const REMOVAL_GLOBALS = ['ICRAFT_TMB_BOWS']   // recipes/strip_tmb_bow_recipes.js
     const REMOVAL_TARGETS = [
@@ -71,8 +71,7 @@ ServerEvents.recipes(icraft.guard('validate_recipe_removals', 'ServerEvents.reci
         'vanillacookbook:potato_chips', 'vanillacookbook:pumpkin_soup', 'vanillacookbook:trail_mix',
         // recipes/ad_astra_gating.js
         'ad_astra:jet_suit', 'ad_astra:jet_suit_boots', 'ad_astra:jet_suit_helmet',
-        'ad_astra:jet_suit_pants', 'ad_astra:nasa_workbench', 'ad_astra:tier_1_rocket',
-        'ad_astra:tier_2_rocket', 'ad_astra:tier_3_rocket', 'ad_astra:tier_4_rocket',
+        'ad_astra:jet_suit_pants', 'ad_astra:nasa_workbench',
         // recipes/cooking_for_blockheads_overrides.js
         'cookingforblockheads:crafting_book',
         // recipes/magic_recipes.js
