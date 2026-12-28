@@ -17,10 +17,20 @@
 # main+server), read from mods/.index/<marker>.pw.toml. This avoids false
 # positives on legitimately client-only / server-only jars.
 #
-# Also flags STALE PACKWIZ MARKERS: a mods/.index/*.pw.toml whose [download]
-# hash != the manifest SHA (the marker-drift class fixed 2026-06-14). Markers
-# and the manifest are owned by regen_custom_jars_manifest.ps1, so marker/
-# manifest staleness is REPORTED with a pointer to regen rather than auto-fixed.
+# Also flags STALE PACKWIZ MARKERS (the marker-drift class fixed 2026-06-14), in
+# the index of each distro: a manifest jar no metafile names; a metafile whose
+# [download] hash is not the hash of the jar beside it, whatever the hash format
+# (until 2026-12-28 only the raw-GitHub sha256 markers of the main index were
+# looked at); a metafile that fetches a jar from this repository which the
+# manifest does not list (the marker of a build that was renamed), or from a
+# path that is not in it. Markers and the manifest are owned by
+# regen_custom_jars_manifest.ps1, so marker/manifest staleness is REPORTED with a
+# pointer to regen rather than auto-fixed.
+#
+# And NOT COMMITTED (2026-12-28): mods/*.jar is git-ignored but for a list of
+# names, so a renamed build can sit on this disk, in the manifest and in the index
+# and be in no commit. Every manifest jar must be in git in each distro of its
+# side, and every jar git carries in the three mods/ folders in the manifest.
 #
 # Usage (from anywhere inside the repo):
 #   pwsh .minecraft\dev\verify-custom-jars.ps1            # report; exit 1 on any issue
@@ -162,6 +172,18 @@ if ($Instance) {
     exit 0
 }
 
+$gitIssues = New-Object System.Collections.Generic.List[string]      # on disk but not in git, or the reverse
+$inGit = $null      # relpath below .minecraft -> $true, of every jar git carries in the three mods/ folders
+$lsOut = $null
+try { $lsOut = & git -C $Mc ls-files -- 'mods/*.jar' 'server_distribution/mods/*.jar' 'distribution/client/mods/*.jar' } catch { $lsOut = $null }
+if ($LASTEXITCODE -eq 0 -and $lsOut) {
+    $inGit = @{}
+    foreach ($l in $lsOut) { if ($l -match '^((server_distribution|distribution/client)/)?mods/[^/]+\.jar$') { $inGit[$l] = $true } }
+} else {
+    Write-Host "[verify-custom-jars] $Mc is no git checkout: whether the jars are committed was NOT checked." -ForegroundColor Yellow
+}
+$DistroGit = @{ 'main' = 'mods'; 'server' = 'server_distribution/mods'; 'client' = 'distribution/client/mods' }
+
 $copyIssues   = New-Object System.Collections.Generic.List[object]   # fixable: distro jar MISSING/DIVERGED
 $manifestStale = New-Object System.Collections.Generic.List[string]  # main jar != manifest -> regen
 $mainMissing   = New-Object System.Collections.Generic.List[string]  # canonical jar absent -> rebuild
@@ -187,6 +209,9 @@ foreach ($jar in $jarNames) {
     if ($mainSha -ne $manSha) { $manifestStale.Add($jar) | Out-Null }
 
     foreach ($t in $targets) {
+        if ($null -ne $inGit -and -not $inGit.ContainsKey("$($DistroGit[$t])/$jar")) {
+            $gitIssues.Add("in the manifest, not in git: git add -f .minecraft/$($DistroGit[$t])/$jar") | Out-Null
+        }
         if ($t -eq 'main') { continue }
         $dPath = Join-Path (Join-Path $Mc $DistroRel[$t]) 'mods'
         $dPath = Join-Path $dPath $jar
@@ -199,31 +224,67 @@ foreach ($jar in $jarNames) {
     }
 }
 
-# --- Stale packwiz markers: main mods/.index/*.pw.toml hash vs manifest sha ---
-# ONLY our own jars carry a restamped sha256 marker pointing at the raw-GitHub
-# committed copy; third-party packwiz markers hold the UPSTREAM hash (sha1 /
-# curseforge / modrinth) with different semantics, so skip those (they would
-# always "mismatch" the sha256 manifest - a false positive).
-$markerStale = New-Object System.Collections.Generic.List[string]
-if (Test-Path $mainIndex) {
-    Get-ChildItem -LiteralPath $mainIndex -Filter *.pw.toml -File | ForEach-Object {
-        $txt = Get-Content -Raw -LiteralPath $_.FullName
-        $isOurs = ($txt -match 'raw\.githubusercontent\.com/silvariasereneblossom') -and ($txt -match "(?m)^\s*hash-format\s*=\s*'sha256'")
-        if ($isOurs -and $txt -match "(?m)^\s*filename\s*=\s*'([^']+)'") {
-            $fn = $Matches[1]
-            if ($jarNames -contains $fn) {
-                $manSha = ([string]$manifest.jars.$fn.sha256).ToLower()
-                if ($txt -match "(?m)^\s*hash\s*=\s*'([0-9a-fA-F]+)'") {
-                    if ($Matches[1].ToLower() -ne $manSha) { $markerStale.Add("$($_.Name) ($fn)") | Out-Null }
-                }
-            }
-        }
+if ($null -ne $inGit) {
+    foreach ($rel in $inGit.Keys) {
+        $leaf = $rel.Substring($rel.LastIndexOf('/') + 1)
+        if ($jarNames -notcontains $leaf) { $gitIssues.Add("in git, not in the manifest: .minecraft/$rel (git rm the old build, or run regen_custom_jars_manifest.ps1)") | Out-Null }
     }
 }
 
-$issueCount = $copyIssues.Count + $manifestStale.Count + $mainMissing.Count + $markerStale.Count
+# --- Stale packwiz markers: each distro's mods/.index against its own jars ---
+# A custom jar's marker holds the hash of the bytes we ship: sha256 for the ones
+# fetched from this repository, the upstream's sha1 / sha512 for a jar we commit
+# unchanged (offlineskins). Either way it must be the hash of the jar itself.
+$markerStale = New-Object System.Collections.Generic.List[string]
+$rawBase = 'https://raw.githubusercontent.com/silvariasereneblossom/IridescentCraft/main/.minecraft/'
+foreach ($t in @('main', 'server', 'client')) {
+    $modsRel = $DistroGit[$t]
+    $modsPath = Join-Path $Mc ($modsRel -replace '/', '\')
+    $indexPath = Join-Path $modsPath '.index'
+    $named = @{}
+    Get-ChildItem -LiteralPath $indexPath -Filter *.pw.toml -File -ErrorAction SilentlyContinue | ForEach-Object {
+        $txt = [System.IO.File]::ReadAllText($_.FullName)
+        $where = "$modsRel/.index/$($_.Name)"
+        if ($txt -notmatch "(?m)^\s*filename\s*=\s*['`"](.+?)['`"]\s*$") { return }
+        $fn = $Matches[1]
+        $url = ''
+        if ($txt -match "(?m)^\s*url\s*=\s*['`"](.*?)['`"]\s*$") { $url = $Matches[1] }
+        $isRaw = $url.StartsWith('https://raw.githubusercontent.com/silvariasereneblossom/')
+        if ($jarNames -notcontains $fn) {
+            if ($isRaw) { $markerStale.Add("$where fetches $fn from this repository, and the manifest does not list it") | Out-Null }
+            return
+        }
+        $named[$fn] = $true
+        $algo = ''
+        if ($txt -match "(?m)^\s*hash-format\s*=\s*['`"](sha1|sha256|sha512)['`"]") { $algo = $Matches[1] }
+        $want = ''
+        if ($txt -match "(?m)^\s*hash\s*=\s*['`"]([0-9a-fA-F]+)['`"]") { $want = $Matches[1].ToLower() }
+        $jarPath = Join-Path $modsPath $fn
+        if (-not $algo -or -not $want) {
+            $markerStale.Add("$where ($fn) has no sha1 / sha256 / sha512 hash") | Out-Null
+        } elseif (Test-Path -LiteralPath $jarPath -PathType Leaf) {
+            $have = (Get-FileHash -LiteralPath $jarPath -Algorithm $algo.ToUpper()).Hash.ToLower()
+            if ($have -ne $want) { $markerStale.Add("$where ($fn): its $algo is not the jar's") | Out-Null }
+        }
+        if ($isRaw) {
+            $target = ''
+            if ($url.StartsWith($rawBase)) { $target = [System.Uri]::UnescapeDataString($url.Substring($rawBase.Length)) }
+            if (-not $target.EndsWith("/$fn") -or -not (Test-Path -LiteralPath (Join-Path $Mc ($target -replace '/', '\')) -PathType Leaf)) {
+                $markerStale.Add("$where ($fn) downloads from a path that is not in this repository: $url") | Out-Null
+            }
+        }
+    }
+    foreach ($jar in $jarNames) {
+        $side = 'both'
+        if ($sideOf.ContainsKey($jar)) { $side = $sideOf[$jar] }
+        $here = ($side -eq 'both') -or ($t -eq 'main') -or ($side -eq $t)
+        if ($here -and -not $named.ContainsKey($jar)) { $markerStale.Add("$modsRel/.index has no metafile for $jar") | Out-Null }
+    }
+}
+
+$issueCount = $copyIssues.Count + $manifestStale.Count + $mainMissing.Count + $markerStale.Count + $gitIssues.Count
 if ($issueCount -eq 0) {
-    Write-Host "[verify-custom-jars] OK - $($jarNames.Count) custom jars consistent across their distros (jars + markers match the manifest)." -ForegroundColor Green
+    Write-Host "[verify-custom-jars] OK - $($jarNames.Count) custom jars consistent across their distros (jars, index markers and git match the manifest)." -ForegroundColor Green
     exit 0
 }
 
@@ -243,6 +304,11 @@ if ($manifestStale.Count -gt 0) {
 if ($markerStale.Count -gt 0) {
     Write-Host "  STALE PACKWIZ MARKER hash (mods/.index) -> run regen_custom_jars_manifest.ps1:" -ForegroundColor Red
     $markerStale | ForEach-Object { Write-Host "    - $_" }
+}
+
+if ($gitIssues.Count -gt 0) {
+    Write-Host "  GIT AND THE MANIFEST DISAGREE (mods/*.jar is git-ignored: a renamed build needs git add -f):" -ForegroundColor Red
+    $gitIssues | Sort-Object | ForEach-Object { Write-Host "    - $_" }
 }
 
 if (-not $Fix) {
@@ -269,9 +335,9 @@ Write-Host ""
 Write-Host "[verify-custom-jars] re-copied $fixed distro jar copy(ies)."
 
 # Did anything that -Fix can't resolve remain?
-$unresolved = $mainMissing.Count + $manifestStale.Count + $markerStale.Count + (@($copyIssues | Where-Object { -not $_.CanCopy }).Count)
+$unresolved = $mainMissing.Count + $manifestStale.Count + $markerStale.Count + $gitIssues.Count + (@($copyIssues | Where-Object { -not $_.CanCopy }).Count)
 if ($unresolved -gt 0) {
-    Write-Host "[verify-custom-jars] $unresolved issue(s) need regen_custom_jars_manifest.ps1 / a rebuild (not -Fix)." -ForegroundColor Yellow
+    Write-Host "[verify-custom-jars] $unresolved issue(s) need regen_custom_jars_manifest.ps1, git add -f or a rebuild (not -Fix)." -ForegroundColor Yellow
     exit 1
 }
 exit 0

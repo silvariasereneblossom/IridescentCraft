@@ -13,6 +13,12 @@ hash tracks the new jar content (wire into the custom-jar-release flow alongside
 regen_custom_jars_manifest.ps1). Only touches the jars in JARS below; leaves
 genuinely-upstream markers (tetra, unpatched modrinth/CF mods) alone.
 
+WHICH FILE (since 2026-12-28): the jars are those of custom_jars_manifest.json; a
+line of JARS is found by the jar's name WITHOUT its version, so a build under a new
+file name updates the marker the old one had (before, the renamed jar was not in
+JARS, was skipped, and the exit code was 0). Exit 1 when a manifest jar has no line
+in JARS and is not on UPSTREAM, or is missing from a distro its side says it is in.
+
 PATCHED THIRD-PARTY JARS (ars_nouveau, Patchouli, class-artifacts) are ALSO in
 JARS even though an upstream CDN exists: we ship a BYTECODE-PATCHED variant whose
 committed copy diverges from upstream, so the marker MUST point at our raw-GitHub
@@ -25,13 +31,16 @@ the packwiz-installer cutover. See memory: packwiz-installer-cutover-preconditio
 
 Usage:  python3 dev/sync_custom_jar_markers.py   (run from the .minecraft dir or anywhere)
 """
+import argparse
 import hashlib
+import json
 import os
+import re
 import sys
 
 REPO_RAW = "https://raw.githubusercontent.com/silvariasereneblossom/IridescentCraft/main/.minecraft"
 
-# .minecraft root (this file lives in .minecraft/dev/)
+# .minecraft root (this file lives in .minecraft/dev/); --repo says another one
 MC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # distro key -> (mods dir relative to MC, url path segment relative to .minecraft)
@@ -67,6 +76,15 @@ JARS = {
     "class-artifacts-forge-2.0.5.jar":               ("rpg-class-artifacts.pw.toml",        "Epic RPG: Class Artifacts",       "both"),
 }
 
+# Committed jars whose marker stays the upstream one: the bytes are upstream's, so the
+# CurseForge / Modrinth download and its hash are right as they are.
+UPSTREAM = {"offlineskins"}
+
+
+def stem(jar):
+    """iridescent_relics-1.0.1.jar -> iridescent_relics (the same rule as regen_custom_jars_manifest.ps1)"""
+    return re.sub(r"-v?\d.*$", "", re.sub(r"\.jar$", "", jar)).lower()
+
 
 def sha256(path):
     h = hashlib.sha256()
@@ -77,19 +95,26 @@ def sha256(path):
 
 
 def find_existing_pw(index_dir, jar):
-    """Return the basename of an existing pw.toml whose filename == jar, else None."""
+    """The basename of the pw.toml that names this jar, or an older build of it that this
+    repository hosts (a marker is one per mod, not one per build); None when there is none."""
     if not os.path.isdir(index_dir):
         return None
-    for fn in os.listdir(index_dir):
+    older = None
+    for fn in sorted(os.listdir(index_dir)):
         if not fn.endswith(".pw.toml"):
             continue
         try:
             txt = open(os.path.join(index_dir, fn), encoding="utf-8").read()
         except OSError:
             continue
-        if ("filename = '%s'" % jar) in txt or ('filename = "%s"' % jar) in txt:
+        m = re.search(r"^filename\s*=\s*['\"](.+?)['\"]\s*$", txt, re.M)
+        if not m:
+            continue
+        if m.group(1) == jar:
             return fn
-    return None
+        if stem(m.group(1)) == stem(jar) and REPO_RAW.rsplit("/", 2)[0] in txt:
+            older = fn
+    return older
 
 
 def marker(jar, name, side, url, digest):
@@ -106,16 +131,29 @@ def marker(jar, name, side, url, digest):
 
 
 def main():
+    ap = argparse.ArgumentParser(description="Point the custom jars' index markers at the committed copies.")
+    ap.add_argument("--repo", default=MC, help="the .minecraft folder (default: this repo's)")
+    mc = os.path.abspath(ap.parse_args().repo)
+    with open(os.path.join(mc, "custom_jars_manifest.json"), encoding="utf-8-sig") as f:
+        jars = sorted(json.load(f)["jars"])
+    by_stem = {stem(k): v for k, v in JARS.items()}
     wrote = created = skipped = 0
+    problems = ["%s is in custom_jars_manifest.json and has no line in JARS (nor in UPSTREAM) of %s: add one"
+                % (j, os.path.basename(__file__)) for j in jars if stem(j) not in by_stem and stem(j) not in UPSTREAM]
     for dkey, (mods_rel, url_seg) in DISTROS.items():
-        mods_dir = os.path.join(MC, mods_rel)
+        mods_dir = os.path.join(mc, mods_rel)
         index_dir = os.path.join(mods_dir, ".index")
         os.makedirs(index_dir, exist_ok=True)
-        for jar, (pw_default, name, side) in JARS.items():
+        for jar in jars:
+            if stem(jar) not in by_stem:
+                continue
+            pw_default, name, side = by_stem[stem(jar)]
+            if side == "client" and dkey == "server":
+                skipped += 1        # mek_walkable_cables is not in the server distro
+                continue
             jar_path = os.path.join(mods_dir, jar)
             if not os.path.isfile(jar_path):
-                # e.g. mek_walkable_cables not in server distro -- skip silently
-                skipped += 1
+                problems.append("%s is not in %s: the marker there still names what was there before" % (jar, mods_rel))
                 continue
             digest = sha256(jar_path)
             url = "%s/%s/%s" % (REPO_RAW, url_seg, jar)
@@ -131,7 +169,10 @@ def main():
             else:
                 wrote += 1
                 print("  ~ update %-22s %s  (%s)" % (dkey, pw_name, digest[:10]))
-    print("Done. updated=%d created=%d skipped(absent)=%d" % (wrote, created, skipped))
+    print("Done. updated=%d created=%d skipped(other side)=%d" % (wrote, created, skipped))
+    for p in problems:
+        print("ERROR: " + p)
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
