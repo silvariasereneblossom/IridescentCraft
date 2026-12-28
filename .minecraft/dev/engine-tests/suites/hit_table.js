@@ -34,7 +34,9 @@ var HT_row = function (name, fn) {
 // Read off the registry's own maps on a full-pack server on 2026-10-13 (the probe's first two lines),
 // with the dispatcher's block written `core`. Wherever a handler is registered, this is its place.
 // Changed only by a ruling: icraft.death_penalty.armor_clamp left it on 2026-10-14 (ruling 14: removed).
-var HT_ORDER = 'icraft.origin.blazeborn.take , icraft.justleveling.1 , icraft.justleveling.2 , core , ' +
+// icraft.death_penalty.broken_weapon heads it since 2026-12-28 (audit SC-05, "perform all other required fix
+// actions"): it was one of `core`'s unplaced handlers and ran after the on-hit skills, affix procs and lifesteal.
+var HT_ORDER = 'icraft.death_penalty.broken_weapon , icraft.origin.blazeborn.take , icraft.justleveling.1 , icraft.justleveling.2 , core , ' +
   'icraft.deathskin_undead_bonus , icraft.origin.blazeborn.deal , ' +
   'icraft.battlemage_arcane_cleave , icraft.unique_tier_buff , icraft.class_passives_h6 , icraft.origin.enderian.shift' +
   ' | late: icraft.magic_enchants_decap , icraft.tmb_plain_bow_effects , icraft.vorpal_rework_decap'
