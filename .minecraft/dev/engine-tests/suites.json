@@ -128,7 +128,7 @@
                   "lib/spawn/lib.js", "suites/per_kill.js"]]
     },
     {
-      "name": "event-guard", "kind": "guard", "fast": true, "expect": 73,
+      "name": "event-guard", "kind": "guard", "fast": true, "ci": true, "expect": 73,
       "about": "kubejs/*_scripts/00_icraft_guard.js on KubeJS's REAL handler chain (EventHandlerContainer.handle from the KubeJS jar): a guarded cancel / success / exit reaches KubeJS intact, a throw is reported once and the chain goes on, an engine-level throw is isolated WITH a line and never masks an exit, a java.lang.Error is not isolated; switched off, it behaves like no guard; its three copies are one file. Liveness (icraft.live): a registration is ARMED when made, FIRED once the first time its handler finishes, a cancel counts as fired, a throw is FAILED and not fired; the summary line, NOT ARMED / UNLISTED against an expected list, the digest gen_liveness.js computes. Libraries (icraft.lib): a library that announced itself is there, a missing one is ONE error line that names the first script that asked, the announced ones are compared with the expected list (NOT LOADED, an ERROR line)"
     },
     {
@@ -200,11 +200,15 @@
     },
     {
       "name": "parse", "kind": "parse", "fast": true, "ci": true,
-      "about": "every script of the three trees compiles on the real parser (dev/rhino_parse/ParseAll.java)"
+      "about": "every script of the three trees (the canonical one, the server's and the client's: what each of them loads) compiles on the real parser (dev/rhino_parse/ParseAll.java)"
+    },
+    {
+      "name": "recipe-removals", "kind": "node", "fast": true, "ci": true, "script": "gen_recipe_removal_targets.js", "args": ["--check"], "pack": true, "tag": "[gen_recipe_removal_targets]",
+      "about": "dev/gen_recipe_removal_targets.js --check: every `event.remove({ output: .. })` of the server scripts can be read, names an item a full-pack server registered (dev/registry/items.txt; a removal of anything else removes nothing, without a word), and the generated list in kubejs/server_scripts/validate_recipe_removals.js is current"
     },
     {
       "name": "loot", "kind": "loot", "snapshot": true,
-      "about": "dev/audit_loot.py: every loot script on the real Rhino against the recording LootJS mock, joined with the installed jars (needs the whole instance)"
+      "about": "dev/audit_loot.py: every loot script on the real Rhino against the recording LootJS mock, joined with the installed jars and with the loot tables the recorded full-pack boot rejected (dev/registry), never with the live server. Neither fast nor ci because it needs every jar of the instance: the pre-push hook runs it in a block of its own when a push touches what it reads and the instance is there"
     }
   ]
 }

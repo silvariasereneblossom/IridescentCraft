@@ -4,13 +4,17 @@
 // kubejs/server_scripts/validate_recipe_removals.js from the scripts themselves.
 //
 //   node --expose-internals .minecraft/dev/gen_recipe_removal_targets.js           rewrite the list
-//   node --expose-internals .minecraft/dev/gen_recipe_removal_targets.js --check   exit 1 if it is out of date
+//   node --expose-internals .minecraft/dev/gen_recipe_removal_targets.js --check   exit 1 if it is out of date, or if it
+//                                                                                  names an item the pack does not register
 //   node --expose-internals .minecraft/dev/gen_recipe_removal_targets.js --list    print what it found, change nothing
 //
 // The validator warns at server start about an `event.remove({ output: id })`
 // whose item id no longer exists (a removal of a renamed item is a silent
 // no-op). Its list used to be pasted by hand: on 2026-10-12 it held 114 ids
 // while the scripts removed 442.
+//
+// --check runs as the engine suite `recipe-removals`: in the pre-push hook and in
+// the Action kubejs-script-checks.yml (since 2026-12-28; before that nothing ran it).
 //
 // What is collected, from every server script (parsed with node's own acorn,
 // like the other lints), for a call `event.remove({ output: X })`:
@@ -26,6 +30,9 @@
 // removals by recipe id / type / input (nothing to look up in the item registry).
 // An output this tool cannot resolve is REPORTED with its file and line, and
 // --check fails on it: never dropped quietly.
+//
+// --check also looks every collected id up in dev/registry/items.txt (the items a
+// full-pack server registered): a removal whose item does not exist does nothing.
 // =============================================================================
 'use strict'
 const fs = require('fs')
@@ -35,7 +42,8 @@ try { acorn = require('internal/deps/acorn/acorn/dist/acorn') } catch (e) {
   console.error('run with: node --expose-internals ' + path.relative(process.cwd(), __filename)); process.exit(2)
 }
 
-const MC = path.resolve(__dirname, '..')
+const packAt = process.argv.indexOf('--pack')      // another tree's .minecraft folder (the engine suite passes it)
+const MC = packAt > 0 ? path.resolve(process.argv[packAt + 1]) : path.resolve(__dirname, '..')
 const SCRIPTS = path.join(MC, 'kubejs', 'server_scripts')
 const VALIDATOR = path.join(SCRIPTS, 'validate_recipe_removals.js')
 const BEGIN = '    // BEGIN GENERATED (dev/gen_recipe_removal_targets.js) -- do not edit by hand'
@@ -189,6 +197,14 @@ console.log('[gen_recipe_removal_targets] ' + all.size + ' removal output ids in
 unresolved.forEach(u => console.log('  UNRESOLVED ' + u))
 if (mode === 'list') process.exit(0)
 
+// the items the pack registers, as a full-pack server listed them (dev/registry/README.md)
+const ITEMS = path.join(__dirname, 'registry', 'items.txt')
+const registered = new Set(fs.readFileSync(ITEMS, 'utf8').split(/\r?\n/).filter(Boolean))
+if (registered.size < 1000) { console.error('[gen_recipe_removal_targets] ' + ITEMS + ' lists ' + registered.size + ' items: not a registry snapshot'); process.exit(2) }
+const gone = []
+files.forEach(f => [...byFile.get(f)].sort().forEach(id => { if (!registered.has(id)) gone.push(f + ': ' + id) }))
+gone.forEach(g => console.log('  NOT AN ITEM ' + g))
+
 const text = fs.readFileSync(VALIDATOR, 'utf8')
 const eol = text.includes('\r\n') ? '\r\n' : '\n'
 const a = text.indexOf(BEGIN), b = text.indexOf(END)
@@ -198,7 +214,8 @@ if (mode === 'check') {
   let bad = 0
   if (next !== text) { console.error('[gen_recipe_removal_targets] validate_recipe_removals.js is OUT OF DATE: run  node --expose-internals .minecraft/dev/gen_recipe_removal_targets.js'); bad = 1 }
   if (unresolved.length) { console.error('[gen_recipe_removal_targets] ' + unresolved.length + ' removal output(s) this tool cannot read (above): the list would be incomplete'); bad = 1 }
-  if (!bad) console.log('[gen_recipe_removal_targets] validate_recipe_removals.js is up to date')
+  if (gone.length) { console.error('[gen_recipe_removal_targets] ' + gone.length + ' removal(s) name an item the pack does not register (above): they remove nothing. Fix the id in the script (or refresh dev/registry, when the item is new)'); bad = 1 }
+  if (!bad) console.log('[gen_recipe_removal_targets] validate_recipe_removals.js is up to date, and every id is a registered item')
   process.exit(bad)
 }
 if (next === text) { console.log('[gen_recipe_removal_targets] validate_recipe_removals.js is up to date'); process.exit(unresolved.length ? 1 : 0) }

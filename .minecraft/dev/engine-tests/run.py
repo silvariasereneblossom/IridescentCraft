@@ -640,7 +640,11 @@ def run_parse(ctx, suite, snap=None):
     rhino = ctx.jars.mod("rhino")
     classes = os.path.join(OUT, "parse-classes")
     compile_java(ctx.jdk, [os.path.join(DEV, "rhino_parse", "ParseAll.java")], [rhino], classes)
-    dirs = [os.path.join(ctx.pack, "kubejs", k + "_scripts") for k in ("server", "startup", "client")]
+    trees = ["", "server_distribution", os.path.join("distribution", "client")]
+    dirs = [os.path.join(ctx.pack, t, "kubejs", k + "_scripts") for t in trees for k in ("server", "startup", "client")]
+    missing = [d for d in dirs if not os.path.isdir(d)]
+    if missing:
+        return False, "no such folder: " + ", ".join(os.path.relpath(d, ctx.pack) for d in missing), ""
     r = subprocess.run([ctx.jdk["java"], "-Dfile.encoding=UTF-8", "-cp", os.pathsep.join([rhino, classes]), "ParseAll"] + dirs,
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     out = r.stdout + r.stderr
