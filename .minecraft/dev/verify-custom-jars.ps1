@@ -175,10 +175,12 @@ if ($Instance) {
 $gitIssues = New-Object System.Collections.Generic.List[string]      # on disk but not in git, or the reverse
 $inGit = $null      # relpath below .minecraft -> $true, of every jar git carries in the three mods/ folders
 $lsOut = $null
-try { $lsOut = & git -C $Mc ls-files -- 'mods/*.jar' 'server_distribution/mods/*.jar' 'distribution/client/mods/*.jar' } catch { $lsOut = $null }
+# From the repo root and with full paths: inside a git hook GIT_DIR is set, git then takes the folder it starts in for
+# the root of the tree, and `-C .minecraft ... mods/*.jar` finds nothing.
+try { $lsOut = & git -C (Split-Path -Parent $Mc) ls-files -- '.minecraft/mods/*.jar' '.minecraft/server_distribution/mods/*.jar' '.minecraft/distribution/client/mods/*.jar' } catch { $lsOut = $null }
 if ($LASTEXITCODE -eq 0 -and $lsOut) {
     $inGit = @{}
-    foreach ($l in $lsOut) { if ($l -match '^((server_distribution|distribution/client)/)?mods/[^/]+\.jar$') { $inGit[$l] = $true } }
+    foreach ($l in ($lsOut -replace '^\.minecraft/', '')) { if ($l -match '^((server_distribution|distribution/client)/)?mods/[^/]+\.jar$') { $inGit[$l] = $true } }
 } else {
     Write-Host "[verify-custom-jars] $Mc is no git checkout: whether the jars are committed was NOT checked." -ForegroundColor Yellow
 }
