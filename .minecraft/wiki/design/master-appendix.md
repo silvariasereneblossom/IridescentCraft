@@ -266,7 +266,7 @@ Every `event.remove` and `event.shaped` (override) call in `kubejs/server_script
 - E.2: `mekanism:enriching` removed for `minecraft:diamond` and `minecraft:emerald`.
 - E.3: `mekanism:combining` removed for `minecraft:emerald_ore` and `minecraft:deepslate_emerald_ore`.
 - E.4: Occultism dimensional miners: handled by the `icraft_occultism_overrides` datapack (audit Phase 1, 2026-04-27).
-- E.5: Botania Orechid: handled by the `icraft_botania_overrides` datapack.
+- E.5: Botania Orechid: the diamond ore, deepslate diamond ore and (Orechid Ignem) ancient debris outputs are removed by recipe id. (Until 2026-12-28 this named the `icraft_botania_overrides` datapack, whose files sat in a folder the game does not read; the Orechid made all three.)
 - E.6: `botania:mana_infusion` removed for `minecraft:diamond` and `minecraft:emerald`.
 
 **Section F (Cross-mod misc)**:
@@ -317,7 +317,7 @@ Every `event.remove` and `event.shaped` (override) call in `kubejs/server_script
 - B.7: Mahou Tsukai (T4): natural material + AStages gate, no override.
 - B.8: RFTools Dimensions T4 re-recipes (dimension_builder, dimension_editor).
 
-**Section C (Botania Orechid, handled by datapack)**: no override needed, see `icraft_botania_overrides`.
+**Section C (Botania Orechid)**: handled in `recipe_audit.js` section E.5 (recipe removal by id).
 
 **Section D (End Portal Recipe T4 gate)**.
 
@@ -1229,7 +1229,6 @@ Checked by `dev/datapacks.py check` (hook and CI). Each entry is a Paxi datapack
 |----------|---------|---------------|
 | `icraft_aethersteel_overrides` | T4 Aethersteel chain ore replacement (aether_debris, aetherslate) | T4 metal chain |
 | `icraft_apotheosis_affixes` | Custom Apotheosis affix definitions | 84 JSON affixes ship here |
-| `icraft_botania_overrides` | Orechid weight overrides: diamond/deepslate-diamond/ancient-debris/osmium/deepslate-osmium set to 0 | Tier-skip prevention |
 | `icraft_dungeon_crawl_overrides` | Dungeon Crawl tier alignment | Loot tier consistency |
 | `icraft_loot_overrides` | Global loot table overrides (incl. the Supplementaries ash_blacklist that keeps passive mobs out of ash drops, since the mod's own config toggle is dead code) | Misc loot tuning |
 | `icraft_occultism_overrides` | Audit Phase 1 (2026-04-27). 7 miner-recipe overrides: diamond/emerald/arcane_crystal/osmium/nether_gold/xpetrified_ore moved from the `ores` tag (any miner) to the `deeps` tag (T3+ Afrit/Marid), and dimensional_shard_ore restricted to `master` (T4 Marid only). Nether quartz ore went back to Occultism's own `ores` entry on 2026-10-22 (quartz is tier 1). | P0 fix |

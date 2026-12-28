@@ -332,7 +332,7 @@ Boss kills feed the Combat lane of the token economy and count toward the boss-r
 
 ### The "broken but not breakable" balance
 
-The pack accepts that some builds will be broken; that is the point of a power fantasy. It does not accept builds broken through exploits. Every audit-driven gate (the five Mekanism processing-recipe blocks, the Botania Orechid datapack, the Occultism miner override, the Cataclysm boss-themed weapon allocations) closes a path that would let a low-tier player skip into broken-tier gear without earning it.
+The pack accepts that some builds will be broken; that is the point of a power fantasy. It does not accept builds broken through exploits. Every audit-driven gate (the five Mekanism processing-recipe blocks, the Botania Orechid recipe removals, the Occultism miner override, the Cataclysm boss-themed weapon allocations) closes a path that would let a low-tier player skip into broken-tier gear without earning it.
 
 → Running ledger: [Appendix §B](master-appendix.md#b-tier-skip-recipe-state).
 
@@ -534,7 +534,7 @@ The progression chain:
 
 ### Tier 1: Magic entry
 
-**Botania.** Starter mana chain (Apothecary → Pure Daisy → entry-tier Mana Pool → Manaweave Cloth). Orechid is T1, restricted by datapack to non-tier-skipping ores.
+**Botania.** Starter mana chain (Apothecary → Pure Daisy → entry-tier Mana Pool → Manaweave Cloth). Orechid is T1; its diamond ore output and the Orechid Ignem's ancient debris output are removed, so it makes no tier-skipping ore. (Emerald ore is still an Orechid output.)
 
 **Iron's Spellbooks.** Starter scrolls (random pre-rolled spells), copper spell book, six starter spell types (magic_missile, firebolt, magic_arrow, fang_strike, summon_vex, healing_word). Class-kit Mages start with two pre-NBT-baked scrolls. Village chests and Overworld T1 loot drop usable scrolls.
 
@@ -617,7 +617,7 @@ T3 is the major tech jump:
 - Refined Storage: digital storage (controller, grid, drives, crafters).
 - IF advanced: Laser Drill, Mob Crusher, the auto-mining stack.
 
-> Cross-mod tier-skip blocks ship at T3 to prevent shortcut paths. Mekanism Enriching/Combining/Purifying/Injecting are blocked from converting low-tier inputs to diamond/emerald/netherite_scrap. Create:mixing is blocked from converting copper to osmium ingot. The Botania Orechid datapack sets the diamond and ancient_debris Orechid weights to zero. The Occultism dimensional-miner override keeps Foliot / Djinni miners from producing T3+ ores, an exploit that was open before.
+> Cross-mod tier-skip blocks ship at T3 to prevent shortcut paths. Mekanism Enriching/Combining/Purifying/Injecting are blocked from converting low-tier inputs to diamond/emerald/netherite_scrap. Create:mixing is blocked from converting copper to osmium ingot. The Botania Orechid's diamond ore outputs and the Orechid Ignem's ancient debris output are removed. The Occultism dimensional-miner override keeps Foliot / Djinni miners from producing T3+ ores, an exploit that was open before.
 
 ### Tier 4: Mekanism (advanced) + RFTools Dimensions + Ad Astra
 

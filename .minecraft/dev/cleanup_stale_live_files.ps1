@@ -40,6 +40,7 @@ $staleFiles = @(
   #     deletes them by itself; a full-zip sync leaves them, and Paxi loads every zip it finds.
   'config\paxi\datapacks\ScalingHealth_NoCrystalDrops_AllVanilla.zip',
   'config\paxi\datapacks\Towers_Of_The_Wild_Reworked.zip',
+  'config\paxi\datapacks\icraft_botania_overrides.zip',     # its five files were in a folder the game never reads
   'config\improvedmobs-common.toml',                          # 3. dead config
   # (4. packetfixer entries REMOVED from this list 2026-06-06: the mod was RESTORED
   #  to the pack - its stringSize/nbtMaxSize patches are load-bearing; vanilla's
