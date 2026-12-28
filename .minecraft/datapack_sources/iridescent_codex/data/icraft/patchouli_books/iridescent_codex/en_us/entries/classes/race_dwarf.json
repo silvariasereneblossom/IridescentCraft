@@ -11,7 +11,7 @@
     {
       "type": "patchouli:text",
       "title": "Traits (cont.)",
-      "text": "$(bold)Miner's Appetite$(): every block you break gives you a moment of Saturation, which offsets the hunger mining costs.$(br2)$(bold)Short Legs$(): $(warn)-5% movement speed.$()$(br2)$(bold)Next: pair with Paladin or Artificer, then go strip a cave. Your +15% pick pays from minute one.$()"
+      "text": "$(bold)Miner's Appetite$(): breaking a block costs you half the hunger it costs anyone else.$(br2)$(bold)Short Legs$(): $(warn)-5% movement speed.$()$(br2)$(bold)Next: pair with Paladin or Artificer, then go strip a cave. Your +15% pick pays from minute one.$()"
     }
   ]
 }

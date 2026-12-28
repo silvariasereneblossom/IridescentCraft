@@ -18,7 +18,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Wither$()$(br)Drops: 2 Nether Stars, Wither Bones, 2 Runic Tablets, 3 Rift Shards, a Void Fragment, often an Advanced Reforging Token, $(l:icraft:bosses/unique_weapons)Soulkeeper$(/l) (15%). Your first Wither also drops the Dormant Relic. With two or more players near, it drops a loot bag of those spoils for each player instead."
+      "text": "$(bold)Wither$()$(br)Drops: a Nether Star, Wither Bones, 2 Runic Tablets, 3 Rift Shards, a Void Fragment, often an Advanced Reforging Token, $(l:icraft:bosses/unique_weapons)Soulkeeper$(/l) (15%). Your first Wither also drops the Dormant Relic. With two or more players near, it drops a loot bag of those spoils for each player instead."
     },
     {
       "type": "patchouli:text",
