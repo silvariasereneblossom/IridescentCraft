@@ -18,7 +18,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Planetary Rock Extraction$()$(br)Crush $(bold)Mercury Stone$() in Create Crushing Wheels or a Thermal Pulverizer to extract:$(br)• $(bold)Solar Crystal$() (20%): crystallized solar energy$(br)• $(bold)Rare Earth Dust$() (20%): high-tech crafting$(br)• Gold Nuggets (35%)$(br2)The Thermal Pulverizer gives slightly better odds."
+      "text": "$(bold)Planetary Rock Extraction$()$(br)Crush $(bold)Mercury Stone$() in Create Crushing Wheels or a Thermal Pulverizer to extract:$(br)• $(bold)Solar Crystal$() (20%): no use yet$(br)• $(bold)Rare Earth Dust$() (20%): no use yet$(br)• Gold Nuggets (35%)$(br2)The Thermal Pulverizer gives slightly better odds."
     },
     {
       "type": "patchouli:text",

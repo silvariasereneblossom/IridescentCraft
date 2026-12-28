@@ -6,15 +6,15 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Waystones are your fast-travel network. Interact with one to activate it. Teleportation is free."
+      "text": "Waystones are your fast-travel network. Right-click one to activate it, then warp to it from any other waystone.$(br2)$(bold)A warp costs experience:$() 1 level per 1,000 blocks, 3 levels at most, and 3 levels into another dimension."
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Natural generation:$() Waystones generate in all villages, most structures, and many dimensional spawn points. You don't need to build them; explore and you will find them.$(br2)$(bold)Crafting waystones:$() Expensive on purpose, since the recipe needs rare boss materials. Crafted waystones are meant for outposts far from natural spawns."
+      "text": "$(bold)Natural generation:$() waystones generate in the Overworld, the Nether and the End, and in many villages. The other dimensions have none, so bring your own.$(br2)$(bold)Crafting waystones:$() expensive on purpose, since each needs a Waystone Core. Breaking a wild one with a pickaxe lets you carry it home."
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Recipes in this pack:$() Every crafted waystone needs a boss-drop material matching the tier of the dimension you place it in. You can't build a T4 outpost waystone with T1 materials.$(br2)$(bold)Warp Scroll:$() A single-use teleport to any activated waystone, crafted from iron and paper. Good in an emergency."
+      "text": "$(bold)Waystone Core:$() a Nether Star, 2 Ur-Ghast Tears (or 2 Harbinger Eyes), 4 gold blocks and an ender pearl. Some bosses drop one. Every craftable waystone takes the same Core.$(br2)$(bold)Warp Scroll:$() a single-use warp to any waystone you activated, at no experience cost. 5 paper and 4 ender pearls make 3."
     }
   ]
 }

@@ -11,7 +11,7 @@
     {
       "type": "patchouli:text",
       "title": "Passive Abilities",
-      "text": "$(bold)Evasive Stance$(): +8% movement speed. Agility over raw HP.$(br2)$(bold)Bushido$(): +10% attack speed, for disciplined bladework.$(br2)$(bold)Focus$(): moving builds an absorption shield of up to 10% of your max HP. When the shield breaks, it has a 10s cooldown. You also gain $(item)Vorpal I-V$() (Strength) based on your progression tier."
+      "text": "$(bold)Evasive Stance$(): +8% movement speed. Agility over raw HP.$(br2)$(bold)Bushido$(): +15% damage to a target at full health. Kill it within 3s and you gain Speed II for 3s.$(br2)$(bold)Focus$(): moving builds an absorption shield of up to 10% of your max HP. When the shield breaks, it has a 10s cooldown. You also gain $(item)Vorpal I-V$() (Strength) based on your progression tier."
     },
     {
       "type": "patchouli:text",

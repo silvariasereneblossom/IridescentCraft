@@ -18,7 +18,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Planetary Rock Extraction$()$(br)Crush $(bold)Glacio Stone$() in Create Crushing Wheels or a Thermal Pulverizer to extract:$(br)• $(bold)Alien Isotope$() (20%): alien-tech integration$(br)• $(bold)Cryogenic Element$() (20%): cryo-fusion technology$(br)• Ice Shards (30%)"
+      "text": "$(bold)Planetary Rock Extraction$()$(br)Crush $(bold)Glacio Stone$() in Create Crushing Wheels or a Thermal Pulverizer to extract:$(br)• $(bold)Alien Isotope$() (20%): no use yet$(br)• $(bold)Cryogenic Element$() (20%): no use yet$(br)• Ice Shards (30%)"
     },
     {
       "type": "patchouli:text",

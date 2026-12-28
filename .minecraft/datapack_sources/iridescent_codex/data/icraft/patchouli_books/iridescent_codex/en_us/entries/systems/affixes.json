@@ -16,7 +16,7 @@
     {
       "type": "patchouli:text",
       "title": "Reforging",
-      "text": "The $(thing)Apotheosis$() Reforging Station rerolls an item's affixes. $(thing)IridescentCraft$() adds three reforge tokens, each with a minimum affix quality:$(br)$(bold)Basic Reforging Token$(): Uncommon$(br)$(bold)Advanced Reforging Token$(): Rare$(br)$(bold)Ultimate Reforging Token$(): Epic$(br2)Craft them from boss materials at the reforging stations. They are not $(l:icraft:loot/token_system)Progression Tokens$(/l)."
+      "text": "The $(thing)Apotheosis$() Reforging Station rerolls an item's affixes, for its usual materials and experience.$(br2)Bosses also drop three $(bold)reforging tokens$() (Basic, Advanced, Ultimate). They have $(bold)no use yet$(): no station or recipe takes them. They are not $(l:icraft:loot/token_system)Progression Tokens$(/l) either."
     },
     {
       "type": "patchouli:text",

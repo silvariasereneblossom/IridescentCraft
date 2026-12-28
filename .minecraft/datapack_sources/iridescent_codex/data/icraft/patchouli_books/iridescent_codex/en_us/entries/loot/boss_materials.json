@@ -6,22 +6,22 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Save every boss material you loot. These boss-only crafting components go into:$(li)Waystone construction (expensive by design)$(li)Class Altar construction$(li)Tier 4 advanced recipes$(li)the Mythic Catalysts (endgame)$(br2)Unlike progression tokens, boss materials are $(italic)spoils$(), not currency, and no boss's material can replace another's."
+      "text": "Boss materials drop only from bosses and a few rare mobs. The ones with a use go into:$(li)the Waystone Core$(li)the Class Altar, and the trophy it asks for when you change class$(li)a few small conversions$(br2)Some have $(bold)no use yet$(); these pages say which. They are $(italic)spoils$(), not currency."
     },
     {
       "type": "patchouli:text",
       "title": "T2 Boss Materials",
-      "text": "$(bold)Naga Scale$(): from the Twilight Forest Naga, for Tier 2 armor crafting recipes.$(br2)$(bold)Lich Soul$(): from the Lich, for necromantic recipes and Occultism preparations.$(br2)$(bold)Hydra Fang$(): from the Hydra, for melee weapon enhancement recipes.$(br2)$(bold)Ur-Ghast Tear$(): from the Ur-Ghast, for aerial mobility items."
+      "text": "$(bold)Lich Soul$(): from the Lich. Class Altar recipe and trophy.$(br2)$(bold)Ur-Ghast Tear$(): from the Ur-Ghast. Two go into a Waystone Core.$(br2)$(bold)Naga Scale$(): from the Naga. No use yet.$(br2)$(bold)Hydra Fang$(): from the Hydra. No use yet."
     },
     {
       "type": "patchouli:text",
       "title": "T3 Boss Materials",
-      "text": "$(bold)Harbinger Eye$(): a high-value T3 crafting material from The Harbinger, a Cataclysm boss.$(br2)$(bold)Ignis Core$(): from Ignis, a Cataclysm boss, for fire-themed T3+ recipes.$(br2)$(bold)Nether Soul Fragment$(): a rare Wither Skeleton drop, for Stalwart Dungeons preps.$(br2)$(bold)Wither Bone$(): from the Wither, for Stalwart Dungeons and necromantic recipes."
+      "text": "$(bold)Harbinger Eye$(): from The Harbinger. Waystone Core, Class Altar recipe and trophy.$(br2)$(bold)Nether Soul Fragment$(): a rare Wither Skeleton drop. 4 make 4 soul sand; also a trophy.$(br2)$(bold)Ignis Core$(): from Ignis. No use yet.$(br2)$(bold)Wither Bone$(): from the Wither. No use yet."
     },
     {
       "type": "patchouli:text",
       "title": "T4 Boss Materials",
-      "text": "$(bold)Dragon Heart$(): from the Ender Dragon, for the Rift Keystone once Oblivion's Rift is built.$(br2)$(bold)Dragon Scale$(): from the Ender Dragon, for Tier 4 armor crafting.$(br2)$(bold)Void Essence$(): a rare Enderman drop, for Void Summoner builds.$(br2)$(bold)Gaia Spirit Fragment$(): from Botania's Gaia Guardian, needed for Mahou Tsukai initiation."
+      "text": "$(bold)Dragon Heart$(): from the Ender Dragon. Class Altar recipe and trophy.$(br2)$(bold)Dragon Scale$(): from the Ender Dragon. A trophy.$(br2)$(bold)Void Essence$(): from the Warden, and rarely from Tier 4 Endermen. 4 of them and 4 blaze powder make an Eye of Ender.$(br2)$(bold)Gaia Spirit Fragment$(): from the Guardian of Gaia. No use yet."
     }
   ]
 }

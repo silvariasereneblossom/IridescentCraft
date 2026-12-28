@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Press $(k:justlevelingfork.open_aptitudes) to open your aptitude tree. $(thing)Iridescent Aptitudes$() is the pack's RPG leveling layer.$(br2)Each of the eight aptitudes (STR, CON, DEX, DEF, MAG, INT, BLD, LCK) gains XP from the gameplay actions that match its theme, and unlocks skills and passives at set levels."
+      "text": "Press $(k:justlevelingfork.open_aptitudes) to open your aptitudes: STR, CON, DEX, DEF, MAG, INT, BLD and LCK.$(br2)Each starts at level 1 and goes to 32. You buy levels in that screen with $(bold)vanilla experience levels$(). The price follows the total of all eight, so every level makes the next one dearer. Nothing you do levels them for you."
     },
     {
       "type": "patchouli:text",
@@ -20,8 +20,8 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Always-On Passives",
-      "text": "Some aptitudes also have passives that scale with level, without buying a node:$(br2)$(bold)MAG$(): Spell Power (up to +16% spell damage at level 32) and Mana Regen (up to +32%)$(br)$(bold)INT$(): Attack Speed, and Critical Chance (up to +25% at level 32, for melee, ranged and magic)$(br)$(bold)LCK$(): Luck (up to +2) and Critical Damage (up to +25%)$(br2)$(bold)Next: press $(k:justlevelingfork.open_aptitudes) and spend your banked points.$()"
+      "title": "Passives",
+      "text": "Each aptitude also has two passives. Hover a passive's icon and click $(bold)+$() to raise it. Steps are free and open at set levels, up to 32.$(br2)Fully raised:$(br)$(bold)MAG$(): +16% spell damage, +32% mana regen$(br)$(bold)INT$(): attack speed, +25% critical chance$(br)$(bold)LCK$(): +2 luck, +25% critical damage$(br2)$(bold)Next: buy a level, then click its +.$()"
     }
   ]
 }

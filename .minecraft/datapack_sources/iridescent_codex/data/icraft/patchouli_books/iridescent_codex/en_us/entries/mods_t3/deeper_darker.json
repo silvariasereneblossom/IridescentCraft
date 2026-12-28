@@ -1,0 +1,18 @@
+{
+  "name": "Deeper and Darker",
+  "icon": "deeperdarker:heart_of_the_deep",
+  "category": "icraft:mods_t3",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The $(bold)Otherside$() is a sculk world behind the great frame in every Ancient City, open from Tier 3. Noise draws its mobs, so go quietly.$(br2)What to expect: $(l:icraft:systems/dimension_mechanics)Dimension Mechanics$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The Warden's Heart",
+      "text": "The portal opens with a $(item)Heart of the Deep$(). Only the Warden drops one, and nothing crafts it.$(br2)$(warn)The Warden is a Tier 4 boss$(), so its fight is harder than the world it opens.$(br2)Use the heart on the reinforced deepslate frame in the middle of an Ancient City. Opening the portal uses it up."
+    }
+  ],
+  "advancement": "icraft:stage_tier_3"
+}

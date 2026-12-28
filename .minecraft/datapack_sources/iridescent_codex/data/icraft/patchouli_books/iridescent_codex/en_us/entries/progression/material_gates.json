@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(bold)Tier 1 Materials$()$(br2)Iron · Copper · Brass (Create) · Tin · Bronze · Quartz$(br2)$(bold)What's absent:$() diamonds, cut from all Overworld worldgen and structure chests. Steel needs the Thermal Series (Tier 2) and Netherite the Nether (Tier 3), so your Tier 1 ceiling is a bronze or brass weapon/armor set with Common Apotheosis affixes."
+      "text": "$(bold)Tier 1 Materials$()$(br2)Iron · Copper · Brass (Create) · Tin · Bronze · Quartz$(br2)$(bold)What's absent:$() diamonds, cut from all Overworld worldgen and structure chests. Steel is Tier 2 and Netherite Tier 4, so your Tier 1 ceiling is a bronze or brass weapon/armor set with Common Apotheosis affixes."
     },
     {
       "type": "patchouli:text",
@@ -18,7 +18,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Tier 2 Materials$()$(br2)Steel (Thermal) · Manasteel (Botania) · Signalum · Lumium · Steeleaf · Ironwood · Fiery (Twilight Forest)$(br2)$(bold)Diamonds:$() still Tier 3, so you can't craft or mine them yet. Twilight bosses may drop small amounts as a bonus.$(br2)$(bold)Apotheosis:$() Uncommon and Rare affixes, 2 sockets, Chipped and Normal gems."
+      "text": "$(bold)Tier 2 Materials$()$(br2)Steel (Thermal or a heated Create mixer) · Manasteel (Botania) · Signalum · Lumium · Steeleaf · Ironwood · Fiery (Twilight Forest)$(br2)$(bold)Diamonds:$() still Tier 3, so you can't craft or mine them yet. Twilight bosses may drop small amounts as a bonus.$(br2)$(bold)Apotheosis:$() Uncommon and Rare affixes, 2 sockets, Chipped and Normal gems."
     },
     {
       "type": "patchouli:text",

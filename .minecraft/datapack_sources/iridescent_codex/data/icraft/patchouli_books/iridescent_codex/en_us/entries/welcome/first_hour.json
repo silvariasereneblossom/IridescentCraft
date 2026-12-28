@@ -24,12 +24,12 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)What To Ignore For Now$()$(br)$(li)The $(bold)Nether$(): Tier 3. The portal won't activate until you're ready.$(li)The $(bold)End$(): Tier 4.$(li)$(bold)Twilight Forest$(): Tier 2. You can enter, but mobs will hurt.$(li)$(bold)Refined Storage$(): Tier 3.$(li)$(bold)Mekanism$(): Tier 3 to 4.$(br2)You can still look; the pack is just balanced around those tiers."
+      "text": "$(bold)What To Ignore For Now$()$(br)$(li)The $(bold)Nether$(): Tier 3. The portal won't activate until you're ready.$(li)The $(bold)End$(): Tier 4.$(li)$(bold)Twilight Forest$(): Tier 2. The portal won't take you before then.$(li)$(bold)Refined Storage$(): Tier 3.$(li)$(bold)Mekanism$(): Tier 3 to 4.$(br2)None of it runs away: each opens when you reach its tier."
     },
     {
       "type": "patchouli:text",
       "title": "Waystones",
-      "text": "Waystones generate naturally in all dimensions and form a free fast-travel network: activating one registers it permanently, and teleporting between them costs nothing.$(br2)Crafting one is expensive on purpose (rare boss materials); the natural ones cover your travel needs.$(br2)$(bold)Next: open $(l:icraft:welcome/class_guide)Origin, Race & Class$(/l) and lock in your build.$()"
+      "text": "Waystones stand in the Overworld, the Nether and the End, and in many villages. Right-click one to activate it, then warp between them. A warp costs 1 to 3 experience levels, depending on the distance.$(br2)Crafting one takes rare boss materials, so use the wild ones: $(l:icraft:mods_t1/waystones)Waystones$(/l).$(br2)$(bold)Next: open $(l:icraft:welcome/class_guide)Origin, Race & Class$(/l) and lock in your build.$()"
     }
   ]
 }

@@ -18,7 +18,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Planetary Rock Extraction$()$(br)Crush $(bold)Moon Stone$() in Create Crushing Wheels or a Thermal Pulverizer to extract:$(br)• $(bold)Helium-3 Isotope$() (25%): rare fusion fuel$(br)• $(bold)Titanium Dust$() (15%): lightweight alloy material$(br)• Iron Nuggets (50%)$(br2)The Thermal Pulverizer gives slightly better odds than crushing wheels."
+      "text": "$(bold)Planetary Rock Extraction$()$(br)Crush $(bold)Moon Stone$() in Create Crushing Wheels or a Thermal Pulverizer to extract:$(br)• $(bold)Helium-3 Isotope$() (25%): no use yet$(br)• $(bold)Titanium Dust$() (15%): no use yet$(br)• Iron Nuggets (50%)$(br2)The Thermal Pulverizer gives slightly better odds than crushing wheels."
     },
     {
       "type": "patchouli:text",

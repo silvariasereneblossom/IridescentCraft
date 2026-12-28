@@ -14,11 +14,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Purpose$()$(br)Mars has the ores and materials the $(bold)Tier 3 Rocket$() needs to reach Venus and Mercury, Cryogenic Crystals among them. The Martian ruins and underground facilities hold rare loot.$(br2)$(bold)Recommended Gear$()$(br)• A full Space Suit or MekaSuit$(br)• Thermal Regulation on your armor$(br)• High-saturation food supply$(br)• Working RF power for oxygen production"
+      "text": "$(bold)Purpose$()$(br)Mars has the ores and materials the $(bold)Tier 3 Rocket$() needs to reach Venus and Mercury. The Martian ruins and underground facilities hold rare loot.$(br2)$(bold)Recommended Gear$()$(br)• A full Space Suit or MekaSuit$(br)• Thermal Regulation on your armor$(br)• High-saturation food supply$(br)• Working RF power for oxygen production"
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Planetary Rock Extraction$()$(br)Crush $(bold)Mars Stone$() in Create Crushing Wheels or a Thermal Pulverizer to extract:$(br)• $(bold)Ferric Oxide$() (30%): heat-resistant compound$(br)• $(bold)Cryogenic Crystal$() (15%): cold-resistant tech$(br)• Redstone (40%)$(br2)The Thermal Pulverizer gives slightly better odds."
+      "text": "$(bold)Planetary Rock Extraction$()$(br)Crush $(bold)Mars Stone$() in Create Crushing Wheels or a Thermal Pulverizer to extract:$(br)• $(bold)Ferric Oxide$() (30%): no use yet$(br)• $(bold)Cryogenic Crystal$() (15%): no use yet$(br)• Redstone (40%)$(br2)The Thermal Pulverizer gives slightly better odds."
     },
     {
       "type": "patchouli:text",

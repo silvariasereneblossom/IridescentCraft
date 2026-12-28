@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "You can climb the tiers without fighting. The $(bold)Engineering$() lane lets you ascend by $(bold)building$(): refine ore, stamp metal, stand up machines, and bank the results as Codex tokens.$(br2)The in-game $(bold)Engineering$() questline follows the same steps; open it with $(bold)/icraft_quests open Engineering$()."
+      "text": "You can climb the tiers without fighting. The $(bold)Engineering$() lane lets you ascend by $(bold)building$(): refine ore, stamp metal, stand up machines, and bank the results as Codex tokens.$(br2)The in-game $(bold)Engineering$() questline follows the same steps; press $(k:heracles.open_quests) and choose the Engineering group."
     },
     {
       "type": "patchouli:text",

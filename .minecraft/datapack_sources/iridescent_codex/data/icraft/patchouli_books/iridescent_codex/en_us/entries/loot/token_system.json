@@ -14,7 +14,12 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Not to Be Confused With$()$(br)$(li)$(bold)Spoils$() (relics, boss materials, uniques) are loot, not currency: see $(l:icraft:progression/tier_skip)Spoils Aren't Currency$(/l).$(li)$(bold)Reforging tokens$() (Basic / Advanced / Ultimate) are a separate Apotheosis item crafted from boss materials. They reroll affixes, not tiers.$(br2)Progression tokens only move you up a tier."
+      "title": "Carry Them All",
+      "text": "A tier is granted when you carry the whole threshold at once. Only tokens in your main inventory count: the 36 slots, hotbar included. Backpacks, chests and ender chests do not.$(br2)Tokens stack to 64, so {{tier 3 threshold}} of them fill 32 slots. Empty your inventory before the last stretch, and keep the rest of your tokens in a chest until then."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Not to Be Confused With$()$(br)$(li)$(bold)Spoils$() (relics, boss materials, uniques) are loot, not currency: see $(l:icraft:progression/tier_skip)Spoils Aren't Currency$(/l).$(li)$(bold)Reforging tokens$() (Basic / Advanced / Ultimate) are a separate boss drop. They have no use yet.$(br2)Progression tokens only move you up a tier."
     }
   ]
 }

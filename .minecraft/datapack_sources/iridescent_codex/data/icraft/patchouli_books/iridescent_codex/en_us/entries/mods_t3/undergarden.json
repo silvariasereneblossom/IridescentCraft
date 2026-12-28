@@ -1,0 +1,18 @@
+{
+  "name": "The Undergarden",
+  "icon": "undergarden:catalyst",
+  "category": "icraft:mods_t3",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A cave world under the Overworld, open from Tier 3. Its air is poison, its mobs wither you with every hit, and healing items work worse there.$(br2)What to expect: $(l:icraft:systems/dimension_mechanics)Dimension Mechanics$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The Key: a Catalyst",
+      "text": "Craft a $(item)Catalyst$() from 4 gold ingots, 4 iron ingots and 1 diamond.$(br2)Build a frame the shape of a Nether portal out of stone bricks. Mossy stone bricks, deepslate bricks or tiles and polished deepslate work too.$(br2)Use the Catalyst on the inside of the frame, in the Overworld."
+    }
+  ],
+  "advancement": "icraft:stage_tier_3"
+}

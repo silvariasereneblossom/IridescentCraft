@@ -18,7 +18,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Planetary Rock Extraction$()$(br)Crush $(bold)Venus Stone$() in Create Crushing Wheels or a Thermal Pulverizer to extract:$(br)• $(bold)Sulfuric Compound$() (25%): corrosion-resistant alloys$(br)• $(bold)Pressure Crystal$() (15%): pressure-resistant tech$(br)• Quartz (40%)"
+      "text": "$(bold)Planetary Rock Extraction$()$(br)Crush $(bold)Venus Stone$() in Create Crushing Wheels or a Thermal Pulverizer to extract:$(br)• $(bold)Sulfuric Compound$() (25%): no use yet$(br)• $(bold)Pressure Crystal$() (15%): no use yet$(br)• Quartz (40%)"
     },
     {
       "type": "patchouli:text",
