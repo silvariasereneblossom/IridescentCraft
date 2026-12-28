@@ -20,10 +20,11 @@
   "server": {
    "log": "kubejs/server.log",
    "tree": "server_distribution/kubejs/server_scripts",
-   "count": 337,
-   "digest": "0684028f60092ffc",
+   "count": 342,
+   "digest": "0cabc8c94141493e",
    "late": [],
    "at_boot": [
+    "0_lib_dupes@ServerEvents.loaded",
     "0_server_ready_banner@ServerEvents.loaded",
     "0_tick_master@ServerEvents.loaded",
     "0_tick_master@ServerEvents.tick",
@@ -42,6 +43,7 @@
     "diag_armor_modifiers@ServerEvents.commandRegistry",
     "economy/relic_broker@ServerEvents.recipes",
     "economy/relic_sink@ServerEvents.commandRegistry",
+    "economy/relic_sink@ServerEvents.loaded",
     "economy/relic_sink@ServerEvents.tags",
     "economy/villager_trades@ServerEvents.loaded",
     "end/dragon_exploration_gate@ServerEvents.recipes",
@@ -138,6 +140,14 @@
     {
      "id": "0_lib_aptitudes@PlayerEvents.respawned",
      "script": "0_lib_aptitudes.js"
+    },
+    {
+     "id": "0_lib_dupes@BlockEvents.placed",
+     "script": "0_lib_dupes.js"
+    },
+    {
+     "id": "0_lib_dupes@ServerEvents.loaded",
+     "script": "0_lib_dupes.js"
     },
     {
      "id": "0_lib_origins@PlayerEvents.loggedIn",
@@ -348,6 +358,10 @@
      "script": "death_penalty.js"
     },
     {
+     "id": "death_penalty@PlayerEvents.respawned",
+     "script": "death_penalty.js"
+    },
+    {
      "id": "death_penalty@ServerEvents.loaded",
      "script": "death_penalty.js"
     },
@@ -369,6 +383,10 @@
     },
     {
      "id": "economy/relic_sink@ServerEvents.commandRegistry",
+     "script": "economy/relic_sink.js"
+    },
+    {
+     "id": "economy/relic_sink@ServerEvents.loaded",
      "script": "economy/relic_sink.js"
     },
     {
@@ -873,6 +891,10 @@
     },
     {
      "id": "origins/phantom_undeath@EntityEvents.death",
+     "script": "origins/phantom_undeath.js"
+    },
+    {
+     "id": "origins/phantom_undeath@PlayerEvents.respawned",
      "script": "origins/phantom_undeath.js"
     },
     {

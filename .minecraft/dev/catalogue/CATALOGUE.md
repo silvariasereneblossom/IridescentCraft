@@ -10,11 +10,11 @@ How this file is made and checked: `.minecraft/dev/catalogue/README.md`.
 | Script type | Scripts | Registrations | Sections | Features |
 |---|---|---|---|---|
 | startup | 26 | 25 | 26 | 4 |
-| server | 166 | 338 | 241 | 31 |
+| server | 167 | 343 | 241 | 31 |
 | client | 15 | 10 | 0 | 1 |
 
 The counts are those of the canonical tree. Not in every distribution: `server:validate_recipe_removals.js` (not in server_distribution/kubejs, distribution/client/kubejs), `client:attribute_tooltips.js` (not in server_distribution/kubejs), `client:sync_status_warning.js` (not in server_distribution/kubejs), `client:terramity_unholy_lance_tooltip.js` (not in server_distribution/kubejs). The registrations the
-dedicated server makes are the liveness manifest's (`[icraft.live] ARMED server: 337`, `startup: 25`).
+dedicated server makes are the liveness manifest's (`[icraft.live] ARMED server: 342`, `startup: 25`).
 
 ## How to read it
 
@@ -32,7 +32,7 @@ dedicated server makes are the liveness manifest's (`[icraft.live] ARMED server:
 
 ## Order constraints
 
-Every order between two scripts that the code proves or a header declares: 273. 266 are structural (the script that must load first has the higher priority: the guard and the libraries); 7 hold only because of the file names and are declared with `// @after` in the script that needs them. `load_order.js` fails when one is broken.
+Every order between two scripts that the code proves or a header declares: 277. 270 are structural (the script that must load first has the higher priority: the guard and the libraries); 7 hold only because of the file names and are declared with `// @after` in the script that needs them. `load_order.js` fails when one is broken.
 
 | Script | must load after | Because | Held by |
 |---|---|---|---|
@@ -55,9 +55,10 @@ Structural, by the script that loads first:
 | Loads first | Priority | Scripts that need it while they load | They read |
 |---|---|---|---|
 | `startup:00_icraft_guard.js` | 1000 | 23 | `icraft.guard`, `icraft.handler`, `icraft.live` |
-| `server:00_icraft_guard.js` | 1000 | 154 | `icraft.guard`, `icraft.lib`, `icraft.live` |
-| `server:0_lib_core.js` | 880 | 29 | `icraft.core` |
+| `server:00_icraft_guard.js` | 1000 | 155 | `icraft.guard`, `icraft.lib`, `icraft.live` |
+| `server:0_lib_core.js` | 880 | 31 | `icraft.core` |
 | `server:0_lib_registry.js` | 860 | 5 | `icraft.bosses`, `icraft.dims` |
+| `server:0_lib_dupes.js` | 850 | 1 | `icraft.dupes` |
 | `server:0_tick_master.js` | 840 | 44 | `global.registerPlayerTick`, `global.registerServerTick` |
 | `client:00_icraft_guard.js` | 1000 | 11 | `icraft.guard`, `icraft.live` |
 
@@ -68,7 +69,8 @@ A library announces itself as its last statement (`icraft.lib.announce`); the ga
 | Library | Script | Priority | Sets | Scripts that read it | of them while loading |
 |---|---|---|---|---|---|
 | `aptitudes` | `server:0_lib_aptitudes.js` | 890 | `icraft.aptitude` | 3 | 0 |
-| `core` | `server:0_lib_core.js` | 880 | `icraft.core` | 65 | 29 |
+| `core` | `server:0_lib_core.js` | 880 | `icraft.core` | 68 | 31 |
+| `dupes` | `server:0_lib_dupes.js` | 850 | `icraft.dupes` | 3 | 1 |
 | `entity-mod` | `server:loot/0_entity_id_validator.js` | 0 | `global.icraftEntityIdOk`, `global.icraftEntityMod` | 20 | 0 |
 | `iss-guard` | `server:0_iss_guard.js` | 900 | `global.ICRAFT_ISS_NS`, `global.icraftIsIssMob`, `global.icraftIssResId`, `global.icraftSkipIssMob` | 4 | 0 |
 | `origins` | `server:0_lib_origins.js` | 870 | `icraft.origin` | 14 | 0 |
@@ -116,166 +118,167 @@ A library announces itself as its last statement (`icraft.lib.announce`); the ga
 | 4 | 880 | `0_lib_core.js` (library `core`) | `DamageRegistry.register`, `DamageRegistry.registerLate` |
 | 5 | 870 | `0_lib_origins.js` (library `origins`) | `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `PlayerEvents.respawned` |
 | 6 | 860 | `0_lib_registry.js` (library `registry`) |  |
-| 7 | 850 | `0_server_ready_banner.js` | `ServerEvents.loaded` |
-| 8 | 840 | `0_tick_master.js` (library `ticks`) | `PlayerEvents.tick`, `ServerEvents.loaded`, `ServerEvents.tick` |
-| 9 |  | `abyss/abyss_armor_effects.js` | `hurt`, `tick.server` |
-| 10 |  | `abyss/abyss_ring_effects.js` | `PlayerEvents.loggedOut`, `hurt`, `tick.server` |
-| 11 |  | `affixes/affix_effects.js` | `EntityEvents.death`, `PlayerEvents.loggedOut`, `hurt`, `tick.server` |
-| 12 |  | `affix_overworld_strip.js` | `EntityEvents.spawned` |
-| 13 |  | `affix_skyshatter_mob_strip.js` | `EntityEvents.spawned` |
-| 14 |  | `apotheosis_gem_repair.js` | `BlockEvents.rightClicked`, `EntityEvents.spawned`, `LootJS.modifiers`, `tick.player` |
-| 15 |  | `armor_weight.js` | `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `PlayerEvents.respawned`, `tick.server` |
-| 16 |  | `attributes/attribute_commands.js` | `PlayerEvents.chat` |
-| 17 |  | `attributes/attribute_sync.js` | `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `hurt`, `tick.player`, `tick.server` |
-| 18 |  | `attributes/class_attribute_bonuses.js` | `PlayerEvents.loggedIn`, `tick.server` |
-| 19 |  | `attributes/iss_school_to_ars_glyph.js` | `ForgeEventRegistry_aspg.registerSpellDamagePre` |
-| 20 |  | `attributes/iss_school_to_ars_spell.js` | `hurt` |
-| 21 |  | `attributes/mana_debug_command.js` | `ServerEvents.commandRegistry` |
-| 22 |  | `attributes/mana_pool_bonuses.js` | `PlayerEvents.loggedIn` |
-| 23 |  | `bonfire/boss_arena_registry.js` |  |
-| 24 |  | `bonfire/boss_bonfire_system.js` | `tick.player` |
-| 25 |  | `bonfire/boss_compass_handler.js` | `ItemEvents.rightClicked`, `PlayerEvents.loggedOut`, `ServerEvents.commandRegistry`, `ServerEvents.recipes`, `tick.player` |
-| 26 |  | `bonfire/gob_t1_rebalance.js` | `ServerEvents.recipes`, `ServerEvents.tags` |
-| 27 |  | `cherry_spawn_biome.js` | `PlayerEvents.loggedIn`, `ServerEvents.loaded` |
-| 28 |  | `class/equipment_hp_halving.js` | `ServerEvents.loaded`, `tick.server` |
-| 29 |  | `codex_delivery.js` | `PlayerEvents.chat`, `PlayerEvents.loggedIn`, `ServerEvents.commandRegistry`, `ServerEvents.recipes`, `tick.server` |
-| 30 |  | `compat/class_artifacts_recipes.js` | `ServerEvents.recipes` |
-| 31 |  | `compat/disable_creeperlings.js` | `EntityEvents.spawned` |
-| 32 |  | `compat/noseenotick_tag_entries.js` |  |
-| 33 |  | `compat/terramity_cave_gnome_cave_only.js` | `EntityEvents.checkSpawn` |
-| 34 |  | `compat/terramity_virtue_altar.js` | `EntityEvents.spawned`, `tick.server` |
-| 35 |  | `compat/twilight_plateau_boss_guard.js` | `EntityEvents.spawned` |
-| 36 |  | `compat/ub_tick_gate.js` | `EntityEvents.spawned`, `PlayerEvents.loggedIn`, `tick.server` |
-| 37 |  | `compat/ultris_player_checks.js` | `tick.server` |
-| 38 |  | `death_penalty.js` | `BlockEvents.broken`, `EntityEvents.death`, `ItemEvents.canPickUp`, `ItemEvents.rightClicked`, `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `ServerEvents.loaded`, `hurt`, `tick.player` |
-| 39 |  | `diag_armor_modifiers.js` | `ServerEvents.commandRegistry` |
-| 40 |  | `disable_zombie_door_break.js` | `EntityEvents.spawned` |
-| 41 |  | `economy/relic_broker.js` | `BlockEvents.rightClicked`, `ServerEvents.recipes`, `tick.server` |
-| 42 |  | `economy/relic_sink.js` | `ServerEvents.commandRegistry`, `ServerEvents.tags` |
-| 43 |  | `economy/villager_trades.js` | `ServerEvents.loaded` |
-| 44 |  | `enchantments/enchant_effects.js` | `BlockEvents.broken`, `hurt`, `tick.server` |
-| 45 |  | `end/dragon_exploration_gate.js` | `EntityEvents.death`, `EntityEvents.spawned`, `PlayerEvents.inventoryChanged`, `ServerEvents.recipes`, `tick.player`, `tick.server` |
-| 46 |  | `endgame/ascension.js` | `PlayerEvents.chat`, `PlayerEvents.loggedIn`, `PlayerEvents.respawned`, `ServerEvents.recipes`, `tick.server` |
-| 47 |  | `endgame/mythic_forge.js` | `ServerEvents.recipes` |
-| 48 |  | `endgame/rift_mechanics.js` | `ItemEvents.crafted`, `ItemEvents.pickedUp`, `LootJS.modifiers`, `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn` |
-| 49 |  | `enemyexpansion_explosive_launch_blocker.js` | `ForgeEventRegistry_eel.registerEffectApplicable` |
-| 50 |  | `exploration/codex_exploration_kills.js` | `EntityEvents.death`, `tick.player` |
-| 51 |  | `fix_cataclysm_ut_boss_tag.js` | `ServerEvents.tags` |
-| 52 |  | `fix_empty_display_name.js` | `EntityEvents.spawned` |
-| 53 |  | `fix_stone_tags.js` | `ServerEvents.tags` |
-| 54 |  | `fix_venus_sandstone_tag.js` | `ServerEvents.tags` |
-| 55 |  | `food/hunger_management.js` | `tick.server` |
-| 56 |  | `food_dedup_recipes.js` | `ServerEvents.recipes` |
-| 57 |  | `gates/astages_restrictions.js` | `ServerEvents.loaded` |
-| 58 |  | `gates/codex_boss_rush.js` | `EntityEvents.death`, `ServerEvents.commandRegistry` |
-| 59 |  | `gates/codex_progression_engine.js` | `ServerEvents.commandRegistry`, `ServerEvents.tags` |
-| 60 |  | `gates/milestone_detection.js` | `AStageEvents.added`, `EntityEvents.death`, `PlayerEvents.loggedIn`, `tick.server` |
-| 61 |  | `icraftsets_command.js` | `ServerEvents.commandRegistry` |
-| 62 |  | `icraft_despawn_command.js` | `ServerEvents.commandRegistry` |
-| 63 |  | `idle_hunger_pause.js` | `PlayerEvents.loggedOut`, `tick.server` |
-| 64 |  | `integration/dna_simple_staves_buffs.js` | `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `PlayerEvents.respawned`, `tick.server` |
-| 65 |  | `integration/dna_simple_staves_strip.js` | `ItemEvents.rightClicked` |
-| 66 |  | `items/compass_of_return.js` | `BlockEvents.rightClicked`, `ItemEvents.rightClicked`, `PlayerEvents.loggedIn` |
-| 67 |  | `liteminer_hunger_gate.js` | `BlockEvents.broken`, `PlayerEvents.loggedOut` |
-| 68 |  | `loot/0_entity_id_validator.js` (library `entity-mod`) | `ServerEvents.loaded` |
-| 69 |  | `loot/abyss_boss_loot.js` | `LootJS.modifiers` |
-| 70 |  | `loot/aether_reward_chests.js` | `LootJS.modifiers` |
-| 71 |  | `loot/alexsmobs_drops.js` | `LootJS.modifiers` |
-| 72 |  | `loot/blue_skies_drops.js` | `LootJS.modifiers` |
-| 73 |  | `loot/boss_arena_material_tease.js` | `LootJS.modifiers` |
-| 74 |  | `loot/boss_arena_themed_loot.js` | `LootJS.modifiers` |
-| 75 |  | `loot/boss_refight_repair_floors.js` | `LootJS.modifiers` |
-| 76 |  | `loot/boss_unique_drops.js` | `LootJS.modifiers` |
-| 77 |  | `loot/cataclysm_boss_drops.js` | `LootJS.modifiers` |
-| 78 |  | `loot/codex_exploration_drops.js` | `LootJS.modifiers` |
-| 79 |  | `loot/crop_seed_reduction.js` | `LootJS.modifiers` |
-| 80 |  | `loot/dimensional_boss_drops.js` | `LootJS.modifiers` |
-| 81 |  | `loot/fragment_core_drops.js` | `EntityEvents.death` |
-| 82 |  | `loot/grass_pam_seeds.js` | `LootJS.modifiers` |
-| 83 |  | `loot/iss_boss_drops.js` | `LootJS.modifiers` |
-| 84 |  | `loot/iss_boss_first_kill.js` | `EntityEvents.death` |
-| 85 |  | `loot/lootjs_overhaul.js` | `LootJS.modifiers` |
-| 86 |  | `loot/loot_overhaul.js` | `LootJS.modifiers` |
-| 87 |  | `loot/lovely_pieces_loot.js` | `LootJS.modifiers` |
-| 88 |  | `loot/mahou_synergy_drops.js` | `LootJS.modifiers` |
-| 89 |  | `loot/majrusz_skeleton_punch_strip.js` | `LootJS.modifiers` |
-| 90 |  | `loot/meat_drop_doubling.js` | `LootJS.modifiers` |
-| 91 |  | `loot/planetary_loot.js` | `LootJS.modifiers` |
-| 92 |  | `loot/staff_wand_drops.js` | `LootJS.modifiers` |
-| 93 |  | `loot/stalwart_dungeons_drops.js` | `LootJS.modifiers` |
-| 94 |  | `loot/terramity_boss_drops.js` | `LootJS.modifiers` |
-| 95 |  | `loot/terramity_structure_drops.js` | `LootJS.modifiers` |
-| 96 |  | `loot/tmb_plain_bow_effects.js` | `hurt.late` |
-| 97 |  | `loot/twilight_boss_drops.js` | `LootJS.modifiers` |
-| 98 |  | `loot/unique_itemset_registry.js` |  |
-| 99 |  | `loot/unique_tier_buff.js` | `EntityEvents.spawned`, `hurt` |
-| 100 |  | `loot/zzz_iss_scroll_tier_clamp.js` | `LootJS.modifiers` |
-| 101 |  | `loot/zz_iss_arena_enrichment.js` | `LootJS.modifiers` |
-| 102 |  | `loot/zz_pack_enchanted_books.js` | `LootJS.modifiers` |
-| 103 |  | `loot/zz_unique_chest_strip.js` | `LootJS.modifiers` |
-| 104 |  | `magic_crit_hook.js` | `hurt` |
-| 105 |  | `megatorch_damage.js` | `ServerEvents.tick` |
-| 106 |  | `mobgriefing_default.js` | `ServerEvents.loaded` |
-| 107 |  | `more_curios_slots_cap.js` | `ItemEvents.rightClicked` |
-| 108 |  | `mutant_xp_boost.js` | `ForgeEventRegistry_xp.registerExperienceDrop` |
-| 109 |  | `origins/artificial_construct_progression.js` | `ItemEvents.rightClicked`, `PlayerEvents.loggedIn`, `PlayerEvents.respawned` |
-| 110 |  | `origins/battlemage_arcane_cleave.js` | `EntityEvents.death`, `hurt` |
-| 111 |  | `origins/battlemage_mana_shield.js` | `tick.server` |
-| 112 |  | `origins/class_passives.js` | `EntityEvents.death`, `hurt`, `tick.server` |
-| 113 |  | `origins/class_passives_phase6h.js` | `EntityEvents.death`, `PlayerEvents.loggedIn`, `PlayerEvents.respawned`, `ServerEvents.tick`, `hurt` |
-| 114 |  | `origins/origin_effects.js` | `BlockEvents.broken`, `hurt`, `tick.player`, `tick.server` |
-| 115 |  | `origins/origin_status_commands.js` | `ServerEvents.commandRegistry` |
-| 116 |  | `origins/phantom_undeath.js` | `EntityEvents.death`, `tick.server` |
-| 117 |  | `origins/spell_book_transfer.js` | `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedOut`, `tick.player` |
-| 118 |  | `origins/ss_unique_spellsword_scaling.js` | `hurt` |
-| 119 |  | `origins/witch_of_ink_progression.js` | `EntityEvents.death`, `PlayerEvents.loggedIn`, `PlayerEvents.respawned`, `tick.server` |
-| 120 |  | `origins/witherborn_slimebodied.js` | `EntityEvents.hurt`, `ItemEvents.rightClicked`, `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedOut`, `tick.server` |
-| 121 |  | `pregen/auto_chunky.js` | `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `ServerEvents.loaded` |
-| 122 |  | `quests/combat_kill_signals.js` | `EntityEvents.death` |
-| 123 |  | `quests/heracles_reconcile.js` | `PlayerEvents.loggedIn`, `ServerEvents.commandRegistry`, `tick.server` |
-| 124 |  | `quests/onboarding_bridge.js` | `PlayerEvents.loggedOut`, `tick.player` |
-| 125 |  | `randomize_blank_scrolls.js` | `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn` |
-| 126 |  | `recipes/ad_astra_gating.js` | `ServerEvents.recipes` |
-| 127 |  | `recipes/boss_material_processing.js` | `ServerEvents.recipes` |
-| 128 |  | `recipes/cooking_conversion.js` | `ServerEvents.recipes` |
-| 129 |  | `recipes/cooking_for_blockheads_overrides.js` | `ServerEvents.recipes` |
-| 130 |  | `recipes/create_blaze_burner_t1.js` | `ServerEvents.recipes` |
-| 131 |  | `recipes/if_latex_rework.js` | `ServerEvents.recipes` |
-| 132 |  | `recipes/magic_recipes.js` | `ServerEvents.recipes` |
-| 133 |  | `recipes/mek_biofuel_squeeze.js` | `ServerEvents.recipes` |
-| 134 |  | `recipes/planetary_extraction.js` | `ServerEvents.recipes` |
-| 135 |  | `recipes/progression_tier_fixes.js` | `ServerEvents.recipes` |
-| 136 |  | `recipes/recipe_audit.js` | `ServerEvents.recipes` |
-| 137 |  | `recipes/refined_storage_dualpath.js` | `ServerEvents.recipes` |
-| 138 |  | `recipes/staff_wand_recipes.js` | `ServerEvents.recipes` |
-| 139 |  | `recipes/strip_mutant_monsters.js` | `ServerEvents.recipes` |
-| 140 |  | `recipes/strip_tmb_bow_recipes.js` | `ServerEvents.recipes` |
-| 141 |  | `recipes/tier_gated_recipes.js` | `ServerEvents.recipes` |
-| 142 |  | `recipes/waystone_recipes.js` | `ServerEvents.recipes` |
-| 143 |  | `regen_control.js` | `ServerEvents.loaded`, `tick.player` |
-| 144 |  | `relic_boss_drops.js` | `EntityEvents.death`, `ForgeEventRegistry_rbd.registerDrops` |
-| 145 |  | `respawn_hunger.js` | `PlayerEvents.respawned` |
-| 146 |  | `respec/class_respec.js` | `ItemEvents.rightClicked`, `PlayerEvents.loggedOut`, `ServerEvents.loaded`, `ServerEvents.recipes`, `tick.player`, `tick.server` |
-| 147 |  | `scaling/boss_hp.js` | `EntityEvents.spawned` |
-| 148 |  | `scaling/boss_progressive.js` | `EntityEvents.death`, `EntityEvents.spawned`, `ServerEvents.commandRegistry`, `hurt` |
-| 149 |  | `scaling/dimension_mechanics.js` | `EntityEvents.death`, `EntityEvents.hurt`, `EntityEvents.spawned`, `hurt`, `tick.player`, `tick.server` |
-| 150 |  | `scaling/mob_equipment.js` | `EntityEvents.spawned` |
-| 151 |  | `scaling/mob_scaling_unified.js` | `EntityEvents.spawned` |
-| 152 |  | `scaling/zz_ascension_scaling.js` | `EntityEvents.spawned` |
-| 153 |  | `scaling/zz_boss_global_3x.js` | `EntityEvents.spawned` |
-| 154 |  | `skills/justleveling_skills.js` | `BlockEvents.broken`, `BlockEvents.placed`, `EntityEvents.death`, `ItemEvents.crafted`, `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `PlayerEvents.respawned`, `ServerEvents.loaded`, `hurt`, `tick.server` |
-| 155 |  | `skills/mastery_tax.js` | `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `PlayerEvents.respawned`, `ServerEvents.loaded`, `tick.server` |
-| 156 |  | `skills/skill_effects.js` | `BlockEvents.broken`, `BlockEvents.rightClicked`, `ItemEvents.crafted`, `ItemEvents.entityInteracted`, `ServerEvents.loaded`, `hurt`, `tick.player`, `tick.server` |
-| 157 |  | `spawn_priest_tower.js` | `ServerEvents.loaded` |
-| 158 |  | `spawn_protection.js` | `BlockEvents.broken`, `BlockEvents.placed` |
-| 159 |  | `spawn_village_protection.js` | `BlockEvents.placed`, `EntityEvents.spawned`, `tick.server` |
-| 160 |  | `strip_anomalous_drops.js` | `ForgeEventRegistry_sad.registerDrops` |
-| 161 |  | `strip_infinity_ham.js` | `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn` |
-| 162 |  | `sunlight_smite.js` | `tick.server` |
-| 163 |  | `tetra_terramity_perks.js` | `hurt`, `tick.server` |
-| 164 |  | `ultris_randomizer_janitor.js` | `tick.server` |
-| 165 |  | `validate_recipe_removals.js` | `ServerEvents.recipes` |
-| 166 | -1000 | `zzz_icraft_live.js` | `PlayerEvents.loggedIn`, `ServerEvents.commandRegistry`, `ServerEvents.unloaded`, `tick.server` |
+| 7 | 850 | `0_lib_dupes.js` (library `dupes`) | `BlockEvents.placed`, `ServerEvents.loaded` |
+| 8 | 850 | `0_server_ready_banner.js` | `ServerEvents.loaded` |
+| 9 | 840 | `0_tick_master.js` (library `ticks`) | `PlayerEvents.tick`, `ServerEvents.loaded`, `ServerEvents.tick` |
+| 10 |  | `abyss/abyss_armor_effects.js` | `hurt`, `tick.server` |
+| 11 |  | `abyss/abyss_ring_effects.js` | `PlayerEvents.loggedOut`, `hurt`, `tick.server` |
+| 12 |  | `affixes/affix_effects.js` | `EntityEvents.death`, `PlayerEvents.loggedOut`, `hurt`, `tick.server` |
+| 13 |  | `affix_overworld_strip.js` | `EntityEvents.spawned` |
+| 14 |  | `affix_skyshatter_mob_strip.js` | `EntityEvents.spawned` |
+| 15 |  | `apotheosis_gem_repair.js` | `BlockEvents.rightClicked`, `EntityEvents.spawned`, `LootJS.modifiers`, `tick.player` |
+| 16 |  | `armor_weight.js` | `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `PlayerEvents.respawned`, `tick.server` |
+| 17 |  | `attributes/attribute_commands.js` | `PlayerEvents.chat` |
+| 18 |  | `attributes/attribute_sync.js` | `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `hurt`, `tick.player`, `tick.server` |
+| 19 |  | `attributes/class_attribute_bonuses.js` | `PlayerEvents.loggedIn`, `tick.server` |
+| 20 |  | `attributes/iss_school_to_ars_glyph.js` | `ForgeEventRegistry_aspg.registerSpellDamagePre` |
+| 21 |  | `attributes/iss_school_to_ars_spell.js` | `hurt` |
+| 22 |  | `attributes/mana_debug_command.js` | `ServerEvents.commandRegistry` |
+| 23 |  | `attributes/mana_pool_bonuses.js` | `PlayerEvents.loggedIn` |
+| 24 |  | `bonfire/boss_arena_registry.js` |  |
+| 25 |  | `bonfire/boss_bonfire_system.js` | `tick.player` |
+| 26 |  | `bonfire/boss_compass_handler.js` | `ItemEvents.rightClicked`, `PlayerEvents.loggedOut`, `ServerEvents.commandRegistry`, `ServerEvents.recipes`, `tick.player` |
+| 27 |  | `bonfire/gob_t1_rebalance.js` | `ServerEvents.recipes`, `ServerEvents.tags` |
+| 28 |  | `cherry_spawn_biome.js` | `PlayerEvents.loggedIn`, `ServerEvents.loaded` |
+| 29 |  | `class/equipment_hp_halving.js` | `ServerEvents.loaded`, `tick.server` |
+| 30 |  | `codex_delivery.js` | `PlayerEvents.chat`, `PlayerEvents.loggedIn`, `ServerEvents.commandRegistry`, `ServerEvents.recipes`, `tick.server` |
+| 31 |  | `compat/class_artifacts_recipes.js` | `ServerEvents.recipes` |
+| 32 |  | `compat/disable_creeperlings.js` | `EntityEvents.spawned` |
+| 33 |  | `compat/noseenotick_tag_entries.js` |  |
+| 34 |  | `compat/terramity_cave_gnome_cave_only.js` | `EntityEvents.checkSpawn` |
+| 35 |  | `compat/terramity_virtue_altar.js` | `EntityEvents.spawned`, `tick.server` |
+| 36 |  | `compat/twilight_plateau_boss_guard.js` | `EntityEvents.spawned` |
+| 37 |  | `compat/ub_tick_gate.js` | `EntityEvents.spawned`, `PlayerEvents.loggedIn`, `tick.server` |
+| 38 |  | `compat/ultris_player_checks.js` | `tick.server` |
+| 39 |  | `death_penalty.js` | `BlockEvents.broken`, `EntityEvents.death`, `ItemEvents.canPickUp`, `ItemEvents.rightClicked`, `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `PlayerEvents.respawned`, `ServerEvents.loaded`, `hurt`, `tick.player` |
+| 40 |  | `diag_armor_modifiers.js` | `ServerEvents.commandRegistry` |
+| 41 |  | `disable_zombie_door_break.js` | `EntityEvents.spawned` |
+| 42 |  | `economy/relic_broker.js` | `BlockEvents.rightClicked`, `ServerEvents.recipes`, `tick.server` |
+| 43 |  | `economy/relic_sink.js` | `ServerEvents.commandRegistry`, `ServerEvents.loaded`, `ServerEvents.tags` |
+| 44 |  | `economy/villager_trades.js` | `ServerEvents.loaded` |
+| 45 |  | `enchantments/enchant_effects.js` | `BlockEvents.broken`, `hurt`, `tick.server` |
+| 46 |  | `end/dragon_exploration_gate.js` | `EntityEvents.death`, `EntityEvents.spawned`, `PlayerEvents.inventoryChanged`, `ServerEvents.recipes`, `tick.player`, `tick.server` |
+| 47 |  | `endgame/ascension.js` | `PlayerEvents.chat`, `PlayerEvents.loggedIn`, `PlayerEvents.respawned`, `ServerEvents.recipes`, `tick.server` |
+| 48 |  | `endgame/mythic_forge.js` | `ServerEvents.recipes` |
+| 49 |  | `endgame/rift_mechanics.js` | `ItemEvents.crafted`, `ItemEvents.pickedUp`, `LootJS.modifiers`, `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn` |
+| 50 |  | `enemyexpansion_explosive_launch_blocker.js` | `ForgeEventRegistry_eel.registerEffectApplicable` |
+| 51 |  | `exploration/codex_exploration_kills.js` | `EntityEvents.death`, `tick.player` |
+| 52 |  | `fix_cataclysm_ut_boss_tag.js` | `ServerEvents.tags` |
+| 53 |  | `fix_empty_display_name.js` | `EntityEvents.spawned` |
+| 54 |  | `fix_stone_tags.js` | `ServerEvents.tags` |
+| 55 |  | `fix_venus_sandstone_tag.js` | `ServerEvents.tags` |
+| 56 |  | `food/hunger_management.js` | `tick.server` |
+| 57 |  | `food_dedup_recipes.js` | `ServerEvents.recipes` |
+| 58 |  | `gates/astages_restrictions.js` | `ServerEvents.loaded` |
+| 59 |  | `gates/codex_boss_rush.js` | `EntityEvents.death`, `ServerEvents.commandRegistry` |
+| 60 |  | `gates/codex_progression_engine.js` | `ServerEvents.commandRegistry`, `ServerEvents.tags` |
+| 61 |  | `gates/milestone_detection.js` | `AStageEvents.added`, `EntityEvents.death`, `PlayerEvents.loggedIn`, `tick.server` |
+| 62 |  | `icraftsets_command.js` | `ServerEvents.commandRegistry` |
+| 63 |  | `icraft_despawn_command.js` | `ServerEvents.commandRegistry` |
+| 64 |  | `idle_hunger_pause.js` | `PlayerEvents.loggedOut`, `tick.server` |
+| 65 |  | `integration/dna_simple_staves_buffs.js` | `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `PlayerEvents.respawned`, `tick.server` |
+| 66 |  | `integration/dna_simple_staves_strip.js` | `ItemEvents.rightClicked` |
+| 67 |  | `items/compass_of_return.js` | `BlockEvents.rightClicked`, `ItemEvents.rightClicked`, `PlayerEvents.loggedIn` |
+| 68 |  | `liteminer_hunger_gate.js` | `BlockEvents.broken`, `PlayerEvents.loggedOut` |
+| 69 |  | `loot/0_entity_id_validator.js` (library `entity-mod`) | `ServerEvents.loaded` |
+| 70 |  | `loot/abyss_boss_loot.js` | `LootJS.modifiers` |
+| 71 |  | `loot/aether_reward_chests.js` | `LootJS.modifiers` |
+| 72 |  | `loot/alexsmobs_drops.js` | `LootJS.modifiers` |
+| 73 |  | `loot/blue_skies_drops.js` | `LootJS.modifiers` |
+| 74 |  | `loot/boss_arena_material_tease.js` | `LootJS.modifiers` |
+| 75 |  | `loot/boss_arena_themed_loot.js` | `LootJS.modifiers` |
+| 76 |  | `loot/boss_refight_repair_floors.js` | `LootJS.modifiers` |
+| 77 |  | `loot/boss_unique_drops.js` | `LootJS.modifiers` |
+| 78 |  | `loot/cataclysm_boss_drops.js` | `LootJS.modifiers` |
+| 79 |  | `loot/codex_exploration_drops.js` | `LootJS.modifiers` |
+| 80 |  | `loot/crop_seed_reduction.js` | `LootJS.modifiers` |
+| 81 |  | `loot/dimensional_boss_drops.js` | `LootJS.modifiers` |
+| 82 |  | `loot/fragment_core_drops.js` | `EntityEvents.death` |
+| 83 |  | `loot/grass_pam_seeds.js` | `LootJS.modifiers` |
+| 84 |  | `loot/iss_boss_drops.js` | `LootJS.modifiers` |
+| 85 |  | `loot/iss_boss_first_kill.js` | `EntityEvents.death` |
+| 86 |  | `loot/lootjs_overhaul.js` | `LootJS.modifiers` |
+| 87 |  | `loot/loot_overhaul.js` | `LootJS.modifiers` |
+| 88 |  | `loot/lovely_pieces_loot.js` | `LootJS.modifiers` |
+| 89 |  | `loot/mahou_synergy_drops.js` | `LootJS.modifiers` |
+| 90 |  | `loot/majrusz_skeleton_punch_strip.js` | `LootJS.modifiers` |
+| 91 |  | `loot/meat_drop_doubling.js` | `LootJS.modifiers` |
+| 92 |  | `loot/planetary_loot.js` | `LootJS.modifiers` |
+| 93 |  | `loot/staff_wand_drops.js` | `LootJS.modifiers` |
+| 94 |  | `loot/stalwart_dungeons_drops.js` | `LootJS.modifiers` |
+| 95 |  | `loot/terramity_boss_drops.js` | `LootJS.modifiers` |
+| 96 |  | `loot/terramity_structure_drops.js` | `LootJS.modifiers` |
+| 97 |  | `loot/tmb_plain_bow_effects.js` | `hurt.late` |
+| 98 |  | `loot/twilight_boss_drops.js` | `LootJS.modifiers` |
+| 99 |  | `loot/unique_itemset_registry.js` |  |
+| 100 |  | `loot/unique_tier_buff.js` | `EntityEvents.spawned`, `hurt` |
+| 101 |  | `loot/zzz_iss_scroll_tier_clamp.js` | `LootJS.modifiers` |
+| 102 |  | `loot/zz_iss_arena_enrichment.js` | `LootJS.modifiers` |
+| 103 |  | `loot/zz_pack_enchanted_books.js` | `LootJS.modifiers` |
+| 104 |  | `loot/zz_unique_chest_strip.js` | `LootJS.modifiers` |
+| 105 |  | `magic_crit_hook.js` | `hurt` |
+| 106 |  | `megatorch_damage.js` | `ServerEvents.tick` |
+| 107 |  | `mobgriefing_default.js` | `ServerEvents.loaded` |
+| 108 |  | `more_curios_slots_cap.js` | `ItemEvents.rightClicked` |
+| 109 |  | `mutant_xp_boost.js` | `ForgeEventRegistry_xp.registerExperienceDrop` |
+| 110 |  | `origins/artificial_construct_progression.js` | `ItemEvents.rightClicked`, `PlayerEvents.loggedIn`, `PlayerEvents.respawned` |
+| 111 |  | `origins/battlemage_arcane_cleave.js` | `EntityEvents.death`, `hurt` |
+| 112 |  | `origins/battlemage_mana_shield.js` | `tick.server` |
+| 113 |  | `origins/class_passives.js` | `EntityEvents.death`, `hurt`, `tick.server` |
+| 114 |  | `origins/class_passives_phase6h.js` | `EntityEvents.death`, `PlayerEvents.loggedIn`, `PlayerEvents.respawned`, `ServerEvents.tick`, `hurt` |
+| 115 |  | `origins/origin_effects.js` | `BlockEvents.broken`, `hurt`, `tick.player`, `tick.server` |
+| 116 |  | `origins/origin_status_commands.js` | `ServerEvents.commandRegistry` |
+| 117 |  | `origins/phantom_undeath.js` | `EntityEvents.death`, `PlayerEvents.respawned`, `tick.server` |
+| 118 |  | `origins/spell_book_transfer.js` | `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedOut`, `tick.player` |
+| 119 |  | `origins/ss_unique_spellsword_scaling.js` | `hurt` |
+| 120 |  | `origins/witch_of_ink_progression.js` | `EntityEvents.death`, `PlayerEvents.loggedIn`, `PlayerEvents.respawned`, `tick.server` |
+| 121 |  | `origins/witherborn_slimebodied.js` | `EntityEvents.hurt`, `ItemEvents.rightClicked`, `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedOut`, `tick.server` |
+| 122 |  | `pregen/auto_chunky.js` | `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `ServerEvents.loaded` |
+| 123 |  | `quests/combat_kill_signals.js` | `EntityEvents.death` |
+| 124 |  | `quests/heracles_reconcile.js` | `PlayerEvents.loggedIn`, `ServerEvents.commandRegistry`, `tick.server` |
+| 125 |  | `quests/onboarding_bridge.js` | `PlayerEvents.loggedOut`, `tick.player` |
+| 126 |  | `randomize_blank_scrolls.js` | `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn` |
+| 127 |  | `recipes/ad_astra_gating.js` | `ServerEvents.recipes` |
+| 128 |  | `recipes/boss_material_processing.js` | `ServerEvents.recipes` |
+| 129 |  | `recipes/cooking_conversion.js` | `ServerEvents.recipes` |
+| 130 |  | `recipes/cooking_for_blockheads_overrides.js` | `ServerEvents.recipes` |
+| 131 |  | `recipes/create_blaze_burner_t1.js` | `ServerEvents.recipes` |
+| 132 |  | `recipes/if_latex_rework.js` | `ServerEvents.recipes` |
+| 133 |  | `recipes/magic_recipes.js` | `ServerEvents.recipes` |
+| 134 |  | `recipes/mek_biofuel_squeeze.js` | `ServerEvents.recipes` |
+| 135 |  | `recipes/planetary_extraction.js` | `ServerEvents.recipes` |
+| 136 |  | `recipes/progression_tier_fixes.js` | `ServerEvents.recipes` |
+| 137 |  | `recipes/recipe_audit.js` | `ServerEvents.recipes` |
+| 138 |  | `recipes/refined_storage_dualpath.js` | `ServerEvents.recipes` |
+| 139 |  | `recipes/staff_wand_recipes.js` | `ServerEvents.recipes` |
+| 140 |  | `recipes/strip_mutant_monsters.js` | `ServerEvents.recipes` |
+| 141 |  | `recipes/strip_tmb_bow_recipes.js` | `ServerEvents.recipes` |
+| 142 |  | `recipes/tier_gated_recipes.js` | `ServerEvents.recipes` |
+| 143 |  | `recipes/waystone_recipes.js` | `ServerEvents.recipes` |
+| 144 |  | `regen_control.js` | `ServerEvents.loaded`, `tick.player` |
+| 145 |  | `relic_boss_drops.js` | `EntityEvents.death`, `ForgeEventRegistry_rbd.registerDrops` |
+| 146 |  | `respawn_hunger.js` | `PlayerEvents.respawned` |
+| 147 |  | `respec/class_respec.js` | `ItemEvents.rightClicked`, `PlayerEvents.loggedOut`, `ServerEvents.loaded`, `ServerEvents.recipes`, `tick.player`, `tick.server` |
+| 148 |  | `scaling/boss_hp.js` | `EntityEvents.spawned` |
+| 149 |  | `scaling/boss_progressive.js` | `EntityEvents.death`, `EntityEvents.spawned`, `ServerEvents.commandRegistry`, `hurt` |
+| 150 |  | `scaling/dimension_mechanics.js` | `EntityEvents.death`, `EntityEvents.hurt`, `EntityEvents.spawned`, `hurt`, `tick.player`, `tick.server` |
+| 151 |  | `scaling/mob_equipment.js` | `EntityEvents.spawned` |
+| 152 |  | `scaling/mob_scaling_unified.js` | `EntityEvents.spawned` |
+| 153 |  | `scaling/zz_ascension_scaling.js` | `EntityEvents.spawned` |
+| 154 |  | `scaling/zz_boss_global_3x.js` | `EntityEvents.spawned` |
+| 155 |  | `skills/justleveling_skills.js` | `BlockEvents.broken`, `BlockEvents.placed`, `EntityEvents.death`, `ItemEvents.crafted`, `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `PlayerEvents.respawned`, `ServerEvents.loaded`, `hurt`, `tick.server` |
+| 156 |  | `skills/mastery_tax.js` | `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `PlayerEvents.respawned`, `ServerEvents.loaded`, `tick.server` |
+| 157 |  | `skills/skill_effects.js` | `BlockEvents.broken`, `BlockEvents.rightClicked`, `ItemEvents.crafted`, `ItemEvents.entityInteracted`, `ServerEvents.loaded`, `hurt`, `tick.player`, `tick.server` |
+| 158 |  | `spawn_priest_tower.js` | `ServerEvents.loaded` |
+| 159 |  | `spawn_protection.js` | `BlockEvents.broken`, `BlockEvents.placed` |
+| 160 |  | `spawn_village_protection.js` | `BlockEvents.placed`, `EntityEvents.spawned`, `tick.server` |
+| 161 |  | `strip_anomalous_drops.js` | `ForgeEventRegistry_sad.registerDrops` |
+| 162 |  | `strip_infinity_ham.js` | `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn` |
+| 163 |  | `sunlight_smite.js` | `tick.server` |
+| 164 |  | `tetra_terramity_perks.js` | `hurt`, `tick.server` |
+| 165 |  | `ultris_randomizer_janitor.js` | `tick.server` |
+| 166 |  | `validate_recipe_removals.js` | `ServerEvents.recipes` |
+| 167 | -1000 | `zzz_icraft_live.js` | `PlayerEvents.loggedIn`, `ServerEvents.commandRegistry`, `ServerEvents.unloaded`, `tick.server` |
 
 ## client scripts: load order
 
@@ -374,11 +377,12 @@ A library announces itself as its last statement (`icraft.lib.announce`); the ga
 7. `skills/skill_effects.js` as `skills/skill_effects#2`
 8. `spawn_protection.js`
 
-**`BlockEvents.placed`** (3)
+**`BlockEvents.placed`** (4)
 
-1. `skills/justleveling_skills.js`
-2. `spawn_protection.js`
-3. `spawn_village_protection.js`
+1. `0_lib_dupes.js`
+2. `skills/justleveling_skills.js`
+3. `spawn_protection.js`
+4. `spawn_village_protection.js`
 
 **`BlockEvents.rightClicked`** (4)
 
@@ -581,19 +585,21 @@ When one of the targets fires, its handlers (3 of the list) run before the untar
 17. `skills/justleveling_skills.js`
 18. `skills/mastery_tax.js`
 
-**`PlayerEvents.respawned`** (11)
+**`PlayerEvents.respawned`** (13)
 
 1. `0_lib_aptitudes.js`
 2. `0_lib_origins.js`
 3. `armor_weight.js`
-4. `endgame/ascension.js`
-5. `integration/dna_simple_staves_buffs.js`
-6. `origins/artificial_construct_progression.js`
-7. `origins/class_passives_phase6h.js`
-8. `origins/witch_of_ink_progression.js`
-9. `respawn_hunger.js`
-10. `skills/justleveling_skills.js`
-11. `skills/mastery_tax.js`
+4. `death_penalty.js`
+5. `endgame/ascension.js`
+6. `integration/dna_simple_staves_buffs.js`
+7. `origins/artificial_construct_progression.js`
+8. `origins/class_passives_phase6h.js`
+9. `origins/phantom_undeath.js`
+10. `origins/witch_of_ink_progression.js`
+11. `respawn_hunger.js`
+12. `skills/justleveling_skills.js`
+13. `skills/mastery_tax.js`
 
 **`PlayerEvents.tick`** (1)
 
@@ -615,24 +621,26 @@ When one of the targets fires, its handlers (3 of the list) run before the untar
 12. `scaling/boss_progressive.js`
 13. `zzz_icraft_live.js`
 
-**`ServerEvents.loaded`** (16)
+**`ServerEvents.loaded`** (18)
 
-1. `0_server_ready_banner.js`
-2. `0_tick_master.js`
-3. `cherry_spawn_biome.js`
-4. `class/equipment_hp_halving.js`
-5. `death_penalty.js`
-6. `economy/villager_trades.js`
-7. `gates/astages_restrictions.js`
-8. `loot/0_entity_id_validator.js`
-9. `mobgriefing_default.js`
-10. `pregen/auto_chunky.js`
-11. `regen_control.js`
-12. `respec/class_respec.js`
-13. `skills/justleveling_skills.js`
-14. `skills/mastery_tax.js`
-15. `skills/skill_effects.js`
-16. `spawn_priest_tower.js`
+1. `0_lib_dupes.js`
+2. `0_server_ready_banner.js`
+3. `0_tick_master.js`
+4. `cherry_spawn_biome.js`
+5. `class/equipment_hp_halving.js`
+6. `death_penalty.js`
+7. `economy/relic_sink.js`
+8. `economy/villager_trades.js`
+9. `gates/astages_restrictions.js`
+10. `loot/0_entity_id_validator.js`
+11. `mobgriefing_default.js`
+12. `pregen/auto_chunky.js`
+13. `regen_control.js`
+14. `respec/class_respec.js`
+15. `skills/justleveling_skills.js`
+16. `skills/mastery_tax.js`
+17. `skills/skill_effects.js`
+18. `spawn_priest_tower.js`
 
 **`ServerEvents.recipes`** (28)
 
@@ -873,8 +881,9 @@ own one-shot `global._*` flags.
 | `icraft.aptitude` | `server:0_lib_aptitudes.js` | `server:endgame/ascension.js`, `server:skills/justleveling_skills.js`, `server:skills/mastery_tax.js` |
 | `icraft.attr` | `server:attributes/attribute_sync.js` | `server:attributes/attribute_commands.js` |
 | `icraft.bosses` | `server:0_lib_registry.js` | 19 scripts (4 while loading): `server:0_lib_core.js`, `server:affix_overworld_strip.js`, `server:affix_skyshatter_mob_strip.js`, `server:bonfire/boss_arena_registry.js`, `server:exploration/codex_exploration_kills.js`, `server:gates/codex_boss_rush.js`, ... |
-| `icraft.core` | `server:0_lib_core.js` | 65 scripts (29 while loading): `server:abyss/abyss_armor_effects.js`, `server:abyss/abyss_ring_effects.js`, `server:affix_overworld_strip.js`, `server:affix_skyshatter_mob_strip.js`, `server:affixes/affix_effects.js`, `server:apotheosis_gem_repair.js`, ... |
+| `icraft.core` | `server:0_lib_core.js` | 68 scripts (31 while loading): `server:0_lib_dupes.js`, `server:abyss/abyss_armor_effects.js`, `server:abyss/abyss_ring_effects.js`, `server:affix_overworld_strip.js`, `server:affix_skyshatter_mob_strip.js`, `server:affixes/affix_effects.js`, ... |
 | `icraft.dims` | `server:0_lib_registry.js` | 10 scripts (2 while loading): `server:death_penalty.js`, `server:exploration/codex_exploration_kills.js`, `server:gates/astages_restrictions.js`, `server:loot/codex_exploration_drops.js`, `server:loot/loot_overhaul.js`, `server:loot/lootjs_overhaul.js`, ... |
+| `icraft.dupes` | `server:0_lib_dupes.js` | `server:economy/relic_sink.js`, `server:skills/justleveling_skills.js` (load), `server:skills/skill_effects.js` |
 | `icraft.heracles` | `server:quests/heracles_reconcile.js` | `server:quests/onboarding_bridge.js` |
 | `icraft.origin` | `server:0_lib_origins.js` | 14 scripts (0 while loading): `server:armor_weight.js`, `server:attributes/attribute_commands.js`, `server:attributes/class_attribute_bonuses.js`, `server:codex_delivery.js`, `server:origins/artificial_construct_progression.js`, `server:origins/battlemage_arcane_cleave.js`, ... |
 | `icraft.registry` | `server:0_lib_registry.js` | _nobody_ |
@@ -1061,25 +1070,25 @@ own one-shot `global._*` flags.
 
 ### `00_icraft_guard.js`
 
-- place 1 of 166, priority 1000
+- place 1 of 167, priority 1000
 
 ### `0_iss_guard.js`
 
-- place 2 of 166, priority 900; library `iss-guard`; header: @events @file
+- place 2 of 167, priority 900; library `iss-guard`; header: @events @file
 - events: `EntityEvents.spawned`
 - sets: `global.ICRAFT_ISS_NS`, `global.icraftIsIssMob`, `global.icraftIssResId`, `global.icraftSkipIssMob`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load)
 
 ### `0_lib_aptitudes.js`
 
-- place 3 of 166, priority 890; library `aptitudes`; header: @events @file
+- place 3 of 167, priority 890; library `aptitudes`; header: @events @file
 - events: `PlayerEvents.loggedIn`, `PlayerEvents.respawned`, `PlayerEvents.loggedOut`
 - sets: `icraft.aptitude`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load)
 
 ### `0_lib_core.js`
 
-- place 4 of 166, priority 880; library `core`; header: @events @file @live @registry
+- place 4 of 167, priority 880; library `core`; header: @events @file @live @registry
 - straight on a Java registry: `DamageRegistry.registerLate` `icraft.core.late`, `DamageRegistry.register` `icraft.core.then`, `DamageRegistry.register` `icraft.core`
 - features: `boss-seen-as`, `spawn-buff-repaired`, `spawn-buff-saved`
 - registries: bosses
@@ -1088,41 +1097,48 @@ own one-shot `global._*` flags.
 
 ### `0_lib_origins.js`
 
-- place 5 of 166, priority 870; library `origins`; header: @events @file
+- place 5 of 167, priority 870; library `origins`; header: @events @file
 - events: `PlayerEvents.loggedIn`, `PlayerEvents.respawned`, `PlayerEvents.loggedOut`
 - sets: `icraft.origin`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load)
 
 ### `0_lib_registry.js`
 
-- place 6 of 166, priority 860; library `registry`; header: @events @file @registry
+- place 6 of 167, priority 860; library `registry`; header: @events @file @registry
 - registries: bosses, dimensions
 - sets: `icraft.bosses`, `icraft.dims`, `icraft.registry`
 - reads: `icraft.lib` of `00_icraft_guard.js` (load)
 
+### `0_lib_dupes.js`
+
+- place 7 of 167, priority 850; library `dupes`; header: @events @file
+- events: `BlockEvents.placed`, `ServerEvents.loaded`
+- sets: `icraft.dupes`
+- reads: `icraft.core` of `0_lib_core.js` (load), `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load)
+
 ### `0_server_ready_banner.js`
 
-- place 7 of 166, priority 850; header: @events @file
+- place 8 of 167, priority 850; header: @events @file
 - events: `ServerEvents.loaded`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `0_tick_master.js`
 
-- place 8 of 166, priority 840; library `ticks`; header: @events @file
+- place 9 of 167, priority 840; library `ticks`; header: @events @file
 - events: `ServerEvents.tick`, `PlayerEvents.tick`, `ServerEvents.loaded`
 - sets: `global.playerTickFunctions`, `global.registerPlayerTick`, `global.registerServerTick`, `global.serverTickFunctions`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load), `icraft.live` of `00_icraft_guard.js` (load)
 
 ### `abyss/abyss_armor_effects.js`
 
-- place 9 of 166; header: @events @file
+- place 10 of 167; header: @events @file
 - tick functions: `tick_abyssArmorEffects` (server, every 40, offset 22)
 - hurt handlers: `icraft.abyss.armor.take` [victimPlayer], `icraft.abyss.armor.deal` [attackerPlayer]
 - reads: `icraft.core` of `0_lib_core.js` (load), `icraft.lib` of `00_icraft_guard.js` (load), `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `abyss/abyss_ring_effects.js`
 
-- place 10 of 166; header: @events @file
+- place 11 of 167; header: @events @file
 - events: `PlayerEvents.loggedOut`
 - tick functions: `tick_abyssRingEffects` (server, every 20, offset 6)
 - hurt handlers: `icraft.abyss.rings.deal` [attackerPlayer], `icraft.abyss.rings.take` [victimPlayer]
@@ -1130,7 +1146,7 @@ own one-shot `global._*` flags.
 
 ### `affixes/affix_effects.js`
 
-- place 11 of 166; header: @events @file
+- place 12 of 167; header: @events @file
 - events: `PlayerEvents.loggedOut`, `EntityEvents.death`
 - tick functions: `tick_affixEffects` (server, every 100, offset 80)
 - hurt handlers: `icraft.affixes.offensive` [attackerPlayer], `icraft.affixes.fire_vuln` [any], `icraft.affixes.defensive` [victimPlayer]
@@ -1139,41 +1155,41 @@ own one-shot `global._*` flags.
 
 ### `affix_overworld_strip.js`
 
-- place 12 of 166; header: @events @file @registry
+- place 13 of 167; header: @events @file @registry
 - events: `EntityEvents.spawned`
 - registries: bosses
 - reads: `icraft.bosses` of `0_lib_registry.js`, `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftSkipIssMob` of `0_iss_guard.js`
 
 ### `affix_skyshatter_mob_strip.js`
 
-- place 13 of 166; header: @events @file @registry
+- place 14 of 167; header: @events @file @registry
 - events: `EntityEvents.spawned`
 - registries: bosses
 - reads: `icraft.bosses` of `0_lib_registry.js`, `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftSkipIssMob` of `0_iss_guard.js`
 
 ### `apotheosis_gem_repair.js`
 
-- place 14 of 166; header: @events @file
+- place 15 of 167; header: @events @file
 - events: `BlockEvents.rightClicked`, `EntityEvents.spawned` for `minecraft:item`, `LootJS.modifiers`
 - tick functions: `tick_apothGemRepair` (player, every 60, offset 0)
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `global.registerPlayerTick` of `0_tick_master.js` (load)
 
 ### `armor_weight.js`
 
-- place 15 of 166; header: @events @file
+- place 16 of 167; header: @events @file
 - events: `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `PlayerEvents.respawned`
 - tick functions: `tick_armorWeight` (server, every 100, offset 17)
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `icraft.origin` of `0_lib_origins.js`, `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `attributes/attribute_commands.js`
 
-- place 16 of 166
+- place 17 of 167
 - events: `PlayerEvents.chat`
 - reads: `icraft.attr` of `attributes/attribute_sync.js`, `icraft.guard` of `00_icraft_guard.js` (load), `icraft.origin` of `0_lib_origins.js`
 
 ### `attributes/attribute_sync.js`
 
-- place 17 of 166; header: @events @file
+- place 18 of 167; header: @events @file
 - events: `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`
 - tick functions: `tick_xpMultiplier` (server, every 20, offset 9), `tick_healingReceived` (player, every 1, offset 0), `tick_attributeSync` (player, every 100, offset 25)
 - hurt handlers: `icraft.attribute_sync.hurt` [player]
@@ -1182,51 +1198,51 @@ own one-shot `global._*` flags.
 
 ### `attributes/class_attribute_bonuses.js`
 
-- place 18 of 166
+- place 19 of 167
 - events: `PlayerEvents.loggedIn`
 - tick functions: `tick_classAttributeBonuses` (server, every 100, offset 50)
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.origin` of `0_lib_origins.js`, `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `attributes/iss_school_to_ars_glyph.js`
 
-- place 19 of 166
+- place 20 of 167
 - straight on a Java registry: `ForgeEventRegistry_aspg.registerSpellDamagePre` `icraft.iss_school_to_ars_glyph`
 
 ### `attributes/iss_school_to_ars_spell.js`
 
-- place 20 of 166; header: @events @file
+- place 21 of 167; header: @events @file
 - hurt handlers: `icraft.iss_school_to_ars_spell` [attackerPlayer]
 - reads: `icraft.core` of `0_lib_core.js` (load), `icraft.lib` of `00_icraft_guard.js` (load)
 
 ### `attributes/mana_debug_command.js`
 
-- place 21 of 166; header: @events @file
+- place 22 of 167; header: @events @file
 - events: `ServerEvents.commandRegistry`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `attributes/mana_pool_bonuses.js`
 
-- place 22 of 166; header: @events @file
+- place 23 of 167; header: @events @file
 - events: `PlayerEvents.loggedIn`
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `bonfire/boss_arena_registry.js`
 
-- place 23 of 166
+- place 24 of 167
 - registries: bosses
 - sets: `global.ICRAFT_BOSS_ARENAS`, `global.ICRAFT_BOSS_ARENAS_BY_STRUCTURE`
 - reads: `icraft.bosses` of `0_lib_registry.js` (load)
 
 ### `bonfire/boss_bonfire_system.js`
 
-- place 24 of 166; header: @after @events @file
+- place 25 of 167; header: @after @events @file
 - tick functions: `tick_bossBonfire` (player, every 20, offset 13)
 - reads: `global.ICRAFT_BOSS_ARENAS` of `bonfire/boss_arena_registry.js` (load), `global.registerPlayerTick` of `0_tick_master.js` (load)
 - must load after: `bonfire/boss_arena_registry.js` (proven by the code)
 
 ### `bonfire/boss_compass_handler.js`
 
-- place 25 of 166; header: @after @events @file
+- place 26 of 167; header: @after @events @file
 - events: `ItemEvents.rightClicked` for `kubejs:boss_compass`, `ServerEvents.commandRegistry`, `ServerEvents.recipes`, `PlayerEvents.loggedOut`
 - tick functions: `tick_bossCompassHud` (player, every 20, offset 7)
 - reads: `global.ICRAFT_BOSS_ARENAS` of `bonfire/boss_arena_registry.js` (load), `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `global.registerPlayerTick` of `0_tick_master.js` (load)
@@ -1234,57 +1250,57 @@ own one-shot `global._*` flags.
 
 ### `bonfire/gob_t1_rebalance.js`
 
-- place 26 of 166
+- place 27 of 167
 - events: `ServerEvents.recipes`, `ServerEvents.tags` for `block`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `cherry_spawn_biome.js`
 
-- place 27 of 166; header: @events @file
+- place 28 of 167; header: @events @file
 - events: `ServerEvents.loaded`, `PlayerEvents.loggedIn`
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `class/equipment_hp_halving.js`
 
-- place 28 of 166; header: @events @file
+- place 29 of 167; header: @events @file
 - events: `ServerEvents.loaded`
 - tick functions: `tick_equipmentHpHalving` (server, every 100, offset 60), `tick_glassCannonTagCheck` (server, every 100, offset 41)
 - reads: `icraft.core` of `0_lib_core.js` (load), `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load), `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `codex_delivery.js`
 
-- place 29 of 166; header: @events @file
+- place 30 of 167; header: @events @file
 - events: `PlayerEvents.loggedIn`, `PlayerEvents.chat`, `ServerEvents.commandRegistry`, `ServerEvents.recipes`
 - tick functions: `tick_codexStarterCheck` (server, every 100, offset 5), `tick_codexOriginDump` (server, every 20, offset 11), `tick_codexChatProcessor` (server, every 20, offset 13), `tick_codexBookSweep` (server, every 20, offset 16)
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `icraft.origin` of `0_lib_origins.js`, `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `compat/class_artifacts_recipes.js`
 
-- place 30 of 166
+- place 31 of 167
 - events: `ServerEvents.recipes`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `compat/disable_creeperlings.js`
 
-- place 31 of 166
+- place 32 of 167
 - events: `EntityEvents.spawned` for `majruszsdifficulty:creeperling`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `compat/noseenotick_tag_entries.js`
 
-- place 32 of 166; header: @events @file @live
+- place 33 of 167; header: @events @file @live
 - features: `noseenotick-tag-entries`
 - reads: `icraft.live` of `00_icraft_guard.js` (load)
 
 ### `compat/terramity_cave_gnome_cave_only.js`
 
-- place 33 of 166
+- place 34 of 167
 - events: `EntityEvents.checkSpawn` for `terramity:cave_gnome`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `compat/terramity_virtue_altar.js`
 
-- place 34 of 166; header: @events @file @live
+- place 35 of 167; header: @events @file @live
 - events: `EntityEvents.spawned` for `<computed>`
 - tick functions: `tick_virtueAltar` (server, every 1, offset 0)
 - features: `virtue-altar-missed`, `virtue-altar-refused`, `virtue-altar-summon`
@@ -1292,13 +1308,13 @@ own one-shot `global._*` flags.
 
 ### `compat/twilight_plateau_boss_guard.js`
 
-- place 35 of 166; header: @events @file
+- place 36 of 167; header: @events @file
 - events: `EntityEvents.spawned` for `twilightforest:plateau_boss`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `compat/ub_tick_gate.js`
 
-- place 36 of 166; header: @events @file @live
+- place 37 of 167; header: @events @file @live
 - events: `EntityEvents.spawned`, `PlayerEvents.loggedIn`
 - tick functions: `tick_ubTickGate` (server, every 1, offset 0)
 - features: `ub-tick-gate`
@@ -1306,15 +1322,15 @@ own one-shot `global._*` flags.
 
 ### `compat/ultris_player_checks.js`
 
-- place 37 of 166; header: @events @file @live
+- place 38 of 167; header: @events @file @live
 - tick functions: `tick_ultrisClocks` (server, every 1, offset 0), `tick_ultrisFiveTick` (server, every 1, offset 0), `tick_ultrisOneSecond` (server, every 1, offset 0), `tick_ultrisEveryTick` (server, every 1, offset 0)
 - features: `ultris-clock-work`, `ultris-player-checks`
 - reads: `icraft.core` of `0_lib_core.js` (load), `icraft.lib` of `00_icraft_guard.js` (load), `icraft.live` of `00_icraft_guard.js`, `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `death_penalty.js`
 
-- place 38 of 166; header: @events @file @registry
-- events: `EntityEvents.death`, `ItemEvents.canPickUp`, `PlayerEvents.loggedOut`, `BlockEvents.broken`, `ItemEvents.rightClicked`, `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn`, `ServerEvents.loaded`
+- place 39 of 167; header: @events @file @registry
+- events: `PlayerEvents.respawned`, `EntityEvents.death`, `ItemEvents.canPickUp`, `PlayerEvents.loggedOut`, `BlockEvents.broken`, `ItemEvents.rightClicked`, `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn`, `ServerEvents.loaded`
 - tick functions: `tick_deathPenaltyBrokenCheck` (player, every 2, offset 0), `tick_durabilityFullSweep` (player, every 10, offset 0)
 - hurt handlers: `icraft.death_penalty.broken_weapon` [attackerPlayer]
 - registries: dimensions
@@ -1322,19 +1338,19 @@ own one-shot `global._*` flags.
 
 ### `diag_armor_modifiers.js`
 
-- place 39 of 166
+- place 40 of 167
 - events: `ServerEvents.commandRegistry`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `disable_zombie_door_break.js`
 
-- place 40 of 166
+- place 41 of 167
 - events: `EntityEvents.spawned`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `economy/relic_broker.js`
 
-- place 41 of 166
+- place 42 of 167
 - events: `BlockEvents.rightClicked` for `<computed>`, `ServerEvents.recipes`
 - tick functions: `icraftBrokerRestockTick` (server, every 200, offset 13)
 - sets: `global.icraftBrokerRestockTick`
@@ -1343,22 +1359,22 @@ own one-shot `global._*` flags.
 
 ### `economy/relic_sink.js`
 
-- place 42 of 166
-- events: `ServerEvents.commandRegistry`, `ServerEvents.tags` for `item`
+- place 43 of 167
+- events: `ServerEvents.commandRegistry`, `ServerEvents.tags` for `item`, `ServerEvents.loaded`
 - features: `relic-sink`, `relic-sink-deny`
 - sets: `global.icraftRelicEssenceValue`
-- reads: `icraft.core` of `0_lib_core.js` (load), `icraft.guard` of `00_icraft_guard.js` (load), `icraft.live` of `00_icraft_guard.js`
+- reads: `icraft.core` of `0_lib_core.js` (load), `icraft.dupes` of `0_lib_dupes.js`, `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js`, `icraft.live` of `00_icraft_guard.js`
 
 ### `economy/villager_trades.js`
 
-- place 43 of 166; header: @events @file @live
+- place 44 of 167; header: @events @file @live
 - events: `ServerEvents.loaded`
 - features: `villager-trades-filtered`
 - reads: `icraft.core` of `0_lib_core.js` (load), `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load), `icraft.live` of `00_icraft_guard.js`
 
 ### `enchantments/enchant_effects.js`
 
-- place 44 of 166; header: @events @file
+- place 45 of 167; header: @events @file
 - events: `BlockEvents.broken`
 - tick functions: `tick_enchantPeriodicEffects` (server, every 5, offset 1), `tick_enchantConvergence` (server, every 200, offset 75), `tick_enchantLunarStride` (server, every 40, offset 15)
 - hurt handlers: `icraft.enchants.weapon` [attackerPlayer], `icraft.enchants.armor` [victimPlayer], `icraft.enchants.lunar_stride` [victimPlayer], `icraft.enchants.stellar_shield` [victimPlayer]
@@ -1366,14 +1382,14 @@ own one-shot `global._*` flags.
 
 ### `end/dragon_exploration_gate.js`
 
-- place 45 of 166
+- place 46 of 167
 - events: `EntityEvents.spawned` for `minecraft:ender_dragon`, `EntityEvents.death` for `minecraft:shulker`, `EntityEvents.death` for `minecraft:enderman` as `end/dragon_exploration_gate#3`, `EntityEvents.death` for `minecraft:ender_dragon` as `end/dragon_exploration_gate#2`, `ServerEvents.recipes`, `PlayerEvents.inventoryChanged`
 - tick functions: `tick_endExplorationTracking` (player, every 200, offset 100), `tick_dragonSummonCrystal` (server, every 40, offset 10)
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `global.registerPlayerTick` of `0_tick_master.js` (load), `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `endgame/ascension.js`
 
-- place 46 of 166
+- place 47 of 167
 - events: `PlayerEvents.loggedIn`, `PlayerEvents.respawned`, `PlayerEvents.chat`, `ServerEvents.recipes`
 - tick functions: `tick_ascensionRefresh` (server, every 6000, offset 2971), `tick_ascensionChat` (server, every 10, offset 3)
 - features: `ascension-status`
@@ -1382,25 +1398,25 @@ own one-shot `global._*` flags.
 
 ### `endgame/mythic_forge.js`
 
-- place 47 of 166
+- place 48 of 167
 - events: `ServerEvents.recipes`
 - sections: 13
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `endgame/rift_mechanics.js`
 
-- place 48 of 166
+- place 49 of 167
 - events: `LootJS.modifiers`, `PlayerEvents.loggedIn`, `ItemEvents.pickedUp`, `ItemEvents.crafted`, `PlayerEvents.inventoryChanged`, `PlayerEvents.inventoryChanged` as `endgame/rift_mechanics#2`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `enemyexpansion_explosive_launch_blocker.js`
 
-- place 49 of 166
+- place 50 of 167
 - straight on a Java registry: `ForgeEventRegistry_eel.registerEffectApplicable`
 
 ### `exploration/codex_exploration_kills.js`
 
-- place 50 of 166
+- place 51 of 167
 - events: `EntityEvents.death`
 - tick functions: `tick_codexDimEntryBonus` (player, every 40, offset 11)
 - registries: bosses, dimensions
@@ -1408,117 +1424,117 @@ own one-shot `global._*` flags.
 
 ### `fix_cataclysm_ut_boss_tag.js`
 
-- place 51 of 166; header: @events @file
+- place 52 of 167; header: @events @file
 - events: `ServerEvents.tags` for `entity_type`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `fix_empty_display_name.js`
 
-- place 52 of 166; header: @events @file
+- place 53 of 167; header: @events @file
 - events: `EntityEvents.spawned`
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `fix_stone_tags.js`
 
-- place 53 of 166
+- place 54 of 167
 - events: `ServerEvents.tags` for `block`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `fix_venus_sandstone_tag.js`
 
-- place 54 of 166
+- place 55 of 167
 - events: `ServerEvents.tags` for `item`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `food/hunger_management.js`
 
-- place 55 of 166
+- place 56 of 167
 - tick functions: `tick_hungerManagement` (server, every 100, offset 0)
 - reads: `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `food_dedup_recipes.js`
 
-- place 56 of 166
+- place 57 of 167
 - events: `ServerEvents.recipes`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `gates/astages_restrictions.js`
 
-- place 57 of 166
+- place 58 of 167
 - events: `ServerEvents.loaded`
 - registries: dimensions
 - reads: `icraft.dims` of `0_lib_registry.js` (load), `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `gates/codex_boss_rush.js`
 
-- place 58 of 166
+- place 59 of 167
 - events: `EntityEvents.death`, `ServerEvents.commandRegistry`
 - registries: bosses
 - reads: `icraft.bosses` of `0_lib_registry.js` (load), `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `gates/codex_progression_engine.js`
 
-- place 59 of 166; header: @events @file @live
+- place 60 of 167; header: @events @file @live
 - events: `ServerEvents.commandRegistry`, `ServerEvents.tags` for `item`
 - features: `codex-balance`, `codex-exchange`, `codex-submit`
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `icraft.live` of `00_icraft_guard.js`
 
 ### `gates/milestone_detection.js`
 
-- place 60 of 166
+- place 61 of 167
 - events: `EntityEvents.death` for `minecraft:ender_dragon`, `PlayerEvents.loggedIn`, `AStageEvents.added`
 - tick functions: `tick_milestoneTierEnsure` (server, every 100, offset 50)
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `icraftsets_command.js`
 
-- place 61 of 166
+- place 62 of 167
 - events: `ServerEvents.commandRegistry`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `icraft_despawn_command.js`
 
-- place 62 of 166; header: @events @file
+- place 63 of 167; header: @events @file
 - events: `ServerEvents.commandRegistry`
 - registries: bosses (through core.isBoss)
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `idle_hunger_pause.js`
 
-- place 63 of 166
+- place 64 of 167
 - events: `PlayerEvents.loggedOut`
 - tick functions: `tick_idleHungerPause` (server, every ?, offset 13)
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `integration/dna_simple_staves_buffs.js`
 
-- place 64 of 166
+- place 65 of 167
 - events: `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`, `PlayerEvents.respawned`
 - tick functions: `tick_dna_simple_staves_buffs` (server, every 10, offset 4)
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `integration/dna_simple_staves_strip.js`
 
-- place 65 of 166
+- place 66 of 167
 - events: `ItemEvents.rightClicked`
 - reads: `icraft.core` of `0_lib_core.js` (load), `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `items/compass_of_return.js`
 
-- place 66 of 166
+- place 67 of 167
 - events: `PlayerEvents.loggedIn`, `BlockEvents.rightClicked`, `ItemEvents.rightClicked`
 - features: `compass-of-return`
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `icraft.live` of `00_icraft_guard.js`
 
 ### `liteminer_hunger_gate.js`
 
-- place 67 of 166
+- place 68 of 167
 - events: `BlockEvents.broken`, `PlayerEvents.loggedOut`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `loot/0_entity_id_validator.js`
 
-- place 68 of 166; library `entity-mod`; header: @events @file @registry
+- place 69 of 167; library `entity-mod`; header: @events @file @registry
 - events: `ServerEvents.loaded`
 - registries: bosses
 - sets: `global.icraftEntityIdOk`, `global.icraftEntityMod`
@@ -1526,7 +1542,7 @@ own one-shot `global._*` flags.
 
 ### `loot/abyss_boss_loot.js`
 
-- place 69 of 166
+- place 70 of 167
 - events: `LootJS.modifiers`
 - sections: 4
 - features: `abyssal-artifact`
@@ -1534,56 +1550,56 @@ own one-shot `global._*` flags.
 
 ### `loot/aether_reward_chests.js`
 
-- place 70 of 166; header: @events @file
+- place 71 of 167; header: @events @file
 - events: `LootJS.modifiers`
 - sections: 2
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `loot/alexsmobs_drops.js`
 
-- place 71 of 166
+- place 72 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `loot/blue_skies_drops.js`
 
-- place 72 of 166
+- place 73 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `loot/boss_arena_material_tease.js`
 
-- place 73 of 166
+- place 74 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `loot/boss_arena_themed_loot.js`
 
-- place 74 of 166
+- place 75 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `loot/boss_refight_repair_floors.js`
 
-- place 75 of 166
+- place 76 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `loot/boss_unique_drops.js`
 
-- place 76 of 166
+- place 77 of 167
 - events: `LootJS.modifiers`
 - reads: `global.ICRAFT_UNIQUE_DROP_CHANCE` of `loot/unique_itemset_registry.js`, `global.ICRAFT_UNIQUE_ITEMS` of `loot/unique_itemset_registry.js`, `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `loot/cataclysm_boss_drops.js`
 
-- place 77 of 166
+- place 78 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `loot/codex_exploration_drops.js`
 
-- place 78 of 166
+- place 79 of 167
 - events: `LootJS.modifiers`
 - sections: 5
 - registries: dimensions
@@ -1591,37 +1607,37 @@ own one-shot `global._*` flags.
 
 ### `loot/crop_seed_reduction.js`
 
-- place 79 of 166
+- place 80 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `loot/dimensional_boss_drops.js`
 
-- place 80 of 166
+- place 81 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `loot/fragment_core_drops.js`
 
-- place 81 of 166
+- place 82 of 167
 - events: `EntityEvents.death`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `loot/grass_pam_seeds.js`
 
-- place 82 of 166
+- place 83 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `loot/iss_boss_drops.js`
 
-- place 83 of 166
+- place 84 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `loot/iss_boss_first_kill.js`
 
-- place 84 of 166
+- place 85 of 167
 - events: `EntityEvents.death`
 - features: `first-kill-book`, `wither-relic`
 - registries: bosses
@@ -1629,7 +1645,7 @@ own one-shot `global._*` flags.
 
 ### `loot/lootjs_overhaul.js`
 
-- place 85 of 166
+- place 86 of 167
 - events: `LootJS.modifiers`
 - sections: 103
 - registries: dimensions
@@ -1638,7 +1654,7 @@ own one-shot `global._*` flags.
 
 ### `loot/loot_overhaul.js`
 
-- place 86 of 166
+- place 87 of 167
 - events: `LootJS.modifiers`
 - sections: 20
 - features: `wither-tablets`
@@ -1647,7 +1663,7 @@ own one-shot `global._*` flags.
 
 ### `loot/lovely_pieces_loot.js`
 
-- place 87 of 166
+- place 88 of 167
 - events: `LootJS.modifiers`
 - sections: 4
 - registries: dimensions
@@ -1655,74 +1671,74 @@ own one-shot `global._*` flags.
 
 ### `loot/mahou_synergy_drops.js`
 
-- place 88 of 166
+- place 89 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `loot/majrusz_skeleton_punch_strip.js`
 
-- place 89 of 166
+- place 90 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `loot/meat_drop_doubling.js`
 
-- place 90 of 166
+- place 91 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `loot/planetary_loot.js`
 
-- place 91 of 166
+- place 92 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `loot/staff_wand_drops.js`
 
-- place 92 of 166
+- place 93 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `loot/stalwart_dungeons_drops.js`
 
-- place 93 of 166
+- place 94 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `loot/terramity_boss_drops.js`
 
-- place 94 of 166
+- place 95 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `loot/terramity_structure_drops.js`
 
-- place 95 of 166
+- place 96 of 167
 - events: `LootJS.modifiers`
 - sections: 5
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`, `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `loot/tmb_plain_bow_effects.js`
 
-- place 96 of 166; header: @events @file @live
+- place 97 of 167; header: @events @file @live
 - hurt handlers: `icraft.tmb_plain_bow_effects` (late) [any, cancelled, unchecked]
 - features: `unique-bow-effects`
 - reads: `icraft.core` of `0_lib_core.js` (load), `icraft.lib` of `00_icraft_guard.js` (load), `icraft.live` of `00_icraft_guard.js`
 
 ### `loot/twilight_boss_drops.js`
 
-- place 97 of 166
+- place 98 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftEntityMod` of `loot/0_entity_id_validator.js`
 
 ### `loot/unique_itemset_registry.js`
 
-- place 98 of 166
+- place 99 of 167
 - sets: `global.ICRAFT_TIER_DMG_MULT`, `global.ICRAFT_TMB_BOWS`, `global.ICRAFT_UNIQUE_DROP_CHANCE`, `global.ICRAFT_UNIQUE_ITEMS`
 
 ### `loot/unique_tier_buff.js`
 
-- place 99 of 166; header: @events @file @live
+- place 100 of 167; header: @events @file @live
 - events: `EntityEvents.spawned`
 - hurt handlers: `icraft.unique_tier_buff` [any, last, unchecked]
 - features: `unique-tier-buff`
@@ -1730,20 +1746,20 @@ own one-shot `global._*` flags.
 
 ### `loot/zzz_iss_scroll_tier_clamp.js`
 
-- place 100 of 166
+- place 101 of 167
 - events: `LootJS.modifiers`
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `loot/zz_iss_arena_enrichment.js`
 
-- place 101 of 166; header: @after @events @file
+- place 102 of 167; header: @after @events @file
 - events: `LootJS.modifiers`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 - must load after: `loot/lootjs_overhaul.js` (declared: the ISS strip of that file removes what is added before it (LootJS removals apply in registration order))
 
 ### `loot/zz_pack_enchanted_books.js`
 
-- place 102 of 166; header: @after @events @file @registry
+- place 103 of 167; header: @after @events @file @registry
 - events: `LootJS.modifiers`
 - registries: dimensions
 - reads: `global.ICRAFT_MARQUEE_BOOKS` of `loot/lootjs_overhaul.js`, `icraft.dims` of `0_lib_registry.js`, `icraft.guard` of `00_icraft_guard.js` (load)
@@ -1751,62 +1767,63 @@ own one-shot `global._*` flags.
 
 ### `loot/zz_unique_chest_strip.js`
 
-- place 103 of 166; header: @events @file @last
+- place 104 of 167; header: @events @file @last
 - events: `LootJS.modifiers`
 - reads: `global.ICRAFT_TMB_BOWS` of `loot/unique_itemset_registry.js`, `icraft.guard` of `00_icraft_guard.js` (load)
 - declared the last handler of: `LootJS.modifiers`
 
 ### `magic_crit_hook.js`
 
-- place 104 of 166; header: @events @file
+- place 105 of 167; header: @events @file
 - hurt handlers: `icraft.magic_crit` [attackerPlayer]
 - reads: `icraft.core` of `0_lib_core.js` (load), `icraft.lib` of `00_icraft_guard.js` (load)
 
 ### `megatorch_damage.js`
 
-- place 105 of 166
+- place 106 of 167
 - events: `ServerEvents.tick`
-- reads: `icraft.guard` of `00_icraft_guard.js` (load)
+- registries: bosses (through core.isBoss)
+- reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `mobgriefing_default.js`
 
-- place 106 of 166
+- place 107 of 167
 - events: `ServerEvents.loaded`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `more_curios_slots_cap.js`
 
-- place 107 of 166
+- place 108 of 167
 - events: `ItemEvents.rightClicked` for `<computed>`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `mutant_xp_boost.js`
 
-- place 108 of 166
+- place 109 of 167
 - straight on a Java registry: `ForgeEventRegistry_xp.registerExperienceDrop` `icraft.mutant_xp_boost`
 
 ### `origins/artificial_construct_progression.js`
 
-- place 109 of 166; header: @events @file
+- place 110 of 167; header: @events @file
 - events: `ItemEvents.rightClicked`, `PlayerEvents.loggedIn`, `PlayerEvents.respawned`
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `icraft.origin` of `0_lib_origins.js`
 
 ### `origins/battlemage_arcane_cleave.js`
 
-- place 110 of 166; header: @events @file
+- place 111 of 167; header: @events @file
 - events: `EntityEvents.death`
 - hurt handlers: `icraft.battlemage_arcane_cleave` [attackerPlayer, last, unchecked]
 - reads: `icraft.core` of `0_lib_core.js` (load), `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load), `icraft.origin` of `0_lib_origins.js`
 
 ### `origins/battlemage_mana_shield.js`
 
-- place 111 of 166
+- place 112 of 167
 - tick functions: `tick_battlemageManaShield` (server, every 100, offset 63)
 - reads: `icraft.origin` of `0_lib_origins.js`, `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `origins/class_passives.js`
 
-- place 112 of 166; header: @events @file @registry
+- place 113 of 167; header: @events @file @registry
 - events: `EntityEvents.death`
 - tick functions: `tick_classPassives` (server, every 5, offset 2)
 - hurt handlers: `icraft.class_passives.dark_pact_summons` [attacker]
@@ -1815,14 +1832,14 @@ own one-shot `global._*` flags.
 
 ### `origins/class_passives_phase6h.js`
 
-- place 113 of 166; header: @events @file
+- place 114 of 167; header: @events @file
 - events: `ServerEvents.tick`, `PlayerEvents.loggedIn`, `PlayerEvents.respawned`, `EntityEvents.death`
 - hurt handlers: `icraft.class_passives_h6` [any, last, unchecked]
 - reads: `icraft.core` of `0_lib_core.js` (load), `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load), `icraft.origin` of `0_lib_origins.js`
 
 ### `origins/origin_effects.js`
 
-- place 114 of 166; header: @events @file
+- place 115 of 167; header: @events @file
 - events: `BlockEvents.broken`
 - tick functions: `tick_originEffectsAvianMerling` (server, every 40, offset 26), `tick_blazebornNetherAffinity` (player, every 200, offset 50), `tick_enderianShift` (player, every 20, offset 7), `tick_revenantShadowStrike` (server, every 40, offset 20)
 - hurt handlers: `icraft.origin.blazeborn.deal` [attackerPlayer, last, unchecked], `icraft.origin.blazeborn.take` [victimPlayer, first, secondary, unchecked], `icraft.origin.enderian.shift` [attackerPlayer, last, unchecked]
@@ -1830,33 +1847,33 @@ own one-shot `global._*` flags.
 
 ### `origins/origin_status_commands.js`
 
-- place 115 of 166
+- place 116 of 167
 - events: `ServerEvents.commandRegistry`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.origin` of `0_lib_origins.js`
 
 ### `origins/phantom_undeath.js`
 
-- place 116 of 166; header: @events @file
-- events: `EntityEvents.death`
+- place 117 of 167; header: @events @file
+- events: `EntityEvents.death`, `PlayerEvents.respawned`
 - tick functions: `tick_phantomUndeath` (server, every 200, offset 147)
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `icraft.origin` of `0_lib_origins.js`, `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `origins/spell_book_transfer.js`
 
-- place 117 of 166; header: @events @file
+- place 118 of 167; header: @events @file
 - events: `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedOut`
 - tick functions: `tick_spellBookSnapshot` (player, every 2, offset 0)
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `global.registerPlayerTick` of `0_tick_master.js` (load)
 
 ### `origins/ss_unique_spellsword_scaling.js`
 
-- place 118 of 166; header: @events @file
+- place 119 of 167; header: @events @file
 - hurt handlers: `icraft.ss_unique_spellsword` [attackerPlayer]
 - reads: `icraft.core` of `0_lib_core.js` (load), `icraft.lib` of `00_icraft_guard.js` (load)
 
 ### `origins/witch_of_ink_progression.js`
 
-- place 119 of 166; header: @events @file @registry
+- place 120 of 167; header: @events @file @registry
 - events: `EntityEvents.death`, `PlayerEvents.loggedIn`, `PlayerEvents.respawned`
 - tick functions: `tick_witchOfInkBuffs` (server, every 2200, offset 100)
 - registries: bosses
@@ -1864,26 +1881,26 @@ own one-shot `global._*` flags.
 
 ### `origins/witherborn_slimebodied.js`
 
-- place 120 of 166; header: @events @file
+- place 121 of 167; header: @events @file
 - events: `EntityEvents.hurt`, `PlayerEvents.loggedOut`, `ItemEvents.rightClicked`, `PlayerEvents.inventoryChanged`
 - tick functions: `tick_witherbornSlimebodied` (server, every 100, offset 35)
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `icraft.origin` of `0_lib_origins.js`, `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `pregen/auto_chunky.js`
 
-- place 121 of 166
+- place 122 of 167
 - events: `ServerEvents.loaded`, `PlayerEvents.loggedIn`, `PlayerEvents.loggedOut`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `quests/combat_kill_signals.js`
 
-- place 122 of 166
+- place 123 of 167
 - events: `EntityEvents.death`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `quests/heracles_reconcile.js`
 
-- place 123 of 166; header: @events @file
+- place 124 of 167; header: @events @file
 - events: `PlayerEvents.loggedIn`, `ServerEvents.commandRegistry`
 - tick functions: `tick_heraclesReconcileRecheck` (server, every 20, offset 9), `tick_heraclesReconcilePeriodic` (server, every 600, offset 13)
 - sets: `icraft.heracles`
@@ -1891,7 +1908,7 @@ own one-shot `global._*` flags.
 
 ### `quests/onboarding_bridge.js`
 
-- place 124 of 166; header: @events @file @live
+- place 125 of 167; header: @events @file @live
 - events: `PlayerEvents.loggedOut`
 - tick functions: `tick_onboardingBridge` (player, every ?, offset 37)
 - features: `quest-bridge`
@@ -1899,131 +1916,131 @@ own one-shot `global._*` flags.
 
 ### `randomize_blank_scrolls.js`
 
-- place 125 of 166
+- place 126 of 167
 - events: `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `recipes/ad_astra_gating.js`
 
-- place 126 of 166
+- place 127 of 167
 - events: `ServerEvents.recipes`
 - sections: 7
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `recipes/boss_material_processing.js`
 
-- place 127 of 166
+- place 128 of 167
 - events: `ServerEvents.recipes`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `recipes/cooking_conversion.js`
 
-- place 128 of 166
+- place 129 of 167
 - events: `ServerEvents.recipes`
 - sections: 10
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `recipes/cooking_for_blockheads_overrides.js`
 
-- place 129 of 166
+- place 130 of 167
 - events: `ServerEvents.recipes`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `recipes/create_blaze_burner_t1.js`
 
-- place 130 of 166
+- place 131 of 167
 - events: `ServerEvents.recipes`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `recipes/if_latex_rework.js`
 
-- place 131 of 166
+- place 132 of 167
 - events: `ServerEvents.recipes`
 - sections: 5
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `recipes/magic_recipes.js`
 
-- place 132 of 166
+- place 133 of 167
 - events: `ServerEvents.recipes`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `recipes/mek_biofuel_squeeze.js`
 
-- place 133 of 166
+- place 134 of 167
 - events: `ServerEvents.recipes`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `recipes/planetary_extraction.js`
 
-- place 134 of 166
+- place 135 of 167
 - events: `ServerEvents.recipes`
 - sections: 11
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `recipes/progression_tier_fixes.js`
 
-- place 135 of 166
+- place 136 of 167
 - events: `ServerEvents.recipes`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `recipes/recipe_audit.js`
 
-- place 136 of 166
+- place 137 of 167
 - events: `ServerEvents.recipes`
 - sections: 12
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `recipes/refined_storage_dualpath.js`
 
-- place 137 of 166
+- place 138 of 167
 - events: `ServerEvents.recipes`
 - sections: 13
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `recipes/staff_wand_recipes.js`
 
-- place 138 of 166
+- place 139 of 167
 - events: `ServerEvents.recipes`
 - sections: 2
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `recipes/strip_mutant_monsters.js`
 
-- place 139 of 166
+- place 140 of 167
 - events: `ServerEvents.recipes`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `recipes/strip_tmb_bow_recipes.js`
 
-- place 140 of 166
+- place 141 of 167
 - events: `ServerEvents.recipes`
 - reads: `global.ICRAFT_TMB_BOWS` of `loot/unique_itemset_registry.js`, `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `recipes/tier_gated_recipes.js`
 
-- place 141 of 166
+- place 142 of 167
 - events: `ServerEvents.recipes`
 - sections: 18
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `recipes/waystone_recipes.js`
 
-- place 142 of 166
+- place 143 of 167
 - events: `ServerEvents.recipes`
 - sections: 7
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `regen_control.js`
 
-- place 143 of 166
+- place 144 of 167
 - events: `ServerEvents.loaded`
 - tick functions: `tick_regenControl` (player, every ?, offset 3)
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `global.registerPlayerTick` of `0_tick_master.js` (load)
 
 ### `relic_boss_drops.js`
 
-- place 144 of 166; header: @events @file @registry
+- place 145 of 167; header: @events @file @registry
 - events: `EntityEvents.death`
 - straight on a Java registry: `ForgeEventRegistry_rbd.registerDrops` `iridescent_relics.boss_drops`
 - registries: bosses
@@ -2031,27 +2048,27 @@ own one-shot `global._*` flags.
 
 ### `respawn_hunger.js`
 
-- place 145 of 166
+- place 146 of 167
 - events: `PlayerEvents.respawned`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `respec/class_respec.js`
 
-- place 146 of 166; header: @events @file
+- place 147 of 167; header: @events @file
 - events: `ServerEvents.recipes`, `ItemEvents.rightClicked` for `<computed>`, `PlayerEvents.loggedOut`, `ServerEvents.loaded`
 - tick functions: `tick_classRespecWatch` (player, every 20, offset 3), `tick_skillRespec` (server, every 40, offset 34)
 - reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `icraft.origin` of `0_lib_origins.js`, `global.registerPlayerTick` of `0_tick_master.js` (load), `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `scaling/boss_hp.js`
 
-- place 147 of 166; header: @events @file @registry
+- place 148 of 167; header: @events @file @registry
 - events: `EntityEvents.spawned`
 - registries: bosses
 - reads: `icraft.bosses` of `0_lib_registry.js`, `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `scaling/boss_progressive.js`
 
-- place 148 of 166; header: @events @file @live @registry
+- place 149 of 167; header: @events @file @live @registry
 - events: `EntityEvents.spawned`, `EntityEvents.death`, `ServerEvents.commandRegistry`
 - hurt handlers: `scaling/boss_progressive` [player]
 - features: `per-kill-counted`, `per-kill-scaled`
@@ -2060,7 +2077,7 @@ own one-shot `global._*` flags.
 
 ### `scaling/dimension_mechanics.js`
 
-- place 149 of 166; header: @events @file @registry
+- place 150 of 167; header: @events @file @registry
 - events: `EntityEvents.spawned`, `EntityEvents.hurt`, `EntityEvents.death`
 - tick functions: `tick_dimEnvironmentalHazards` (player, every 100, offset 0), `tick_dragonsInfluence` (player, every 200, offset 0), `tick_enhancedVoidCorruption` (player, every 1200, offset 0), `tick_voidCorruptionCleanse` (server, every 20, offset 18)
 - hurt handlers: `icraft.dimension_mechanics.blue_skies` [victimPlayer]
@@ -2069,28 +2086,28 @@ own one-shot `global._*` flags.
 
 ### `scaling/mob_equipment.js`
 
-- place 150 of 166; header: @events @file @registry
+- place 151 of 167; header: @events @file @registry
 - events: `EntityEvents.spawned`
 - registries: bosses, dimensions
 - reads: `icraft.bosses` of `0_lib_registry.js`, `icraft.core` of `0_lib_core.js`, `icraft.dims` of `0_lib_registry.js`, `icraft.guard` of `00_icraft_guard.js` (load), `global.icraftSkipIssMob` of `0_iss_guard.js`
 
 ### `scaling/mob_scaling_unified.js`
 
-- place 151 of 166; header: @events @file @registry
+- place 152 of 167; header: @events @file @registry
 - events: `EntityEvents.spawned`
 - registries: bosses
 - reads: `icraft.bosses` of `0_lib_registry.js`, `icraft.core` of `0_lib_core.js` (load), `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `scaling/zz_ascension_scaling.js`
 
-- place 152 of 166; header: @after @events @file
+- place 153 of 167; header: @after @events @file
 - events: `EntityEvents.spawned`
 - reads: `global.ICRAFT_ASCENSION` of `endgame/ascension.js`, `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load)
 - must load after: `scaling/boss_hp.js` (declared: boss_hp works out its ratio from the maximum health at spawn: the ascension multiplier must not be on the mob yet)
 
 ### `scaling/zz_boss_global_3x.js`
 
-- place 153 of 166; header: @after @events @file @live @registry
+- place 154 of 167; header: @after @events @file @live @registry
 - events: `EntityEvents.spawned`
 - features: `boss-x3`
 - registries: bosses
@@ -2099,44 +2116,44 @@ own one-shot `global._*` flags.
 
 ### `skills/justleveling_skills.js`
 
-- place 154 of 166; header: @events @file
+- place 155 of 167; header: @events @file
 - events: `ItemEvents.crafted`, `EntityEvents.death`, `BlockEvents.placed`, `BlockEvents.broken`, `PlayerEvents.loggedOut`, `PlayerEvents.respawned`, `PlayerEvents.loggedIn`, `ServerEvents.loaded`
 - tick functions: `tick_justlevelingSkills` (server, every 100, offset 37), `tick_aptitudeXpRefund` (server, every 5, offset 3)
 - hurt handlers: `icraft.justleveling.1` [attackerPlayer, first, unchecked], `icraft.justleveling.2` [victimPlayer, first, unchecked]
 - registries: bosses (through core.isBoss)
-- reads: `icraft.aptitude` of `0_lib_aptitudes.js`, `icraft.core` of `0_lib_core.js` (load), `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load), `global.registerServerTick` of `0_tick_master.js` (load)
+- reads: `icraft.aptitude` of `0_lib_aptitudes.js`, `icraft.core` of `0_lib_core.js` (load), `icraft.dupes` of `0_lib_dupes.js` (load), `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load), `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `skills/mastery_tax.js`
 
-- place 155 of 166; header: @events @file
+- place 156 of 167; header: @events @file
 - events: `PlayerEvents.loggedIn`, `PlayerEvents.respawned`, `PlayerEvents.loggedOut`, `ServerEvents.loaded`
 - tick functions: `tick_masteryTax` (server, every 40, offset 38)
 - reads: `icraft.aptitude` of `0_lib_aptitudes.js`, `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load), `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `skills/skill_effects.js`
 
-- place 156 of 166; header: @events @file @live
+- place 157 of 167; header: @events @file @live
 - events: `ServerEvents.loaded`, `BlockEvents.broken`, `BlockEvents.rightClicked`, `ItemEvents.entityInteracted`, `ItemEvents.crafted`, `BlockEvents.broken` as `skills/skill_effects#2`
 - tick functions: `tick_skillEffects` (server, every 25, offset 8), `tick_skillEngineering` (player, every 200, offset ?)
 - hurt handlers: `icraft.skill_effects.1` [attackerPlayer], `icraft.skill_effects.2` [victimPlayer]
 - features: `skill-craft-bonus`, `skill-material-save`
-- reads: `icraft.core` of `0_lib_core.js` (load), `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load), `icraft.live` of `00_icraft_guard.js`, `global.registerPlayerTick` of `0_tick_master.js` (load), `global.registerServerTick` of `0_tick_master.js` (load)
+- reads: `icraft.core` of `0_lib_core.js` (load), `icraft.dupes` of `0_lib_dupes.js`, `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load), `icraft.live` of `00_icraft_guard.js`, `global.registerPlayerTick` of `0_tick_master.js` (load), `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `spawn_priest_tower.js`
 
-- place 157 of 166
+- place 158 of 167
 - events: `ServerEvents.loaded`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `spawn_protection.js`
 
-- place 158 of 166
+- place 159 of 167
 - events: `BlockEvents.broken`, `BlockEvents.placed`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `spawn_village_protection.js`
 
-- place 159 of 166; header: @events @file @registry
+- place 160 of 167; header: @events @file @registry
 - events: `EntityEvents.spawned`, `BlockEvents.placed`
 - tick functions: `tick_spawnVillageSweep` (server, every ?, offset 44)
 - registries: bosses
@@ -2144,19 +2161,19 @@ own one-shot `global._*` flags.
 
 ### `strip_anomalous_drops.js`
 
-- place 160 of 166; header: @events @file
+- place 161 of 167; header: @events @file
 - straight on a Java registry: `ForgeEventRegistry_sad.registerDrops` `icraft.strip_anomalous_drops`
 - reads: `icraft.core` of `0_lib_core.js`
 
 ### `strip_infinity_ham.js`
 
-- place 161 of 166
+- place 162 of 167
 - events: `PlayerEvents.inventoryChanged`, `PlayerEvents.loggedIn`
-- reads: `icraft.guard` of `00_icraft_guard.js` (load)
+- reads: `icraft.core` of `0_lib_core.js` (load), `icraft.guard` of `00_icraft_guard.js` (load), `icraft.lib` of `00_icraft_guard.js` (load)
 
 ### `sunlight_smite.js`
 
-- place 162 of 166; header: @events @file @live @registry
+- place 163 of 167; header: @events @file @live @registry
 - tick functions: `tick_sunlightSmite` (server, every 10, offset 3)
 - features: `sunlight-smite`
 - registries: bosses (through core.isBoss)
@@ -2164,27 +2181,27 @@ own one-shot `global._*` flags.
 
 ### `tetra_terramity_perks.js`
 
-- place 163 of 166; header: @events @file
+- place 164 of 167; header: @events @file
 - tick functions: `tick_terramityTetraPerks` (server, every 40, offset 30)
 - hurt handlers: `icraft.tetra_terramity_perks` [attacker]
 - reads: `icraft.core` of `0_lib_core.js` (load), `icraft.lib` of `00_icraft_guard.js` (load), `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `ultris_randomizer_janitor.js`
 
-- place 164 of 166; header: @events @file
+- place 165 of 167; header: @events @file
 - tick functions: `tick_ultrisJanitor` (server, every 100, offset 7)
 - reads: `icraft.core` of `0_lib_core.js`, `global.registerServerTick` of `0_tick_master.js` (load)
 
 ### `validate_recipe_removals.js`
 
-- place 165 of 166; not in server_distribution/kubejs, distribution/client/kubejs
+- place 166 of 167; not in server_distribution/kubejs, distribution/client/kubejs
 - events: `ServerEvents.recipes`
 - sets inside a handler: `global.icraftRecipeRemovalsValidated`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `zzz_icraft_live.js`
 
-- place 166 of 166, priority -1000
+- place 167 of 167, priority -1000
 - events: `ServerEvents.unloaded`, `PlayerEvents.loggedIn`, `ServerEvents.commandRegistry`
 - tick functions: `tick_icraftLive` (server, every 20, offset 19)
 - sets: `global.icraftLiveLines`

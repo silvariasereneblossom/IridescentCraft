@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "07594c3c6",
+    "generated_from":  "f3a86cc4",
     "roots":  [
                   "kubejs",
                   "config",
@@ -3292,8 +3292,8 @@
                                                                                         "size":  1705
                                                                                     },
                   "config/heracles/quests/iridescent_codex/relic_submit.json":  {
-                                                                                    "sha256":  "b39aaa8ad1f7079c967004984f214796976061a3699319237eb7223f17ae1ce4",
-                                                                                    "size":  1690
+                                                                                    "sha256":  "2f72a426f9b6070613b3f420867b25629e762028cf7c9e78a72b9f62dbf50408",
+                                                                                    "size":  1762
                                                                                 },
                   "config/heracles/quests/magic/mag_submit.json":  {
                                                                        "sha256":  "4ed24a921d2c99a8def8bb133af7d17c2523833b4cfd6ff30f3f5d1b8ceac5e3",
@@ -6024,8 +6024,8 @@
                                                           "size":  329
                                                       },
                   "kubejs/config/icraft/live/expected.json":  {
-                                                                  "sha256":  "527cd0d53d62fa7176754814a69ef08f6325b41877c5dc3207ed4c2a7572ec18",
-                                                                  "size":  50229
+                                                                  "sha256":  "1c536c79f65bf3c5ba24cf927b153e82a81a60476630b73ea779e159364e8472",
+                                                                  "size":  50586
                                                               },
                   "kubejs/config/icraft/registry/bosses.json":  {
                                                                     "sha256":  "326547b08036f8ce1ec2a339100654382fd66fbe054e8782bcb0d1fc65653624",
@@ -7319,6 +7319,10 @@
                                                               "sha256":  "4e0d3a0545c937fb7bf7beb724d6f3f1db4489badd3a726ca4fb8804a5540256",
                                                               "size":  69413
                                                           },
+                  "kubejs/server_scripts/0_lib_dupes.js":  {
+                                                               "sha256":  "f53e2dfb29e61429a3190a5b4f3b0d52e41082ff210af683d640cb677884da27",
+                                                               "size":  10181
+                                                           },
                   "kubejs/server_scripts/0_lib_origins.js":  {
                                                                  "sha256":  "cd489ca8b844155dc4eb6b951e238359e29eb5e5d8155a5ea12cba9da5de07e6",
                                                                  "size":  13134
@@ -7452,8 +7456,8 @@
                                                                                "size":  14189
                                                                            },
                   "kubejs/server_scripts/death_penalty.js":  {
-                                                                 "sha256":  "7efc12c2d05066d083299783f4a50d45e13ad19b3d653c6fd9036f4d10f3d879",
-                                                                 "size":  29839
+                                                                 "sha256":  "e8a0a5a95fb82fbca2cddd8fad02ca5583a13fad154baff72030a320ab1e3741",
+                                                                 "size":  30958
                                                              },
                   "kubejs/server_scripts/diag_armor_modifiers.js":  {
                                                                         "sha256":  "1f617545118aee8ea4ac0eb46652ae32022e374210fbcf8800ff25d8ee71e0a1",
@@ -7468,8 +7472,8 @@
                                                                         "size":  16939
                                                                     },
                   "kubejs/server_scripts/economy/relic_sink.js":  {
-                                                                      "sha256":  "b6ee5d999e39111b67331f7554b31711483a8bbf2cc7018340b88adb71e571a3",
-                                                                      "size":  19759
+                                                                      "sha256":  "ffd395ce9cb54ea5fe8d699a7f84fba165d90f586306d5c49e98d1bef23b59e9",
+                                                                      "size":  21510
                                                                   },
                   "kubejs/server_scripts/economy/villager_trades.js":  {
                                                                            "sha256":  "f7b13c7f442ec67845f455548df7a67cea270b27079d4041b8094eaeaae3fd91",
@@ -7624,8 +7628,8 @@
                                                                                 "size":  11129
                                                                             },
                   "kubejs/server_scripts/loot/crop_seed_reduction.js":  {
-                                                                            "sha256":  "3cdda770f4caf236b36934a3def9148afc42f6cfc6d899b961dc27584fc09532",
-                                                                            "size":  4799
+                                                                            "sha256":  "4bd8b3b9db2909e43baafc5bbadba246fadf269e87866f13a5af607e7dee7d0a",
+                                                                            "size":  5411
                                                                         },
                   "kubejs/server_scripts/loot/dimensional_boss_drops.js":  {
                                                                                "sha256":  "0991e40ed7ec120f148fb5f47f904eac8d099209fc29d2403dcb5404b5bf514b",
@@ -7652,8 +7656,8 @@
                                                                       "size":  44082
                                                                   },
                   "kubejs/server_scripts/loot/lootjs_overhaul.js":  {
-                                                                        "sha256":  "277edc2d6df7e9ef995baa5c4e397a162d41cf44ad7d0ea39f358785792b8f89",
-                                                                        "size":  197967
+                                                                        "sha256":  "14615217311ce8717857fad5ca2f946c9d21c4e58faf7e0c703b88e6aac4b447",
+                                                                        "size":  198525
                                                                     },
                   "kubejs/server_scripts/loot/lovely_pieces_loot.js":  {
                                                                            "sha256":  "f2cdb23a2f9c458b11c6339c28b2f7f93c5b052ce3a3656e166dd60b7451f427",
@@ -7728,8 +7732,8 @@
                                                                    "size":  6549
                                                                },
                   "kubejs/server_scripts/megatorch_damage.js":  {
-                                                                    "sha256":  "a096c38c7d55a6fb76bcec64dc7c63647fbf21ef13e2c7dbb10195279b48db01",
-                                                                    "size":  5433
+                                                                    "sha256":  "a711fb3c48b6688a0f9390656244cc25ffed68ba00d4c32ecba28b52c82df0a6",
+                                                                    "size":  6628
                                                                 },
                   "kubejs/server_scripts/mobgriefing_default.js":  {
                                                                        "sha256":  "f20458214de8580f5ed1e2b5b1aa2643148491dae8b5a5e0dda6bb78cbffc579",
@@ -7772,8 +7776,8 @@
                                                                                   "size":  7253
                                                                               },
                   "kubejs/server_scripts/origins/phantom_undeath.js":  {
-                                                                           "sha256":  "6f40c2be65c896259f426c58204d273df8b97e49230e449ffa0ae07eeaffab06",
-                                                                           "size":  5233
+                                                                           "sha256":  "059dd3f5c6fd9d182b9535b5f0ddaa3e2930bffd41bc0c4e8a0c7fb165ffa69b",
+                                                                           "size":  6492
                                                                        },
                   "kubejs/server_scripts/origins/spell_book_transfer.js":  {
                                                                                "sha256":  "a660c5445c63684704049f5ece067b8058f5bda76151ce44332903b9b9b43796",
@@ -7852,8 +7856,8 @@
                                                                                   "size":  2420
                                                                               },
                   "kubejs/server_scripts/recipes/recipe_audit.js":  {
-                                                                        "sha256":  "58d269ba066ae93dd6e332bd69fc9d2e9a55e9fc7caf72274e2896929bf8b946",
-                                                                        "size":  28061
+                                                                        "sha256":  "9039ef5ee8df2ebf2119a916641b55938488b2dcbbfad954c0d76a0eda4f507f",
+                                                                        "size":  28523
                                                                     },
                   "kubejs/server_scripts/recipes/refined_storage_dualpath.js":  {
                                                                                     "sha256":  "50955a494d66d7f28d8d6b49ba1df24c6c7003ab1b0d79c532388a5a5d286c25",
@@ -7924,16 +7928,16 @@
                                                                              "size":  13907
                                                                          },
                   "kubejs/server_scripts/skills/justleveling_skills.js":  {
-                                                                              "sha256":  "d3b445830bb036d9d1301c817e941cb0e63e9af351d3f2d74cb6f27171adf869",
-                                                                              "size":  58165
+                                                                              "sha256":  "71fe8bba3d7f1e04c3f2004a6fefcc047d0ca78bda8bada5ee791a49813d13e7",
+                                                                              "size":  59852
                                                                           },
                   "kubejs/server_scripts/skills/mastery_tax.js":  {
                                                                       "sha256":  "2258c4b9331ee0819048a349ffc64ed49bb5f8a5e9bd8ee4995d86557d72504d",
                                                                       "size":  7234
                                                                   },
                   "kubejs/server_scripts/skills/skill_effects.js":  {
-                                                                        "sha256":  "d88ae04323f143183cbfdbc608a6b652faa6e23f880a86294fb404057bd90499",
-                                                                        "size":  38248
+                                                                        "sha256":  "bf5fb460fa066f8bf9468d53bc609ed9e9e6db6810f5f348982d38953b52625c",
+                                                                        "size":  39103
                                                                     },
                   "kubejs/server_scripts/spawn_priest_tower.js":  {
                                                                       "sha256":  "82638a8cb143436bcc74c2d3dbb7062acc28f9d843e8647a4f93d275811e385d",
@@ -7952,8 +7956,8 @@
                                                                          "size":  6881
                                                                      },
                   "kubejs/server_scripts/strip_infinity_ham.js":  {
-                                                                      "sha256":  "cfa0b7e25fabb622acf7732a416bea651cd1b7712339ca0b8659d798d87122e5",
-                                                                      "size":  4278
+                                                                      "sha256":  "1d6fc0286f4df49f254a52d5dca087c46b8c23e6d530d6db39f3c8b28fa15014",
+                                                                      "size":  5281
                                                                   },
                   "kubejs/server_scripts/sunlight_smite.js":  {
                                                                   "sha256":  "175c13cb5b525a6b8529842b15b34e25e506303dff72285a6b9ef85b26512c78",
