@@ -38,7 +38,7 @@
 // │ Bulwark        │DEF15│ +25% knockback resistance                            │
 // │ Mana Blaze     │MAG15│ +15% spell power                                     │
 // │ Insight        │INT15│ +20% XP gain                                         │
-// │ Thrifty Hands  │BLD15│ 5% chance to get a placed block's item back          │
+// │ Thrifty Hands  │BLD15│ 5% chance to get a placed plain building block back  │
 // │ Fortune's Favor│LCK15│ +1 luck; ~30% chance to re-roll an ore's drops       │
 // │ Hemorrhage     │STR20│ Wither I for 4s on melee hit                         │
 // │ Overflow       │CON20│ Absorption I when at full HP                         │
@@ -111,6 +111,9 @@
   var warnFailed = function (where, e) {
     global.icraft.core.warnOnce('skills/justleveling_skills:' + where, '[justleveling_skills] ' + where + ' failed: ' + e)
   }
+  // The rules that keep a free item from being run in a circle (0_lib_dupes.js). Without them the
+  // craft refund and the mining bonuses pay nothing; everything else in this file works on.
+  var dupes = icraft.lib.need('dupes', 'skills/justleveling_skills') ? global.icraft.dupes : null
 
   // ═══════════════════════════════════════════════════════════════════════════
   // APTITUDES — cached resolver, no NBT / commands here
@@ -518,6 +521,9 @@
   // player per 2 seconds, so a shift-click batch is one roll.
   // The refunded material is guessed from the crafted item's id (the list and
   // the picker are unchanged from the original).
+  // Nothing for an item that can be crafted back into what it was made of
+  // (ingot <-> nugget <-> block, 0_lib_dupes.js): until 2026-12-28 such a pair,
+  // crafted back and forth, gave a free ingot or netherite scrap at every proc.
   var craftedPatterns = [
     '_sword', '_pickaxe', '_axe', '_shovel', '_hoe',
     '_helmet', '_chestplate', '_leggings', '_boots',
@@ -578,6 +584,7 @@
 
       var apt = aptOf(player)
       if (apt.building < 20) return
+      if (!dupes || dupes.reversible(itemId) !== false) return   // true, or null: the recipes could not be read
 
       var key = keyOf(player)
       var now = clockOf(player)
@@ -878,15 +885,28 @@
   // ═══════════════════════════════════════════════════════════════════════════
 
   // ── Thrifty Hands (BLD >= 15): 5% chance to get the placed block's item back ──
-  // The block stays placed. block.item is the block's pick-block stack (wall
-  // torch -> torch, wheat crop -> seeds, fire -> nothing); only its ID is used,
-  // so a container's contents are never copied.
+  // The block stays placed, so the item handed back is a copy: place, break and
+  // place again and there is one more. Until 2026-12-28 that held for ANY block
+  // (a beacon, a netherite block). It is paid for plain building blocks only,
+  // the ones a player digs up or grows by the stack anyway: planks, stone,
+  // cobblestone, stone bricks, dirt, sand, wool, terracotta. Implemented on
+  // recommendation, for the operator's review. No logs (rare trees), no slabs or
+  // stairs (some are metal), no glass (some is obsidian or enderium).
+  // block.item is the block's pick-block stack; only its ID is used, so a
+  // container's contents are never copied.
+  var THRIFTY_TAGS = ['minecraft:planks', 'forge:stone', 'forge:cobblestone', 'minecraft:stone_bricks',
+    'minecraft:dirt', 'minecraft:sand', 'minecraft:wool', 'minecraft:terracotta']
+  var isPlainBuildingBlock = function (block) {
+    for (var i = 0; i < THRIFTY_TAGS.length; i++) if (block.hasTag(THRIFTY_TAGS[i])) return true
+    return false
+  }
   BlockEvents.placed(icraft.guard('skills/justleveling_skills', 'BlockEvents.placed', function (event) {
     try {
       var player = event.player
       if (!player || player.creative || player.spectator) return
       if (aptOf(player).building < 15) return
       if (Math.random() >= 0.05) return
+      if (!isPlainBuildingBlock(event.block)) return
       var stack = event.block.item
       if (!stack || stack.isEmpty()) return
       var itemId = String(stack.id || '')
@@ -899,22 +919,29 @@
   // ── Fortune's Favor (LCK >= 15): ~30% chance to re-roll an ore's drops ──
   // Both are TRUE extra mining rolls (operator ruling 2026-10-11): 4 for
   // Motherlode, 1 for Fortune's Favor.
-  //   execute in <dim> as <player> run loot spawn <x y z> mine <x y z> mainhand
-  // `loot ... mine <pos> mainhand` (LootCommand, bytecode-checked) rolls the
-  // drops of the block that stands at <pos> — it is still there while this
-  // break event runs — with the BLOCK parameter set and the player's main-hand
-  // tool: Fortune and Silk Touch count, and so does every rule that applies to
-  // a real break. Two guards keep it a double of what the player really got:
+  // dupes.popBonus (0_lib_dupes.js) rolls the drops of the block that stands
+  // there (it still does while this break event runs) with the player and the
+  // main-hand tool: Fortune counts, and so does every rule that applies to a
+  // real break. The guards:
+  //   - never the block itself (audit 2026-12-28, A1). A Silk Touch drop, ancient
+  //     debris or a storage block was paid as a second block: placed and broken
+  //     again, that is +0.3 block per break for ever. This also ends the Silk
+  //     Touch doubling of ruling 5 (2026-10-11): it cannot be kept without the
+  //     loop, because a placed ore cannot be told from a grown one after a
+  //     restart or a piston push;
+  //   - nothing for a block that was placed (dupes.isPlaced);
   //   - no bonus when the player's tool cannot harvest the block (the real
   //     break drops nothing then);
-  //   - no bonus for a block that has a block entity. `mine` hands the block
+  //   - no bonus for a block that has a block entity. The roll hands the block
   //     entity to the loot table, and a shulker box (or any block whose table
   //     copies its contents) would come out as five full copies.
-  // Ore = id contains "ore", or ancient_debris (heuristic). Independent of each
-  // other. These are rare, so the loot command stays.
+  // Ore = dupes.isOre: #forge:ores, or an id whose path ends in `_ore`. (Until
+  // 2026-12-28: "ore" anywhere in the id, which is every twilightforest: and
+  // industrialforegoing: block.) The two rolls are independent of each other.
   // History: until 2026-10-11 this was `loot spawn … loot <table>` (no tool,
   // CHEST parameter set — half a stack of chest-pool loot per roll — and in the
-  // Overworld whatever the dimension), then `fish` for one day.
+  // Overworld whatever the dimension), then `fish` for one day, then `loot spawn
+  // … mine <pos> mainhand` until 2026-12-28 (it cannot leave the block out).
   BlockEvents.broken(icraft.guard('skills/justleveling_skills', 'BlockEvents.broken', function (event) {
     try {
       var player = event.player
@@ -931,22 +958,17 @@
         warnFailed('the tool test of the mining bonus (the block counts as harvestable)', e4)
       }
       if (!canHarvest) return
+      if (!dupes || dupes.isPlaced(block)) return
       var x = Number(block.x)
       var y = Number(block.y)
       var z = Number(block.z)
-      var spawnAt = 'execute in ' + String(player.level.dimension) + ' as ' + String(player.uuid) +
-        ' run loot spawn ' + x + ' ' + (y + 0.5) + ' ' + z + ' mine ' + x + ' ' + y + ' ' + z + ' mainhand'
-      var server = player.server
 
-      if (apt.luck >= 30 && Math.random() < 0.005) {
-        for (var i = 0; i < 4; i++) server.runCommandSilent(spawnAt)
+      if (apt.luck >= 30 && Math.random() < 0.005 && dupes.popBonus(block, player, 4) > 0) {
         puff(player.level, 'minecraft:totem_of_undying', x + 0.5, y + 1, z + 0.5, 0.5, 24, 0.2)
         player.tell('§6[Motherlode] §lJACKPOT! §r§6×5 drops!')
       }
 
-      var isOre = (blockId.indexOf('ore') >= 0) || (blockId.indexOf('ancient_debris') >= 0)
-      if (isOre && Math.random() < 0.30) {
-        server.runCommandSilent(spawnAt)
+      if (Math.random() < 0.30 && dupes.isOre(block) && dupes.popBonus(block, player, 1) > 0) {
         puff(player.level, 'minecraft:happy_villager', x + 0.5, y + 1, z + 0.5, 0.3, 6, 0.1)
       }
     } catch (e) { warnFailed('mining bonus', e) }

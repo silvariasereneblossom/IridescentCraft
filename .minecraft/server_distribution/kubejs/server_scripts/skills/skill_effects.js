@@ -219,10 +219,15 @@ BlockEvents.broken(icraft.guard('skills/skill_effects', 'BlockEvents.broken', ev
     }
   }
 
-  // Ore Processing: bonus drop on ore mining
-  if (blockId.includes('_ore')) {
+  // Ore Processing: bonus drop on ore mining. Not for an ore a player put down, and
+  // not when the break hands the ore block back (Silk Touch): either one could be
+  // placed and mined again for one more raw ore each time (audit 2026-12-28, A16;
+  // the tests are 0_lib_dupes.js). null-safe: without that library nothing is paid.
+  let dupes = global.icraft.dupes
+  if (dupes && dupes.isOre(event.block)) {
     let oreBonus = getScore(srv, name, 'icraft_ore_processing')
-    if (oreBonus > 0 && Math.random() * 100 < oreBonus) {
+    if (oreBonus > 0 && Math.random() * 100 < oreBonus &&
+        !dupes.isPlaced(event.block) && !dupes.returnsItself(event.block, event.player)) {
       let rawOres = {
         'iron_ore':'minecraft:raw_iron', 'copper_ore':'minecraft:raw_copper',
         'gold_ore':'minecraft:raw_gold', 'coal_ore':'minecraft:coal',
@@ -422,7 +427,12 @@ ItemEvents.crafted(icraft.guard('skills/skill_effects', 'ItemEvents.crafted', ev
       'lantern', 'chain', 'lightning_rod', 'tripwire_hook',
       'create:', 'mekanism:', 'thermal:'
     ]
-    if (craftResults.some(p => id.includes(p))) {
+    // Never a copy of an item that can be crafted back into what it was made of (storage
+    // block, ingot, nugget; 0_lib_dupes.js reads it off the recipes): until 2026-12-28 a
+    // block <-> ingot pair crafted back and forth was up to one free block in five (A3).
+    // Paid only on a clear `false`: no library or no recipe index means no copy.
+    let dupes = global.icraft.dupes
+    if (craftResults.some(p => id.includes(p)) && dupes && dupes.reversible(id) === false) {
       try {
         // (world game time, same as icraft_mat_save_cd above)
         let lastBonus = Number(player.persistentData.getLong('icraft_craft_bonus_cd')) || 0

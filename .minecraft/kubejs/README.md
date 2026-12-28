@@ -112,6 +112,7 @@ ServerEvents.recipes(icraft.guard('recipes/my_script', 'ServerEvents.recipes', e
 | `core` | `0_lib_core.js` | 880 | `global.icraft.core`: the helpers below |
 | `origins` | `0_lib_origins.js` | 870 | `global.icraft.origin`: a player's class, race and origin |
 | `registry` | `0_lib_registry.js` | 860 | `icraft.bosses`, `icraft.dims` |
+| `dupes` | `0_lib_dupes.js` | 850 | `global.icraft.dupes`: is this block an ore, was it placed, does it drop itself; is this item craftable, does it craft back. Ask it before handing out a bonus drop, a free copy or a payment |
 | `ticks` | `0_tick_master.js` | 840 | `global.registerServerTick`, `global.registerPlayerTick` |
 | `entity-mod` | `loot/0_entity_id_validator.js` | | `global.icraftEntityMod(event, id)`: an entity loot modifier whose id is checked |
 
