@@ -27,6 +27,8 @@ public class IronsSpellsbooksIntegration {
 
         if (!player.isCreative()) {
             AptitudeCapability provider = AptitudeCapability.get(player);
+            // Iridescent fork: a fake player (a Create deployer with a scroll) has no aptitudes
+            if (provider == null) return;
             if (!provider.canUseSpecificID(player, spellId)) {
                 event.setCanceled(true);
             }

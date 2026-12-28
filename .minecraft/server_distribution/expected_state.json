@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "73a14c90",
+    "generated_from":  "59af79ff",
     "roots":  [
                   "kubejs",
                   "config",
@@ -105,8 +105,8 @@
                                                                   "size":  271
                                                               },
                   "config/JLFork/justleveling-fork.common.json5":  {
-                                                                       "sha256":  "72c1ef9e4496c79b8ba5498800e4881465ec37789e0ba498c91656114aaaff62",
-                                                                       "size":  9289
+                                                                       "sha256":  "a07f08400a83db6614b953fc6ce1ddba4fdb5087fb35a5274d8b5598face05b9",
+                                                                       "size":  9290
                                                                    },
                   "config/JLFork/justleveling-fork.convergence-items.json5":  {
                                                                                   "sha256":  "0716d28e0479c20fbd827e8f17d325a54197e6b4ff8306d8aced31c7b9ed1a10",
@@ -8832,7 +8832,7 @@
                                                                         "size":  576
                                                                     },
                   "mods/.index/justlevelingfork.pw.toml":  {
-                                                               "sha256":  "1bc5c96c84b75992bf688614b5859690cbcfe522c953fab0accbf85da788e50a",
+                                                               "sha256":  "bdef941b0b340736628a1e03e71589720a5e620dc02eb24c2e6c32b7eba997fe",
                                                                "size":  391
                                                            },
                   "mods/.index/keebszs-battletowers.pw.toml":  {

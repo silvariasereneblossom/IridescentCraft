@@ -1,5 +1,5 @@
 {
-    "generated_at":  "2026-12-28T20:08:48Z",
+    "generated_at":  "2026-12-28T20:09:05Z",
     "generated_by":  "regen_custom_jars_manifest.ps1 on SILVSARHH-1 by silvariazemaitis",
     "algorithm":  "SHA-256",
     "jars":  {
@@ -44,8 +44,8 @@
                                                               "size":  1630267
                                                           },
                  "justlevelingfork-1.2.1-iridescent.1.jar":  {
-                                                                 "sha256":  "18dd16a2e39c53250a19c92d167ee76f7856bb9d7119b33fd6d0ab40df71ed27",
-                                                                 "size":  483854
+                                                                 "sha256":  "8a0d224c236533dd8867bcd5abebcb9c2fde66851d20d69bd6426b62f11572ea",
+                                                                 "size":  483641
                                                              },
                  "linearxp-1.0.0-iridescent.1.jar":  {
                                                          "sha256":  "873f71221d8e86f0afa15ac149c5488de87440f7bd38a1ac25a548c30f76ca89",

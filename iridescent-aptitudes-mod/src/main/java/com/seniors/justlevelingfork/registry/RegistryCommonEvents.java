@@ -33,6 +33,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
+import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
@@ -76,14 +77,13 @@ public class RegistryCommonEvents {
             if(serverPlayer == null) return;
             AptitudeCapability capability = AptitudeCapability.get(serverPlayer);
             if(capability == null) return;
-            Title titleKey = RegistryTitles.getTitle(capability.getPlayerTitle());
-            String title = (titleKey != null) ? Component.translatable(RegistryTitles.getTitle(capability.getPlayerTitle()).getKey()).getString() : "";
+            // Iridescent fork: a component the CLIENT translates (a dedicated server has no mod lang, so
+            // getString() here put the raw key in chat), and none for Titleless, as its description says.
+            Title title = RegistryTitles.getTitle(capability.getPlayerTitle());
+            if (title == null || title == RegistryTitles.TITLELESS.get()) return;
 
-            event.setDisplayname(Component.literal(String.format("[%s] %s",
-                    title.isEmpty()
-                            ? Component.translatable(RegistryTitles.TITLELESS.get().getKey()).getString()
-                            : title,
-                    event.getDisplayname().getString())));
+            event.setDisplayname(Component.literal("[").append(Component.translatable(title.getKey()))
+                    .append("] ").append(event.getDisplayname()));
         }
     }
     @SubscribeEvent
@@ -91,6 +91,8 @@ public class RegistryCommonEvents {
         Player player = event.getEntity();
         if (!player.level().isClientSide()) {
             if (player instanceof ServerPlayer serverPlayer && !(player instanceof FakePlayer)) {
+                // Iridescent fork: the name was first asked for before the player was on the list, without its title
+                serverPlayer.refreshDisplayName();
                 ConfigSyncCP.sendToPlayer(serverPlayer);
                 CommonConfigSyncCP.sendToPlayer(serverPlayer);
                 DynamicConfigSyncCP.sendToPlayer(serverPlayer);
@@ -457,22 +459,20 @@ public class RegistryCommonEvents {
     public static void onPlayerMining(PlayerEvent.BreakSpeed event) {
         Player player = event.getEntity();
         if (player instanceof FakePlayer) return;
-        float modifier = event.getOriginalSpeed() * (1.0F + (float) player.getAttributeValue(RegistryAttributes.BREAK_SPEED.get()));
-        if (player.getMainHandItem().is(itemHolder -> itemHolder.get() instanceof net.minecraft.world.item.PickaxeItem)) {
-            if (event.getState().is(RegistryTags.Blocks.OBSIDIAN)) {
-                if (RegistrySkills.OBSIDIAN_SMASHER != null && RegistrySkills.OBSIDIAN_SMASHER.get().isEnabled(player)) {
-                    event.setNewSpeed((float) (event.getNewSpeed() * RegistrySkills.OBSIDIAN_SMASHER.get().getValue()[0]) + modifier);
-                } else {
-                    event.setNewSpeed(event.getNewSpeed());
-                }
-            } else {
-                event.setNewSpeed(event.getNewSpeed() + modifier);
-            }
+        // Iridescent fork (2026-12-28): the BLD passive is a share of the tool's own speed, and nothing at
+        // attribute 0. Upstream added original * (1 + attribute) on top of the original, so every pickaxe, axe
+        // and shovel of the vanilla classes dug at twice its speed for everybody. The tool is told by what it
+        // can do, not by its class: Tetra's modular tools extend none of the three and never got the passive.
+        ItemStack tool = player.getMainHandItem();
+        if (!tool.canPerformAction(ToolActions.PICKAXE_DIG) && !tool.canPerformAction(ToolActions.AXE_DIG)
+                && !tool.canPerformAction(ToolActions.SHOVEL_DIG)) return;
+        float speed = event.getNewSpeed();
+        if (RegistrySkills.OBSIDIAN_SMASHER != null && tool.canPerformAction(ToolActions.PICKAXE_DIG)
+                && event.getState().is(RegistryTags.Blocks.OBSIDIAN) && RegistrySkills.OBSIDIAN_SMASHER.get().isEnabled(player)) {
+            speed = (float) (speed * RegistrySkills.OBSIDIAN_SMASHER.get().getValue()[0]);
         }
-        if (player.getMainHandItem().is(itemHolder -> itemHolder.get() instanceof net.minecraft.world.item.ShovelItem))
-            event.setNewSpeed(event.getNewSpeed() + modifier);
-        if (player.getMainHandItem().is(itemHolder -> itemHolder.get() instanceof net.minecraft.world.item.AxeItem))
-            event.setNewSpeed(event.getNewSpeed() + modifier);
+        float bonus = event.getOriginalSpeed() * (float) player.getAttributeValue(RegistryAttributes.BREAK_SPEED.get());
+        event.setNewSpeed(speed + bonus);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

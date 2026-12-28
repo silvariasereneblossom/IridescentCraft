@@ -335,7 +335,7 @@
  "skill.justlevelingfork.hearty_meals.description" : "Regeneration while your food level is 18 or higher.",
  "skill.justlevelingfork.steady_breath.description" : "Breathe far longer underwater and drain hunger more slowly.",
  "skill.justlevelingfork.overflow.description" : "Gain Absorption while at full health.",
- "skill.justlevelingfork.iron_stomach.description" : "Periodic Saturation steadily slows your hunger drain.",
+ "skill.justlevelingfork.iron_stomach.description" : "Halves your hunger drain.",
  "skill.justlevelingfork.light_step.description" : "+5%% movement speed.",
  "skill.justlevelingfork.fleet_of_foot.description" : "+15%% movement speed.",
  "skill.justlevelingfork.deadeye.description" : "+10%% arrow damage.",

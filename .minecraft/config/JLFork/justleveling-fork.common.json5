@@ -147,7 +147,7 @@
 		14,
 		20,
 		26,
-		3
+		32
 	],
 	// Beneficial Effect passive value at max level
 	beneficialEffectValue: 60.0,

@@ -15,6 +15,7 @@ For where systems stand today, see the [Master Design Document](master.md) and t
 - **Honing goes all the way to level 5.** On armor every hone after the first took the payment and did nothing, and wands and spell books could not be honed at all. Now armor plates, all four wand parts and every part of both modular spell books hone from 1 to 5, and an Iron's Spells book gains honing progress while you wear it.
 - **Reforging keeps your progress.** The first workbench craft on vanilla armor, wands and spell books keeps affixes, gems, name, trim, enchantments and inscribed spells, and the piece starts at full durability.
 - **The workbench offers a module only the materials it is made for.** Others were accepted before, spent, and turned into a different material. The themed Fire material is made from a Blaze Rod, since Cinder Essence belongs to Tyros. Mage armor no longer takes the wand enchants, which did nothing on it.
+- **Pickaxes, axes and shovels dig at their real speed.** Vanilla-type tools had dug twice as fast for everyone, whatever their aptitudes: an iron pickaxe now breaks deepslate in 15 ticks instead of 8. The Building passive adds its share on top, and it now works for Tetra tools too.
 
 ## December 2026: The Abyss at Tier 3, one cap for petals, two items out (28 December)
 
