@@ -228,6 +228,12 @@ pub fn github_diff(cfg: &ServerConfig, force: bool) -> Result<()> {
             log::error!("[sync] !!! FIX: save a GitHub PAT in the launcher (GitHub auth -> Token -> Save) -- it now");
             log::error!("[sync] !!!      authenticates the SYNC too (5000/hr), not just pushes. Or set GITHUB_TOKEN.");
             log::error!("[sync] !!!      Then Cycle again.");
+            // The jars can still be checked: raw downloads at the marker's
+            // commit do not go through the API, and nothing is fetched unless
+            // one is missing or drifted.
+            if let Some(local) = local_sha.as_deref().filter(|s| s.len() == 40) {
+                verify_custom_jars(cfg, local);
+            }
             // Soft-return so serve()'s later phases (jar hash-verify,
             // expected-state) still run against on-disk state; the badge +
             // error banner carry the warning.
@@ -318,8 +324,9 @@ pub fn github_diff(cfg: &ServerConfig, force: bool) -> Result<()> {
 }
 
 /// Verify deployed custom jars against `custom_jars_manifest.json` and RE-FETCH,
-/// IN PLACE, any that are present but content-drifted from the manifest's
-/// SHA-256 — pulling the canonical bytes from GitHub raw @ `remote_sha`.
+/// IN PLACE, any that are content-drifted from the manifest's SHA-256, or that
+/// this server's mod index names and that are not there — pulling the
+/// canonical bytes from GitHub raw @ `remote_sha`.
 ///
 /// This is the heart of the "manifest-aware custom-jar check that runs even when
 /// the marker == HEAD" (item 1a). The registry-desync bug is a rebuilt
@@ -330,19 +337,26 @@ pub fn github_diff(cfg: &ServerConfig, force: bool) -> Result<()> {
 /// each sync and repair drift BEFORE the server launches, so one Cycle brings a
 /// drifted install fully current (the verify-server.ps1 "STALE" finding).
 ///
-/// Scope: PRESENT-but-drifted only. A manifest jar that is ABSENT is left alone
-/// — the manifest is a 3-distro SUPERSET that also lists client-only jars
-/// (`mek_walkable_cables`, `offlineskins`) which are legitimately not on a
-/// server, and the normal diff/full sync handles genuine server-jar adds.
-/// Soft-fails per jar (logs); `mods::cleanup_stale_jars` is the offline backstop
-/// when a re-fetch isn't possible (it removes the drifted copy + clears the
-/// marker so the next online sync re-adds).
+/// A manifest jar that is ABSENT is fetched only when the server's own mod index
+/// has it: the manifest is a 3-distro SUPERSET that also lists client-only jars
+/// (`mek_walkable_cables`), which are rightly not on a server.
+/// Soft-fails per jar (logs), and a failure changes nothing on disk: the
+/// drifted jar stays, `mods::cleanup_stale_jars` reports it, and the next start
+/// tries again (this runs on every sync, whatever the marker says).
 fn verify_custom_jars(cfg: &ServerConfig, remote_sha: &str) {
+    verify_custom_jars_with(cfg, remote_sha, &|path| {
+        github::fetch_raw(GITHUB_REPO_OWNER, GITHUB_REPO_NAME, remote_sha, path)
+    })
+}
+
+fn verify_custom_jars_with(cfg: &ServerConfig, remote_sha: &str, fetch: &dyn Fn(&str) -> Result<Vec<u8>>) {
     let manifest = crate::mods::load_custom_jar_hashes(&cfg.custom_jars_manifest());
     if manifest.is_empty() {
         return;
     }
     let mods_dir = cfg.mods_dir();
+    let indexed: std::collections::HashSet<String> =
+        crate::mods::required_mods(cfg).into_iter().map(|m| m.filename).collect();
     let prefix = REPO_SERVER_PATH.trim_end_matches('/');
     let mut ok = 0usize;
     let mut repaired = 0usize;
@@ -350,27 +364,30 @@ fn verify_custom_jars(cfg: &ServerConfig, remote_sha: &str) {
 
     for (name, expected) in &manifest {
         let target = mods_dir.join(name);
-        if !target.exists() {
-            continue; // absent -> maybe client-only superset entry; leave to sync
-        }
-        match sha256_file(&target) {
-            Ok(h) if &h == expected => {
-                ok += 1;
-                continue;
+        let present = target.exists();
+        if present {
+            match sha256_file(&target) {
+                Ok(h) if &h == expected => {
+                    ok += 1;
+                    continue;
+                }
+                Ok(_) => { /* drifted -> repair below */ }
+                Err(e) => {
+                    log::warn!("[sync] custom-jar verify: can't hash {name}: {e} (skipping)");
+                    continue;
+                }
             }
-            Ok(_) => { /* drifted -> repair below */ }
-            Err(e) => {
-                log::warn!("[sync] custom-jar verify: can't hash {name}: {e} (skipping)");
-                continue;
-            }
+        } else if !indexed.contains(name) {
+            continue; // a client-only entry of the superset
         }
 
         let repo_path = format!("{prefix}/mods/{name}");
         log::warn!(
-            "[sync] custom jar {name}: content drift vs manifest -- re-fetching in place @ {}",
+            "[sync] custom jar {name}: {} -- fetching it @ {}",
+            if present { "content drift vs manifest" } else { "MISSING from mods/" },
             short_sha(remote_sha)
         );
-        match github::fetch_raw(GITHUB_REPO_OWNER, GITHUB_REPO_NAME, remote_sha, &repo_path) {
+        match fetch(&repo_path) {
             Ok(body) => {
                 // Guard: only commit bytes that actually match the manifest, so
                 // a truncated/wrong response can't swap one bad jar for another.
@@ -383,38 +400,23 @@ fn verify_custom_jars(cfg: &ServerConfig, remote_sha: &str) {
                     );
                     continue;
                 }
-                // Write to a temp sibling, then atomic-rename over the target.
-                // NEVER delete-then-write: if the write failed after the delete,
-                // the jar would be left MISSING, and a missing jar with marker
-                // == HEAD is invisible to this verify next Cycle (we only repair
-                // PRESENT-drifted). Tmp-then-rename means a failed repair leaves
-                // the original drifted jar in place -> cleanup_stale_jars removes
-                // it + clears the marker -> the next sync re-adds it. No
-                // permanently-missing window.
-                let tmp = target.with_file_name(format!("{name}.icrafttmp"));
-                let _ = fs::remove_file(&tmp);
-                if let Err(e) = fs::write(&tmp, &body) {
-                    failed += 1;
-                    log::error!("[sync] custom jar {name}: temp write failed: {e} (drifted copy left for cleanup)");
-                    let _ = fs::remove_file(&tmp);
-                    continue;
-                }
-                match fs::rename(&tmp, &target) {
+                // NEVER delete-then-write: a write that failed after the delete
+                // would leave the server without the mod.
+                match write_whole(&target, &body) {
                     Ok(()) => {
                         repaired += 1;
                         log::info!("[sync] custom jar {name}: repaired in place ({} bytes)", body.len());
                     }
                     Err(e) => {
                         failed += 1;
-                        let _ = fs::remove_file(&tmp);
-                        log::error!("[sync] custom jar {name}: rename into place failed: {e} (drifted copy left for cleanup)");
+                        log::error!("[sync] custom jar {name}: could not be written: {e} (what was on disk is still there)");
                     }
                 }
             }
             Err(e) => {
                 failed += 1;
                 log::error!(
-                    "[sync] custom jar {name}: re-fetch failed: {e:#} (cleanup_stale_jars will remove the drifted copy as a backstop)"
+                    "[sync] custom jar {name}: re-fetch failed: {e:#} (what was on disk is still there; the next start tries again)"
                 );
             }
         }
@@ -1555,9 +1557,16 @@ fn mirror_mods(src_mods: &Path, dest_mods: &Path) -> Result<()> {
         if !e.file_type()?.is_file() { continue; }
         let n = e.file_name();
         if !n.to_string_lossy().ends_with(".jar") { continue; }
+        // Copy beside it, then swap: a copy that fails must leave the jar that
+        // was there (a start without it would drop its blocks and items).
         let to = dest_mods.join(&n);
-        let _ = fs::remove_file(&to);
-        copy_with_retry(&e.path(), &to, 3)?;
+        let tmp = temp_beside(&to);
+        if let Err(err) = copy_with_retry(&e.path(), &tmp, 3).and_then(|()| {
+            crate::anvil::rename_retrying(&tmp, &to).with_context(|| format!("move {} into place", to.display()))
+        }) {
+            let _ = fs::remove_file(&tmp);
+            return Err(err);
+        }
     }
     Ok(())
 }
@@ -2028,5 +2037,38 @@ mod tests {
             .collect();
         listed.sort_unstable();
         assert_eq!(listed, CRLF_EXTENSIONS);
+    }
+
+    /// A custom jar this server's index names is fetched when it is missing;
+    /// one the manifest lists for the clients is not. Wrong bytes change nothing.
+    #[test]
+    fn missing_and_drifted_custom_jars_are_fetched_and_checked() {
+        let dir = scratch("custom");
+        let cfg = ServerConfig::from_path(&dir);
+        let sha = sha256_bytes(b"right");
+        let jars: Vec<String> = ["gone.jar", "drifted.jar", "fine.jar", "client_only.jar"]
+            .iter().map(|n| format!(r#""{n}":{{"sha256":"{sha}"}}"#)).collect();
+        put(&dir, crate::config::CUSTOM_JARS_MANIFEST_FILE, &format!(r#"{{"jars":{{{}}}}}"#, jars.join(",")));
+        for n in ["gone", "drifted", "fine"] {
+            put(&dir, &format!("mods/.index/{n}.pw.toml"), &format!("filename = '{n}.jar'\nside = 'both'\n"));
+        }
+        put(&dir, "mods/drifted.jar", "older");
+        put(&dir, "mods/fine.jar", "right");
+
+        verify_custom_jars_with(&cfg, HEAD, &|_| Ok(b"not the jar".to_vec()));
+        verify_custom_jars_with(&cfg, HEAD, &|_| Err(anyhow!("offline")));
+        assert_eq!(names(&dir.join("mods")), [".index", "drifted.jar", "fine.jar"]);
+        assert_eq!(fs::read_to_string(join_rel(&dir, "mods/drifted.jar")).unwrap(), "older");
+
+        let asked = Mutex::new(Vec::new());
+        verify_custom_jars_with(&cfg, HEAD, &|p| { asked.lock().unwrap().push(p.to_string()); Ok(b"right".to_vec()) });
+        let mut asked = asked.into_inner().unwrap();
+        asked.sort();
+        assert_eq!(asked, [format!("{PACK}/mods/drifted.jar"), format!("{PACK}/mods/gone.jar")]);
+        for n in ["gone.jar", "drifted.jar", "fine.jar"] {
+            assert_eq!(fs::read_to_string(dir.join("mods").join(n)).unwrap(), "right", "{n}");
+        }
+        assert!(!dir.join("mods").join("client_only.jar").exists());
+        let _ = fs::remove_dir_all(&dir);
     }
 }

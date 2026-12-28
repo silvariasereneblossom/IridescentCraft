@@ -707,6 +707,10 @@ const MAX_AUTO_RESTARTS: usize = 3;
 const CRASH_WINDOW: Duration = Duration::from_secs(30 * 60);
 /// Wait before auto-restart #n is n x this (15 s, 30 s, 45 s).
 const RESTART_BACKOFF_STEP: Duration = Duration::from_secs(15);
+/// A start refused because a mod's jar could not be downloaded is no crash
+/// loop: past MAX_AUTO_RESTARTS it is tried again at this pace, for as long as
+/// it takes, so an outage of the mod host ends by itself.
+const MISSING_MODS_RETRY: Duration = Duration::from_secs(5 * 60);
 
 struct Supervisor {
     /// Operator toggle (persisted). Off = a crash is logged, not restarted.
@@ -914,12 +918,13 @@ fn supervise_loop(c: &ServerConfig, first_is_cycle: bool) -> anyhow::Result<()> 
             set_heartbeat_status(format!("DOWN ({why}) -- auto-restart off"));
             return r.map(|_| ());
         }
-        let attempt = {
+        let missing_mods = r.as_ref().err().is_some_and(|e| e.downcast_ref::<icraft_core::mods::MissingMods>().is_some());
+        let (attempt, delay) = {
             let mut q = SUPERVISOR.restarts.lock().unwrap();
             while q.front().is_some_and(|t| t.elapsed() > CRASH_WINDOW) {
                 q.pop_front();
             }
-            if q.len() >= MAX_AUTO_RESTARTS {
+            if q.len() >= MAX_AUTO_RESTARTS && !missing_mods {
                 let mins = CRASH_WINDOW.as_secs() / 60;
                 log::error!(
                     "[heartbeat] server went DOWN ({why}) -- already auto-restarted {} times in {mins} min; \
@@ -933,15 +938,19 @@ fn supervise_loop(c: &ServerConfig, first_is_cycle: bool) -> anyhow::Result<()> 
                 ));
                 return r.map(|_| ());
             }
-            q.push_back(Instant::now());
-            q.len()
+            let full = q.len() >= MAX_AUTO_RESTARTS;
+            if !full {
+                q.push_back(Instant::now());
+            }
+            let n = q.len();
+            if full {
+                (format!("#{n}+ (mods missing)"), MISSING_MODS_RETRY)
+            } else {
+                (format!("#{n}/{MAX_AUTO_RESTARTS}"), RESTART_BACKOFF_STEP * n as u32)
+            }
         };
-        let delay = RESTART_BACKOFF_STEP * attempt as u32;
-        log::warn!(
-            "[heartbeat] server went DOWN ({why}) -- auto-Cycle #{attempt}/{MAX_AUTO_RESTARTS} in {}s (Stop cancels)",
-            delay.as_secs()
-        );
-        set_heartbeat_status(format!("restarting in {}s (#{attempt}/{MAX_AUTO_RESTARTS})", delay.as_secs()));
+        log::warn!("[heartbeat] server went DOWN ({why}) -- auto-Cycle {attempt} in {}s (Stop cancels)", delay.as_secs());
+        set_heartbeat_status(format!("restarting in {}s ({attempt})", delay.as_secs()));
         set_cycle_step("auto-restart backoff");
         let deadline = Instant::now() + delay;
         // A Cycle asked for during the wait (the button, the orphan panel) has
@@ -960,9 +969,9 @@ fn supervise_loop(c: &ServerConfig, first_is_cycle: bool) -> anyhow::Result<()> 
             std::thread::sleep(Duration::from_millis(250));
         }
         if !asked {
-            started_by::record(Action::Cycle, &Source::Heartbeat { why: format!("auto-Cycle #{attempt}/{MAX_AUTO_RESTARTS} after {why}") });
+            started_by::record(Action::Cycle, &Source::Heartbeat { why: format!("auto-Cycle {attempt} after {why}") });
         }
-        set_heartbeat_status(format!("auto-Cycle #{attempt} running"));
+        set_heartbeat_status(format!("auto-Cycle {attempt} running"));
         cycle = true;
     }
 }

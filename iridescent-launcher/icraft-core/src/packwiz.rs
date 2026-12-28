@@ -68,6 +68,9 @@ pub struct PackwizMod {
     pub project_id: Option<u64>,
     pub file_id: Option<u64>,
     pub modrinth_id: Option<String>,
+    /// The jar's digest and its format, as the metafile gives them.
+    pub hash: Option<String>,
+    pub hash_format: Option<String>,
     pub source_toml: PathBuf,
 }
 
@@ -79,6 +82,12 @@ impl PackwizMod {
         if let Some(m) = &self.modrinth_id { return format!("mr:{m}"); }
         if let Some(p) = self.project_id   { return format!("cf:{p}"); }
         format!("file:{}", self.source_toml.file_stem().unwrap_or_default().to_string_lossy())
+    }
+
+    /// The digest a download of this jar must have; `None` when the metafile
+    /// has none this launcher can compute.
+    pub fn expected_hash(&self) -> Option<crate::digest::Expected> {
+        crate::digest::Expected::parse(self.hash_format.as_deref()?, self.hash.as_deref()?)
     }
 
     /// Candidate download URLs in priority order.
@@ -142,6 +151,10 @@ struct RawDownload {
     mode: String,
     #[serde(default)]
     url: String,
+    #[serde(default)]
+    hash: Option<String>,
+    #[serde(default, rename = "hash-format")]
+    hash_format: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -188,7 +201,7 @@ pub fn parse_one(path: &Path) -> Result<Option<PackwizMod>> {
 fn build_from_raw(raw: RawToml, path: &Path) -> Option<PackwizMod> {
     let filename = raw.filename?;
     let side = Side::parse(&raw.side);
-    let dl = raw.download.unwrap_or(RawDownload { mode: String::new(), url: String::new() });
+    let dl = raw.download.unwrap_or(RawDownload { mode: String::new(), url: String::new(), hash: None, hash_format: None });
     let url = if dl.url.is_empty() { None } else { Some(dl.url) };
     let cf = raw.update.as_ref().and_then(|u| u.curseforge.as_ref());
     let mr = raw.update.as_ref().and_then(|u| u.modrinth.as_ref());
@@ -200,6 +213,8 @@ fn build_from_raw(raw: RawToml, path: &Path) -> Option<PackwizMod> {
         project_id: cf.and_then(|c| c.project_id),
         file_id: cf.and_then(|c| c.file_id),
         modrinth_id: mr.and_then(|m| m.mod_id.clone()),
+        hash: dl.hash,
+        hash_format: dl.hash_format,
         source_toml: path.to_path_buf(),
     })
 }
@@ -215,6 +230,8 @@ fn parse_line_regex(text: &str, path: &Path) -> Option<PackwizMod> {
     let mut project_id: Option<u64> = None;
     let mut file_id: Option<u64> = None;
     let mut modrinth_id: Option<String> = None;
+    let mut hash: Option<String> = None;
+    let mut hash_format: Option<String> = None;
 
     for line in text.lines() {
         let l = line.trim();
@@ -225,13 +242,15 @@ fn parse_line_regex(text: &str, path: &Path) -> Option<PackwizMod> {
         if let Some(v) = capture_int(l, "project-id") { project_id = Some(v); continue; }
         if let Some(v) = capture_int(l, "file-id")    { file_id = Some(v); continue; }
         if let Some(v) = capture_str(l, "mod-id")     { modrinth_id = Some(v); continue; }
+        if let Some(v) = capture_str(l, "hash")       { hash = Some(v); continue; }
+        if let Some(v) = capture_str(l, "hash-format") { hash_format = Some(v); continue; }
     }
 
     let filename = filename?;
     let url_opt = if url.is_empty() { None } else { Some(url) };
     Some(PackwizMod {
         filename, side: Side::parse(&side), mode,
-        url: url_opt, project_id, file_id, modrinth_id,
+        url: url_opt, project_id, file_id, modrinth_id, hash, hash_format,
         source_toml: path.to_path_buf(),
     })
 }
@@ -300,6 +319,38 @@ pub fn strip_version(filename: &str) -> String {
     stem[..cut].to_string()
 }
 
+/// Are these two jars of the same mod, going by their names? Used only between a
+/// jar the index names and one it does not, to find the mod's older jar.
+///
+/// Either the part before the first `-<digit>` is the same, or the words of the
+/// name are, without versions, loader and channel words
+/// (`foo-forge-1.20.1-2.0.jar` and `Foo_2.1+mc1.20.1.jar`).
+pub fn same_mod(a: &str, b: &str) -> bool {
+    let base = strip_version(a);
+    (base.contains(|c: char| c.is_alphabetic()) && base.eq_ignore_ascii_case(&strip_version(b))) || {
+        let words = name_words(a);
+        !words.is_empty() && words == name_words(b)
+    }
+}
+
+fn name_words(filename: &str) -> String {
+    const NOISE: &[&str] = &[
+        "forge", "neoforge", "fabric", "mc", "minecraft", "all", "universal", "merged",
+        "release", "beta", "alpha", "build", "snapshot", "hotfix", "fix", "rc", "v", "a", "b", "r",
+    ];
+    let lower = filename.to_ascii_lowercase();
+    let stem = lower.strip_suffix(".jar").unwrap_or(&lower);
+    stem.split(|c: char| !c.is_alphanumeric())
+        .filter(|w| !w.is_empty() && !NOISE.contains(w))
+        .filter(|w| {
+            // `1`, `v2`, `mc1`, `forge47`: a version, with or without a prefix.
+            let rest = w.trim_start_matches(|c: char| c.is_ascii_alphabetic());
+            let prefix = &w[..w.len() - rest.len()];
+            !(rest.starts_with(|c: char| c.is_ascii_digit()) && (prefix.is_empty() || NOISE.contains(&prefix)))
+        })
+        .collect()
+}
+
 /// Minimal URL percent-encoding for filenames going into a URL path.
 /// Encodes the bytes that are unsafe inside a path segment per RFC 3986;
 /// stops short of pulling in a full url crate for this single use.
@@ -331,11 +382,45 @@ mod tests {
     }
 
     #[test]
+    fn an_older_jar_of_the_same_mod_is_recognised() {
+        for (a, b) in [
+            ("create-1.20.1-6.0.8.jar", "create-1.20.1-6.0.9.jar"),
+            ("linearxp-1.0.0.jar", "linearxp-1.0.0-iridescent.1.jar"),
+            ("Foo-forge-1.20.1-2.0.jar", "Foo_2.1+mc1.20.1.jar"),
+            ("[1.20.1] Bar v3.jar", "Bar-3.1-forge.jar"),
+            ("jei-1.20.1-forge-15.20.0.129.jar", "jei-1.20.1-forge-15.20.0.130.jar"),
+        ] {
+            assert!(same_mod(a, b), "{a} / {b}");
+        }
+        for (a, b) in [
+            ("create-1.20.1-6.0.8.jar", "createaddition-1.20.1-1.3.jar"),
+            ("ars_nouveau-1.20.1-4.12.7-all.jar", "ars_elemental-1.20.1-0.6.jar"),
+            ("1.20.1-2.0.jar", "1.20.1-3.0-forge-x.jar"),
+        ] {
+            assert!(!same_mod(a, b), "{a} / {b}");
+        }
+    }
+
+    #[test]
+    fn both_parsers_read_the_digest() {
+        let sha = "a9993e364706816aba3e25717850c26c9cd0d89d";
+        for name in ["name = 'Foo'", "name = 'YUNG's Foo'"] {
+            let text = format!("filename = 'foo-1.jar'\n{name}\nside = 'both'\n\n[download]\nhash = '{sha}'\nhash-format = 'sha1'\nmode = 'url'\nurl = 'https://example.invalid/foo-1.jar'\n");
+            let p = std::env::temp_dir().join(format!("icraft-packwiz-{}.pw.toml", std::process::id()));
+            std::fs::write(&p, text).unwrap();
+            let m = parse_one(&p).unwrap().unwrap();
+            let _ = std::fs::remove_file(&p);
+            assert_eq!(m.expected_hash().map(|h| h.hex).as_deref(), Some(sha), "{name}");
+        }
+    }
+
+    #[test]
     fn force_skip_matches() {
         let m = PackwizMod {
             filename: "embeddium-0.4.0.jar".into(),
             side: Side::Both, mode: "url".into(), url: None,
             project_id: None, file_id: None, modrinth_id: None,
+            hash: None, hash_format: None,
             source_toml: PathBuf::new(),
         };
         assert!(m.is_force_skipped());
@@ -354,6 +439,8 @@ mod tests {
             project_id: Some(1012437),
             file_id: Some(5443206),
             modrinth_id: None,
+            hash: None,
+            hash_format: None,
             source_toml: PathBuf::new(),
         };
         let urls = m.download_urls();

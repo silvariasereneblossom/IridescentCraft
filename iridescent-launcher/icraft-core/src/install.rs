@@ -110,7 +110,7 @@ pub fn ensure_mods(cfg: &ServerConfig) -> Result<()> {
         }
 
         log::info!("[install] {pct:>3}% downloading: {}", m.filename);
-        match http::fetch_with_fallbacks(&urls, &dest, USER_AGENT, 1) {
+        match http::fetch_with_fallbacks(&urls, &dest, USER_AGENT, 1, m.expected_hash().as_ref()) {
             Ok((url, bytes)) => {
                 log::debug!("[install]   ok ({} bytes from {})", bytes, url);
                 downloaded += 1;

@@ -186,6 +186,13 @@ fn run_jvm(cfg: &ServerConfig, mut cmd: Command, opts: WatchdogOptions, pipe_out
     if let Err(why) = crate::regen::exec::start_guard(cfg) {
         anyhow::bail!("the server was not started: {why}");
     }
+    // Every mod of the pack has a jar in mods/ (mods.rs): a world loaded without
+    // one drops that mod's blocks and items. Checked here and not only in
+    // `serve`, whose downloads come before this, so "Run only" is held to it
+    // too. An error type of its own: the restart loop keeps trying.
+    if let Err(why) = crate::mods::start_guard(cfg) {
+        return Err(anyhow::Error::new(why));
+    }
     // After a regeneration, the first start once a server has run on the
     // result: the fidelity harness's report on the world (F8). Reads only,
     // once per run, and never stops a start. Without a holding folder it is
@@ -1190,6 +1197,29 @@ mod tests {
         assert!(text.contains("the server was not started") && text.contains("does not parse"), "{text}");
         assert!(!jvm_active());
         assert!(dir.join(crate::overrides::REFUSED_FILE).exists());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// A mod of the pack without a jar: refused before the spawn, with an error
+    /// the restart loop can tell apart, and the access guard that comes after it
+    /// (which clears the refusal file when it is content) is never reached.
+    #[test]
+    fn no_jvm_is_spawned_while_a_mod_is_missing() {
+        let (dir, cfg) = fixture("guard-mod-missing");
+        fs::write(dir.join("server.properties"), "level-name=world\n").unwrap();
+        fs::create_dir_all(cfg.mods_index()).unwrap();
+        fs::write(cfg.mods_index().join("foo.pw.toml"), "filename = 'foo-1.0.jar'\nside = 'both'\n").unwrap();
+
+        let err = launch_server_inner(&cfg, no_watchdog(), true).unwrap_err();
+        assert!(err.downcast_ref::<crate::mods::MissingMods>().is_some(), "{err:#}");
+        assert!(format!("{err:#}").contains("the server was not started: 1 mod(s) of the pack have no jar in mods/: foo-1.0.jar"), "{err:#}");
+        assert!(!jvm_active());
+        assert!(fs::read_to_string(dir.join(crate::overrides::REFUSED_FILE)).unwrap().contains("why=1 mod(s)"));
+        // With the jar there the guards let the start through, and the file goes.
+        fs::write(cfg.mods_dir().join("foo-1.0.jar"), "x").unwrap();
+        assert_eq!(crate::mods::start_guard(&cfg), Ok(()));
+        crate::overrides::start_guard(&cfg).unwrap();
+        assert!(!dir.join(crate::overrides::REFUSED_FILE).exists());
         let _ = fs::remove_dir_all(&dir);
     }
 

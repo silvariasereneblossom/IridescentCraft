@@ -208,6 +208,12 @@ pub fn start_guard(cfg: &ServerConfig) -> Result<(), String> {
 
 fn refuse(cfg: &ServerConfig, why: String) -> Result<(), String> {
     log::error!("[world] !!! THE SERVER IS NOT STARTED: {why}");
+    leave_refusal(cfg, &why);
+    Err(why)
+}
+
+/// Write [`crate::overrides::REFUSED_FILE`]: a start was refused, when and why.
+pub(crate) fn leave_refusal(cfg: &ServerConfig, why: &str) {
     let body = format!(
         "# The launcher refused to start the server. Removed by the next start it allows.\nrefused_unix={}\nrefused={}\nwhy={why}\n",
         unix_now(),
@@ -216,7 +222,6 @@ fn refuse(cfg: &ServerConfig, why: String) -> Result<(), String> {
     if let Err(e) = std::fs::write(cfg.server_dir.join(crate::overrides::REFUSED_FILE), body) {
         log::warn!("[world] {} could not be written: {e}", crate::overrides::REFUSED_FILE);
     }
-    Err(why)
 }
 
 /// What a launcher may do when its window is closed.

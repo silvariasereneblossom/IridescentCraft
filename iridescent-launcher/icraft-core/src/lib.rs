@@ -16,6 +16,7 @@
 //!     through the GitHub API, never between a stop and a start
 //!   - [`subprocess`] — child processes with no console, no stdin and a time limit
 //!   - [`diagnose`]  — diagnostic dump
+//!   - [`digest`]    — SHA-1 / 256 / 512 of a downloaded jar, against its metafile
 //!   - [`firewall`]  — Windows firewall audit
 //!   - [`restart_policy`] — uptime restarts (4 h empty / 12 h with players)
 //!   - [`started_by`] — what started each Cycle, Stop and Serve (the control,
@@ -72,6 +73,7 @@ pub mod config;
 pub mod console;
 pub mod crash;
 pub mod diagnose;
+pub mod digest;
 pub mod eula;
 pub mod firewall;
 pub mod git;
@@ -184,9 +186,14 @@ pub fn serve(cfg: &config::ServerConfig, opts: ServeOptions) -> Result<i32> {
 
     // Phase 2: Forge + mods (idempotent — skip if already present)
     install::ensure_forge(cfg)?;
-    install::ensure_mods(cfg)?;
+    if let Err(e) = install::ensure_mods(cfg) {
+        // update_mods below tries again, and the launch gate decides.
+        log::warn!("[install] {e:#}");
+    }
 
-    // Phase 2.6 / 2.7 / 2.8: mod folder hygiene. cleanup_stale_jars is now
+    // Phase 2.6 / 2.7 / 2.8: mod folder hygiene. Nothing here ends the start:
+    // whether a mod is missing is decided once, in the launch gate
+    // (mods::start_guard). cleanup_stale_jars is
     // manifest-aware (SHA-256 hash-verify against custom_jars_manifest.json), so
     // it catches same-filename custom-jar content drift on EVERY launch —
     // including when github_diff short-circuited on a current marker. This is

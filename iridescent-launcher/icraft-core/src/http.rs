@@ -7,6 +7,8 @@ use std::io::Read;
 use std::path::Path;
 use std::time::Duration;
 
+use crate::digest::Expected;
+
 /// Minimum body size accepted as a successful download. Anything below
 /// is treated as a corrupt/redirect-loop response and rejected.
 /// PS1 used 1000 bytes; we mirror it.
@@ -15,6 +17,23 @@ pub const MIN_BODY_BYTES: u64 = 1000;
 /// Download `url` to `dest`. Single attempt. Returns Ok with the body
 /// size on success. Caller handles retry / fallback URL walking.
 pub fn fetch_to_file(url: &str, dest: &Path, user_agent: &str) -> Result<u64> {
+    fetch_to_file_checked(url, dest, user_agent, None)
+}
+
+/// [`fetch_to_file`], and the body must have the digest `expected` before it
+/// becomes `dest`. The body goes to a `.partial` file first: `dest` is either
+/// what it was before or the whole, checked download.
+pub fn fetch_to_file_checked(url: &str, dest: &Path, user_agent: &str, expected: Option<&Expected>) -> Result<u64> {
+    let mut tmp_path = dest.to_path_buf();
+    tmp_path.set_extension("partial");
+    let result = fetch_into(url, &tmp_path, dest, user_agent, expected);
+    if result.is_err() {
+        let _ = std::fs::remove_file(&tmp_path);
+    }
+    result
+}
+
+fn fetch_into(url: &str, tmp_path: &Path, dest: &Path, user_agent: &str, expected: Option<&Expected>) -> Result<u64> {
     let agent = ureq::AgentBuilder::new()
         .timeout_connect(Duration::from_secs(15))
         .timeout(Duration::from_secs(120))
@@ -25,9 +44,7 @@ pub fn fetch_to_file(url: &str, dest: &Path, user_agent: &str) -> Result<u64> {
     let resp = agent.get(url).call()
         .map_err(|e| anyhow!("GET {url}: {e}"))?;
 
-    let mut tmp_path = dest.to_path_buf();
-    tmp_path.set_extension("partial");
-    let mut sink = std::fs::File::create(&tmp_path)
+    let mut sink = std::fs::File::create(tmp_path)
         .map_err(|e| anyhow!("create {}: {e}", tmp_path.display()))?;
     let mut body = resp.into_reader();
     let mut buf = [0u8; 64 * 1024];
@@ -42,10 +59,12 @@ pub fn fetch_to_file(url: &str, dest: &Path, user_agent: &str) -> Result<u64> {
     drop(sink);
 
     if total < MIN_BODY_BYTES {
-        let _ = std::fs::remove_file(&tmp_path);
         return Err(anyhow!("body too small ({} bytes) — likely 4xx redirect or empty", total));
     }
-    std::fs::rename(&tmp_path, dest)
+    if let Some(expected) = expected {
+        expected.check(tmp_path).map_err(|e| anyhow!("{url}: not the file the metafile names ({total} bytes): {e}"))?;
+    }
+    std::fs::rename(tmp_path, dest)
         .map_err(|e| anyhow!("rename {} -> {}: {e}", tmp_path.display(), dest.display()))?;
     Ok(total)
 }
@@ -58,11 +77,12 @@ pub fn fetch_with_fallbacks(
     dest: &Path,
     user_agent: &str,
     attempts_per_url: u32,
+    expected: Option<&Expected>,
 ) -> Result<(String, u64)> {
     let mut last_err: Option<anyhow::Error> = None;
     for url in urls {
         for attempt in 0..attempts_per_url {
-            match fetch_to_file(url, dest, user_agent) {
+            match fetch_to_file_checked(url, dest, user_agent, expected) {
                 Ok(bytes) => return Ok((url.clone(), bytes)),
                 Err(e) => {
                     log::debug!("[http] {} attempt {}: {}", url, attempt + 1, e);
