@@ -29,6 +29,14 @@
       "text": "$(bold)The Aether's apex$(): the Eye of the Storm (Brass Dungeon). Drops $(l:icraft:bosses/unique_weapons)Flamewind$(/l) (18%) and T4 boss materials.$(br2)$(bold)The Warden$() (the Deep Dark) drops $(l:icraft:bosses/unique_weapons)Stormbringer$(/l) and the Spectral Whisper bow.$(br2)Beyond these waits Terramity's Virtue, called at its Prismatic Pond in the Aether. It drops $(l:icraft:bosses/unique_weapons)Magiscythe$(/l) and $(l:icraft:bosses/unique_weapons)Magispear$(/l).$(br2)$(bold)Next: start with the Ender Dragon.$()"
     },
     {
+      "type": "patchouli:text",
+      "text": "$(bold)The Cardinal Sins$()$(br)The seven Sins have their shrines in $(bold)the Abyss$(); Lucifer's is in $(bold)the Nether$(). The Boss Compass finds each one.$(br2)Every shrine works once, in this order: Sloth, Gluttony, Lust, Greed, Envy, Wrath, Pride, then Lucifer's Atrocity Shrine. They are Tier 4 fights, because every orb needs an Eye of Ender."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Soul Orbs$()$(br)Sloth's Malevolichite Shrine takes a $(bold)Soulweaver Orb$(): 8 Malevolichite around an Eye of Ender. Malevolichite Ore sits in the floating pillars of the Overworld's Forgotten Forest.$(br2)Every other shrine takes the previous Sin's Soul Orb: an Eye of Ender and the Essence that Sin drops, at a smithing table with no template."
+    },
+    {
       "type": "icraft:generated",
       "generator": "boss_roster",
       "tier": 4

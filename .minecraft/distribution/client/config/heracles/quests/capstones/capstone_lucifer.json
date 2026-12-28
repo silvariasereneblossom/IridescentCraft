@@ -2,20 +2,19 @@
   "display": {
     "icon": { "type": "heracles:item", "item": "minecraft:wither_skeleton_skull" },
     "title": "Capstone: Lucifer",
-    "subtitle": "The last name of the Tier 3 boss-rush",
+    "subtitle": "The end of the Cardinal Sins",
     "description": [
-      "Lucifer is the combat capstone: the final boss of the Tier 3 boss-rush.",
+      "Lucifer waits at the end of the Cardinal Sins' shrine chain: Sloth,",
+      "Gluttony, Lust, Greed, Envy, Wrath, Pride, then him.",
       "",
-      "The combat road to Tier 4 is the full Tier 3 boss-rush, and he is on",
-      "it. Tier 4 comes when the whole roster is down, him included; killing",
-      "him alone opens nothing.",
+      "Every shrine takes an orb made with an §dEye of Ender§r, and the Eye is a",
+      "Tier 4 item, so the whole ladder is a Tier 4 fight. The Sins stand in",
+      "the Abyss, Lucifer in the Nether; the Boss Compass finds each one.",
       "",
-      "§7The peaceful lanes (Engineering, Magic) skip Lucifer entirely:",
-      "§7banking 2000 tokens reaches Tier 4 with no fight. This is the one",
-      "§7deliberate pinch-point where a combat-averse player must choose a",
-      "§7non-combat lane.",
+      "§7Neither he nor the seven Sins count for a boss-rush, and killing",
+      "§7him opens no tier: he is here for the fight and his relic.",
       "",
-      "His kill mints Tier 3 tokens for the bank, like any boss."
+      "His kill mints Tier 3 tokens for the bank, like any Tier 4 boss."
     ],
     "groups": {
       "Capstones": { "position": [0, 0] }
@@ -25,7 +24,7 @@
     "individual_progress": true,
     "hidden": "DEPENDENCIES_VISIBLE"
   },
-  "dependencies": ["reach_tier_3"],
+  "dependencies": ["reach_tier_4"],
   "tasks": {
     "defeat_lucifer": {
       "type": "heracles:kill_entity",

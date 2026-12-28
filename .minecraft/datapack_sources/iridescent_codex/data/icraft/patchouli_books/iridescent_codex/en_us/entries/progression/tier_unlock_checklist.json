@@ -21,7 +21,7 @@
     {
       "type": "patchouli:text",
       "title": "Tier 3 to Tier 4",
-      "text": "$(li)$(bold)Tokens:$() bank $(t4){{tier 3 threshold}}$().$(li)$(bold)Boss Rush:$() clear $(t4){{tier 3 rushpct}}$() of the {{tier 3 rushsize}} Tier 3 bosses (Nether, Undergarden, Deeper Dark and the Abyss), finishing with $(bold)Lucifer$().$(br2)$(warn)The combat pinch:$() the boss-rush route to T4 ends at Lucifer, the combat capstone. A combat-averse player can bank {{tier 3 threshold}} tokens instead and never fight him."
+      "text": "$(li)$(bold)Tokens:$() bank $(t4){{tier 3 threshold}}$().$(li)$(bold)Boss Rush:$() clear $(t4){{tier 3 rushpct}}$() of the {{tier 3 rushsize}} Tier 3 bosses (Nether, Undergarden, Deeper Dark and the Abyss).$(br2)$(warn)The combat pinch:$() the boss-rush route to T4 leaves no boss out. A combat-averse player can bank {{tier 3 threshold}} tokens instead and never fight one."
     },
     {
       "type": "patchouli:text",

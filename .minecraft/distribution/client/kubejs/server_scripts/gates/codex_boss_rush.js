@@ -8,8 +8,7 @@
 //   • When they clear a PERCENT of that tier's FULL boss roster, auto-advance:
 //        T1 → T2 at  80%  of every T1 boss
 //        T2 → T3 at  90%  of every T2 boss   (only with tier_2 held)
-//        T3 → T4 at 100%  of every T3 boss   (only with tier_3 held; the
-//                                            roster INCLUDES Lucifer)
+//        T3 → T4 at 100%  of every T3 boss   (only with tier_3 held)
 //     The ladder is strict, as for the Codex tokens (decision entry 91,
 //     2026-10-15): see brStageBelow.
 //     "auto-advance" == grant the next AStages stage, mirroring
@@ -20,19 +19,23 @@
 //     (the full boss-catalog set, NOT the curated 20-boss TIER_N_BOSSES lists
 //     in milestone_detection.js). Built below as BOSS_RUSH_ROSTERS.
 //
-//   • Lucifer's role (framework §5): clearing 100% of T3 — which includes the
-//     Cardinal Sins finale `cardinal_sins:lucifer` — IS the combat T3→T4 route.
-//     (milestone_detection.js also lets a single Lucifer kill grant tier_4; this
-//     file's 100%-of-T3 clear is the boss-RUSH expression of the same gate.)
+//   • The Cardinal Sins and Lucifer are NOT on the tier-3 roster (operator ruling
+//     2026-12-28, "Take the Sins off the T3 rush"): every shrine orb needs an Eye
+//     of Ender, which is staged to tier_4, so 100 % of tier 3 could not be cleared
+//     by a player who did not hold tier_4 already. They are tier-4 content now.
+//
+//   • WHO IS CREDITED: core.bossKillers (0_lib_core.js) -- every player within 64
+//     blocks when the boss dies, as the per-kill scaling counts, and the player who
+//     struck the blow or owns the summon or pet that did. Until 2026-12-28 only the
+//     player of the killing blow.
 //
 //   • Kills are tracked in player.persistentData as a per-tier SET of killed
 //     boss IDs (deduped). A boss only counts once toward its tier's %.
 //
 //   • `/icraft codex bosses` — per-tier progress (killed / total, %).
 //
-// COEXISTENCE: This is ADDITIVE. milestone_detection.js keeps its single-kill,
-// cumulative-10, craft, dimension, and token-fragment paths; codex_progression_
-// engine.js keeps the token-bank path. This file adds the %-of-full-roster path.
+// COEXISTENCE: This is ADDITIVE. codex_progression_engine.js keeps the token-bank
+// path (milestone_detection.js's own routes were retired on 2026-06-01). This file adds the %-of-full-roster path.
 // All routes may grant the same stage; AStages.addStageToPlayer + the
 // has-stage guards make repeat grants harmless. (Foundational design law:
 // "Multi-path tier gating" — new boss content adds to the boss path, never
@@ -93,12 +96,12 @@ var BOSS_RUSH_TIERS = {
 //   • Cross-tier catalog entries (e.g. "T2-T3", "T3-T4") are placed at their
 //     LOCATION tier per the "location-based tiering" design law: Ur-Ghast → T2,
 //     Harbinger/Leviathan → T3, etc. (catalog's first/lower tier number).
-//   • Multi-phase bosses count ONCE. Phase aliases (e.g. cardinal_sins:
-//     luciferphase_1) map to the canonical final entity via BOSS_PHASE_ALIASES
-//     below (`phaseOf` in the boss registry), so killing any phase credits the
-//     one roster slot.
-//   • Cardinal Sins folded into T3 (7 sins + Drakara) and T3-roster Lucifer per
-//     the 2026-05-31 ladder — boss-catalog.md predates that integration.
+//   • Multi-phase bosses count ONCE. Phase aliases map to the canonical final
+//     entity via BOSS_PHASE_ALIASES below (`phaseOf` in the boss registry), so
+//     killing any phase credits the one roster slot. (The four phase entities of
+//     today belong to the Sins and Lucifer, who are on no roster since 2026-12-28.)
+//   • Of the Cardinal Sins mod only Drakara is on the tier-3 roster: its arena is
+//     in the Abyss and it needs no shrine and no orb.
 //
 // NOTE on T1 reachability (historical): the catalog flagged Brutal Bosses as a
 // placeholder set pending a mod-swap. Its 13 ids were never entity types and
@@ -121,6 +124,9 @@ var BOSS_RUSH_TIERS = {
 // The same day (on recommendation, for review): the Chthonic Cathedral's
 // Enchanter Merlin left T1 and he and Sorceress Circe joined T3:
 //     T1  9 listed, need 8 (80%)    T2  18 listed, need 17 (90%)   T3  45 / 45
+// 2026-10-19: the Baby Leviathan, a pet, left T3 (44 / 44). 2026-12-28 (operator
+// ruling, see the head of this file): the seven Sins and Lucifer left T3:
+//     T1  9 listed, need 8 (80%)    T2  18 listed, need 17 (90%)   T3  36 / 36
 // Removed, with the reason, so that each can come back when it is real:
 //   * brutalbosses: zombieboss, skeletonshieldboss, cavespiderboss, huskboss,
 //     strayboss, drownedboss, phantomboss, witchboss, irongolemboss, rabbitboss,
@@ -161,7 +167,7 @@ var BOSS_RUSH_ROSTERS = (function () {
 // canonical roster entity (the value). Keeps multi-phase bosses = ONE slot.
 // =============================================================================
 // = `phaseOf` in the boss registry: the entry of the phase entity names the
-// boss a kill is credited to (four Cardinal Sins phase_1 entities today).
+// boss a kill is credited to, when that boss is on a roster.
 var BOSS_PHASE_ALIASES = (function () {
   var out = {}
   var ids = icraft.bosses.ids('phase')
@@ -221,7 +227,10 @@ function brRecordKill(player, tier, canonId) {
 
   killed.push(canonId)
   brWriteKilled(player, tier, killed)
-  return killed.length
+  // the count of bosses on TODAY's roster, not killed.length: a set saved before a
+  // boss left the roster (the Sins, 2026-12-28) still holds it, and the count told
+  // to the player would run ahead of the one brCheckAdvance grants on
+  return brClearedCount(player, tier)
 }
 
 // How many DISTINCT roster bosses of `tier` the player has cleared (intersection
@@ -327,8 +336,9 @@ function brGrantTier(player, tier, triggerName) {
 }
 
 // =============================================================================
-// KILL DETECTION — on any player boss kill, credit each tier whose roster
-// contains the (phase-resolved) entity, then check that tier for advance.
+// KILL DETECTION — when a roster boss dies, credit every player the kill counts
+// for (core.bossKillers) in each tier whose roster contains the (phase-resolved)
+// entity, then check that tier for advance.
 // A single entity can legitimately belong to only one tier's roster here, but
 // we loop all tiers defensively (cheap; indexOf on small arrays).
 // =============================================================================
@@ -336,17 +346,28 @@ EntityEvents.death(icraft.guard('gates/codex_boss_rush', 'EntityEvents.death', e
   // RHINO-SAFETY: `var` only. A loop-body `const` keeps its first iteration's
   // value on this engine, and a `var` is scoped to the block that declares it,
   // so everything read across the loop is declared up here.
-  var source = event.source
-  if (!source || !source.player) return   // only player kills
-  var player = source.player
-
-  // The registry id through the METHOD: getType() is KubeJS's id string, while
-  // the `type` property is shadowed on entity classes that have a public
-  // `type` field of their own.
-  var entityId = ''
-  try { entityId = String(event.entity.getType()) } catch (e) { return }
+  var entity = event.entity
+  if (!entity) return
+  // core.entityId reads the id through the METHOD (the `type` property is shadowed
+  // on entity classes that have a public `type` field of their own)
+  var entityId = global.icraft.core.entityId(entity)
   if (entityId === '') return
   var canonId = brCanonical(entityId)
+  // asked before anyone is looked up: this runs on every death in the world
+  if (!brOnAnyRoster(canonId)) return
+
+  var killers = global.icraft.core.bossKillers(entity, event.source)
+  for (var i = 0; i < killers.length; i++) brCreditKill(killers[i], entity, entityId, canonId)
+}))
+
+// is this boss on any of the three rosters?
+function brOnAnyRoster(canonId) {
+  for (var t = 1; t <= 3; t++) if (BOSS_RUSH_ROSTERS[t].indexOf(canonId) >= 0) return true
+  return false
+}
+
+// one player's credit for one dead roster boss
+function brCreditKill(player, entity, entityId, canonId) {
   var met = false
 
   for (var tier = 1; tier <= 3; tier++) {
@@ -363,7 +384,7 @@ EntityEvents.death(icraft.guard('gates/codex_boss_rush', 'EntityEvents.death', e
     var pctTxt = Math.round(BOSS_RUSH_TIERS[tier].pct * 100)
     var below = brStageBelow(tier)
     var bossName = entityId
-    try { bossName = String(event.entity.name.string) } catch (e2) { bossName = entityId }
+    try { bossName = String(entity.name.string) } catch (e2) { bossName = entityId }
 
     if (newCount >= need && below && !AStages.playerHasStage(below, player)) {
       // Threshold met without the stage below: nothing is granted (the strict
@@ -385,7 +406,7 @@ EntityEvents.death(icraft.guard('gates/codex_boss_rush', 'EntityEvents.death', e
     }
   }
   if (met) brClimb(player)
-}))
+}
 
 // =============================================================================
 // /icraft codex bosses — per-tier boss-rush progress (killed / total, %).
@@ -418,7 +439,6 @@ function brReport(player) {
     else line = line.append(Text.gray('  (' + (need - cleared) + ' more)'))
     player.tell(line)
   }
-  player.tell(Text.gray('  T3 100% includes ').append(Text.red('Lucifer')).append(Text.gray(' (the combat T3→T4 route).')))
   player.tell(Text.gold('═══════════════════════'))
 
   // A pure-display call may reveal the player already qualifies (e.g. roster
@@ -456,6 +476,5 @@ ServerEvents.commandRegistry(icraft.guard('gates/codex_boss_rush', 'ServerEvents
 console.log('[IridescentCraft] Codex boss-rush tracker loaded (/icraft codex bosses)')
 console.log('  T1→T2 ' + Math.round(BOSS_RUSH_TIERS[1].pct * 100) + '% of ' + BOSS_RUSH_ROSTERS[1].length +
             ' | T2→T3 ' + Math.round(BOSS_RUSH_TIERS[2].pct * 100) + '% of ' + BOSS_RUSH_ROSTERS[2].length +
-            ' | T3→T4 ' + Math.round(BOSS_RUSH_TIERS[3].pct * 100) + '% of ' + BOSS_RUSH_ROSTERS[3].length +
-            ' (incl. Lucifer)')
+            ' | T3→T4 ' + Math.round(BOSS_RUSH_TIERS[3].pct * 100) + '% of ' + BOSS_RUSH_ROSTERS[3].length)
 })()

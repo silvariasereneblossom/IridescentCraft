@@ -51,7 +51,7 @@ One entry in `bosses.json`, next to related entries (the order of the file is th
 | flag `x3DamageSkip` | keeps the health x3, skips both damage buffs (no boss has it) | same |
 | flag `perKill` | per-kill scaling, per player: the highest kill count among the players within 64 blocks fixes the boss at its first exchange with a player (ON since 2026-10-15, `switches.perKill`; the Wither is not flagged) | `scaling/boss_progressive.js` |
 | `rush` | the boss-rush roster (1-3) it counts for. The roster SIZE is the denominator of a ruled percentage | `gates/codex_boss_rush.js` |
-| `phaseOf` | a kill of this entity is credited to that boss in the boss rush | same |
+| `phaseOf` | the boss this entity is a phase of. On a rush roster: a kill of the phase is credited to it. Off the rosters (the Sins and Lucifer since 2026-12-28) it only records whose phase it is, and the boss must be `named` | same |
 | `relic` | `{ item, chance, looting }`: the relic it drops | `relic_boss_drops.js` |
 | `arena` | the Boss Compass / bonfire row: `key`, `display`, `tier`, `dimension`, `structure` or `signatureBlock` (+ `locator`), `waystone`, optional `ritual`, `summonEntity` | `bonfire/boss_arena_registry.js` |
 | flag `witchInk` | +10 on the Witch of Ink kill counter (every `named` boss carries it since 2026-10-18) | `origins/witch_of_ink_progression.js` |
@@ -92,7 +92,7 @@ health, the boss x3, the kill tokens, the boss rush, the first-kill relic and ev
 with `sameAs` is a SECOND ID of another entry and nothing else (`note` is required, every other key is refused):
 
 - a question asked with either id (`is`, `has`, `get`, `tier`, `hp`, `kind`) is answered from the boss;
-- no list holds the second id (`ids`, `byTier`, `arenas`): the named roster stays 58 and the tier-3 rush 43;
+- no list holds the second id (`ids`, `byTier`, `arenas`): neither the named roster nor the tier-3 rush counts the boss twice;
 - `icraft.bosses.canon(id)` is the boss an entity id is. A script that keeps a table built from `ids()` or saves
   something under a boss id (a first-kill flag, a rush credit) keys it on `canon(id)`, so one boss is paid once;
 - `icraft.bosses.entityIds(id)` is `[boss id, second ids...]`. A rule registered per entity TYPE covers them all:

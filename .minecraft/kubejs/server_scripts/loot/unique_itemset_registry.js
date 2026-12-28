@@ -110,7 +110,7 @@ global.ICRAFT_UNIQUE_ITEMS = {
   'simplyswords:stormbringer':     { tier: 4, kind: 'sword', boss: 'minecraft:warden',              addDrop: false },
   // [2026-10-18] the five tier-4 swords that dropped from no boss (their recipes are removed, the @simplyswords chest
   // strip takes them out of chests, so a player could not get one) go to the tier-4 bosses that had no unique and are
-  // met only at tier 4: Virtue two, Lucifer (his kill opens tier 4), the End's Ender Golem and Void Worm one each (on
+  // met only at tier 4: Virtue two, Lucifer (his shrine's orbs need Eyes of Ender), the End's Ender Golem and Void Worm one each (on
   // recommendation, for review). NEW drops (addDrop:true, boss_unique_drops.js, ICRAFT_UNIQUE_DROP_CHANCE).
   // Uvogre and Duskrok (tier-4 minibosses with none) were passed over: they also spawn in the Overworld.
   // ('simplyswords:dreadtide', the sixth, removed — not a registered item, see header)
@@ -160,7 +160,7 @@ global.ICRAFT_UNIQUE_ITEMS = {
   'too_many_bows:dusk_reaper':     { tier: 3, kind: 'bow', boss: 'deeperdarker:stalker',            addDrop: true },
   'too_many_bows:crimson_nexus':   { tier: 3, kind: 'bow', boss: 'cataclysm:the_harbinger',         addDrop: true },
   'too_many_bows:ironclad_bow':    { tier: 3, kind: 'bow', boss: 'cataclysm:netherite_monstrosity', addDrop: true },
-  'too_many_bows:demons_grasp':    { tier: 3, kind: 'bow', boss: 'cardinal_sins:sinofpride',        addDrop: true },
+  'too_many_bows:demons_grasp':    { tier: 4, kind: 'bow', boss: 'cardinal_sins:sinofpride',        addDrop: true },
 
   // ---- T4 ----
   'too_many_bows:dragons_breath':  { tier: 4, kind: 'bow', boss: 'minecraft:ender_dragon',          addDrop: true },

@@ -336,8 +336,10 @@ def consistency_problems(reg):
         if 'x3DamageSkip' in fl and 'x3' not in fl:
             bad.append('%s: x3DamageSkip without x3' % i)
         if 'phaseOf' in e and isinstance(e.get('phaseOf'), str) and e['phaseOf'] in reg.bosses:
-            if 'rush' not in reg.bosses[e['phaseOf']]:
-                bad.append('%s: phaseOf %s, which is on no boss-rush roster (the credit goes nowhere)' % (i, e['phaseOf']))
+            # a boss off the rosters may still have phases (the Sins and Lucifer since 2026-12-28), but it
+            # must be a boss a player is paid for: `phaseOf` an unlisted entry or another phase names nobody
+            if 'rush' not in reg.bosses[e['phaseOf']] and reg.bosses[e['phaseOf']].get('kind') != 'named':
+                bad.append('%s: phaseOf %s, which is neither on a boss-rush roster nor `named` (the credit goes nowhere)' % (i, e['phaseOf']))
             if 'rush' in e:
                 bad.append('%s: has phaseOf and its own rush roster (a kill would be credited to the other boss only)' % i)
     return bad

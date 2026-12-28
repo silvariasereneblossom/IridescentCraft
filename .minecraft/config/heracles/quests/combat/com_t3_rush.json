@@ -2,20 +2,19 @@
   "display": {
     "icon": { "type": "heracles:item", "item": "minecraft:netherite_sword" },
     "title": "Boss-Rush III: The Infernal Gauntlet",
-    "subtitle": "Clear 100% of the Tier 3 roster, Lucifer last",
+    "subtitle": "Clear 100% of the Tier 3 roster",
     "description": [
-      "The Tier 3 boss-rush demands a complete clear, and Lucifer is the",
-      "final name on the list. Finishing the full roster auto-advances you",
-      "to Tier 4.",
+      "The Tier 3 boss-rush demands a complete clear: all 36 names on the",
+      "roster. Finishing it auto-advances you to Tier 4, and it is the only",
+      "combat door through the great pinch-point.",
       "",
-      "This is the only combat door through the great pinch-point. Lucifer",
-      "waits at the end of the Cardinal Sins' shrine chain; his kill counts",
-      "like every other name on the roster.",
+      "Take them in any order. Ignis, in the Nether, is the hardest of them.",
+      "Everyone near a boss when it falls is credited with the kill.",
       "",
       "The tasks track the marquee fights (Cataclysm, Undergarden, Deeper",
       "Darker, the Wither); the real requirement is the full roster.",
       "",
-      "§7Lucifer himself is the §cCapstones§7 group's finale."
+      "§7See every name you still owe with §e/icraft codex bosses§7."
     ],
     "groups": {
       "Boss Rush": { "position": [320, 0] }

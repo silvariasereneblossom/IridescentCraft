@@ -79,7 +79,7 @@ const RELIC_SINK_VALUE = {
   'iridescent_relics:sunfeather_charm':   500,  // T4 boss (aether:sun_spirit) since 2026-10-16: the T4 value (as dragons_eye); T2 250 until then (implemented on recommendation, for review)
   'iridescent_relics:phylactery_shard':   250,  // T2 boss (twilightforest:lich)
   'iridescent_relics:leviathans_pearl':   400,  // T3 boss (cataclysm:the_leviathan)
-  'iridescent_relics:cursed_sigil_pride': 400,  // T3 capstone (cardinal_sins:lucifer)
+  'iridescent_relics:cursed_sigil_pride': 500,  // T4 boss (cardinal_sins:lucifer, off the T3 rush since 2026-12-28): the T4 value, as sunfeather_charm (on recommendation, for review); 400 until then
   'iridescent_relics:dragons_eye':        500,  // T4 finale (ender_dragon)
 
   // More Artifacts EPIC standouts -- worth above the moreartifacts default (25).

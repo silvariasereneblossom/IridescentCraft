@@ -6,15 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Gear to full diamond at least (Terrasteel or Enderium recommended) before you face Tier 3, the most varied boss roster in the pack: Meet Your Fight superbosses, Cataclysm ultra-bosses, the Cardinal Sins ladder and the Wither.$(br2)The ladder ends in $(bold)Lucifer$(), the Tier 3 combat capstone, last on its boss rush. Clearing all of it opens Tier 4."
-    },
-    {
-      "type": "patchouli:text",
-      "text": "$(bold)The Cardinal Sins$()$(br)The seven sins and Drakara have their arenas in $(bold)the Abyss$(); Lucifer's is in $(bold)the Nether$(). The Boss Compass finds each one.$(br2)Sloth's shrine takes a Soulweaver Orb; every later shrine takes the previous sin's Soul Orb. Each works once, in this order: Sloth, Gluttony, Lust, Greed, Envy, Wrath, Pride, then Lucifer's Atrocity Shrine. Drakara needs no shrine: it waits in its arena, underground."
-    },
-    {
-      "type": "patchouli:text",
-      "text": "$(bold)Soul Orbs$()$(br)Sloth's Malevolichite Shrine takes a $(bold)Soulweaver Orb$(): 8 Malevolichite around an Eye of Ender. Malevolichite Ore sits in the floating pillars of the Overworld's Forgotten Forest.$(br2)Every other orb takes an Eye of Ender and the Essence the previous sin drops, at a smithing table with no template."
+      "text": "Gear to full diamond at least (Terrasteel or Enderium recommended) before you face Tier 3, the most varied boss roster in the pack: Meet Your Fight superbosses, Cataclysm ultra-bosses, Drakara in the Abyss and the Wither.$(br2)The boss rush asks for all {{tier 3 rushsize}} of them; $(bold)Ignis$(), in the Nether, is the hardest. Clearing the whole roster opens Tier 4."
     },
     {
       "type": "patchouli:text",

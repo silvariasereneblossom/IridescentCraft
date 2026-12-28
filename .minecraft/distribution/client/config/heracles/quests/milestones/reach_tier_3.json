@@ -10,8 +10,8 @@
       "Completes when the Codex engine grants you the Tier 3 stage.",
       "",
       "§7From here the road forks: Tier 3 to Tier 4 is the great pinch-point.",
-      "§7Combat lanes must face Lucifer; the peaceful lanes can build or",
-      "§7cultivate past him."
+      "§7The combat lane must clear every Tier 3 boss; the peaceful lanes can",
+      "§7build or cultivate their way past."
     ],
     "groups": {
       "Tier Milestones": { "position": [160, 0] }
