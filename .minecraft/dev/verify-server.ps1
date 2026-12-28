@@ -103,7 +103,8 @@
 #      (roll it back at the box; no remote request starts it), a whitelist
 #      or online-mode switch of this server that could not be put back (fix
 #      it, then Cycle, or request_cycle.ps1 once the heartbeat has given up),
-#      or another server JVM that has the world open (one an earlier launcher
+#      a mod of the pack with no jar in mods\ (it retries by itself), or
+#      another server JVM that has the world open (one an earlier launcher
 #      left running: stop it from the launcher window, Server tab).
 #   8. Staged files - informational, never changes the exit code. Every *.new
 #      in the server root: a staged iridescentserver.bat / .sh or
@@ -735,11 +736,12 @@ function Get-AccessPosture {
     param([string]$Root, [bool]$Public)
     $r = [pscustomobject]@{ State = 'GREEN'; Line = $null; Notes = (New-Object System.Collections.Generic.List[string]); Refused = $false; Cause = $null }
     # The launcher's start guards leave this file when they refuse a start, with
-    # the reason. Three causes, with different fixes: another server JVM has the
+    # the reason. Four causes, with different fixes: another server JVM has the
     # world open (since 2026-10-23: one an earlier launcher left running; no
     # second server is started on the same world), a world regeneration left
     # unfinished (operator ruling 20, sheet G19; every start, remote or at the
-    # box, is refused until it is rolled back), or a whitelist / online-mode
+    # box, is refused until it is rolled back), a mod of the pack without a jar
+    # (since 2026-12-28; retried until the download works), or a whitelist / online-mode
     # switch this server turned on that could not be put back. It is removed by
     # the next start the launcher allows.
     $refusedPath = Join-Path $Root '.icraft_start_refused'
@@ -756,6 +758,10 @@ function Get-AccessPosture {
             $r.Cause = 'world'
             $r.Notes.Add('The server is not started ON PURPOSE: another server JVM has this world open, most likely one an earlier launcher left running when its window was closed or it ended. A second server is never started on the same world. That other server may still be serving players, with nothing supervising it (no restarts, no backups).') | Out-Null
             $r.Notes.Add('At the box: the launcher window, Server tab, "Stop it cleanly" (Ctrl+C to that server: it saves the world and exits, then the launcher starts the server). The process is named above and in the status file (other_server=). Do not start a second launcher over WinRM for this.') | Out-Null
+        } elseif ($why -like '*mod(s) of the pack have no jar in mods/*') {
+            $r.Cause = 'mods'
+            $r.Notes.Add('The server is down ON PURPOSE: a mod could not be downloaded and not even an older version of it is there. A world started without a mod loses that mod''s blocks and items.') | Out-Null
+            $r.Notes.Add('The launcher tries again by itself (three quick Cycles, then one every 5 minutes), so an outage of the mod host ends without help. If it lasts: launcher.log says why per jar ("[update]   FAILED: ..."); a digest mismatch is fixed in the repo (dev\mods\intake.py update); or put the jar into mods\ under exactly the name above, then Cycle. An access switch or whitelist has nothing to do with it.') | Out-Null
         } elseif ($why -like 'a world regeneration was left unfinished*' -or (Test-Path -LiteralPath (Join-Path $Root '.icraft_regen_in_progress'))) {
             $r.Cause = 'regen'
             $r.Notes.Add('The server is down ON PURPOSE: a world regeneration run (or its rollback) did not finish, so part of the world may be reset and part not. Every start is refused until it is rolled back, a remote request included.') | Out-Null
@@ -1165,6 +1171,8 @@ if (-not $realDrift) {
                 Write-Host "    -> down because a regeneration is unfinished: roll it back at the box (Customizer -> Regenerate -> Roll back), then Cycle. Deployment guide section 16f." -ForegroundColor Yellow
             } elseif ($access.Refused -and $access.Cause -eq 'world') {
                 Write-Host "    -> not started because another server JVM has the world open (left running by an earlier launcher?). At the box: launcher window, Server tab, 'Stop it cleanly'." -ForegroundColor Yellow
+            } elseif ($access.Refused -and $access.Cause -eq 'mods') {
+                Write-Host "    -> not started because a mod has no jar in mods\: the launcher keeps trying the download; launcher.log says why it fails." -ForegroundColor Yellow
             } elseif ($access.Refused) {
                 Write-Host "    -> down because an access switch could not be put back: fix it on the server, then Cycle at the box, or request_cycle.ps1 once the heartbeat has given up. Deployment guide section 15j." -ForegroundColor Yellow
             }
