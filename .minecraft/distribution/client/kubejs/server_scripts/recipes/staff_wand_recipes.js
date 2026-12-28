@@ -112,7 +112,7 @@ ServerEvents.recipes(icraft.guard('recipes/staff_wand_recipes', 'ServerEvents.re
   // (Simple Staves' own ores are stripped from worldgen — see
   // kubejs/data/simple_staves/forge/biome_modifier/*.json overlays).
   // Mapping decisions: feather for wind T1, ISS runes for T2 (mix-in),
-  // ISS runes + eye_of_ender for T3, nether_star for tenebrium T4.
+  // ISS runes for T3 (the Ender Rune for void), nether_star for tenebrium T4.
 
   // T1 element: wind — minecraft:feather (chicken drop, day 1)
   event.shaped('simple_staves:wind_essence_wand', [' R ', 'RWR', ' A '], {
@@ -146,7 +146,7 @@ ServerEvents.recipes(icraft.guard('recipes/staff_wand_recipes', 'ServerEvents.re
     A: 'dna:amethyst_powder'
   }).id('icraft:ss_venomite_wand_t2')
 
-  // T3 elements — ISS runes (nature, holy) + eye_of_ender for void
+  // T3 elements — ISS runes (nature, holy, ender)
   event.shaped('simple_staves:viritium_wand', ['RRR', 'RWR', ' A '], {
     W: 'simple_staves:woodenwand',
     R: 'irons_spellbooks:nature_rune',
@@ -166,7 +166,9 @@ ServerEvents.recipes(icraft.guard('recipes/staff_wand_recipes', 'ServerEvents.re
   // nether_star.
   event.shaped('simple_staves:void_wand', ['RRR', 'RWR', ' A '], {
     W: 'simple_staves:woodenwand',
-    R: 'minecraft:ender_eye',
+    // an Ender Rune like its two siblings' runes: an Eye of Ender (until 2026-12-28)
+    // is staged to tier_4, so no tier-3 player could make this wand
+    R: 'irons_spellbooks:ender_rune',
     A: 'dna:amethyst_powder'
   }).id('icraft:ss_void_wand_t3')
 

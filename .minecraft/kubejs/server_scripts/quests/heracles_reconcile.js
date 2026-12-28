@@ -223,7 +223,7 @@ var RECONCILE = [
   { q: 'codex_root',        met: p => reconHasFlag(p, 'icraft_codex_given') || reconHasItem(p, 'patchouli:guide_book{"patchouli:book":"icraft:iridescent_codex"}') },
   { q: 'codex_two_routes',  met: p => reconHasFlag(p, 'icraft_codex_given') || reconHasItem(p, 'patchouli:guide_book{"patchouli:book":"icraft:iridescent_codex"}') },
   { q: 'codex_lane_engineering', met: p => reconHasItem(p, 'minecraft:iron_ingot') },
-  { q: 'codex_lane_magic',       met: p => reconHasItem(p, 'botania:manasteel_ingot') },
+  { q: 'codex_lane_magic',       met: p => reconHasItem(p, '#botania:petals') },
   { q: 'codex_lane_exploration', met: p => reconHasItem(p, 'minecraft:map') || reconHasItem(p, 'minecraft:filled_map') },
   { q: 'codex_lane_combat',      met: p => reconHasItem(p, '#minecraft:swords') },
 

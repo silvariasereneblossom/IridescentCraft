@@ -89,7 +89,13 @@ const CODEX_XP_PER_TOKEN = { 1: 2, 2: 4, 3: 8 }   // #69 operator-ratified 2026-
 // Notes on a few design-table → real-ID resolutions are inline.
 const CODEX_CONVERSIONS = {
 
-  // ===== T1 — CREATE — subtotal ≈ 590 (118% of 500) =====
+  // A row's tier is the tier of the STAGE that lets a player hold the item
+  // (gates/astages_restrictions.js): a staged item is thrown out of the inventory,
+  // so a row below its stage can never be submitted at its own tier. Until
+  // 2026-12-28 four rows sat below: steel, manasteel and the Mana Pearl (T1 rows,
+  // tier_2 stage) and netherite (see its row).
+
+  // ===== T1 — CREATE — subtotal ≈ 580 (116% of 500) =====
   // Bulk metals — CONTEXTUAL: mint the player's current transition tier's token,
   // capped per-tier (§2 T1/T2/T3 bulk-metal caps). 1 token / 100 at every tier.
   'minecraft:iron_ingot':     { contextual: true, value: 1, per: 100, capPerTier: { 1: 7500, 2: 15000, 3: 30000 } }, // T1→75 T2→150 T3→300
@@ -99,7 +105,6 @@ const CODEX_CONVERSIONS = {
   // Intermediate alloys (1 token / 50, cap 500 → 10 each).
   'create:brass_ingot':       { tier: 1, value: 1, per: 50,  cap: 500 },  // → 10
   'create:andesite_alloy':    { tier: 1, value: 1, per: 50,  cap: 500 },  // → 10
-  'thermal:steel_ingot':      { tier: 1, value: 1, per: 50,  cap: 500 },  // → 10  (Steel @ T1 per table)
   // High-value Create machine blocks (small caps, big values).
   'create:crushing_wheel':    { tier: 1, value: 25, per: 1, cap: 2 },     // → 50
   'create:steam_engine':      { tier: 1, value: 25, per: 1, cap: 2 },     // → 50
@@ -113,7 +118,7 @@ const CODEX_CONVERSIONS = {
   'create:mechanical_crafter':{ tier: 1, value: 10, per: 1, cap: 4 },     // → 40
   'create:water_wheel':       { tier: 1, value: 10, per: 1, cap: 4 },     // → 40
 
-  // ===== T2 — THERMAL — subtotal ≈ 1200 (120% of 1000) =====
+  // ===== T2 — THERMAL — subtotal ≈ 1210 (121% of 1000) =====
   // BULK METALS at T2/T3: the §2 T2+T3 tables re-list gold/iron/copper/redstone
   // at higher caps (15000 @ T2, 30000 @ T3). These are the SAME vanilla item IDs
   // as T1, so they're handled by the CONTEXTUAL bulk-metal entries above (one
@@ -124,6 +129,7 @@ const CODEX_CONVERSIONS = {
   // biofuel @ T3) + the tier-exclusive Thermal/Mekanism machine blocks.
   'thermal:invar_ingot':      { tier: 2, value: 1, per: 50, cap: 500 },   // → 10  (design "Invar ore")
   'thermal:electrum_ingot':   { tier: 2, value: 1, per: 50, cap: 500 },   // → 10  (design "Electrum ore")
+  'thermal:steel_ingot':      { tier: 2, value: 1, per: 50, cap: 500 },   // → 10  (tier_2 stage; a T1 row until 2026-12-28)
   // High-value Thermal machine blocks.
   'thermal:machine_smelter':    { tier: 2, value: 50, per: 1, cap: 2 },   // → 100 (Induction Smelter)
   'thermal:machine_pulverizer': { tier: 2, value: 40, per: 1, cap: 2 },   // → 80  (Pulverizer)
@@ -138,7 +144,11 @@ const CODEX_CONVERSIONS = {
   // ===== T3 — MEKANISM — subtotal ≈ 2400 (120% of 2000) =====
   // Tier-exclusive metals/fuels.
   'minecraft:diamond':            { tier: 3, value: 1, per: 50,  cap: 500 },  // → 10  (Diamonds)
-  'minecraft:netherite_ingot':    { tier: 3, value: 1, per: 25,  cap: 500 },  // → 20  (Netherite)
+  // Netherite is staged to tier_4 (the ingot, the scrap, the block). There is no
+  // tier-4 token, so its row stays here as antimatter's does: a tier-4 submission
+  // paid in T3 tokens, for the T4 XP exchange. It is NOT part of what a tier-3
+  // player can reach (tier-3 Engineering is 2380 without it).
+  'minecraft:netherite_ingot':    { tier: 3, value: 1, per: 25,  cap: 500 },  // → 20  (Netherite: tier 4, T3 tokens)
   'mekanism:bio_fuel':            { tier: 3, value: 1, per: 100, cap: 5000 }, // → 50  (Biofuel)
   // High-value Mekanism machine blocks.
   'mekanismgenerators:gas_burning_generator': { tier: 3, value: 100, per: 1, cap: 2 }, // → 200
@@ -171,9 +181,12 @@ const CODEX_CONVERSIONS = {
   // drop, botania:gaia_ingot) is DROPPED per the design's non-combat invariant.
   // All IDs jar+audit confirmed 2026-06-01; design → real-ID notes inline.
 
-  // ----- T1 — BOTANIA — subtotal ≈ 600 -----
-  'botania:manasteel_ingot':   { tier: 1, value: 1, per: 50,  cap: 10000 }, // → 200
-  'botania:mana_pearl':        { tier: 1, value: 1, per: 20,  cap: 2000 },  // → 100
+  // ----- T1 — BOTANIA -----
+  // Manasteel and the Mana Pearl are tier 2 (operator ruling 2026-12-28, "Manasteel
+  // tier 2"): their rows are in the T2 table. What a tier-1 player can submit: the
+  // petals and the pool / spreader / Endoflame blocks. The runes, the Runic Altar
+  // and the Alchemy Catalyst are made from manasteel and mana pearls, so they come
+  // after tier 2 and pay T1 tokens then.
   // Mystical Petals (any colour) — all 16 share one logical resource + cap pool
   // is impossible across distinct keys, so each colour carries the full row cap
   // (design "Mystical Petals (any)" 4000 @ 1/80 → 50). Per-colour cap 4000.
@@ -218,11 +231,12 @@ const CODEX_CONVERSIONS = {
   'botania:endoflame':         { tier: 1, value: 5,  per: 1, cap: 8 },     // → 40  (Generating flora)
   'botania:alchemy_catalyst':  { tier: 1, value: 5,  per: 1, cap: 2 },     // → 10  (Alchemy Catalyst)
 
-  // ----- T2 — ARS NOUVEAU — subtotal ≈ 1250 -----
+  // ----- T2 — ARS NOUVEAU + mana-infused BOTANIA — subtotal ≈ 1540 -----
+  'botania:manasteel_ingot':       { tier: 2, value: 1, per: 50,  cap: 10000 }, // → 200 (a T1 row until 2026-12-28)
+  'botania:mana_pearl':            { tier: 2, value: 1, per: 20,  cap: 2000 },  // → 100 (a T1 row until 2026-12-28)
   'ars_nouveau:source_gem':        { tier: 2, value: 1, per: 50,  cap: 30000 }, // → 600
   'ars_nouveau:magebloom_fiber':   { tier: 2, value: 1, per: 50,  cap: 4000 },  // → 80
   'ars_nouveau:sourceberry_bush':  { tier: 2, value: 1, per: 100, cap: 6000 },  // → 60  (Sourceberries — the bush block IS the held berry item)
-  'botania:mana_diamond':          { tier: 2, value: 1, per: 10,  cap: 500 },   // → 50  (Mana Diamond — re-tiered T1→T2, needs a diamond)
   'ars_nouveau:agronomic_sourcelink':  { tier: 2, value: 30, per: 1, cap: 2 },  // → 60  (Sourcelinks ×3 → 180)
   'ars_nouveau:alchemical_sourcelink': { tier: 2, value: 30, per: 1, cap: 2 },  // → 60
   'ars_nouveau:mycelial_sourcelink':   { tier: 2, value: 30, per: 1, cap: 2 },  // → 60
@@ -234,7 +248,10 @@ const CODEX_CONVERSIONS = {
   'ars_nouveau:vitalic_sourcelink':    { tier: 2, value: 20, per: 1, cap: 2 },  // → 40  (premium Sourcelink)
   'ars_nouveau:volcanic_sourcelink':   { tier: 2, value: 20, per: 1, cap: 2 },  // → 40  (premium Sourcelink)
 
-  // ----- T3 — advanced BOTANIA + OCCULTISM + F&A — subtotal ≈ 2360 -----
+  // ----- T3 — advanced BOTANIA + OCCULTISM + F&A — subtotal ≈ 2530 -----
+  // The Mana Diamond is a tier-3 material (operator ruling 2026-12-28): it is made
+  // from a diamond, and no tier-2 recipe asks for one any more.
+  'botania:mana_diamond':               { tier: 3, value: 1, per: 10, cap: 500 },  // → 50   (a T2 row until 2026-12-28)
   'botania:terrasteel_ingot':           { tier: 3, value: 1, per: 4,  cap: 2000 }, // → 500
   'forbidden_arcanus:arcane_crystal':   { tier: 3, value: 1, per: 10, cap: 4000 }, // → 400
   'botania:elementium_ingot':           { tier: 3, value: 1, per: 10, cap: 3000 }, // → 300  (Elementium / Spirit-Attuned row → 600)

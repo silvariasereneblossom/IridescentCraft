@@ -64,6 +64,12 @@ function stageMod(tier, modId, restrictionId) {
  */
 function stageItems(tier, items, idPrefix) {
   items.forEach(itemId => {
+    // An id no mod registers: Item.of answers AIR for it, and the lock then guards
+    // nothing. Five such ids sat in the lists until 2026-12-28 without a word.
+    if (!Item.exists(itemId)) {
+      console.error('[IridescentCraft] stage ' + tier + ': ' + itemId + ' is not a registered item; nothing is locked by it')
+      return
+    }
     let shortName = itemId.replace(':', '_')
     AStages.addRestrictionForItem(
       idPrefix + '/' + shortName,
@@ -156,10 +162,10 @@ function registerStageRestrictions() {
     // directive: gate thermal raw metals at T2. Apatite/cinnabar/niter/sulfur
     // (crafting reagents) intentionally NOT gated here; alloys (steel/invar/
     // electrum/etc.) already in this T2 list below.
-    'thermal:lead_ore', 'thermal:deepslate_lead_ore', 'thermal:nether_lead_ore',
+    'thermal:lead_ore', 'thermal:deepslate_lead_ore',
     'thermal:tin_ore', 'thermal:deepslate_tin_ore',
     'thermal:silver_ore', 'thermal:deepslate_silver_ore',
-    'thermal:nickel_ore', 'thermal:deepslate_nickel_ore', 'thermal:nether_nickel_ore',
+    'thermal:nickel_ore', 'thermal:deepslate_nickel_ore',
     'thermal:lead_ingot', 'thermal:lead_block',
     'thermal:tin_ingot', 'thermal:tin_block',
     'thermal:silver_ingot', 'thermal:silver_block',
@@ -189,6 +195,9 @@ function registerStageRestrictions() {
     // Ars Nouveau T2 — apprentice tier (novice + scribes_table are T1/ungated)
     'ars_nouveau:apprentice_spell_book',
     'ars_nouveau:enchanting_apparatus', 'ars_nouveau:arcane_core',
+    // tier 3 until 2026-12-28 (for review): it makes the Source Gems that every other
+    // tier-2 Ars station is built from, and the framework lists it at tier 2
+    'ars_nouveau:imbuement_chamber',
     // 2026-04-28 Phase 6G: modular spell books are NOT tier-gated as items —
     // the tier comes from the core material installed via Tetra workbench.
     // (Previously T2-T4 entries here caused "Unfamiliar Item" for testers
@@ -278,7 +287,6 @@ function registerStageRestrictions() {
     'minecraft:respawn_anchor',
     // Ars Nouveau T3 — archmage tier + advanced crafting
     'ars_nouveau:archmage_spell_book',
-    'ars_nouveau:imbuement_chamber',
     // 2026-04-28 Phase 6G: modular wrapper is tier-free (see T2 block comment).
     // Botania T3 — terrasteel + elementium + all derivatives
     'botania:terrasteel_ingot', 'botania:terrasteel_block',
@@ -404,7 +412,9 @@ function registerStageRestrictions() {
     'mekanism:qio_importer', 'mekanism:qio_exporter',
     'mekanism:ultimate_control_circuit',
     'mekanism:antiprotonic_nucleosynthesizer',
-    'mekanism:atomic_alloy',
+    // (Not here on purpose: the Atomic Alloy, mekanism:alloy_atomic. Alloys, circuits
+    //  and HDPE are intermediates and stay at Mekanism's own tier 3, locked decision
+    //  C of 2026-06-06. The list named mekanism:atomic_alloy, no item, until 2026-12-28.)
     // RS advanced
     'extrastorage:storagepart_256k',
     'extrastorage:storagepart_1024k',
@@ -445,9 +455,7 @@ function registerStageRestrictions() {
     'minecraft:red_shulker_box', 'minecraft:black_shulker_box',
     'minecraft:shulker_shell',
     // Botania endgame + derivatives
-    'botania:gaia_ingot', 'botania:gaia_block',
-    // End portal
-    'endportalrecipe:portal_catalyst',
+    'botania:gaia_ingot',
     // Apotheosis T4 workstations -- UNGATED 2026-05-14 (see T2 block above).
     //   'apotheosis:augmenting_table',
     //   'apotheosis:sigil_of_enhancement',

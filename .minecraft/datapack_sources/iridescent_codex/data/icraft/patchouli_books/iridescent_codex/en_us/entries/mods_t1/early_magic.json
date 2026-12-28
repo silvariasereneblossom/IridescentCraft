@@ -21,7 +21,7 @@
     {
       "type": "patchouli:text",
       "title": "Starting Ars Nouveau",
-      "text": "You can craft Ars's $(bold)novice spell book$() on the vanilla workbench at T1 from one $(item)Book$() and four iron tools ($(item)iron shovel$(), $(item)iron pickaxe$(), $(item)iron axe$(), $(item)iron sword$()). The Imbuement Chamber and deep source network come later; this first step is open from the start."
+      "text": "You can craft Ars's $(bold)novice spell book$() on the vanilla workbench at T1 from one $(item)Book$() and four iron tools ($(item)iron shovel$(), $(item)iron pickaxe$(), $(item)iron axe$(), $(item)iron sword$()). The Imbuement Chamber and the source network come at Tier 2; this first step is open from the start."
     },
     {
       "type": "patchouli:spotlight",

@@ -96,6 +96,20 @@ T_run('codex submit: the lifetime cap of a resource', function () {
   ok(cx_told(p, 'already at its submission cap'), 'and the player is told the material is at its cap')
 })
 
+T_run('codex submit: a material pays the token of the tier that lets a player hold it', function () {
+  // 2026-12-28: manasteel, the Mana Pearl and Thermal's steel were tier-1 rows behind the tier_2 stage
+  // (a staged item is thrown out of the inventory), the Mana Diamond a tier-2 row nobody could make at tier 2
+  var paid = function (name, id, n) { var p = T_newPlayer(name); cx_put(p, 0, id, n); codexSubmit(p); return cx_given(p) }
+  ok(paid('Mana1', 'botania:manasteel_ingot', 50) === '1 ' + CX.T2, '50 manasteel pay one tier-2 token')
+  ok(paid('Mana2', 'botania:mana_pearl', 20) === '1 ' + CX.T2, '20 mana pearls pay one tier-2 token')
+  ok(paid('Mana3', 'botania:mana_diamond', 10) === '1 ' + CX.T3, '10 mana diamonds pay one tier-3 token')
+  ok(paid('Smith3', 'thermal:steel_ingot', 50) === '1 ' + CX.T2, '50 steel pay one tier-2 token')
+  var gardener = T_newPlayer('Gardener')
+  cx_put(gardener, 0, 'botania:white_petal', 64); cx_put(gardener, 1, 'botania:white_petal', 16)
+  codexSubmit(gardener)
+  ok(cx_given(gardener) === '1 ' + CX.T1, '80 petals of a colour still pay one tier-1 token (' + cx_given(gardener) + ')')
+})
+
 T_run('codex submit: a machine block, capped at two', function () {
   var p = T_newPlayer('Tinker')
   cx_put(p, 4, CX.WHEEL, 3)

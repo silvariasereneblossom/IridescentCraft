@@ -1,6 +1,6 @@
 {
   "name": "Botania",
-  "icon": "botania:manasteel_ingot",
+  "icon": "botania:mana_pool",
   "category": "icraft:mods_t1",
   "sortnum": 1,
   "pages": [
@@ -10,11 +10,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Role in the pack:$() Your first mana system. Manasteel is the T1 magic material ceiling. A datapack keeps Botania's Orechid from skipping tiers: Diamond, Osmium, and Ancient Debris are disabled, so it yields only lower-tier ores.$(br2)$(bold)In IridescentCraft:$() Faefolk's Nature Magic racial gives Botania mana tools +15% effectiveness. Submit mana reagents and apparatus with $(bold)/icraft codex submit$() to bank Magic-lane tokens."
+      "text": "$(bold)Role in the pack:$() Your first mana system. Petals, pools and spreaders are its Tier 1 half; Manasteel comes with Tier 2. A datapack keeps Botania's Orechid from skipping tiers: Diamond, Osmium, and Ancient Debris are disabled, so it yields only lower-tier ores.$(br2)$(bold)In IridescentCraft:$() Faefolk's Nature Magic racial gives Botania mana tools +15% effectiveness. Submit mana reagents and apparatus with $(bold)/icraft codex submit$() to bank Magic-lane tokens."
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Tier gating:$() Terrasteel and Elementium are T3 materials in this pack, so you need T3 unlocked to craft them. Manasteel and Mana Pearl are the ceiling for T1 and T2.$(br2)$(bold)Gaia Guardian:$() The summoned Botania capstone, T4 content. It drops the Magiblade unique weapon (20%) and Gaia Spirit Fragments, and $(l:icraft:bosses/boss_overview)scales with your kills$(/l)."
+      "text": "$(bold)Tier gating:$() Terrasteel and Elementium are T3 materials in this pack, so you need T3 unlocked to craft them. Manasteel and Mana Pearls are T2, Mana Diamonds T3.$(br2)$(bold)Gaia Guardian:$() The summoned Botania capstone, T4 content. It drops the Magiblade unique weapon (20%) and Gaia Spirit Fragments, and $(l:icraft:bosses/boss_overview)scales with your kills$(/l)."
     },
     {
       "type": "patchouli:text",

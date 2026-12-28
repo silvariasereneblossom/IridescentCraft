@@ -1,6 +1,6 @@
 {
   "display": {
-    "icon": { "type": "heracles:item", "item": "botania:manasteel_ingot" },
+    "icon": { "type": "heracles:item", "item": "botania:light_blue_petal" },
     "title": "Lane: Magic",
     "subtitle": "Cultivate your way up",
     "description": [
@@ -8,7 +8,7 @@
       "side of the arcane arts: mana farms, source generation, and rituals.",
       "Spellcasting never counts; this is the cultivator's road.",
       "",
-      "Crystallized reagents (manasteel, source gems, terrasteel...) are the",
+      "Crystallized reagents (petals, manasteel, source gems...) are the",
       "'ore'; altars, apparatus, and rituals are the 'machines'. By tier:",
       "Botania at T1, Ars Nouveau at T2, advanced Botania, Occultism, and",
       "Forbidden & Arcanus at T3.",
@@ -28,8 +28,8 @@
   "tasks": {
     "see_lane": {
       "type": "heracles:item",
-      "title": "Acquire a Manasteel Ingot to begin Magic",
-      "item": "botania:manasteel_ingot",
+      "title": "Pick a Mystical Petal to begin Magic",
+      "item": "#botania:petals",
       "amount": 1,
       "collection": "AUTOMATIC"
     }

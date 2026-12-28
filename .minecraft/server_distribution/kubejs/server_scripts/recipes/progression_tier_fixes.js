@@ -37,9 +37,11 @@ ServerEvents.recipes(icraft.guard('recipes/progression_tier_fixes', 'ServerEvent
     P: 'thermal:rf_coil'
   }).id('icraft:thermal/machine_crucible_t2')
 
-  // === #3: Ars Enchanting Apparatus (T2) -- diamond (T3) -> mana_diamond ===
-  // Matches the pack's existing diamond->mana_diamond convention for T2 Ars/ISS stations;
-  // also unblocks magebloom_fiber + drygmy_charm (both crafted AT the Apparatus).
+  // === #3: Ars Enchanting Apparatus (T2) -- diamond (T3) -> manasteel ===
+  // Until 2026-12-28 this asked for a Mana Diamond, which is made from a diamond and so
+  // was tier 3 all the same (operator ruling that day: the four tier-2 recipes stop asking
+  // for one). Manasteel, for review: tier 2, and no fight (a Mana Pearl needs an Ender Pearl).
+  // Also unblocks magebloom_fiber + drygmy_charm (both crafted AT the Apparatus).
   event.remove({ id: 'ars_nouveau:enchanting_apparatus' })
   event.shaped('ars_nouveau:enchanting_apparatus', [
     'nsn',
@@ -49,6 +51,6 @@ ServerEvents.recipes(icraft.guard('recipes/progression_tier_fixes', 'ServerEvent
     n: '#forge:nuggets/gold',
     s: 'ars_nouveau:sourcestone',
     g: '#forge:ingots/gold',
-    d: 'botania:mana_diamond'        // was #forge:gems/diamond (diamond = T3 in-pack)
+    d: 'botania:manasteel_ingot'     // was #forge:gems/diamond (diamond = T3 in-pack)
   }).id('icraft:ars/enchanting_apparatus_t2')
 }))

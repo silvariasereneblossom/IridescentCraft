@@ -571,7 +571,8 @@ ServerEvents.recipes(icraft.guard('recipes/tier_gated_recipes', 'ServerEvents.re
   // book itself is a T2 workstation entry per master-appendix A.2, so the
   // recipe gating contradicted its tier.
   // Re-tiered to T2-appropriate ingredients:
-  //   diamond   → mana_diamond       (Botania T2 transmutation, A.2)
+  //   diamond   → manasteel          (Botania T2; a Mana Diamond until 2026-12-28, which
+  //                                   needs a diamond itself: operator ruling, see I.8)
   //   blaze_rod → source_gem_block   (Ars-themed T2 storage block = 9 source)
   //   quartz    → source_gem         (Ars-themed T2)
   //   obsidian  → deepslate          (T1 minable; obsidian needs T3 pickaxe)
@@ -584,9 +585,9 @@ ServerEvents.recipes(icraft.guard('recipes/tier_gated_recipes', 'ServerEvents.re
     ingredients: [
       { item: 'ars_nouveau:novice_spell_book' },
       { item: 'minecraft:deepslate' },
-      { item: 'botania:mana_diamond' },
-      { item: 'botania:mana_diamond' },
-      { item: 'botania:mana_diamond' },
+      { item: 'botania:manasteel_ingot' },
+      { item: 'botania:manasteel_ingot' },
+      { item: 'botania:manasteel_ingot' },
       { item: 'ars_nouveau:source_gem_block' },
       { item: 'ars_nouveau:source_gem_block' },
       { item: 'ars_nouveau:source_gem' },
@@ -601,14 +602,16 @@ ServerEvents.recipes(icraft.guard('recipes/tier_gated_recipes', 'ServerEvents.re
   // Vanilla irons_spellbooks:arcane_anvil requires 1× diamond + 4× amethyst
   // block + 2× polished_deepslate + 1× anvil. Diamond is T3-gated in this
   // pack so the spell-upgrade station was unintentionally locked behind T3.
-  // Re-tier: replace forge:gems/diamond with botania:mana_diamond (Botania
-  // T2 transmutation product, same approach as the apprentice spell book
-  // fix). Other ingredients unchanged.
+  // Re-tier: forge:gems/diamond → botania:manasteel_ingot. It was a Mana
+  // Diamond until 2026-12-28, but that is infused from a diamond, so the four
+  // "tier 2" recipes that asked for one (this, I.7, I.9, the Ars Enchanting
+  // Apparatus) could not be made before tier 3. Operator ruling 2026-12-28:
+  // they stop asking for it; the Mana Diamond stays a tier-3 material.
   icraft.section('recipes/tier_gated_recipes/section-i.8-iss-arcane-anvil-t2', function () {
   event.remove({ id: 'irons_spellbooks:arcane_anvil' })
   event.shaped('irons_spellbooks:arcane_anvil', ['AAA',' D ','SVS'], {
     A: 'minecraft:amethyst_block',
-    D: 'botania:mana_diamond',
+    D: 'botania:manasteel_ingot',
     V: 'minecraft:anvil',
     S: 'minecraft:polished_deepslate'
   }).id('icraft:arcane_anvil_t2')
@@ -616,12 +619,12 @@ ServerEvents.recipes(icraft.guard('recipes/tier_gated_recipes', 'ServerEvents.re
 
   // ═══ SECTION I.9: ISS MANA RING → T2 ═══
   // Vanilla irons_spellbooks:mana_ring requires 1× diamond + 5× arcane_ingot.
-  // Same fix: forge:gems/diamond → botania:mana_diamond.
+  // Same fix: forge:gems/diamond → botania:manasteel_ingot (see I.8).
   icraft.section('recipes/tier_gated_recipes/section-i.9-iss-mana-ring-t2', function () {
   event.remove({ id: 'irons_spellbooks:mana_ring' })
   event.shaped('irons_spellbooks:mana_ring', ['DA ','A A',' A '], {
     A: 'irons_spellbooks:arcane_ingot',
-    D: 'botania:mana_diamond'
+    D: 'botania:manasteel_ingot'
   }).id('icraft:mana_ring_t2')
   })
 
