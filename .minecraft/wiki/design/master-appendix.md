@@ -60,7 +60,7 @@ Which materials the player can and cannot get at each tier. Cross-tier mechanism
 **New available (gated by tier_2 stage)**
 - Steel (Thermal): the main T2 alloy.
 - Manasteel (Botania): magic-tier T2 metal. Block + ingot + nugget + 4-piece armor + sword/pick/axe/shovel.
-- Mana diamond + Mana pearl (Botania): T2 transmutation outputs. (Diamond ore itself stays T3-gated.)
+- Mana pearl (Botania): T2 transmutation output. (The Mana Diamond is staged with T2 but is made from a diamond, so it is a T3 material.)
 - Botania T2 workstations: Runic Altar, Spreader fundamentals, basic Mana Pool tier.
 - Twilight Forest dimensional metals: Steeleaf, Ironwood, Fiery, Knightmetal, Carminite (post-Lich progression). Full TF tool/armor sets in their respective metals.
 - Blue Skies: Aquite, Diopside / Charoite / Horizonite raw materials (the recipes for *vanilla* tools/armor made from these are stripped, see Section B; players use the Tetra integration for proper T2 stats).
@@ -126,27 +126,27 @@ The token economy is described in [master.md Part III](master.md#part-iii--progr
 |---|---:|---:|
 | T1 → T2 | 500 | 80% of T1 bosses (8 of 9) |
 | T2 → T3 | 1000 | 90% of T2 bosses (17 of 18) |
-| T3 → T4 | 2000 | 100% of T3 bosses (all 44, incl. Lucifer) |
+| T3 → T4 | 2000 | 100% of T3 bosses (all 36) |
 | T4 → finale | none | defeat the Ender Dragon (pack finale; no gate: the Ad Astra planets open with T4) |
 
-The boss-rush denominator is the per-tier boss roster: the `rush` field of each entry in the pack's boss registry (read by `kubejs/server_scripts/gates/codex_boss_rush.js`). A roster holds the tier's named bosses and some minibosses (the three Mutant Monsters and Mowzie's Naga in T1; Swampjaw, the Bellringer and the Mutant Enderman in T2; Coralssus, Iron's Spellbooks' four casters, the Stalwart Dungeons bosses and others in T3): 9 / 18 / 44 entries. The counts cover the bosses in the pack as of 2026-10-12, recounted on 2026-10-16 when Frostmaw moved from T1 to T2, the Aether's three dungeon bosses from T2 to T4 (T4 has no boss rush) and Merlin and Circe to T3; `/icraft codex bosses` shows the live numbers. Until 2026-10-12 the rosters also listed bosses the pack does not have, so the route could not be completed. The ladder is strict (since 2026-10-15): a threshold of tokens or of roster kills buys its tier only while the player holds the tier below; kills made early are kept and count once that tier is held. The default rate for bulk metal is 1 token per 100. Every resource and block has a cap, and the tables below are the complete conversion set (no universal default, no unlisted long tail), so each tier's total is that lane's ceiling.
+The boss-rush denominator is the per-tier boss roster: the `rush` field of each entry in the pack's boss registry (read by `kubejs/server_scripts/gates/codex_boss_rush.js`). A roster holds the tier's named bosses and some minibosses (the three Mutant Monsters and Mowzie's Naga in T1; Swampjaw, the Bellringer and the Mutant Enderman in T2; Coralssus, Iron's Spellbooks' four casters, the Stalwart Dungeons bosses and others in T3): 9 / 18 / 36 entries (44 in T3 until 2026-12-28, when the seven Cardinal Sins and Lucifer left it). The counts cover the bosses in the pack as of 2026-10-12, recounted on 2026-10-16 when Frostmaw moved from T1 to T2, the Aether's three dungeon bosses from T2 to T4 (T4 has no boss rush) and Merlin and Circe to T3; `/icraft codex bosses` shows the live numbers. Until 2026-10-12 the rosters also listed bosses the pack does not have, so the route could not be completed. The ladder is strict (since 2026-10-15): a threshold of tokens or of roster kills buys its tier only while the player holds the tier below; kills made early are kept and count once that tier is held. The default rate for bulk metal is 1 token per 100. Every resource and block has a cap, and the tables below are the complete conversion set (no universal default, no unlisted long tail), so each tier's total is that lane's ceiling.
 
 #### A.7.1 Engineering lane (material → token)
 
-**T1: Create, subtotal ≈ 590 (118% of 500)**
+**T1: Create, subtotal ≈ 580 (116% of 500)**
 
 | Source | Cap | Rate/Value | Tokens |
 |---|---:|---|---:|
 | Iron Ingots | 7500 | 1/100 | 75 |
 | Copper · Gold · Redstone | 2500 ea | 1/100 | 75 |
-| Brass · Andesite Alloy · Steel | 500 ea | 1/50 | 30 |
+| Brass · Andesite Alloy | 500 ea | 1/50 | 20 |
 | Crushing Wheel · Steam Engine | 2 ea | 25 | 100 |
 | Mechanical Press · Mixer | 2 ea | 20 | 80 |
 | Mechanical Saw · Drill · Deployer | 2 ea | 15 | 90 |
 | Millstone · Windmill Bearing | 2 ea | 15 | 60 |
 | Mechanical Crafter · Water Wheel | 4 ea | 10 | 80 |
 
-**T2: Thermal, subtotal ≈ 1200 (120% of 1000)**
+**T2: Thermal, subtotal ≈ 1210 (121% of 1000; Steel, 500 at 1/50, joined it on 2026-12-28)**
 
 | Source | Cap | Rate/Value | Tokens |
 |---|---:|---|---:|
@@ -180,34 +180,33 @@ The boss-rush denominator is the per-tier boss roster: the `rush` field of each 
 
 This lane draws only from the generation, cultivation and ritual side (mana/source farms, infusion altars), never from spellcasting. Its sources are Reagents (capped, "the ore") and Apparatus (low cap, high value, "the machines").
 
-**T1: Botania, subtotal 600**
+**T1: Botania, 920 reachable at T1**
 
 | Source | Cap | Rate/Value | Tokens |
 |---|---:|---|---:|
-| `manasteel_ingot` | 10000 | 1/50 | 200 |
-| `mana_pearl` | 2000 | 1/20 | 100 |
-| Mystical Petals (any) | 4000 | 1/80 | 50 |
-| Runic Altar runes | 16 | 5 | 80 |
+| Mystical Petals (each of 16 colours) | 4000 | 1/80 | 50 a colour, 800 in all (designed: 50 for all) |
+| Runic Altar runes (each of 16; made from T2 materials) | 16 | 5 | 80 a rune, 1280 in all (designed: 80 for all) |
 | Runic Altar / Mana Pool | 2 / 4 | 20 / 10 | 80 |
 | Mana Spreaders | 4 | 10 | 40 |
 | Generating flora (Endoflame…) | 8 | 5 | 40 |
 | Alchemy Catalyst | 2 | 5 | 10 |
 
-**T2: Ars Nouveau, subtotal 1250**
+**T2: Ars Nouveau + mana-infused Botania, subtotal 1540**
 
 | Source | Cap | Rate/Value | Tokens |
 |---|---:|---|---:|
 | `source_gem` | 30000 | 1/50 | 600 |
 | `magebloom_fiber` | 4000 | 1/50 | 80 |
 | Sourceberries | 6000 | 1/100 | 60 |
-| `mana_diamond` *(re-tiered from T1)* | 500 | 1/10 | 50 |
+| `manasteel_ingot` *(re-tiered from T1, 2026-12-28)* | 10000 | 1/50 | 200 |
+| `mana_pearl` *(re-tiered from T1, 2026-12-28)* | 2000 | 1/20 | 100 |
 | Sourcelinks (agronomic/alchemical/mycelial) | 2 ea | 30 | 180 |
 | Source Jars | 4 | 20 | 80 |
 | Imbuement Chamber / Enchanting Apparatus | 2 ea | 20 | 80 |
 | Drygmy Henge | 2 | 25 | 50 |
 | Ritual Brazier / premium Sourcelinks | 2 / 2 | 15 / 20 | 70 |
 
-**T3: advanced Botania + Occultism + F&A, subtotal 2360**
+**T3: advanced Botania + Occultism + F&A, subtotal 2530**
 
 | Source | Cap | Rate/Value | Tokens |
 |---|---:|---|---:|
@@ -220,8 +219,9 @@ This lane draws only from the generation, cultivation and ritual side (mana/sour
 | Occultism ore-miner spirit lamps | 3 | 40 | 120 |
 | Dimensional Storage / Eternal Stella / Clibano | 2 ea | 30 / 25 / 20 | 150 |
 | `conjuration_catalyst` *(re-tiered from T1)* | 2 | 20 | 40 |
+| `mana_diamond` *(re-tiered from T2, 2026-12-28)* | 500 | 1/10 | 50 |
 
-> The lane has these recipe tier-gating fixes: `mana_diamond` → T2, `conjuration_catalyst` → T3, and Gaia Spirit dropped (a boss drop would force a fight, which breaks the non-combat lane). Botania T1 bootstraps itself; the Enchanting Apparatus needs the `diamond → mana_diamond` override (shipped, see §B and master.md Part III).
+> The lane has these recipe tier-gating fixes: `manasteel_ingot` and `mana_pearl` → T2, `mana_diamond` → T3 (operator rulings, 2026-12-28), `conjuration_catalyst` → T3, and Gaia Spirit dropped (a boss drop would force a fight, which breaks the non-combat lane). Botania T1 bootstraps itself; the Enchanting Apparatus needs the `diamond → manasteel` override (shipped, see §B and master.md Part III).
 
 #### A.7.3 Exploration + Combat lanes (drops + dimensions)
 
@@ -236,9 +236,9 @@ This lane draws only from the generation, cultivation and ritual side (mana/sour
 - The Combat lane is the boss-rush % (clear 80/90/100% → auto-advance) plus boss and miniboss kills, which feed the pool as the Combat source.
 - Open (tuning only): T4 boss-token values, and whether "20 per tier in non-overworld dimensions" is per dimension or total. This is the last open framework item.
 
-#### A.7.4 T3 → T4 Lucifer + the End
+#### A.7.4 T3 → T4: the full boss rush + the End
 
-- Lucifer (`cardinal_sins:lucifer`) is the T3 → T4 combat capstone. Non-combat lanes skip him by reaching the 2000-token threshold. The boss-rush route requires him: he is the final T3 boss in the 100% clear. A unique Lucifer's Token (the "pure-except-for-the-fight" submission, a second combat route) was never built and was retired from the design on 2026-10-17. A Lucifer kill grants no tier on its own; the old single-kill milestone routes were retired on 2026-06-01.
+- The combat route is the 100% clear of the T3 roster (36 bosses); non-combat lanes skip it by reaching the 2000-token threshold. Lucifer (`cardinal_sins:lucifer`) was its designed capstone until 2026-12-28: he and the seven Cardinal Sins need T4 Eyes of Ender to be called, so they were ruled off the roster and are T4 fights. A unique Lucifer's Token (the "pure-except-for-the-fight" submission, a second combat route) was never built and was retired from the design on 2026-10-17. A Lucifer kill grants no tier on its own; the old single-kill milestone routes were retired on 2026-06-01.
 - The End uses the vanilla stronghold and End Portal process with Eyes of Ender (staged at T4). **Planned, not built:** an "End Compass" crafted from the Aether's materials will replace the Eye of Ender. It will direct the player to an "End Bastion" (reusing the `boss_compass` waystone system), which will make the End post-Aether.
 - T4 is terminal: it has no token gate. The Ender Dragon is the pack finale. The Ad Astra planets were designed as the post-game after it until 2026-10-17. Since then, by design, they and their orbits are T4 dimensions that need the T4 stage and a rocket, not a dragon kill.
 
@@ -603,7 +603,7 @@ These boss mods are in the modlist but not yet listed in the dedicated `*_drops.
 
 > Ultra Mode (the mod's hard-mode difficulty toggle) unlocks per boss after the first kill. The pack's per-kill scaling (D.6) does not reach these bosses.
 
-**Cardinal Sins.** The 7 sins → Lucifer → Drakara ladder. The arenas of the seven sins and Drakara generate in the Abyss, and Lucifer's in the Nether (October 2026; the earlier move to the Undergarden and the Nether placed no arena at all, because the mod builds its arenas only in the Overworld). Every shrine takes the previous sin's Soul Orb and works once: Sloth → Gluttony → Lust → Greed → Envy → Wrath → Pride → Lucifer; Drakara waits in its arena. Lucifer (`cardinal_sins:lucifer`) is the T3 → T4 combat capstone (the last entry of the T3 boss-rush roster; his kill alone grants no tier); see [boss-catalog.md](boss-catalog.md) T3 and [master.md Part X](master.md#part-x--endgame-loops). Loot allocation is TBD; the mod integrates through `iridescent_difficulty` scaling.
+**Cardinal Sins.** The 7 sins → Lucifer → Drakara ladder. The arenas of the seven sins and Drakara generate in the Abyss, and Lucifer's in the Nether (October 2026; the earlier move to the Undergarden and the Nether placed no arena at all, because the mod builds its arenas only in the Overworld). Every shrine takes the previous sin's Soul Orb and works once: Sloth → Gluttony → Lust → Greed → Envy → Wrath → Pride → Lucifer; Drakara waits in its arena. The seven sins and Lucifer (`cardinal_sins:lucifer`) are T4 fights on no boss-rush roster (since 2026-12-28; every orb takes an Eye of Ender), Drakara a T3 boss on the T3 roster; see [boss-catalog.md](boss-catalog.md) T3 and [master.md Part X](master.md#part-x--endgame-loops). Loot allocation is TBD; the mod integrates through `iridescent_difficulty` scaling.
 
 > **Removed (2026-06-01 #47 sweep):** the LuMoreBossesAndMobs block (Macholote / Terezinossauro / Mini Golems / End Dwellee). The mod is not installed (no `lu_more`/`lumore` jar; `macholote` / `gold_mini_golem` are not registered entities), so its catalog rows and this design block were dropped.
 
@@ -619,7 +619,7 @@ Boss-mod loot tables should be configured in this order during implementation:
 
 1. Brutal Bosses datapacks: override the default loot tables; tier 1 → vanilla materials + small XP; tier 4 → netherite scraps + a Rare-Epic Apotheosis affix item; never Simply Swords uniques.
 2. Ultris: not possible with per-entity loot rules, because its bosses are vanilla mobs (see above). Any Ultris loot would have to key on the mod's own entity tags.
-3. Cardinal Sins: allocate the sins/Lucifer/Drakara ladder (T3; Lucifer carries the Cursed Sigil of Pride relic and no tier token, since the designed Lucifer's Token is not in the game). Verify that no drop bypasses tier gating.
+3. Cardinal Sins: allocate the sins/Lucifer/Drakara ladder (T4, Drakara T3; Lucifer carries the Cursed Sigil of Pride relic and no tier token, since the designed Lucifer's Token is not in the game). Verify that no drop bypasses tier gating.
 4. Ultimate Bosses: their own loot; whether the pack's boss systems should take them in is an open design question (2026-10-18).
 5. Cataclysm-Apotheosis integration: *verify the source. The #47 cleanup audit found no `cataclysm*apoth*` jar in the live mods folder; the integration may come from `cataclysm_ut` or something similar. Needs operator confirmation.*
 
@@ -1162,7 +1162,7 @@ A snapshot of `kubejs/server_scripts/gates/astages_restrictions.js`, taken when 
 **Mod blanket gate**: `industrialforegoing` (T2, because basic IF is the T2 entry).
 
 **Items** (~30 entries):
-- Ars Nouveau: `apprentice_spell_book`, `enchanting_apparatus`, `arcane_core`.
+- Ars Nouveau: `apprentice_spell_book`, `enchanting_apparatus`, `arcane_core`, `imbuement_chamber` (T3 until 2026-12-28).
 - Iridescent Modular Spells: `modular_iron_spell_book`, `modular_gold_spell_book`, `modular_apprentice_spell_book`.
 - Botania: `manasteel_ingot`, `mana_diamond`, `mana_pearl`, `manasteel_block`, 4-piece manasteel armor, manasteel tools (sword, pick, axe, shovel), `mana_diamond_block`.
 - Apotheosis T2 workstations: `simple_reforging_table`, `gem_cutting_table`, `sigil_of_socketing`.
@@ -1179,7 +1179,7 @@ A snapshot of `kubejs/server_scripts/gates/astages_restrictions.js`, taken when 
 - (The quartz chain, `nether_quartz_ore`, `quartz`, its blocks and the two `overworld_quartz` ores, left this list on 2026-10-22: quartz is tier 1 because Create needs it.)
 - Diamond chain: `diamond`, `diamond_block`, 4-piece diamond armor, 4-piece diamond tools + diamond_horse_armor, `diamond_ore`, `deepslate_diamond_ore`, `enchanting_table`.
 - Nether: `ancient_debris`, `respawn_anchor`.
-- Ars Nouveau T3: `archmage_spell_book`, `imbuement_chamber`.
+- Ars Nouveau T3: `archmage_spell_book`.
 - Iridescent Modular Spells: `modular_diamond_spell_book`, `modular_archmage_spell_book`.
 - Botania T3: `terrasteel_ingot`, `terrasteel_block`, 4-piece terrasteel armor, `elementium_ingot`, `elementium_block`, 4-piece elementium armor, `elementium_sword`, `elementium_pickaxe`, `elementium_axe`, `elementium_shovel`, `elementium_shears`, `dragonstone`, `dragonstone_block`.
 - Thermal T3: `enderium_ingot`.
@@ -1200,13 +1200,12 @@ A snapshot of `kubejs/server_scripts/gates/astages_restrictions.js`, taken when 
 - Vanilla T4: `netherite_ingot`, netherite armor + tools.
 - End / Chorus chain: `purpur_block`, `purpur_pillar`, `purpur_slab`, `purpur_stairs`, `chorus_fruit`, `popped_chorus_fruit`, `chorus_flower`, `chorus_plant`.
 - 17 Shulker Box variants + `shulker_shell`.
-- Botania T4: `gaia_ingot`, `gaia_block`.
-- End Portal Recipe T4: `endportalrecipe:portal_catalyst`.
+- Botania T4: `gaia_ingot`.
 - Apotheosis T4: `augmenting_table`, `sigil_of_enhancement`, `sigil_of_unnaming`.
 - Aethersteel T4 (15+ items): `aethersteel_ingot`, `aethersteel_block`, `aethersteel_nugget`, `aethersteel_scrap`, `aether_debris`, full tool set (sword/pick/axe/shovel/hoe/shears/knife), 4-piece armor, `aethersteel_upgrade_smithing_template`.
 - rpgseteffects awakening: 14 awakening artifacts.
-- Mekanism T4 specific (11 items): `digital_miner`, `fusion_reactor_controller`, 4 MekaSuit pieces, `meka_tool`, 4 QIO pieces, `ultimate_control_circuit`, `antiprotonic_nucleosynthesizer`, `atomic_alloy`.
-- Mekanism rebalance pins (2026-06-06, locked decision C): fusion chain (`mekanismgenerators:fusion_reactor_controller` [namespace fix; the old `mekanism:` pin was dead], `fusion_reactor_frame`, `fusion_reactor_port`, `fusion_reactor_logic_adapter`, `laser_focus_matrix`, `hohlraum`), SPS/antimatter (`sps_casing`, `sps_port`, `supercharged_coil`, `pellet_antimatter`), ultimate-tier facilities (`ultimate_tier_installer`, 9 ultimate factories, `ultimate_energy_cube`, `ultimate_induction_cell`, `ultimate_induction_provider`). Intermediates (alloys, circuits, HDPE) are deliberately left ungated per Axis H. The `atomic_alloy` pin above is a latent dead id (`mekanism:alloy_atomic` is the real id); it is left dead on purpose, because gating it would violate Axis H.
+- Mekanism T4 specific (11 items): `digital_miner`, `fusion_reactor_controller`, 4 MekaSuit pieces, `meka_tool`, 4 QIO pieces, `ultimate_control_circuit`, `antiprotonic_nucleosynthesizer`.
+- Mekanism rebalance pins (2026-06-06, locked decision C): fusion chain (`mekanismgenerators:fusion_reactor_controller` [namespace fix; the old `mekanism:` pin was dead], `fusion_reactor_frame`, `fusion_reactor_port`, `fusion_reactor_logic_adapter`, `laser_focus_matrix`, `hohlraum`), SPS/antimatter (`sps_casing`, `sps_port`, `supercharged_coil`, `pellet_antimatter`), ultimate-tier facilities (`ultimate_tier_installer`, 9 ultimate factories, `ultimate_energy_cube`, `ultimate_induction_cell`, `ultimate_induction_provider`). Intermediates (alloys, circuits, HDPE) are deliberately left ungated per Axis H. (A dead pin, `mekanism:atomic_alloy`, was taken off the list on 2026-12-28; the real `mekanism:alloy_atomic` stays ungated per Axis H.)
 - art_of_forging T4 (audit Phase 2.3): `demonic_axe`, `demonic_blade`, `demonic_flail`, `enigmatic_construct`.
 - cataclysm T4 (audit Phase 8.4): `mechanical_fusion_anvil`.
 

@@ -27,6 +27,16 @@ For where systems stand today, see the [Master Design Document](master.md) and t
 - **Items without a use say so.** The ten planetary elements, three reforging tokens, five boss materials, four old tier tokens and the Fragment of Essence have no use yet.
 - **The boss compass and Pharaoh's Feast have their pictures back.**
 
+## December 2026: Tier steps ask for fewer things from the tier above (28 December)
+
+- **The Cardinal Sins and Lucifer are Tier 4 fights.** Every shrine on their ladder takes an orb made with an Eye of Ender, and the Eye is a Tier 4 item, so the Tier 3 boss rush could not be finished at Tier 3. The seven Sins and Lucifer are off it: the roster is 36 bosses. They pay Tier 4 kill rewards now, and *Capstone: Lucifer* opens with Tier 4. Drakara, whose arena needs no orb, stays on the Tier 3 rush, though the Abyss she lives in still opens only with Loran from the End.
+- **Manasteel is a Tier 2 material everywhere.** Manasteel, Mana Pearls and Thermal's steel pay Tier 2 tokens (they paid Tier 1 tokens, which a Tier 1 player could never earn with them). The quests that ask for manasteel or a Runic Altar open at Tier 2, and the Magic lane's first quest asks for a petal. The Imbuement Chamber opens at Tier 2.
+- **Four Tier 2 magic recipes no longer need a diamond.** The Enchanting Apparatus, the Apprentice Spell Book upgrade, the Arcane Anvil and the Mana Ring take manasteel where they took Mana Diamonds.
+- **A boss kill counts for everyone who was there.** Every player within 64 blocks of a boss when it dies is credited: the boss rush, kill tokens, first-kill rewards, quests and the Witch of Ink's counter. So is the owner of a summon or a pet that struck the last blow, however far away. A boss that burns or falls to death counts too. When the Ender Dragon dies, every player in the End gets the kill.
+- **The Dragon Summoning Crystal brings the dragon back.** After the first kill it used to be used up for nothing. It now sets the four End Crystals and starts the dragon's return. If a dragon is alive or already on its way, or your exploration of the End is not finished, the crystal stays in your hand and you are told why.
+- **Rockets need their Tier 4 recipes.** The Rocket Workbench still built all four rockets from Ad Astra's own cheaper materials. Rockets are made at a crafting table only.
+- **The Void Wand can be made at Tier 3**: an Ender Rune takes the place of the Eyes of Ender.
+
 ## October 2026: Most of the Overworld is generated again, and loot chests open as Lootr chests (25 October)
 
 - **The land outside the kept base area was generated again** from the same world seed, with the pack's current world generation: halved iron, coal, copper and quartz ore, and quartz ore back in the Overworld. It has the same shape, rivers and structures as before. Its chests are full again, its villagers are new, and its waystones are new and have to be activated again. Structures that cross the edge of the kept area are split there: the part inside the kept area is still the old one. A small area around the spot where each player last logged out was kept. The [Issue Tracker](../known-issues/tracker.md) lists what to expect.

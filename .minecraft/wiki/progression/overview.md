@@ -21,12 +21,12 @@ Tier progression runs on one combined pool of physical, tiered progression token
 |---|---:|---:|
 | T1 → T2 | 500 | 80% of T1 bosses (8 of 9) |
 | T2 → T3 | 1000 | 90% of T2 bosses (17 of 18) |
-| T3 → T4 | 2000 | 100% of T3 bosses (all 44, incl. Lucifer) |
+| T3 → T4 | 2000 | 100% of T3 bosses (all 36) |
 | T4 → finale | - | defeat the Ender Dragon (the pack finale; no gate: the Ad Astra planets open with T4) |
 
 One tier at a time: you can buy a tier only while you hold the tier below it. Tokens of a higher tier, or a cleared roster of a higher tier, do nothing until you have reached the tier below; kills still count and are credited once you get there. `/icraft codex balance` and `/icraft codex bosses` say which tier comes first.
 
-The boss-rush rosters are the tier's named bosses plus some minibosses (the Mutant Monsters, Swampjaw and the Bellringer, Iron's Spellbooks' four casters and others): 9 in Tier 1, 18 in Tier 2, 45 in Tier 3 (since 2026-10-16, when Merlin and Circe became Tier 3 bosses). Tier 4 has no boss rush. `/icraft codex bosses` shows the list and your progress.
+The boss-rush rosters are the tier's named bosses plus some minibosses (the Mutant Monsters, Swampjaw and the Bellringer, Iron's Spellbooks' four casters and others): 9 in Tier 1, 18 in Tier 2, 36 in Tier 3 (since 2026-12-28, when the seven Cardinal Sins and Lucifer left it: their shrines need Eyes of Ender, a Tier 4 item). Tier 4 has no boss rush. Everyone within 64 blocks of a boss when it dies is credited with the kill, and so is the owner of a summon or pet that struck the last blow. `/icraft codex bosses` shows the list and your progress.
 
 To submit, use `/icraft codex submit`: it takes the counted items from your main inventory (the hotbar included). It never takes the armor you wear or the item in your off hand.
 
@@ -34,12 +34,12 @@ To submit, use `/icraft codex submit`: it takes the counted items from your main
 
 You can reach each tier with a single pure playstyle, and hybrids mix freely.
 
-- Engineering: submit bulk metals (capped, 1 token / 100) and milestone machine blocks (Create @ T1 · Thermal @ T2 · Mekanism @ T3). Per-tier subtotals ~590 / 1200 / 2400 (the tables are the *complete* conversion set, with no unlisted long tail).
-- Magic: submit generation/cultivation/ritual reagents (the "ore", capped) and apparatus blocks (the "machines"), never spellcasting (Botania @ T1 · Ars Nouveau @ T2 · advanced Botania + Occultism + F&A @ T3). Subtotals ~600 / 1250 / 2360.
+- Engineering: submit bulk metals (capped, 1 token / 100) and milestone machine blocks (Create @ T1 · Thermal @ T2 · Mekanism @ T3). Per-tier subtotals ~580 / 1210 / 2400 (the tables are the *complete* conversion set, with no unlisted long tail).
+- Magic: submit generation/cultivation/ritual reagents (the "ore", capped) and apparatus blocks (the "machines"), never spellcasting (Botania's petals, pools and spreaders @ T1 · Manasteel, Mana Pearls and Ars Nouveau @ T2 · advanced Botania + Occultism + F&A @ T3). A pure Magic player can reach about 920 / 1540 / 2530.
 - Exploration: miniboss/boss first-kill and repeat-kill tokens, non-overworld dimension entry, chest/barrel finds.
 - Combat: boss and miniboss kills, which feed the pool *and* count toward the boss-rush %.
 
-Engine: Heracles (the quest mod) handles token submission, kill tracking and stage granting; the Patchouli Codex book is the documentation skin. Lucifer is the T3 → T4 combat capstone, the last boss of the Tier 3 roster (non-combat lanes skip him). The End is reached with Eyes of Ender (staged at T4); an End Compass → End Bastion route, with the compass crafted from the Aether's materials, is planned to replace them. The Ad Astra planets and orbits are Tier 4 dimensions: they ask for a rocket (its workbench is a Tier 4 recipe) and the Tier 4 stage. T4 is terminal, and beating the Ender Dragon is the pack finale.
+Engine: Heracles (the quest mod) handles token submission, kill tracking and stage granting; the Patchouli Codex book is the documentation skin. The combat road from T3 to T4 is the whole Tier 3 roster, Ignis the hardest name on it (non-combat lanes skip it); the Cardinal Sins and Lucifer are Tier 4 fights. The End is reached with Eyes of Ender (staged at T4); an End Compass → End Bastion route, with the compass crafted from the Aether's materials, is planned to replace them. The Ad Astra planets and orbits are Tier 4 dimensions: they ask for a rocket (its workbench is a Tier 4 recipe) and the Tier 4 stage. T4 is terminal, and beating the Ender Dragon is the pack finale.
 
 Full conversion tables and caps: [master.md Part III](../design/master.md#part-iii--progression-the-token-economy).
 

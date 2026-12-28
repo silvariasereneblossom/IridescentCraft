@@ -169,10 +169,10 @@ A player advances a tier by hitting either its token threshold or its boss-rush 
 |---|---:|---:|
 | T1 → T2 | 500 | 80% of T1 bosses (8 of 9) |
 | T2 → T3 | 1000 | 90% of T2 bosses (17 of 18) |
-| T3 → T4 | 2000 | 100% of T3 bosses (all 44, incl. Lucifer) |
+| T3 → T4 | 2000 | 100% of T3 bosses (all 36) |
 | T4 → finale | none | defeat the Ender Dragon (the pack finale; no gate: the Ad Astra planets open with T4) |
 
-There is one combined token pool, fed by four lanes. The boss-rush denominator is the per-tier boss roster (see [`boss-catalog.md`](boss-catalog.md)): the tier's named bosses plus some minibosses (the Mutant Monsters, Swampjaw and the Bellringer, Iron's Spellbooks' four casters, Coralssus and others), 9 / 18 / 44 entries. The counts are the bosses that exist in the pack as of 2026-10-12, recounted on 2026-10-16 when Frostmaw moved to T2, the Aether's three dungeon bosses to T4 (T4 has no boss rush) and Merlin and Circe to T3, and on 2026-10-19 when the Baby Leviathan left the T3 roster (it hatches only from the Leviathan's egg, as a pet). The command `/icraft codex bosses` shows the live numbers. Until 2026-10-12 the rosters also listed bosses the pack does not have, so the route could not be completed.
+There is one combined token pool, fed by four lanes. The boss-rush denominator is the per-tier boss roster (see [`boss-catalog.md`](boss-catalog.md)): the tier's named bosses plus some minibosses (the Mutant Monsters, Swampjaw and the Bellringer, Iron's Spellbooks' four casters, Coralssus and others), 9 / 18 / 36 entries. The counts are the bosses that exist in the pack as of 2026-10-12, recounted on 2026-10-16 when Frostmaw moved to T2, the Aether's three dungeon bosses to T4 (T4 has no boss rush) and Merlin and Circe to T3, and on 2026-10-19 when the Baby Leviathan left the T3 roster (it hatches only from the Leviathan's egg, as a pet), and on 2026-12-28 when the seven Cardinal Sins and Lucifer left it (their shrines need Eyes of Ender, a T4 item). The command `/icraft codex bosses` shows the live numbers. Until 2026-10-12 the rosters also listed bosses the pack does not have, so the route could not be completed.
 
 The ladder is strict (since October 2026). A tier can be bought only while the player holds the tier below: neither 1,000 tier-2 tokens nor a cleared tier-2 roster buys tier 3 for a player who has not reached tier 2. Kills made early still count once the tier below is held. Tier 1's tokens ask for nothing (every survival player holds tier 1).
 
@@ -191,7 +191,7 @@ Lanes mix freely, and the combined pool serves hybrids. Mixing is never required
 
 Each tier is reachable by a single pure playstyle.
 
-- Engineering is capped per material, so its ceiling is Σ(all caps). After the 1/100 bulk-metal cut plus high-value machine blocks, the named submissions sum to ~590 / 1200 / 2400 against the 500 / 1000 / 2000 thresholds (~118 to 120%), so pure engineering closes on named submissions alone. The conversion tables are the complete set: only listed materials/blocks grant tokens, with no universal default and no unlisted long tail, so each tier's total is the engineering ceiling.
+- Engineering is capped per material, so its ceiling is Σ(all caps). After the 1/100 bulk-metal cut plus high-value machine blocks, the named submissions sum to ~580 / 1210 / 2400 against the 500 / 1000 / 2000 thresholds (~118 to 120%), so pure engineering closes on named submissions alone. The conversion tables are the complete set: only listed materials/blocks grant tokens, with no universal default and no unlisted long tail, so each tier's total is the engineering ceiling.
 - Magic mirrors Engineering: capped *Reagents* (the "ore", e.g. `manasteel_ingot` / `source_gem` / `terrasteel_ingot`) plus low-cap, high-value *Apparatus* (the "machines", e.g. Runic Altar / Source Jars / Hephaestus Forge), drawn only from the generation/cultivation/ritual side. Subtotals ~600 / 1250 / 2360.
 - Exploration and Combat are farmable (boss repeat-kills, respawning chests/dimensions), so they are always reachable; the open question there is grind, not feasibility.
 
@@ -207,7 +207,7 @@ The token economies depend on a set of recipe overrides that un-gate "T1/T2" sub
 - Quartz → T1 (2026-10-22): quartz, its blocks and the quartz ores carry no stage, and Overworld Quartz's ore generates in the Overworld again, tuned the same evening to half the mod's ore (about 58 ore blocks a chunk). Create needs quartz for rose quartz and electron tubes. The Nether stays T3.
 - Create steel bridge (`create:mixing`, heated): a clean Create (T1) → steel → Thermal (T2) route that bypasses the coke→Pyrolyzer Nether dependency.
 - Magma Crucible `nether_bricks → bricks`: T3 → T2.
-- Ars Enchanting Apparatus `diamond → mana_diamond`: frees the Magic T2 chain from a diamond (T3) gate.
+- Ars Enchanting Apparatus `diamond → manasteel` (a Mana Diamond until 2026-12-28, which is itself made from a diamond), with the same change in the Apprentice Spell Book upgrade, the Arcane Anvil and the Mana Ring: frees the Magic T2 chain from a diamond (T3) gate.
 
 → Full ledger: [Appendix §B](master-appendix.md#b-tier-skip-recipe-state).
 
@@ -223,7 +223,7 @@ It would preserve the gate (a player cannot fully outfit themselves in next-tier
 
 ### The T3 → T4 combat pinch + the End
 
-Lucifer is the *combat* capstone of T3 → T4: the final T3 boss in the 100% boss-rush clear. (A unique Lucifer's Token, a second combat door that would have let an explorer who banked their way up skip the rest of the roster, was never built and was retired from the design on 2026-10-17: his kill pays his kill tokens and the *Capstone: Lucifer* quest, and opens nothing.) Non-combat lanes skip him entirely: banking the 2000-token threshold through Engineering or Magic reaches T4 with no fight. So at T3 → T4 only, a fully combat-averse player has exactly one door, a non-combat lane. The pinch point is deliberate. See Part X.
+The *combat* door from T3 to T4 is the 100% boss-rush clear, all 36 names. Lucifer was its designed capstone until 2026-12-28, when he and the seven Cardinal Sins were ruled off the T3 roster: every shrine on their ladder needs an Eye of Ender, a T4 item. They are T4 fights now, on no roster; the hardest name left on the T3 rush is Ignis. (A unique Lucifer's Token, a second combat door, was never built and was retired from the design on 2026-10-17: his kill pays his kill tokens and the *Capstone: Lucifer* quest, and opens nothing.) Non-combat lanes skip the rush entirely: banking the 2000-token threshold through Engineering or Magic reaches T4 with no fight. So at T3 → T4 only, a fully combat-averse player has exactly one door, a non-combat lane. The pinch point is deliberate. See Part X.
 
 Today the End opens through the vanilla process (stronghold + End Portal frames), with the Eyes of Ender staged at T4. **Planned (not built yet):** the Eye of Ender will be replaced by an "End Compass", crafted from the Aether's materials (a T4 dimension), which will direct the player to an "End Bastion", so that the portal cannot be targeted until the player has worked the Aether. Defeating the Ender Dragon is the pack finale (T4 is terminal, with no further token gate). The Ad Astra planets were designed as the post-game beyond it; in the game they are T4 dimensions, reached by rocket with the T4 stage (no dragon kill is asked). See Part IV and Part X.
 
@@ -325,10 +325,10 @@ Player power scales along four axes:
 Each tier has a roster of bosses, which are its hardest fights and its best loot:
 
 - T2 bosses, the entry-tier challenge: Twilight (8) + Blue Skies (4) + Frostmaw (Everbright).
-- T3 bosses, the mid-game peak: Cataclysm (8) + Ignited Revenant + Wither + Stalker, capped by Lucifer (the T3 → T4 combat capstone).
-- T4 bosses, the endgame: Ender Dragon (the pack finale) + Ender Guardian + Gaia Guardian + Warden + the Aether's dungeon bosses (Slider / Valkyrie Queen / Sun Spirit).
+- T3 bosses, the mid-game peak: Cataclysm (8, Ignis the hardest) + Ignited Revenant + Wither + Stalker.
+- T4 bosses, the endgame: Ender Dragon (the pack finale) + the seven Cardinal Sins and Lucifer + Ender Guardian + Gaia Guardian + Warden + the Aether's dungeon bosses (Slider / Valkyrie Queen / Sun Spirit).
 
-Boss kills feed the Combat lane of the token economy and count toward the boss-rush % (Part III). The Codex (backed by Heracles) tracks kills per tier: clearing 80 / 90 / 100% of a tier's roster advances the tier automatically (only with the tier below held), and individual kills also drop physical tokens into the combined pool. Lucifer is the last boss of the T3 roster. He is the combat capstone, not a universal gate: non-combat lanes reach T4 by banking the 2000-token threshold and never fight him (see Part X). An internal counter used to grant tiers; tokens are now physical and the Codex tracks them.
+Boss kills feed the Combat lane of the token economy and count toward the boss-rush % (Part III). The Codex (backed by Heracles) tracks kills per tier: clearing 80 / 90 / 100% of a tier's roster advances the tier automatically (only with the tier below held), and individual kills also drop physical tokens into the combined pool. The full T3 roster is the combat door, not a universal gate: non-combat lanes reach T4 by banking the 2000-token threshold and never fight it (see Part X). A kill is credited to every player within 64 blocks and to the owner of the summon or pet that struck the last blow (since 2026-12-28). An internal counter used to grant tiers; tokens are now physical and the Codex tracks them.
 
 ### The "broken but not breakable" balance
 
@@ -546,7 +546,7 @@ The cross-mod ink economy starts here: ISS common_ink and uncommon_ink drop from
 
 **Ars Nouveau (deep).** Imbuement Chamber, Arcane Core, ritual brazier, full source-network expansion. The Apprentice spell book unlocks, and the spell-crafting bench is gated behind T2. T2 form glyphs (aoe, underfoot) and mobility/utility effect glyphs seed into Twilight / Blue Skies chest loot.
 
-**Botania.** Manasteel chain, Mana Spreader fundamentals, Runic Altar, mana diamond and mana pearl transmutation outputs.
+**Botania.** Manasteel chain, Runic Altar and runes, mana pearls. (Mana Diamonds come with diamonds, at Tier 3.)
 
 **Iron's Spellbooks.** rare_ink starts dropping; T2 boss runes (fire, ice, nature, protection) appear in T2 boss-drop loot files.
 
@@ -621,7 +621,7 @@ T3 is the major tech jump:
 
 ### Tier 4: Mekanism (advanced) + RFTools Dimensions + Ad Astra
 
-The T4 stage opens Mekanism advanced (Digital Miner, Fusion Reactor Controller, MekaTool, MekaSuit + 4 pieces, Antiprotonic Nucleosynthesizer, atomic_alloy, SPS, with the advanced chain staged item by item) and RFTools Dimensions (Dimension Builder, Dimension Editor, dimensional_shard_ore at T4 master only).
+The T4 stage opens Mekanism advanced (Digital Miner, Fusion Reactor Controller, MekaTool, MekaSuit + 4 pieces, Antiprotonic Nucleosynthesizer, SPS, with the advanced chain staged item by item) and RFTools Dimensions (Dimension Builder, Dimension Editor, dimensional_shard_ore at T4 master only).
 
 > The advanced-power bargain: Mekanism's machine energy costs are deliberately raised at the top end, and the reward chain itself answers that cost. Fusion and the SPS-to-antimatter run are the power sources that make advanced Mekanism worth building, and antimatter doubles as the top reagent that ties the tech endgame into the Mythic chain. Radiation and reactor meltdowns are force-disabled. The design is dangerous but recoverable: top-tier reactors stay a build-and-tune challenge, not a save-erasing catastrophe.
 
@@ -725,7 +725,7 @@ T4 opens five interlocking endgame loops; reaching it is not the end of play. Ea
 
 Three gates structure the T3 → T4 → post-game arc:
 
-1. **Lucifer, the T3 → T4 combat capstone.** Lucifer is the final boss of the T3 boss-rush (the 100% clear). A unique Lucifer's Token (a second combat door, for an explorer who banked their way up and then fights him) was never built and was retired from the design on 2026-10-17; no other route depends on him. He is the combat capstone, not a universal gate: a non-combat player reaches T4 by banking the 2000-token threshold via Engineering or Magic and never fights him. So at T3 → T4 only, a combat-averse player has exactly one door: a non-combat lane. The pinch point is deliberate (wired as Lucifer's slot on the T3 roster).
+1. **The full T3 boss rush, the T3 → T4 combat door.** All 36 bosses of the T3 roster, Ignis the hardest of them. It is not a universal gate: a non-combat player reaches T4 by banking the 2000-token threshold via Engineering or Magic. So at T3 → T4 only, a combat-averse player has exactly one door: a non-combat lane. The pinch point is deliberate. (Lucifer was the designed last name on this roster until 2026-12-28. He and the seven Cardinal Sins are T4 fights now, because every shrine on their ladder needs an Eye of Ender; a unique Lucifer's Token was never built and was retired from the design on 2026-10-17.)
 
 2. **The End, to be gated behind the Aether (planned).** Today the End uses the vanilla stronghold + End-Portal process with Eyes of Ender, staged at T4. The plan will replace the Eye of Ender with an "End Compass" crafted from the Aether's materials (a T4 dimension). The compass will direct the player to an "End Bastion" (reusing the `boss_compass` waystone system), so the End portal cannot be targeted until the player has worked the Aether, and the End will come after the Aether. *(Build TBDs: the End Compass itself, the End Bastion structure, the compass→structure mechanic, and the exact material bill.)*
 
@@ -932,7 +932,7 @@ The book is organized as a hub-and-spoke layout with branching paths inside each
 | **Welcome** | Always available | 3 | Tutorial, character introduction, codex orientation |
 | **Tier 1** | Always available | 5 → 15 | 4 lanes (Engineering / Magic / Exploration / Combat). Min single-lane; max all lanes + hybrid bonuses |
 | **Tier 2** | Locks until T1 complete | ~5 → 20 | Same lane structure, more depth |
-| **Tier 3** | Locks until T2 complete | ~5 → 20 | Same; the T3 → T4 Lucifer combat pinch sits here |
+| **Tier 3** | Locks until T2 complete | ~5 → 20 | Same; the T3 → T4 combat pinch (the full boss rush) sits here |
 | **Tier 4** | Locks until T3 complete | ~5 → 15 | Endgame entry |
 | **Crucible** | Locks until T4 complete | 5 | Mythic Forge milestones, Rift records, Compendium-aligned challenges |
 | **Community** | Always visible | 0 | Server-wide buff observation quests; no individual reward |
