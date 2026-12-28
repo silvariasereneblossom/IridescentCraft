@@ -32,7 +32,10 @@ PlayerEvents.loggedIn(icraft.guard('items/compass_of_return', 'PlayerEvents.logg
 // Beds are right-clicked to sleep, so we can capture the position
 BlockEvents.rightClicked(icraft.guard('items/compass_of_return', 'BlockEvents.rightClicked', event => {
   let block = event.block
-  if (!block.id.includes('_bed')) return
+  // The tag, not the id: `_bed` is also in four bedrock blocks (Tetra's
+  // fractured bedrock is right-clicked to be used), and clicking one replaced
+  // the stored bed with a place at the bottom of the world (audit SC-11).
+  if (!block.hasTag('minecraft:beds')) return
 
   let player = event.player
   if (!player) return
