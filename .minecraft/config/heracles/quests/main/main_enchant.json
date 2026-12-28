@@ -4,11 +4,12 @@
     "title": "Words of Power",
     "subtitle": "Enchant an item",
     "description": [
-      "Build an enchanting table (it takes diamonds), surround it with bookshelves,",
-      "and enchant your first piece of gear.",
+      "Build an enchanting table, surround it with bookshelves, and enchant a piece of",
+      "gear. The table needs no diamonds here: a book, 2 gold ingots, 2 common",
+      "Apotheosis gems and 4 deepslate.",
       "",
-      "§7Apotheosis overhauls enchanting here. As you climb the tiers, expect",
-      "§7deeper enchants and the affix system on your gear."
+      "§7So you can build one from Tier 1 on. Apotheosis overhauls enchanting: as you",
+      "§7climb the tiers, expect deeper enchants and affixes on your gear."
     ],
     "groups": { "The Frontier": { "position": [160, 120] } }
   },

@@ -1,12 +1,12 @@
 {
   "display": {
-    "icon": { "type": "heracles:item", "item": "tetra:hammer_base" },
-    "title": "Tetra: The Forge Hammer",
-    "subtitle": "Acquire a Tetra Hammer",
+    "icon": { "type": "heracles:item", "item": "tetra:modular_double" },
+    "title": "Tetra: Your First Hammer",
+    "subtitle": "Craft a Tetra hammer",
     "description": [
-      "Tetra is the pack's modular-gear system, running across every tier. The",
-      "§eForge Hammer§r is your key into it: right-click a crafting table with the",
-      "hammer to raise a Tetra Workbench, then forge and hone your modular tools.",
+      "Tetra is the pack's modular-gear system, running across every tier. A simple",
+      "§ehammer§r is your key into it: craft one from two planks or cobblestone and two",
+      "sticks, then right-click a crafting table with it to raise a Tetra Workbench.",
       "",
       "§7Modular Tetra gear and the Iridescent armor/spell-book systems are the",
       "§7long game of deep specialization."
@@ -18,14 +18,14 @@
   "tasks": {
     "have_workbench": {
       "type": "heracles:item",
-      "title": "Acquire a Forge Hammer",
-      "item": "tetra:hammer_base",
+      "title": "Craft a Tetra hammer",
+      "item": "tetra:modular_double",
       "amount": 1,
       "collection": "AUTOMATIC"
     }
   },
   "rewards": {
     "iron": { "type": "heracles:item", "title": "Forging stock", "item": { "id": "minecraft:iron_ingot", "count": 16 } },
-    "diamond": { "type": "heracles:item", "item": { "id": "minecraft:diamond", "count": 1 } }
+    "gold": { "type": "heracles:item", "item": { "id": "minecraft:gold_ingot", "count": 6 } }
   }
 }

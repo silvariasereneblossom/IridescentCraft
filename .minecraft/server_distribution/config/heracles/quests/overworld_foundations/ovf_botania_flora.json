@@ -24,7 +24,7 @@
     }
   },
   "rewards": {
-    "manasteel": { "type": "heracles:item", "item": { "id": "botania:manasteel_ingot", "count": 3 } },
+    "fuel": { "type": "heracles:item", "title": "Endoflame fuel", "item": { "id": "minecraft:coal_block", "count": 6 } },
     "levels": { "type": "heracles:xp", "xptype": "LEVEL", "amount": 2 }
   }
 }

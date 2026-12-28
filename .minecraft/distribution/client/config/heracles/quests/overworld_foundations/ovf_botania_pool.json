@@ -24,7 +24,7 @@
     }
   },
   "rewards": {
-    "manasteel": { "type": "heracles:item", "item": { "id": "botania:manasteel_ingot", "count": 4 } },
+    "livingwood": { "type": "heracles:item", "title": "Spreader wood", "item": { "id": "botania:livingwood_log", "count": 8 } },
     "tablet": { "type": "heracles:item", "title": "Mana storage", "item": { "id": "botania:mana_tablet", "count": 1 } }
   }
 }

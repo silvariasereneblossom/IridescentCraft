@@ -2,13 +2,16 @@
   "display": {
     "icon": { "type": "heracles:item", "item": "waystones:waystone" },
     "title": "Waystones: Mark the Map",
-    "subtitle": "Raise your first Waystone",
+    "subtitle": "Bring a Waystone home",
     "description": [
-      "The world is big and getting bigger. Craft and place a §eWaystone§r, then",
-      "right-click to bind it. From then on you can warp back to it from any other",
-      "Waystone, or from anywhere with a Warp Scroll.",
+      "Waystones stand all over the Overworld, some of them in villages. Right-click",
+      "one to activate it, and you can warp to it from any other §eWaystone§r. A warp costs",
+      "experience: 1 level per 1,000 blocks, 3 at most, and 3 into another dimension.",
       "",
-      "§7A network of Waystones is the backbone of the Exploration lane's reach."
+      "Carry one home for this quest. Crafting one takes boss materials, so at Tier 1",
+      "break a wild one with a pickaxe and place it at your base.",
+      "",
+      "§7A Warp Scroll (5 paper and 4 ender pearls make 3) warps from anywhere, for free."
     ],
     "groups": { "Overworld Foundations": { "position": [320, 240] } }
   },

@@ -2,13 +2,14 @@
   "display": {
     "icon": {
       "type": "heracles:item",
-      "item": "irons_spellbooks:graybeard_staff"
+      "item": "irons_spellbooks:wandering_magician_helmet"
     },
-    "title": "Iron's Spellbooks: A Caster's Staff",
-    "subtitle": "Acquire a Graybeard Staff",
+    "title": "Iron's Spellbooks: A Caster's Hood",
+    "subtitle": "Craft a Wandering Magician Hood",
     "description": [
-      "A staff channels spells with a focus no book can match. Take up the",
-      "\u00a76Graybeard Staff\u00a7r and cast your first true spell."
+      "Staves come later: most drop from strong casters. Your first piece of mage",
+      "gear is the \u00a76Wandering Magician Hood\u00a7r: a leather cap plus one Arcane Essence.",
+      "Each piece of the set raises your maximum mana."
     ],
     "groups": {
       "Practical Magic": {
@@ -29,8 +30,8 @@
   "tasks": {
     "have_staff": {
       "type": "heracles:item",
-      "title": "Acquire a Graybeard Staff",
-      "item": "irons_spellbooks:graybeard_staff",
+      "title": "Craft a Wandering Magician Hood",
+      "item": "irons_spellbooks:wandering_magician_helmet",
       "amount": 1,
       "collection": "AUTOMATIC"
     }

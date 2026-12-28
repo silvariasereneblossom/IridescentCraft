@@ -27,7 +27,7 @@
     }
   },
   "rewards": {
-    "diamonds": { "type": "heracles:item", "item": { "id": "minecraft:diamond", "count": 2 } },
+    "gold": { "type": "heracles:item", "item": { "id": "minecraft:gold_block", "count": 1 } },
     "apples": { "type": "heracles:item", "item": { "id": "minecraft:golden_apple", "count": 3 } }
   }
 }

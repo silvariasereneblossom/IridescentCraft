@@ -4,14 +4,15 @@
       "type": "heracles:item",
       "item": {
         "type": "heracles:item",
-        "item": "ars_nouveau:worn_notebook"
+        "item": "ars_nouveau:scribes_table"
       }
     },
-    "title": "The Worn Notebook",
-    "subtitle": "Acquire a Worn Notebook",
+    "title": "The Scribes Table",
+    "subtitle": "Craft a Scribes Table",
     "description": [
-      "Ars Nouveau speaks in \u00a7bSource\u00a7r. The Worn Notebook is your guide to every glyph,",
-      "ritual and machine, so start here. Some Source Gems will get you going."
+      "Ars Nouveau speaks in \u00a7bSource\u00a7r. Its first machine is the \u00a76Scribes Table\u00a7r, where",
+      "glyphs are written into a spell book: archwood slabs and logs, and a few gold",
+      "nuggets. Its glyphs and recipes are all in JEI."
     ],
     "groups": {
       "Practical Magic": {
@@ -32,8 +33,8 @@
   "tasks": {
     "task": {
       "type": "heracles:item",
-      "title": "Acquire a Worn Notebook",
-      "item": "ars_nouveau:worn_notebook",
+      "title": "Craft a Scribes Table",
+      "item": "ars_nouveau:scribes_table",
       "amount": 1,
       "collection": "AUTOMATIC"
     }

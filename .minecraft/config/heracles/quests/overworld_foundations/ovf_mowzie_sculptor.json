@@ -24,7 +24,7 @@
   },
   "rewards": {
     "stone": { "type": "heracles:item", "title": "Carved spoils", "item": { "id": "minecraft:chiseled_stone_bricks", "count": 16 } },
-    "diamond": { "type": "heracles:item", "item": { "id": "minecraft:diamond", "count": 3 } },
+    "emerald": { "type": "heracles:item", "item": { "id": "minecraft:emerald", "count": 8 } },
     "levels": { "type": "heracles:xp", "xptype": "LEVEL", "amount": 6 }
   }
 }

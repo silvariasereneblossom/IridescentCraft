@@ -24,7 +24,7 @@
     }
   },
   "rewards": {
-    "manasteel": { "type": "heracles:item", "item": { "id": "botania:manasteel_ingot", "count": 2 } },
+    "fertilizer": { "type": "heracles:item", "title": "More flowers", "item": { "id": "botania:fertilizer", "count": 8 } },
     "levels": { "type": "heracles:xp", "xptype": "LEVEL", "amount": 2 }
   }
 }

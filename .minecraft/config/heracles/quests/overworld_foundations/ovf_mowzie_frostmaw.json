@@ -24,7 +24,7 @@
   },
   "rewards": {
     "ice": { "type": "heracles:item", "title": "Frozen spoils", "item": { "id": "minecraft:blue_ice", "count": 6 } },
-    "diamond": { "type": "heracles:item", "item": { "id": "minecraft:diamond", "count": 2 } },
+    "gold": { "type": "heracles:item", "item": { "id": "minecraft:gold_block", "count": 2 } },
     "levels": { "type": "heracles:xp", "xptype": "LEVEL", "amount": 5 }
   }
 }

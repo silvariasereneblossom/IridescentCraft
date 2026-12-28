@@ -2,18 +2,18 @@
   "display": {
     "icon": { "type": "heracles:item", "item": "terramity:sapphire" },
     "title": "Terramity: Buried Gems",
-    "subtitle": "Mine the overworld jewels",
+    "subtitle": "Mine sapphire in Everdawn",
     "description": [
-      "Terramity salts the overworld stone with new gems. Dig for §9Sapphire§r (found",
-      "in sapphire ore deep underground), the first of a gem ladder that climbs all",
-      "the way to cosmic alloys in the tiers ahead.",
+      "Terramity's gems do not grow in the Overworld here. §9Sapphire§r ore lies in the",
+      "stone of §6Everdawn§r (Blue Skies), a Tier 2 dimension. It is the first of a gem",
+      "ladder that climbs all the way to cosmic alloys in the tiers ahead.",
       "",
       "§7These jewels craft Terramity's early gear and feed its deeper recipes."
     ],
-    "groups": { "Overworld Foundations": { "position": [0, 320] } }
+    "groups": { "Exploration": { "position": [320, 120] } }
   },
   "settings": { "individual_progress": true, "hidden": "IN_PROGRESS" },
-  "dependencies": ["onboarding_survivor_capstone"],
+  "dependencies": ["reach_tier_2"],
   "tasks": {
     "gather_sapphire": {
       "type": "heracles:item",

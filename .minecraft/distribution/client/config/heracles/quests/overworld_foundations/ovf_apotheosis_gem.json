@@ -1,12 +1,13 @@
 {
   "display": {
-    "icon": { "type": "heracles:item", "item": "apotheosis:sigil_of_socketing" },
+    "icon": { "type": "heracles:item", "item": "icraft:sigil_of_socketing_t1" },
     "title": "Apotheosis: Socket Your Gear",
-    "subtitle": "Craft a Sigil of Socketing",
+    "subtitle": "Craft a Sigil of Socketing I",
     "description": [
       "Apotheosis overhauls enchanting and adds the affix + gem-socket system.",
-      "The §dSigil of Socketing§r is the craftable tool that opens a gem socket on a",
-      "piece of gear. Drop a cut gem into that socket for a permanent bonus.",
+      "The §dSigil of Socketing I§r opens a gem socket on a piece of gear: put both in a",
+      "smithing table. It takes an item up to 2 sockets. Then drop a gem into the",
+      "socket for a permanent bonus.",
       "",
       "§7Affixed and socketed gear is how you push past the tiers' rising danger."
     ],
@@ -17,8 +18,8 @@
   "tasks": {
     "have_gem": {
       "type": "heracles:item",
-      "title": "Craft a Sigil of Socketing",
-      "item": "apotheosis:sigil_of_socketing",
+      "title": "Craft a Sigil of Socketing I",
+      "item": "icraft:sigil_of_socketing_t1",
       "amount": 1,
       "collection": "AUTOMATIC"
     }

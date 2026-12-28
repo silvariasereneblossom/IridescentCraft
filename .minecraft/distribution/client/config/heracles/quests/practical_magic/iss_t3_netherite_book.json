@@ -7,14 +7,15 @@
     "title": "Iron's Spellbooks: The Ancient Codex",
     "subtitle": "Acquire a Netherite Spell Book",
     "description": [
-      "The \u00a76Netherite Spell Book\u00a7r (the Ancient Codex) is the apex tome, forged",
-      "from netherite to carry a master's full repertoire of spells."
+      "The \u00a76Netherite Spell Book\u00a7r (the Ancient Codex) is the apex tome. Its recipe",
+      "takes netherite, so it is a Tier 4 goal: a book to carry a master's full",
+      "repertoire of spells."
     ],
     "groups": {
       "Practical Magic": {
         "position": [
           0,
-          480
+          640
         ]
       }
     }
@@ -24,7 +25,7 @@
     "hidden": "LOCKED"
   },
   "dependencies": [
-    "reach_tier_3"
+    "reach_tier_4"
   ],
   "tasks": {
     "have_book": {

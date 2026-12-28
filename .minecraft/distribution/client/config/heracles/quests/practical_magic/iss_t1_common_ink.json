@@ -5,10 +5,11 @@
       "item": "irons_spellbooks:common_ink"
     },
     "title": "Iron's Spellbooks: Common Ink",
-    "subtitle": "Brew Common Ink",
+    "subtitle": "Find Common Ink",
     "description": [
-      "Spells are written in arcane ink. Grind \u00a7dArcane Essence\u00a7r into",
-      "\u00a76Common Ink\u00a7r, the first medium every inscription needs."
+      "Spells are written in arcane ink. \u00a76Common Ink\u00a7r, the first of them, has no",
+      "recipe at this tier: look for it in Overworld chests, or take it from the",
+      "creatures that carry it."
     ],
     "groups": {
       "Practical Magic": {

@@ -27,7 +27,7 @@
   },
   "rewards": {
     "shard": { "type": "heracles:item", "title": "Mutant essence", "item": { "id": "mutantmonsters:creeper_shard", "count": 1 } },
-    "diamond": { "type": "heracles:item", "item": { "id": "minecraft:diamond", "count": 2 } },
+    "gold": { "type": "heracles:item", "item": { "id": "minecraft:gold_ingot", "count": 12 } },
     "levels": { "type": "heracles:xp", "xptype": "LEVEL", "amount": 4 }
   }
 }

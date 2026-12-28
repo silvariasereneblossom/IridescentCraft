@@ -278,8 +278,8 @@ var RECONCILE = [
 
   // === Overworld Foundations (T1 mods) — inventory best-effort (held items) ===
   { q: 'ovf_iss_spellbook', met: p => reconHasItem(p, 'irons_spellbooks:iron_spell_book') },
-  { q: 'ovf_apotheosis_gem', met: p => reconHasItem(p, 'apotheosis:sigil_of_socketing') },
-  { q: 'ovf_tetra_workbench', met: p => reconHasItem(p, 'tetra:hammer_base') },
+  { q: 'ovf_apotheosis_gem', met: p => reconHasItem(p, 'icraft:sigil_of_socketing_t1') },
+  { q: 'ovf_tetra_workbench', met: p => reconHasItem(p, 'tetra:modular_double') },
   { q: 'ovf_alexsmobs',     met: p => reconHasItem(p, 'alexsmobs:animal_dictionary') },
   { q: 'ovf_create_brass',  met: p => reconHasItem(p, 'create:brass_ingot') },
 
@@ -311,19 +311,19 @@ var RECONCILE = [
   { q: 'ovf_mowzie_umvuthi',     met: p => reconHasFlag(p, 'icraft_codex_firstkill_mowziesmobs_umvuthi') },
   { q: 'ovf_mowzie_sculptor',    met: p => reconHasFlag(p, 'icraft_codex_firstkill_mowziesmobs_sculptor') },
   // Chapter capstone — composite 6-of-10 (mirrors the quest's amount:6). Count held
-  // beats + the boss first-kill flag; never force-completes below 6 (blocks in the
+  // beats + the two boss first-kill flags; never force-completes below 6 (blocks in the
   // set undercount, which is safe — it only ever completes a genuine 6+). Pattern
   // mirrors iss_t3_arcane_master's count reconcile.
   { q: 'ovf_capstone', met: p =>
       ((reconHasItem(p, 'create:mechanical_press') ? 1 : 0) +
        (reconHasItem(p, 'botania:mana_pool') ? 1 : 0) +
        (reconHasItem(p, 'irons_spellbooks:iron_spell_book') ? 1 : 0) +
-       (reconHasItem(p, 'tetra:hammer_base') ? 1 : 0) +
-       (reconHasItem(p, 'apotheosis:sigil_of_socketing') ? 1 : 0) +
+       (reconHasItem(p, 'tetra:modular_double') ? 1 : 0) +
+       (reconHasItem(p, 'icraft:sigil_of_socketing_t1') ? 1 : 0) +
        (reconHasItem(p, 'alexsmobs:animal_dictionary') ? 1 : 0) +
        (reconHasItem(p, 'simplyswords:iron_rapier') ? 1 : 0) +
        (reconHasItem(p, 'waystones:waystone') ? 1 : 0) +
-       (reconHasItem(p, 'terramity:sapphire') ? 1 : 0) +
+       (reconHasFlag(p, 'icraft_codex_firstkill_terramity_gob') ? 1 : 0) +
        (reconHasFlag(p, 'icraft_codex_firstkill_mowziesmobs_ferrous_wroughtnaut') ? 1 : 0)) >= 6 },
 
   // === Iron's Spellbooks (ISS questline, T1-T3) — inventory possession (#45) ===
@@ -332,7 +332,7 @@ var RECONCILE = [
   { q: 'iss_t1_inscription_table', met: p => reconHasItem(p, 'irons_spellbooks:inscription_table') },
   { q: 'iss_t1_scroll',            met: p => reconHasItem(p, 'irons_spellbooks:scroll') },
   { q: 'iss_t1_arcane_ingot',      met: p => reconHasItem(p, 'irons_spellbooks:arcane_ingot') },
-  { q: 'iss_t1_staff',             met: p => reconHasItem(p, 'irons_spellbooks:graybeard_staff') },
+  { q: 'iss_t1_staff',             met: p => reconHasItem(p, 'irons_spellbooks:wandering_magician_helmet') },
   { q: 'iss_t2_gold_book',         met: p => reconHasItem(p, 'irons_spellbooks:gold_spell_book') },
   { q: 'iss_t2_arcane_anvil',      met: p => reconHasItem(p, 'irons_spellbooks:arcane_anvil') },
   { q: 'iss_t2_rune',              met: p => reconHasItem(p, 'irons_spellbooks:fire_rune') },
@@ -357,10 +357,10 @@ var RECONCILE = [
   // Deps-first: intro -> branch entries -> secondaries -> capstone.
   { q: 'pm_intro', met: p =>
       reconHasItem(p, 'minecraft:book') || reconHasItem(p, 'minecraft:bookshelf') ||
-      reconHasItem(p, '#curios:spellbook') || reconHasItem(p, 'ars_nouveau:worn_notebook') ||
+      reconHasItem(p, '#curios:spellbook') || reconHasItem(p, 'ars_nouveau:scribes_table') ||
       reconHasItem(p, 'simple_staves:woodenwand') || reconHasItem(p, 'iridescent_reforging:reforged_wand') },
   { q: 'pm_ars_notebook', met: p =>
-      reconHasItem(p, 'ars_nouveau:worn_notebook') || reconHasItem(p, 'ars_nouveau:novice_spell_book') ||
+      reconHasItem(p, 'ars_nouveau:scribes_table') || reconHasItem(p, 'ars_nouveau:novice_spell_book') ||
       reconHasItem(p, 'ars_nouveau:apprentice_spell_book') || reconHasItem(p, 'ars_nouveau:archmage_spell_book') },
   { q: 'pm_wand_craft', met: p =>
       reconHasItem(p, 'simple_staves:woodenwand') || reconHasItem(p, 'iridescent_reforging:reforged_wand') ||
@@ -374,7 +374,7 @@ var RECONCILE = [
   { q: 'pm_capstone', met: p =>
       (reconHasItem(p, '#curios:spellbook') || reconHasItem(p, 'irons_spellbooks:copper_spell_book') ||
        reconHasItem(p, 'irons_spellbooks:gold_spell_book') || reconHasItem(p, 'irons_spellbooks:netherite_spell_book')) &&
-      (reconHasItem(p, 'ars_nouveau:worn_notebook') || reconHasItem(p, 'ars_nouveau:novice_spell_book') ||
+      (reconHasItem(p, 'ars_nouveau:scribes_table') || reconHasItem(p, 'ars_nouveau:novice_spell_book') ||
        reconHasItem(p, 'ars_nouveau:apprentice_spell_book') || reconHasItem(p, 'ars_nouveau:archmage_spell_book')) &&
       (reconHasItem(p, 'simple_staves:woodenwand') || reconHasItem(p, 'iridescent_reforging:reforged_wand') ||
        reconHasItem(p, 'simple_staves:iron_wand') || reconHasItem(p, 'simple_staves:diamond_wand') ||

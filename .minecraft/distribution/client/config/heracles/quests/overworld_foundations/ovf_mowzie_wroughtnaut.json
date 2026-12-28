@@ -24,7 +24,7 @@
   },
   "rewards": {
     "iron": { "type": "heracles:item", "title": "Sundered iron", "item": { "id": "minecraft:iron_block", "count": 3 } },
-    "diamond": { "type": "heracles:item", "item": { "id": "minecraft:diamond", "count": 2 } },
+    "brass": { "type": "heracles:item", "item": { "id": "create:brass_ingot", "count": 8 } },
     "levels": { "type": "heracles:xp", "xptype": "LEVEL", "amount": 5 }
   }
 }

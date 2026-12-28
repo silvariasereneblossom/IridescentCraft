@@ -7,14 +7,15 @@
     "title": "Iron's Spellbooks: An Upgrade Orb",
     "subtitle": "Acquire an Upgrade Orb",
     "description": [
-      "\u00a76Upgrade Orbs\u00a7r imbue gear with elemental and utility upgrades. Claim an",
-      "empty orb and begin tuning your kit."
+      "\u00a76Upgrade Orbs\u00a7r imbue gear with elemental and utility upgrades. An empty orb",
+      "takes 4 Arcane Ingots, 4 Cinder Essence and 1 Mithril Ingot. The Cinder",
+      "Essence makes it Tier 3 work: it drops in that tier's arenas."
     ],
     "groups": {
       "Practical Magic": {
         "position": [
-          800,
-          320
+          160,
+          640
         ]
       }
     }
@@ -24,7 +25,7 @@
     "hidden": "LOCKED"
   },
   "dependencies": [
-    "reach_tier_2"
+    "iss_t3_mithril_ingot"
   ],
   "tasks": {
     "have_orb": {

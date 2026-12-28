@@ -5,14 +5,15 @@
     "subtitle": "The Aether and the End",
     "description": [
       "The last frontiers. The Aether, Deep Aether's biomes included, is Tier",
-      "4's first dimension. Work it to forge the End Compass that opens the",
-      "way to the End itself.",
+      "4's first dimension. The End opens with Eyes of Ender, in a stronghold's",
+      "portal.",
       "",
       "Each first arrival still banks an Exploration bonus (Tier 4 content",
       "mints the highest pool token; there is no separate T4 token, and the",
       "Ender Dragon is the finale, not a threshold).",
       "",
-      "§7Reach both below. The Abyss, if you find it, pays a bonus too."
+      "§7Reach both below. The Abyss pays a bonus too: its portal takes Loran,",
+      "§7which you mine in the End."
     ],
     "groups": {
       "Exploration": { "position": [480, 0] }

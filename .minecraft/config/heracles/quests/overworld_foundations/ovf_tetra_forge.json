@@ -5,7 +5,7 @@
     "subtitle": "Hammer out your first weapon",
     "description": [
       "At the Tetra Workbench, slot a hilt and a blade to forge a §emodular sword§r,",
-      "your first piece of truly modular gear. Then take the §6Forge Hammer§r to it:",
+      "your first piece of truly modular gear. Then take your §6hammer§r to it:",
       "§ehoning§r repairs and improves a module's integrity as you use it.",
       "",
       "§7Forging and honing are the long game of deep specialization; every tier",
@@ -26,7 +26,7 @@
   },
   "rewards": {
     "iron": { "type": "heracles:item", "title": "Forging stock", "item": { "id": "minecraft:iron_ingot", "count": 12 } },
-    "diamond": { "type": "heracles:item", "title": "Honing material", "item": { "id": "minecraft:diamond", "count": 1 } },
+    "brass": { "type": "heracles:item", "title": "Forging stock, too", "item": { "id": "create:brass_ingot", "count": 4 } },
     "levels": { "type": "heracles:xp", "xptype": "LEVEL", "amount": 3 }
   }
 }

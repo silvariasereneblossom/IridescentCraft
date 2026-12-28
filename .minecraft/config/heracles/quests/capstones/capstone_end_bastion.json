@@ -1,18 +1,16 @@
 {
   "display": {
     "icon": { "type": "heracles:item", "item": "minecraft:end_portal_frame" },
-    "title": "Capstone: The End Bastion",
-    "subtitle": "Follow the compass, open the End",
+    "title": "Capstone: Into the End",
+    "subtitle": "Find the stronghold, open the End",
     "description": [
-      "The End Compass leads you to the End Bastion. From there, the vanilla",
-      "process resumes: locate the stronghold, fill the portal frames, and",
-      "step through to the End.",
+      "The End opens the vanilla way: throw Eyes of Ender (a Tier 4 item here),",
+      "follow them to a stronghold, fill the twelve portal frames, and step through.",
       "",
       "Reaching the End is the threshold of the endgame.",
       "",
-      "§7The End Bastion structure is still being built; this capstone tracks",
-      "§7stepping into the End. Inside, the Dragon will not appear until you",
-      "§7have explored the outer islands and proven yourself (see the finale)."
+      "§7Inside, the Dragon will not appear until you have explored the outer",
+      "§7islands and proven yourself (see the finale)."
     ],
     "groups": {
       "Capstones": { "position": [320, 60] }

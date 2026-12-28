@@ -24,7 +24,7 @@
   },
   "rewards": {
     "gold": { "type": "heracles:item", "title": "Sun-priest's gold", "item": { "id": "minecraft:gold_block", "count": 4 } },
-    "diamond": { "type": "heracles:item", "item": { "id": "minecraft:diamond", "count": 2 } },
+    "apples": { "type": "heracles:item", "item": { "id": "minecraft:golden_apple", "count": 2 } },
     "levels": { "type": "heracles:xp", "xptype": "LEVEL", "amount": 5 }
   }
 }

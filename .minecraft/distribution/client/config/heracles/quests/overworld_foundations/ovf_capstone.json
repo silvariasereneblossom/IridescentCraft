@@ -23,20 +23,20 @@
         "create": { "type": "heracles:item", "title": "Create: Mechanical Press", "item": "create:mechanical_press", "amount": 1, "collection": "AUTOMATIC" },
         "botania": { "type": "heracles:item", "title": "Botania: Mana Pool", "item": "botania:mana_pool", "amount": 1, "collection": "AUTOMATIC" },
         "iss": { "type": "heracles:item", "title": "Iron's Spellbooks: Spell Book", "item": "irons_spellbooks:iron_spell_book", "amount": 1, "collection": "AUTOMATIC" },
-        "tetra": { "type": "heracles:item", "title": "Tetra: Forge Hammer", "item": "tetra:hammer_base", "amount": 1, "collection": "AUTOMATIC" },
-        "apotheosis": { "type": "heracles:item", "title": "Apotheosis: Sigil of Socketing", "item": "apotheosis:sigil_of_socketing", "amount": 1, "collection": "AUTOMATIC" },
+        "tetra": { "type": "heracles:item", "title": "Tetra: a hammer", "item": "tetra:modular_double", "amount": 1, "collection": "AUTOMATIC" },
+        "apotheosis": { "type": "heracles:item", "title": "Apotheosis: Sigil of Socketing I", "item": "icraft:sigil_of_socketing_t1", "amount": 1, "collection": "AUTOMATIC" },
         "alexsmobs": { "type": "heracles:item", "title": "Alex's Mobs: Animal Dictionary", "item": "alexsmobs:animal_dictionary", "amount": 1, "collection": "AUTOMATIC" },
         "simplyswords": { "type": "heracles:item", "title": "Simply Swords: Iron Rapier", "item": "simplyswords:iron_rapier", "amount": 1, "collection": "AUTOMATIC" },
         "waystones": { "type": "heracles:item", "title": "Waystones: Waystone", "item": "waystones:waystone", "amount": 1, "collection": "AUTOMATIC" },
-        "terramity": { "type": "heracles:item", "title": "Terramity: Sapphire", "item": "terramity:sapphire", "amount": 1, "collection": "AUTOMATIC" },
+        "terramity": { "type": "heracles:kill_entity", "title": "Terramity: slay Gob", "entity": { "type": "terramity:gob" }, "amount": 1 },
         "boss": { "type": "heracles:kill_entity", "title": "Slay a Tier 1 boss (Ferrous Wroughtnaut)", "entity": { "type": "mowziesmobs:ferrous_wroughtnaut" }, "amount": 1 }
       }
     }
   },
   "rewards": {
     "create_kit": { "type": "heracles:item", "title": "Engineering core", "item": { "id": "create:precision_mechanism", "count": 2 } },
-    "magic_kit": { "type": "heracles:item", "title": "Magic stock", "item": { "id": "botania:manasteel_ingot", "count": 6 } },
-    "gear_kit": { "type": "heracles:item", "title": "Gear stock", "item": { "id": "minecraft:diamond", "count": 3 } },
+    "magic_kit": { "type": "heracles:item", "title": "Magic stock", "item": { "id": "botania:mana_powder", "count": 12 } },
+    "gear_kit": { "type": "heracles:item", "title": "Gear stock", "item": { "id": "minecraft:gold_block", "count": 2 } },
     "affix_kit": { "type": "heracles:item", "title": "Socket fuel", "item": { "id": "apotheosis:gem_dust", "count": 4 } },
     "levels": { "type": "heracles:xp", "xptype": "LEVEL", "amount": 10 }
   }
