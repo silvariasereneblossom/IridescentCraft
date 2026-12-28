@@ -17,7 +17,7 @@ powershell -Command ^
   "$B=\"$([char]27)[38;2;91;206;250m\";$P=\"$([char]27)[38;2;245;169;184m\";$W=\"$([char]27)[38;2;255;255;255m\";$R=\"$([char]27)[0m\";" ^
   "[Console]::Write(\"${B}  ==========================================${R}`n\");" ^
   "[Console]::Write(\"${P}  IridescentCraft Client Installer${R}`n\");" ^
-  "[Console]::Write(\"${W}  Forge 1.20.1-47.4.6  ~450 mods${R}`n\");" ^
+  "[Console]::Write(\"${W}  Forge 1.20.1-47.4.6${R}`n\");" ^
   "[Console]::Write(\"${P}  Iridescent Edition${R}`n\");" ^
   "[Console]::Write(\"${B}  ==========================================${R}`n\")"
 echo.

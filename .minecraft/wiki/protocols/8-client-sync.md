@@ -38,19 +38,21 @@ Testers install with `distribution/client/install.ps1`, so their instance is a c
 1. Hits the GitHub API for the latest main commit SHA
 2. Compares it against `.icraft_last_sha` in the instance's .minecraft directory
 3. If they match, prints "Up to date" and exits fast (about 200ms for the API call, no download)
-4. If they differ, downloads the repo zip, overlays `config/ kubejs/ global_packs/ datapack_sources/ defaultconfigs/ patchouli_books/ resourcepacks/ shaderpacks/` onto the instance, mirrors `mods/.index/`, writes the new SHA, and fetches and verifies the mod JARs (see *Mod fetching* below)
+4. If they differ, fetches the changed files (under 300 of them), or else downloads the repo zip and overlays `config/ kubejs/ global_packs/ datapack_sources/ defaultconfigs/ patchouli_books/ resourcepacks/ shaderpacks/` onto the instance, mirrors `mods/.index/`, writes the new SHA, and fetches and verifies the mod JARs (see *Mod fetching* below)
 
-During the initial install, `install.ps1` already copies `sync_client.ps1`, `sync_client.bat`, `download_mods.ps1` and `cleanup_stale_jars.ps1` into `$INST_MC_DIR`, and it sets the instance's pre-launch command to the bat wrapper below, so testers do not set it themselves.
+During the initial install, `install.ps1` already copies `sync_client.ps1`, `sync_client.bat`, `download_mods.ps1`, `cleanup_stale_jars.ps1` and the custom-jar manifest into `$INST_MC_DIR`, and it sets the instance's pre-launch command to the bat wrapper below, so testers do not set it themselves.
 
 Like Mode A, the zip-path sync records a sync status that the diagnostic can read, so a failed update is visible instead of silent (see *Failure handling*).
 
 ### Mod fetching: `download_mods.ps1`
 
-Every tester's sync downloads mods with `download_mods.ps1`, which reads `mods/.index/` directly and fetches each missing jar. A completeness gate that does not depend on paths then verifies that every indexed jar is on disk and flags any gap.
+Every tester's sync downloads mods with `download_mods.ps1`, which reads `mods/.index/` directly and fetches each missing jar. A completeness gate that does not depend on paths then verifies that every indexed jar is on disk and flags any gap. Each download is checked against the hash in its index entry.
+
+The pack's own jars are held to `custom_jars_manifest.json`, which names the right build of each. The sync refreshes the manifest with every launch, fetches a jar that is missing or another build, and records a failure in the status file when one stays missing or out of date.
 
 Until 2026-10-19 the sync script also carried a packwiz-installer path (Java, a CurseForge key in `$INST_MC_DIR/.icraft_cf_token`, a `pack.toml`). On testers' instances it did not run: neither the installer nor the sync delivered a `pack.toml`, and on the index a tester's instance carries packwiz-installer stopped before downloading anything. The path, its two jars and its generator are retired; `download_mods.ps1` is the one way mods arrive. Once an instance runs the new `sync_client.bat`, the sync removes the retired files an older install copied into it (`gen_pwpack.ps1`, `packwiz-installer-bootstrap.jar`, `packwiz-installer.jar`).
 
-The repository's top-level copies of the launcher scripts (`.minecraft/sync_client.ps1`, `.bat`, `download_mods.ps1`) are old and run nowhere: an instance's scripts come from `distribution/client/`. Since 2026-10-19 the sync never copies or deletes those top-level names in an instance.
+An instance's scripts come from `distribution/client/`. The old top-level copies in the repository (`.minecraft/sync_client.ps1`, `.bat`, `download_mods.ps1`) were removed on 2026-12-29; the sync never copies or deletes those top-level names in an instance.
 
 **PrismLauncher pre-launch command (Windows):**
 
@@ -69,7 +71,7 @@ Or through the bat wrapper, the preferred form: it is what the installer sets, a
 A sync hiccup never blocks play: the launch always goes ahead, even when the update could not be applied. "Launch anyway" used to mean "launch *silently* stale," which is how an instance can drift far behind without anyone noticing. The pre-launch hook is now fail-visible:
 
 - It records the result of every launch's sync to a small status file in the instance (a per-launch sentinel, not committed to the repo). A successful sync clears it; a failure records *why* (offline/auth, git not on PATH, or sync blocked) and how far behind the instance is.
-- A failure also prints an on-screen warning in the pre-launch log (in Mode A, "pushes are NOT arriving. Tell Silvaria"). Nothing warns inside the game: the status file is read by the diagnostic described below.
+- A failure also prints an on-screen warning in the pre-launch log (in Mode A, "pushes are NOT arriving. Tell Silvaria"). When you join a world, the game says in chat that the pack did not update; the diagnostic described below reads the same status file.
 - Auth problems fail fast. The hook never hangs on a credential prompt that cannot be answered in the pre-launch context; it fails at once, records the reason and launches.
 
 This replaces the old behavior, where the script simply exited 0 with at most a yellow console line. "Continuing with existing files" is still the safe default on a network hiccup, but a failed sync is now recorded and reported.
@@ -122,6 +124,7 @@ The instance keeps these in either mode. In Mode B the overlay skips them on pur
 - `libraries/`: Forge/Minecraft libraries
 - `mods/*.jar`: handled separately by the mod-fetch step (`download_mods.ps1` in both modes)
 - `options.txt`: player keybinds and graphics preferences
+- Your own mod settings: shader choice (`oculus.properties`), video options (Embeddium, Sodium Extra), voice chat devices and volumes, JEI and its bookmarks, Jade, Inventory HUD, Mouse Tweaks. The pack's defaults for them are in `distribution/client/player_defaults/` and are copied only when you have no such file. The full list is `$PlayerFilePatterns` in `distribution/client/sync_client.ps1`
 - `servers.dat`: server list
 - `usercache.json`, `whitelist.json`, etc.: server-only files that shouldn't exist on a client anyway
 

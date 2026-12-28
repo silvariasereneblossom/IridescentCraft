@@ -17,7 +17,7 @@ pre-launch sync.
 - 8-12 GB RAM for the game; the installer gives it 12 (JVM args: -Xms4G -Xmx12G)
 
 ## What is IridescentCraft?
-A 458-mod, progression-focused, expert-lite modpack with:
+A progression-focused, expert-lite modpack with:
 - 4-tier progression system (Bronze Age → God-Killer → Space)
 - 13 RPG classes, 11 races, 13 Origins
 - 29 custom enchantments, 88 Apotheosis affixes

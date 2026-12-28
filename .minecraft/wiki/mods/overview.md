@@ -1,6 +1,6 @@
 # Mod Overview
 
-The pack's 455 mods (as of 2026-10-18), sorted by function and by the tier at which each becomes available.
+The pack's mods, sorted by function and by the tier at which each becomes available.
 
 ## Core Tech (Tiered)
 

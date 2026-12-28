@@ -2,7 +2,7 @@
 
 This page takes a tester from nothing to a working install of the IridescentCraft alpha. It covers the client install and the dedicated server install, each on Windows and Linux, and the auto-update flow that keeps your install in sync with the `main` branch.
 
-The full pack is Forge 1.20.1-47.4.6, 455 mods (a client installs three more, 458 in all) and about 3 GB on disk. The first mod download is slow (5 to 30 minutes depending on your connection); later launches are fast because the auto-sync only fetches what changed.
+The full pack is Forge 1.20.1-47.4.6 with more than 400 mods, about 3 GB on disk; [[Mod List]] has the exact number, for the client and for the server, and is generated from the pack. The first mod download is slow (5 to 30 minutes depending on your connection); later launches are fast because the auto-sync only fetches what changed.
 
 ---
 
@@ -46,7 +46,7 @@ Two of the pack's jars (Patchouli, Ars Nouveau) are bytecode-patched and need th
 4. Run the installer: double-click `iridescentcraft.bat`.
    - On the bootstrap path, that is the file you downloaded.
    - If you cloned or unzipped the repo, navigate to `.minecraft\distribution\client\iridescentcraft.bat`.
-   - The script runs `install.ps1` (the copy next to it, or else the latest one from GitHub). It creates an instance named IridescentCraft directly in PrismLauncher's instances folder (downloading a portable PrismLauncher first if it finds none), copies the configs, scripts and the pack's own jars into it, and downloads the client's 458 mods.
+   - The script runs `install.ps1` (the copy next to it, or else the latest one from GitHub). It creates an instance named IridescentCraft directly in PrismLauncher's instances folder (downloading a portable PrismLauncher first if it finds none), copies the configs, scripts and the pack's own jars into it, and downloads the client's mods.
 5. There is nothing to import: the installer starts PrismLauncher with the new instance in its list.
 6. Check that `-noverify` is in the JVM arguments: right-click the instance → Edit Instance → Settings → Java → JVM arguments. The installer puts `-noverify` there, and the sync adds it back if it goes missing. **This is mandatory**: without it the pack crashes, because two mods are bytecode-patched in a way that leaves dead code paths, and the verifier rejects them.
 7. First launch: PrismLauncher downloads Forge, and the pre-launch sync runs a full mod sync with a completeness check, which the installer says may take a few minutes; later launches take seconds.
@@ -105,10 +105,10 @@ What happens automatically:
 1. Subfolder bootstrap: the first run creates `IridescentCraft Dedicated Server\` next to the bat, copies itself there and relaunches from there, so server files do not spill into Downloads or Desktop. The marker file `.icraft_server` flags the install location so later launches don't bootstrap again.
 2. Repo sync: `phase0_sync.ps1` is downloaded from GitHub if it is missing, then runs. On the first launch, with no `.icraft_last_sha` marker, it falls back to a full `main.zip` download (about 150 MB) and overlays all `server_distribution/` files into the install dir. Later launches diff-sync through the GitHub compare API (typically 5 to 10 seconds for a few changed files).
 3. Forge installer: downloads `forge-1.20.1-47.4.6-installer.jar` and runs `--installServer`.
-4. Mod download: `server_install.ps1` parses `mods/.index/*.pw.toml` and downloads the server's 428 mods from Modrinth and the CurseForge CDN, skipping any already present. Client-only mods (rendering, GUI, etc.) are skipped through each mod's `side` field.
+4. Mod download: `server_install.ps1` parses `mods/.index/*.pw.toml` and downloads the server's mods from Modrinth and the CurseForge CDN, skipping any already present. Client-only mods (rendering, GUI, etc.) are skipped through each mod's `side` field.
 5. EULA and launch: accepts the Minecraft EULA and starts the server with Aikar's G1GC flags and the pack's heap: it starts at 4 GB and grows up to 10 GB when the server needs it (`-Xms4G -Xmx10G`, the same in the Linux script).
 
-The first boot takes 5 to 15 minutes while the server's 428 mods initialize. Wait for `Done (XXX.XXXs)! For help, type "help"` in the console.
+The first boot takes 5 to 15 minutes while the server's mods initialize. Wait for `Done (XXX.XXXs)! For help, type "help"` in the console.
 
 If the server state has drifted from the repo (rare), force a clean re-sync with `iridescentserver.bat -Force`. It deletes the `.icraft_last_sha` marker and downloads everything again.
 
@@ -173,7 +173,9 @@ You almost never need to update by hand, because the client and the server both 
 
 Both compare a stored `.icraft_last_sha` with the latest `main` commit SHA and download again only when the two differ. A network failure does not stop the launch: the sync prints a warning and your install keeps working with the files it already has. The client sync also records the failure in a status file in the instance, and when you join a world the game says in chat that the pack did not update.
 
-For a forced full re-sync, see the `-Force` flag in the server section. On the client, delete `.icraft_last_sha` from the instance's `.minecraft` folder and relaunch.
+For a forced full re-sync, see the `-Force` flag in the server section. On the client, delete `.icraft_last_sha` from the instance's `.minecraft` folder and relaunch. Running the installer again on an existing instance is safe too: it refreshes the pack's files and mods and keeps your settings, your memory setting and your worlds.
+
+The sync never changes your own settings: keybinds and video options, shader choice, voice chat, JEI and Jade settings, Inventory HUD, Mouse Tweaks. Those files are yours; the pack only writes a default when you have none.
 
 [[Client Sync Protocol]] explains in detail how the client sync works.
 

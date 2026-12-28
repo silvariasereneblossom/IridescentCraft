@@ -1,6 +1,6 @@
 # IridescentCraft
 
-A 455-mod progression-focused Forge 1.20.1 modpack. It is in alpha and is being playtested by a small group.
+A progression-focused Forge 1.20.1 modpack. It is in alpha and is being playtested by a small group.
 
 [Wiki / design docs](https://github.com/silvariasereneblossom/IridescentCraft/wiki) · [Known issues](https://github.com/silvariasereneblossom/IridescentCraft/blob/main/.minecraft/wiki/known-issues/tracker.md) · [Changelog](https://github.com/silvariasereneblossom/IridescentCraft/blob/main/.minecraft/wiki/design/changelog.md)
 
@@ -9,7 +9,7 @@ A 455-mod progression-focused Forge 1.20.1 modpack. It is in alpha and is being 
 1. Right-click **[`iridescentcraft.bat`](https://raw.githubusercontent.com/silvariasereneblossom/IridescentCraft/main/.minecraft/distribution/client/iridescentcraft.bat)**, choose *Save link as*, and save it to any folder you like (Desktop, Downloads, anywhere).
 2. Double-click the bat. It will:
    - Download and install PrismLauncher if you don't have it
-   - Create the IridescentCraft instance with all 458 mods
+   - Create the IridescentCraft instance with all its mods
    - Configure the per-launch sync hook so your pack stays current automatically
    - Set the required JVM flags
 3. Open PrismLauncher, click IridescentCraft, then click Launch.

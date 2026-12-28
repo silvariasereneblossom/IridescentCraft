@@ -2,7 +2,7 @@
 
 Standalone dedicated server distribution for the IridescentCraft Progression RPG Modpack.
 
-Forge 1.20.1-47.4.6 | 428 mods on the server
+Forge 1.20.1-47.4.6
 
 To set up a server you need one file from this folder: `iridescentserver.bat` on Windows or `iridescentserver.sh` on Linux. It downloads the rest of the folder from GitHub, installs Forge, downloads the mods and starts the server.
 
@@ -49,7 +49,7 @@ The script does the same as the Windows bat. Its folder is `IridescentCraft-Dedi
 
 To run a server from a copy of this folder as it is, without the GitHub sync: `./server_install.sh` installs Forge (it downloads the installer) and the mods, then `./start.sh` starts the server.
 
-**First startup takes 5-15 minutes** with 428 mods. Wait until you see:
+**First startup takes 5-15 minutes.** Wait until you see:
 ```
 [Server thread/INFO]: Done (XXX.XXXs)! For help, type "help"
 ```
@@ -86,7 +86,7 @@ The included `server.properties` holds the **pack defaults**. They suit a new or
 
 | Setting | Pack default | Why |
 |---------|--------------|-----|
-| max-tick-time | -1 | Vanilla tick watchdog off: a 428-mod tick can run long. The launcher restarts a server that stops answering |
+| max-tick-time | -1 | Vanilla tick watchdog off: a tick of this pack can run long. The launcher restarts a server that stops answering |
 | view-distance | 6 | Reduced for performance |
 | simulation-distance | 4 | Reduced for performance |
 | entity-broadcast-range-percentage | 65 | Reduced for performance |

@@ -1,6 +1,6 @@
 # Controls
 
-IridescentCraft ships one curated set of default keybinds for its ~450 mods. Every important ability, menu, and tool has its own working key from the first launch: no two gameplay functions share a button, and nothing you need is left unbound. Fresh installs get this layout automatically. Every key can still be rebound in *Options → Controls → Key Binds*; the list is long, so use its search box.
+IridescentCraft ships one curated set of default keybinds for its mods. Every important ability, menu, and tool has its own working key from the first launch: no two gameplay functions share a button, and nothing you need is left unbound. Fresh installs get this layout automatically. Every key can still be rebound in *Options → Controls → Key Binds*; the list is long, so use its search box.
 
 To move an existing install to this layout, open *Options → Controls → Key Binds* and click **Reset Keys** at the bottom of the screen. That resets every bind to the *pack* defaults below and keeps your graphics and sound settings. Each key also has its own `Reset` button.
 
