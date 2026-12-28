@@ -379,6 +379,20 @@ def load_baseline():
         return OrderedDict()
 
 
+def drop_from_baseline(slug):
+    """A mod that leaves the pack leaves the grandfathered list too: if it ever comes back it is NEW.
+    -> the file it was taken out of, or None when it was not listed"""
+    try:
+        doc = read_json(mc(BASELINE_REL))
+    except OSError:
+        return None
+    if slug not in (doc.get('grandfathered') or {}):
+        return None
+    doc['grandfathered'] = OrderedDict((k, v) for k, v in doc['grandfathered'].items() if k != slug)
+    write_text(mc(BASELINE_REL), dump_json(doc))
+    return BASELINE_REL
+
+
 # --------------------------------------------------------------------------- the registries
 
 class Registries(object):
@@ -589,6 +603,10 @@ def gate(regs=None):
             n = len(owed) + len(unapplied)
             stats['owed'] += n
             stats['mods_owing'] += 1 if n else 0
+    for slug in baseline:
+        if slug not in by_slug and not index_errors:
+            failures.append('BASELINE   %s is listed in %s and no metafile of that name is in the index: a mod that left would come '
+                            'back grandfathered. Delete its line (python .minecraft/dev/mods/intake.py remove does it)' % (slug, BASELINE_REL))
     for slug in records:
         if slug not in by_slug:
             failures.append('RECORD WITHOUT A MOD   %s: no metafile of that name is in the index (%s). A removed mod: '

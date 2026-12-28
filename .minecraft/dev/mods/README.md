@@ -110,7 +110,7 @@ mobs for scaling, a dimension five months on tier 1, a client renderer took the 
 | `intake_test.py` | The tool on a jar it builds itself, in a temporary copy; and every case the gate must refuse. |
 | `records/grandfathered.json` | The records of the mods the pack had at the first audit. One file (see "Why one file"). |
 | `records/<metafile name>.json` | The record of a mod added since. |
-| `intake_baseline.json` | Which mods are grandfathered. Every other mod of the index is NEW. |
+| `intake_baseline.json` | Which mods are grandfathered. Every other mod of the index is NEW. It only shrinks: `remove` takes the mod's line out, and `check` fails on a line whose mod is no longer in the index. |
 
 ### The record
 

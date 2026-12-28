@@ -76,6 +76,7 @@ CLIENT = ".minecraft/distribution/client/mods/.index/"
 RECORDS = ".minecraft/dev/mods/records/"
 BUNDLE = RECORDS + "grandfathered.json"
 STAMP = ".minecraft/dev/client_overrides/checked.json"
+BASELINE = ".minecraft/dev/mods/intake_baseline.json"
 SLUG = "gate-test-mod"
 MOD = "gatetest"
 
@@ -227,7 +228,7 @@ def check(name, ok, detail=""):
 
 
 def first_grandfathered(sb):
-    base = json.loads(sb.read(".minecraft/dev/mods/intake_baseline.json").decode("utf-8"))["grandfathered"]
+    base = json.loads(sb.read(BASELINE).decode("utf-8"))["grandfathered"]
     for slug in sorted(base):
         if sb.exists(ROOT + slug + ".pw.toml"):
             return slug
@@ -254,6 +255,13 @@ def gate_cases():
 
         new_meta = ("filename = 'gate-test-mod-1.0.0.jar'\nname = 'Gate Test Mod'\nside = 'both'\n\n[download]\nhash = '%s'\n"
                     "hash-format = 'sha1'\nmode = 'url'\nurl = 'https://example.invalid/gate-test-mod-1.0.0.jar'\n" % ("0" * 40))
+
+        def departed(s):
+            b = json.loads(s.read(BASELINE).decode("utf-8"))
+            b["grandfathered"]["gate-test-departed"] = "gate-test-departed-1.0.0.jar"
+            s.write(BASELINE, json.dumps(b, indent=2, ensure_ascii=False) + "\n")
+
+        case("a mod that left the pack and is still grandfathered is refused", "BASELINE   gate-test-departed", departed)
 
         def add_meta(s):
             s.write(ROOT + SLUG + ".pw.toml", new_meta)
@@ -529,8 +537,14 @@ def flow():
             check("remove (dry run): a jar the overrides depend on is checked again by --apply (%s)" % touched[0],
                   rc == 0 and "Client asset overrides" in out and "they depend on it" in out
                   and "--apply runs client_overrides.py --check without it" in out, out)
+        # as if it had been one of the first audit's mods: a removed mod must not come back grandfathered
+        base = json.loads(sb.read(BASELINE).decode("utf-8"))
+        base["grandfathered"][SLUG] = "gate-test-mod-1.0.0.jar"
+        sb.write(BASELINE, json.dumps(base, indent=2, ensure_ascii=False) + "\n")
         rc, out = sb.intake("remove", SLUG, "--apply", "--why", "test", "--mods", sb.jars)
         check("remove --apply: exits 0", rc == 0, out)
+        check("remove --apply: the baseline does not list it any more, and still lists the others",
+              list(json.loads(sb.read(BASELINE).decode("utf-8"))["grandfathered"]) == [k for k in base["grandfathered"] if k != SLUG], "")
         check("remove --apply: the metafile is gone from all three indexes", not any(sb.exists(d + SLUG + ".pw.toml") for d in (ROOT, SERVER, CLIENT)), out)
         check("remove --apply: the record is gone", not sb.exists(RECORDS + SLUG + ".json"), out)
         check("remove --apply: the indexes are what they were before the add", sb.digest([ROOT, SERVER, CLIENT]) == before_index, out)

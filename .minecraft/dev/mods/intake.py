@@ -1230,6 +1230,9 @@ def cmd_remove(args):
         gone = core.delete_record(m['slug'])
         if gone:
             wrote.append('deleted .minecraft/' + gone)
+        gone = core.drop_from_baseline(m['slug'])
+        if gone:
+            wrote.append('edited .minecraft/%s (no longer grandfathered)' % gone)
         out('')
         out('APPLIED:')
         for w in wrote:
@@ -1324,7 +1327,8 @@ def cmd_audit(args):
                 ('about', ['The mods the pack had when the intake records were introduced: GRANDFATHERED.',
                            'Their owed decisions are a backlog (intake.py audit lists it by priority) and never fail the gate.',
                            'Every mod of the index that is NOT listed here is NEW: intake.py check fails while one of its decisions is owed.',
-                           'Written once by `intake.py audit --grandfather`. Do not add a mod to it: add the mod with intake.py add.']),
+                           'Written once by `intake.py audit --grandfather`. Do not add a mod to it: add the mod with intake.py add.',
+                           'It only shrinks: intake.py remove takes a mod\'s line out, and intake.py check fails on a line whose mod left the index (a mod that comes back is NEW).']),
                 ('schema', 1), ('made', today()), ('commit', head),
                 ('grandfathered', OrderedDict((m['slug'], m['jar']) for m in sorted(index, key=lambda x: x['slug']))),
             ))
