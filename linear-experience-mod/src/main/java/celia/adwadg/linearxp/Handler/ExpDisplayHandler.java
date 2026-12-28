@@ -3,6 +3,7 @@ package celia.adwadg.linearxp.Handler;
 import celia.adwadg.linearxp.LinearXp;
 import celia.adwadg.linearxp.Utils.ExpUtils;
 import celia.adwadg.linearxp.Utils.ExperienceCalculator;
+import celia.adwadg.linearxp.Utils.XpMath;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -27,26 +28,26 @@ public class ExpDisplayHandler {
 
         // 获取玩家的精确经验值
         long accuratedExp = ExpUtils.getAccuratedExpValue(player);
-        int actualExp = ExpUtils.getActualExp(player);
         int currentLevel = player.experienceLevel;
 
         // 检查是否可以升级
         checkLevelUp(player, accuratedExp, currentLevel);
 
         // 更新玩家的经验条显示
-        updateExperienceBar(player, accuratedExp, currentLevel);
+        // IridescentCraft patch: read again, a level-up above has moved both
+        updateExperienceBar(player, ExpUtils.getAccuratedExpValue(player), player.experienceLevel);
     }
 
     public static void updatePlayerExpBar(Player player){
         long accuratedExp = ExpUtils.getAccuratedExpValue(player);
-        int actualExp = ExpUtils.getActualExp(player);
         int currentLevel = player.experienceLevel;
 
         // 检查是否可以升级
         checkLevelUp(player, accuratedExp, currentLevel);
 
         // 更新玩家的经验条显示
-        updateExperienceBar(player, accuratedExp, currentLevel);
+        // IridescentCraft patch: read again, a level-up above has moved both
+        updateExperienceBar(player, ExpUtils.getAccuratedExpValue(player), player.experienceLevel);
     }
 
     private static void checkLevelUp(Player player, long accuratedExp, int currentLevel) {
@@ -54,7 +55,12 @@ public class ExpDisplayHandler {
         long requiredExpAccurated = ExperienceCalculator.calculateAccuratedExperience(currentLevel);
 
         boolean leveled = false; // IridescentCraft patch (#91): see resync note below
-        while (accuratedExp >= requiredExpAccurated) {
+        // IridescentCraft patch: bounded. A need of 0 (level 21,864 and up, before XpMath) made
+        // this loop endless on the server thread. What is left over converts on the next pass.
+        for (int i = 0; i < XpMath.MAX_LEVELS_PER_PASS
+                && requiredExpAccurated > 0
+                && accuratedExp >= requiredExpAccurated
+                && player.experienceLevel < Integer.MAX_VALUE; i++) {
             // 升级
             accuratedExp -= requiredExpAccurated;
             // IridescentCraft patch (#77): upstream shipped this level-up increment commented out,
@@ -62,20 +68,16 @@ public class ExpDisplayHandler {
             // Increment unconditionally so consumed accurated-exp converts into real vanilla levels.
             player.experienceLevel++;
 
+            // 计算下一等级所需的经验值
+            requiredExpAccurated = ExperienceCalculator.calculateAccuratedExperience(player.experienceLevel);
+            leveled = true;
+        }
+        if (leveled) {
             // 更新存储的精确经验值
             long finalAccuratedExp = accuratedExp;
             ExpUtils.getAccuratedExp(player).ifPresent(data -> {
                 data.setAccuratedExp(finalAccuratedExp);
             });
-
-            // 计算下一等级所需的经验值
-            requiredExpAccurated = ExperienceCalculator.calculateAccuratedExperience(player.experienceLevel);
-
-            /*LinearXp.LOGGER.debug("玩家升级! 新等级: {}, 剩余精确经验: {}, 显示经验: {}",
-                    player.experienceLevel, accuratedExp, accuratedExp / 1000L);*/
-            leveled = true;
-        }
-        if (leveled) {
             // IridescentCraft patch (#91): level-ups reached via the 10-tick path
             // (capability credited outside an XpChange, e.g. backport credits) also
             // need the client resync; nudge totalExperience to trip the dirty-check.

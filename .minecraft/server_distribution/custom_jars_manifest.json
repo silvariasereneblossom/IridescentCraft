@@ -1,5 +1,5 @@
 {
-    "generated_at":  "2026-12-28T20:07:40Z",
+    "generated_at":  "2026-12-28T20:07:59Z",
     "generated_by":  "regen_custom_jars_manifest.ps1 on SILVSARHH-1 by silvariazemaitis",
     "algorithm":  "SHA-256",
     "jars":  {
@@ -48,8 +48,8 @@
                                                                  "size":  483854
                                                              },
                  "linearxp-1.0.0-iridescent.1.jar":  {
-                                                         "sha256":  "132944333b0d2fd02f061d41c928a754f46a92d41985f1e9047817e1837c1777",
-                                                         "size":  186793
+                                                         "sha256":  "873f71221d8e86f0afa15ac149c5488de87440f7bd38a1ac25a548c30f76ca89",
+                                                         "size":  187287
                                                      },
                  "lovely_sparkle_pieces-0.1.0.0-iridescent.2.jar":  {
                                                                         "sha256":  "1e10b1db9924db5430f778eb47cd58c18f0b897be8971c5c8fdf8577d8bbcb81",

@@ -21,13 +21,10 @@ public class ExpHandler {
 
             if (originalAmount <= 0) return;
 
-            // 计算浮点数结果
-            double doubleResult = ExperienceCalculator.MultiplyXpDouble(originalAmount, level);
-            // 转为精确经验值（乘以1000）
-            long accuratedAmount = (long) (doubleResult * 1000.0);
-
-        /*LinearXp.LOGGER.debug("原始经验: {}, 浮点结果: {}, 精确经验值: {}, 当前等级: {}, 模式: {}",
-                originalAmount, doubleResult, accuratedAmount, level, ExperienceManager.XPMODE);*/
+            // IridescentCraft patch: a grant is converted level by level; one big orb used to
+            // be credited whole at the rate of the level it was picked up at.
+            long accuratedAmount = ExperienceCalculator.creditAccurated(
+                    originalAmount, level, ExpUtils.getAccuratedExpValue(player));
 
             // 增加精确经验值
             ExpUtils.addAccuratedExp(player, accuratedAmount);

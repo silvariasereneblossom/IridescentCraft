@@ -1,8 +1,6 @@
 package celia.adwadg.linearxp.Utils;
 
 import celia.adwadg.linearxp.ExperienceManager;
-import celia.adwadg.linearxp.ExperienceType;
-import celia.adwadg.linearxp.LinearXp;
 
 public class ExperienceCalculator {
 
@@ -12,35 +10,8 @@ public class ExperienceCalculator {
      * @return 升级到下一级所需的经验值
      */
     public static int calculateExperience(int level) {
-        if (level < 0) {
-            return 0; // 等级不能为负
-        }
-        // 计算当前等级的总经验值
-        int currentTotal = getTotalExperienceForLevel(level);
-        // 计算下一等级的总经验值
-        int nextTotal = getTotalExperienceForLevel(level + 1);
-        // 返回差值
-        return nextTotal - currentTotal;
-    }
-    /**
-     * 计算从0级升到指定等级所需的总经验值
-     * @param level 目标等级
-     * @return 总经验值
-     */
-    private static int getTotalExperienceForLevel(int level) {
-        if (level <= 0) {
-            return 0;
-        }
-        if (level <= 16) {
-            // L² + 6L
-            return level * level + 6 * level;
-        } else if (level <= 31) {
-            // 2.5L² - 40.5L + 360
-            return (int) (2.5 * level * level - 40.5 * level + 360);
-        } else {
-            // 4.5L² - 162.5L + 2220
-            return (int) (4.5 * level * level - 162.5 * level + 2220);
-        }
+        // IridescentCraft patch: computed directly, never 0 (see XpMath.need)
+        return XpMath.need(level);
     }
 
     public static double calculateFormula(String formula, int base, int level) {
@@ -105,69 +76,35 @@ public class ExperienceCalculator {
      * @return 调整后的经验值（浮点数）
      */
     public static double MultiplyXpDouble(int original, int level) {
-        double handled;
+        return original * ratio(level);
+    }
 
-        // IridescentCraft patch: settings are read live from the config spec (see
-        // ExperienceManager) so linear-xp.toml edits apply without a restart. Each
-        // value is read once per call so one XP event sees one consistent set.
-        ExperienceType mode = ExperienceManager.xpMode();
-
-        LinearXp.LOGGER.debug("计算参数 - 原始经验: {}, 等级: {}, 模式: {}",
-                original, level, mode);
-
-        handled = switch (mode) {
-            case STATIC -> {
-                int levelNeed = calculateExperience(level);
-                int staticXp = ExperienceManager.staticXp();
-                LinearXp.LOGGER.debug("STATIC模式 - 等级需求: {}, 静态经验: {}",
-                        levelNeed, staticXp);
-
-                if (levelNeed == 0) {
-                    yield original; // 避免除零
-                }
-
-                double ratio = (double) levelNeed/staticXp;
-                handled = original * ratio;
-                LinearXp.LOGGER.debug("STATIC计算结果 - 比率: {}, 结果: {}", ratio, handled);
-                yield handled;
-            }
-            case LINEAR -> {
-                int levelNeed = calculateExperience(level);
-                // 线性升级难度：基础 + 等级 × 加成
-                int linearBase = ExperienceManager.linearBase();
-                int linearAddition = ExperienceManager.linearAddition();
-                double linearNeed = linearBase + linearAddition * level;
-                LinearXp.LOGGER.debug("LINEAR模式 - 原版需求: {}, 线性需求: {} (基础: {}, 加成: {})",
-                        levelNeed, linearNeed, linearBase, linearAddition);
-
-                if (linearNeed == 0) {
-                    yield original; // 避免除零
-                }
-
-                // 这样随着等级提高，获得的经验值会减少（升级难度增加）
-                double ratio = (double) levelNeed / linearNeed;
-                handled = original * ratio;
-                LinearXp.LOGGER.debug("LINEAR计算结果 - 比率: {}, 结果: {}", ratio, handled);
-                yield handled;
-            }
-            case FORMULA -> {
-                int levelNeed = calculateExperience(level);
-                int formulaBase = ExperienceManager.formulaBase();
-                double formulaneed = calculateFormula(ExperienceManager.formula(),formulaBase,level);
-                LinearXp.LOGGER.debug("FORMULA模式 - 原版需求: {}, 公式需求: {} (基础: {}, 公式结果: {})",
-                        levelNeed, formulaneed, formulaBase, formulaneed);
-
-                if(formulaneed ==0){
-                    yield original;
-                }
-                double ratio = (double) levelNeed / formulaneed;
-                handled = original * ratio;
-                LinearXp.LOGGER.debug("FORMULA计算结果 - 比率: {}, 结果: {}", ratio, handled);
-                yield handled;
-            }
+    /**
+     * Vanilla points one raw point is worth at a level: vanilla's need over the configured cost.
+     *
+     * IridescentCraft patch: settings are read live from the config spec (see ExperienceManager)
+     * so linear-xp.toml edits apply without a restart. No debug lines here (upstream wrote three
+     * per call): a grant now asks for the ratio once per level it pays for.
+     */
+    private static double ratio(int level) {
+        double levelNeed = calculateExperience(level);
+        double cost = switch (ExperienceManager.xpMode()) {
+            case STATIC -> ExperienceManager.staticXp();
+            // 线性升级难度：基础 + 等级 × 加成
+            case LINEAR -> ExperienceManager.linearBase() + (double) ExperienceManager.linearAddition() * level;
+            case FORMULA -> calculateFormula(ExperienceManager.formula(), ExperienceManager.formulaBase(), level);
         };
-
-        return handled;
+        return (cost == 0) ? 1.0 : levelNeed / cost; // 避免除零
+    }
+    /**
+     * IridescentCraft patch: what a grant adds in accurate XP, converted level by level
+     * (see XpMath.credit). MultiplyXpDouble stays the rate of ONE level.
+     * @param original raw points of the grant
+     * @param level the player's level
+     * @param held accurate XP the player holds in that level
+     */
+    public static long creditAccurated(int original, int level, long held) {
+        return XpMath.credit(original, level, held, at -> MultiplyXpDouble(1, at));
     }
     /**
      * 计算经验倍率调整并转为精确经验值（乘以1000）

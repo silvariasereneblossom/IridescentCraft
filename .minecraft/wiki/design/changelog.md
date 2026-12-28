@@ -10,6 +10,7 @@ For where systems stand today, see the [Master Design Document](master.md) and t
 
 - **The Relic Broker takes the price it shows.** Shift-clicking a trade used to hand over the goods and leave the payment; now the payment is taken and the trade counts. A price above one stack is asked in Relic Essence Blocks plus loose essence, so the dear books cost what the list says (they had cost 128 at most). A row that is sold out stays sold out until dawn, and the Broker still buys relics after your ten purchases.
 - **Lich's Phylactery Shard is worn in a charm slot**; the slot it named before did not exist. **The Cursed Sigil of Pride now takes its 4 max health.** The curse was in the text and never applied.
+- **A large XP gain is paid level by level.** A big orb used to be converted at the price of the level you started on, which gave a low-level player far too few levels. A gain at a very high level can no longer freeze the server.
 
 ## December 2026: The Abyss at Tier 3, one cap for petals, two items out (28 December)
 
