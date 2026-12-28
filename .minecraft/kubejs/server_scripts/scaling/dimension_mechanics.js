@@ -47,6 +47,12 @@
 // `level.dayTime` (a method object, so the phase was NaN) and was never sent, and
 // it announced "more numerous and aggressive" mobs that nothing in the pack
 // implements. Git history holds it.
+// Retired 2026-12-28: the Dragon's Influence notice (tick_dragonsInfluence, with
+// its dragon lookup). Within 200 blocks of a living Ender Dragon it told the
+// player "The Dragon's presence empowers nearby enemies... (+15% mob stats)",
+// and nothing in the scripts or in the difficulty mod buffs a mob near a dragon
+// (audit 2026-12-28, scripts-combat A13). The claim is gone; a buff, if one is
+// wanted, is a design decision. Git history holds it.
 //
 // Whole file is one IIFE (body left at column 0); nothing here is used by
 // another script.
@@ -262,6 +268,12 @@ EntityEvents.hurt(icraft.guard('scaling/dimension_mechanics', 'EntityEvents.hurt
   // ── End: Ender Displacement (15% of attacks teleport player) ──
   // Design doc: 15% chance to teleport player 2-4 blocks randomly on hit
   // Warp Shield enchant: -5% chance per level (level 3 = immune)
+  // The landing is checked since 2026-12-28 (audit A14): randomTeleport is the
+  // chorus-fruit hop. It finds the ground below the target spot and refuses a
+  // spot with no ground under it (past an island's edge) or one that would put
+  // the player inside a block or in liquid; a refused hop leaves the player
+  // where they are. Until then teleportTo moved the player 3 blocks sideways
+  // unchecked, into a wall or over the void.
   if (dim === 'minecraft:the_end') {
     // Check for Warp Shield enchantment on armor
     let warpChance = 0.15 - getArmorEnchTotalLocal(target, 'icraft:warp_shield') * 0.05
@@ -272,7 +284,11 @@ EntityEvents.hurt(icraft.guard('scaling/dimension_mechanics', 'EntityEvents.hurt
       let newX = target.x + dx
       let newZ = target.z + dz
       let newY = target.y
-      target.teleportTo(newX, newY, newZ)
+      try {
+        target.randomTeleport(newX, newY, newZ, false)
+      } catch (e) {
+        core.warnOnce('dim.displacement', '[dimension_mechanics] Ender Displacement could not teleport (' + e + '): the hop is skipped')
+      }
     }
   }
 }))
@@ -557,54 +573,7 @@ EntityEvents.death(icraft.guard('scaling/dimension_mechanics', 'EntityEvents.dea
 }))
 
 
-// ─── End: Dragon's Influence ───
-// "A living Ender Dragon within 200 blocks (X/Z) of the player."
-// ServerLevel.getDragons() is the level's own typed lookup (every loaded,
-// living ender dragon); the answer is shared by all End players for 5 s. This
-// replaces a getEntitiesWithin() over a 400 x 256 x 400 box per player.
-var dragonCache = { t: -1, spots: [] }
-var endDragonSpots = function (level) {
-  var now = core.now(level)
-  if (dragonCache.t >= 0 && now >= dragonCache.t && (now - dragonCache.t) < 100) return dragonCache.spots
-  var spots = []
-  try {
-    level.getDragons().forEach(function (dragon) {
-      if (dragon && dragon.isAlive()) spots.push([dragon.x, dragon.y, dragon.z])
-    })
-  } catch (e) {
-    core.warnOnce('dim.dragons', '[dimension_mechanics] level.getDragons() threw: ' + e)
-  }
-  dragonCache = { t: now, spots: spots }
-  return spots
-}
-
-global.tick_dragonsInfluence = (event) => {
-  let player = event.player
-  if (!player) return
-  if (String(player.level.dimension) !== 'minecraft:the_end') return
-
-  let dragonAlive = false
-  let spots = endDragonSpots(player.level)
-  for (let i = 0; i < spots.length; i++) {
-    if (Math.abs(spots[i][0] - player.x) <= 200 && Math.abs(spots[i][2] - player.z) <= 200 &&
-        spots[i][1] >= 0 && spots[i][1] <= 256) {
-      dragonAlive = true
-      break
-    }
-  }
-
-  if (dragonAlive) {
-    if (!player.persistentData.contains('icraft_dragon_warned')) {
-      player.tell('§5§lThe Dragon\'s presence empowers nearby enemies... §r§7(+15% mob stats)')
-      player.persistentData.putBoolean('icraft_dragon_warned', true)
-    }
-  } else {
-    if (player.persistentData.contains('icraft_dragon_warned')) {
-      player.persistentData.remove('icraft_dragon_warned')
-    }
-  }
-}
-global.registerPlayerTick('tick_dragonsInfluence', 200, 0)
+// ─── End: Dragon's Influence: retired 2026-12-28 (see the header) ───
 
 
 // ─── End: Enhanced Void Corruption (time-based) ───

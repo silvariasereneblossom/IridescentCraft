@@ -266,6 +266,9 @@ BlockEvents.rightClicked(BROKER_BLOCK, icraft.guard('economy/relic_broker', 'Blo
 // Detects the world-day rollover and announces a restock once (new rotating stock
 // + everyone's daily purchase budget refreshed). global.* persists across /reload,
 // so a restart re-seeds the day silently (no spurious broadcast).
+// 2026-12-28: told to the players who are online, one by one. server.tell also
+// wrote the line to the console, so an EMPTY server logged it every Minecraft
+// day (72 lines a real day).
 global.icraftBrokerRestockTick = function (event) {
   // RHINO: `var`s (the old `const`s inside this try threw on every run and the
   // empty catch hid it, so the broadcast never fired).
@@ -276,7 +279,9 @@ global.icraftBrokerRestockTick = function (event) {
     if (global.icraftBrokerLastDay === undefined) { global.icraftBrokerLastDay = day; return }
     if (day !== global.icraftBrokerLastDay) {
       global.icraftBrokerLastDay = day
-      server.tell(Text.gold('☼ The Relic Broker has restocked: new rotating stock, and your daily trades are refreshed.'))
+      server.players.forEach(function (player) {
+        player.tell(Text.gold('☼ The Relic Broker has restocked: new rotating stock, and your daily trades are refreshed.'))
+      })
     }
   } catch (e) {
     if (!global.icraftBrokerRestockWarned) {
