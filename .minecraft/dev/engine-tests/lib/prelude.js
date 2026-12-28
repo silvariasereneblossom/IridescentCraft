@@ -68,6 +68,7 @@ var T_CLASS_MAP = {
   'net.minecraft.world.entity.LivingEntity': 'mk.W$Living',
   'net.minecraft.tags.DamageTypeTags': 'mk.W$DamageTypeTags',
   'net.minecraft.world.item.enchantment.EnchantmentHelper': 'mk.W$EnchantmentHelper',
+  'net.minecraft.world.entity.item.ItemEntity': 'mk.W$ItemEntity',
   'net.minecraft.resources.ResourceLocation': 'mk.W$RL',
   'net.minecraftforge.registries.ForgeRegistries': 'mk.W$ForgeRegistries',
   // kubejs/server_scripts/00_icraft_guard.js: the JDK class it throws an exit again with, and the exit class

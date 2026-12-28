@@ -638,6 +638,7 @@ public class W {
     public void setTicksFrozen(int t) { frozenTicks = t; }
     @RemapForJS("attack") public boolean hurt(Source s, float amount) { return false; }
     public void kjs$attack(float hp) { hurt(new Source("minecraft:generic", null, null), hp); }
+    @RemapForJS("distanceToEntitySqr") public double distanceToSqr(Entity o) { double a = x - o.x, b = y - o.y, c = z - o.z; return a * a + b * b + c * c; }
     @RemapForJS("distanceToEntity") public float distanceTo(Entity o) { double a = x - o.x, b = y - o.y, c = z - o.z; return (float) Math.sqrt(a * a + b * b + c * c); }
     public Sources damageSources() { return new Sources(); }
     @RemapForJS("getPersistentData") public Tag kjs$getPersistentData() { return kjsData; }
@@ -653,6 +654,7 @@ public class W {
     public void kjs$playSound(Object sound, float volume, float pitch) { sounds.add(String.valueOf(sound)); }
     public Set<String> getTags() { return tags; }
     public void kjs$setPosition(double a, double b, double c) { x = a; y = b; z = c; }
+    public void kjs$spawn() { lvl.addFreshEntity(this); }
     public void discard() { alive = false; removed = true; if (lvl != null) lvl.entities.remove(this); }
     @Override public String toString() { return typeId + "@" + (int) x + "," + (int) y + "," + (int) z; }
   }
@@ -661,6 +663,7 @@ public class W {
     final Stack stack;
     public ItemEntity(Level l, double x, double y, double z, Stack s) { super("minecraft:item", l, x, y, z); stack = s; }
     @Override public Stack kjs$getItem() { return stack; }
+    public void setDefaultPickUpDelay() { }
   }
 
   @RemapPrefixForJS("kjs$")
@@ -794,6 +797,11 @@ public class W {
     UUID owner;
     public Tamed(String typeId, Level l, double x, double y, double z, UUID owner) { super(typeId, l, x, y, z); this.owner = owner; }
     public UUID getOwnerUUID() { return owner; }
+    /** OwnableEntity.getOwner(): the owner as an entity of this level, null when not there */
+    public Living getOwner() {
+      if (owner != null) for (Entity e : lvl.entities) if (e instanceof Living && e.uuid.equals(owner)) return (Living) e;
+      return null;
+    }
   }
   /** a mod mob whose class has a public `type` field (Creeper Overhaul's BaseCreeper.type): shadows the `type` bean. */
   public static class ShadowTypeMob extends Mob {
@@ -848,6 +856,9 @@ public class W {
     public void kjs$addXP(int n) { xp += n; }
     int xp = 0;
     public void kjs$give(Stack s) { given.add(s); }
+    boolean spectator;
+    public Player t_spectate() { spectator = true; return this; }
+    @Override public boolean isSpectator() { return spectator; }
     public boolean isCreative() { return false; }
     public Profile getGameProfile() { return new Profile(name); }
     // gear lives in the inventory for the hands: keep the two views in step
@@ -915,6 +926,8 @@ public class W {
     @RemapForJS("getDimensionKey") public Key dimension() { return new Key(dim); }
     public RL kjs$getDimension() { return new RL(dim); }
     public Server getServer() { return server; }
+    /** ServerLevel.getPlayers(): the players in this level */
+    public List<Player> getPlayers() { List<Player> l = new ArrayList<>(); for (Player p : server.players) if (p.lvl == this) l.add(p); return l; }
     public LevelData getLevelData() { return new LevelData(this); }
     public Sources damageSources() { return new Sources(); }
     public List<Entity> kjs$getEntitiesWithin(AABB box) {
@@ -955,7 +968,10 @@ public class W {
     }
     public void kjs$spawnLightning(double x, double y, double z, boolean effectOnly, Player p) { lightning.add(x + "," + y + "," + z + (effectOnly ? " fx" : " real")); }
     public void kjs$spawnLightning(double x, double y, double z, boolean effectOnly) { kjs$spawnLightning(x, y, z, effectOnly, null); }
-    public Entity kjs$createEntity(EntityType t) { return new Mob(t.id, null, 0, 0, 0); }
+    public Entity kjs$createEntity(EntityType t) { Entity e = new Mob(t.id, null, 0, 0, 0); e.lvl = this; return e; }
+    /** ServerLevel.getDragonFight(): a suite puts its own stand-in here (T.set) */
+    Object dragonFight;
+    public Object getDragonFight() { return dragonFight; }
     public boolean addFreshEntity(Entity e) { e.lvl = this; entities.add(e); return true; }
     public void t_endTick(long ticks) { gameTime += ticks; for (Entity e : entities) if (e instanceof Living) ((Living) e).endTick(); }
   }

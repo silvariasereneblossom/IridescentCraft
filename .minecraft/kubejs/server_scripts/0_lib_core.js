@@ -71,6 +71,14 @@
 //                   core.eachMainSlot(player, fn)    -> fn(stack, slot, inv) for every non-empty stack of
 //                                                       those 36 slots; return true to stop
 //   player          core.playerTier(player)          -> 1..4: the highest tier_N stage the player holds
+//                   core.playersNear(entity, blocks) -> [players] of the entity's level within that many
+//                                                       blocks (spectators do not count)
+//   kill credit     core.bossKillers(entity, source) -> [players] a boss kill counts for: everyone within
+//                                                       64 blocks when it dies (the per-kill scaling's own
+//                                                       set), and the player who struck the blow or owns
+//                                                       the summon, pet or shot that did, however far.
+//                                                       Ask it AFTER you know the dead entity is one you
+//                                                       pay for: it says who, never whether.
 //   blocks          core.blockIfLoaded(level, x, y, z) | (level, blockPos)
 //                                                    -> the block, or null when its chunk is not loaded
 //                                                       (level.getBlock LOADS it; this never does)
@@ -861,6 +869,59 @@
     return seen
   }
 
+  // ---- kill credit ---------------------------------------------------------------
+  // WHO A BOSS KILL COUNTS FOR. One answer for every system that pays a boss kill to
+  // players (the boss rush, the exploration tokens, the first-kill rewards, the quest
+  // signals, the Witch's ink) and the one the per-kill scaling always gave: everyone
+  // within 64 blocks. Until 2026-12-28 those five asked `source.player`: in a group
+  // one player was paid, a kill by a summon or a pet paid nobody, and a boss that
+  // burned to death paid nobody, while the scaling raised everyone's next fight.
+  // Items a boss drops once (its loot) are not handed out through this.
+  var KILL_CREDIT_BLOCKS = 64
+
+  // getPlayers() as a call: ServerLevel also inherits a players() method, and a bean
+  // of that name is not guaranteed
+  var playersNear = function (entity, blocks) {
+    var out = []
+    var list = entity.level.getPlayers()
+    for (var i = 0; i < list.size(); i++) {
+      var p = list.get(i)
+      if (p.isSpectator()) continue
+      if (Number(p.distanceToEntitySqr(entity)) <= blocks * blocks) out.push(p)
+    }
+    return out
+  }
+
+  // the player behind an entity: the entity itself, the owner of a tamed animal or an
+  // Ars summon (getOwner), the summoner of an Iron's Spellbooks one (getSummoner).
+  // Three steps, for the summon of a summon. null: nobody, or the owner is offline.
+  var playerBehind = function (entity) {
+    var e = entity
+    for (var i = 0; i < 3 && e; i++) {
+      if (isPlayer(e)) return e
+      if (typeof e.getSummoner === 'function') e = e.getSummoner()
+      else if (typeof e.getOwner === 'function') e = e.getOwner()
+      else return null
+    }
+    return isPlayer(e) ? e : null
+  }
+
+  var bossKillers = function (entity, source) {
+    var out = playersNear(entity, KILL_CREDIT_BLOCKS)
+    var by = null
+    try {
+      by = playerBehind(attacker(source)) || playerBehind(direct(source))
+    } catch (e) {
+      warnOnce('bossKillers', '[icraft.core] bossKillers: the owner of the killing blow could not be read ' +
+        '(the players within ' + KILL_CREDIT_BLOCKS + ' blocks are credited): ' + e)
+    }
+    if (!by) return out
+    var id = String(by.uuid)
+    for (var i = 0; i < out.length; i++) if (String(out[i].uuid) === id) return out
+    out.push(by)
+    return out
+  }
+
   // ---- player tier --------------------------------------------------------------
   // The player's progression tier, 1..4: the HIGHEST `tier_N` stage they hold
   // (AStages; `tier_1` is the baseline, so a player with no stage is tier 1).
@@ -1337,6 +1398,8 @@
     eachMainSlot: eachMainSlot,
     idSet: idSet,
     playerTier: playerTier,
+    playersNear: playersNear,
+    bossKillers: bossKillers,
     blockIfLoaded: blockIfLoaded,
     finite: finite,
     isPlayer: isPlayer,

@@ -102,9 +102,28 @@ function exploreGiveTokens(player, tier, amount, label) {
   )
 }
 
+// A NAMED boss: the one-time first-kill bonus, then the repeat value.
+function explorePayNamed(player, entityId, tier, bossName) {
+  var pdata = player.persistentData
+  var fkKey = exploreFirstKillKey(entityId)
+  if (pdata.getBoolean(fkKey)) {
+    exploreGiveTokens(player, tier, EXPLORE_BOSS_REPEAT_TOKENS[tier], bossName)
+    return
+  }
+  pdata.putBoolean(fkKey, true)
+  exploreGiveTokens(player, tier, EXPLORE_BOSS_FIRST_TOKENS[tier], bossName + ' (first kill!)')
+  // `execute at`: a server-source command runs at world spawn in the
+  // Overworld, so a bare `~ ~ ~` put the sound out of the player's earshot.
+  player.server.runCommandSilent('execute at ' + player.username +
+    ' run playsound minecraft:ui.toast.challenge_complete player ' + player.username + ' ~ ~ ~ 0.5')
+}
+
 // =============================================================================
 // KILL HANDLER — minibosses pay every kill; named bosses pay a one-time
-// first-kill bonus then a repeat-kill value thereafter.
+// first-kill bonus then a repeat-kill value thereafter. Paid to every player the
+// kill counts for (core.bossKillers: within 64 blocks when it dies, and the player
+// or the owner of the summon that struck the blow) since 2026-12-28; until then to
+// the player of the killing blow alone.
 // =============================================================================
 // RHINO-SAFETY: this closure fires on every kill, so it uses `var` (NOT const/
 // let — KubeJS's Rhino throws "redeclaration of var" on a const/let in a
@@ -113,43 +132,23 @@ function exploreGiveTokens(player, tier, amount, label) {
 EntityEvents.death(icraft.guard('exploration/codex_exploration_kills', 'EntityEvents.death', event => {
   try {
     var entity = event.entity
-    var source = event.source
-    if (!entity || !source || !source.player) return
-    var player = source.player
+    if (!entity) return
     // The boss this entity IS (boss registry, `sameAs`): a boss the game hands out
     // under a second entity id (the Wither: progressivebosses:wither) is paid as
     // that boss, and its first-kill flag is the boss's one flag.
     var entityId = icraft.bosses.canon(global.icraft.core.entityId(entity))
-
-    // --- NAMED boss? (one-time first-kill bonus, then repeat value) ---
     var namedTier = NAMED_BOSS_TIER[entityId]
-    if (namedTier !== undefined) {
-      var pdata = player.persistentData
-      var fkKey = exploreFirstKillKey(entityId)
-      var bossName = entity.name ? entity.name.string : entityId
-      var amt
-      if (!pdata.getBoolean(fkKey)) {
-        pdata.putBoolean(fkKey, true)
-        amt = EXPLORE_BOSS_FIRST_TOKENS[namedTier]
-        exploreGiveTokens(player, namedTier, amt, bossName + ' (first kill!)')
-        // `execute at`: a server-source command runs at world spawn in the
-        // Overworld, so a bare `~ ~ ~` put the sound out of the player's earshot.
-        player.server.runCommandSilent('execute at ' + player.username +
-          ' run playsound minecraft:ui.toast.challenge_complete player ' + player.username + ' ~ ~ ~ 0.5')
-      } else {
-        amt = EXPLORE_BOSS_REPEAT_TOKENS[namedTier]
-        exploreGiveTokens(player, namedTier, amt, bossName)
-      }
-      return // a named boss is never also scored as a miniboss
-    }
-
-    // --- MINIBOSS? (every kill pays the flat tier value) ---
     var miniTier = MINIBOSS_TIER[entityId]
-    if (miniTier !== undefined) {
-      var miniAmt = EXPLORE_MINIBOSS_TOKENS[miniTier]
-      var name = entity.name ? entity.name.string : entityId
-      exploreGiveTokens(player, miniTier, miniAmt, name)
-      return
+    // asked before anyone is looked up: this runs on every death in the world
+    if (namedTier === undefined && miniTier === undefined) return
+    var bossName = entity.name ? entity.name.string : entityId
+
+    // everyone the kill counts for (core.bossKillers), each at their own rate
+    var killers = global.icraft.core.bossKillers(entity, event.source)
+    for (var i = 0; i < killers.length; i++) {
+      // a named boss is never also scored as a miniboss
+      if (namedTier !== undefined) explorePayNamed(killers[i], entityId, namedTier, bossName)
+      else exploreGiveTokens(killers[i], miniTier, EXPLORE_MINIBOSS_TOKENS[miniTier], bossName)
     }
   } catch (e) {
     console.warn('[codex_exploration_kills] death handler threw: ' + e)

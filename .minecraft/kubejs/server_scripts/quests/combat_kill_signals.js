@@ -29,9 +29,12 @@
 //     no player argument (it acts on the command source), so it did not parse.
 //     It is now `execute as <player> run heracles dummy <id>`.
 //
-// COST: the killer's two flags are checked FIRST. Each signal is one-shot per
-// character, so once both are set the handler returns after two boolean reads,
-// before it touches the victim.
+// WHO: every player the kill counts for (core.bossKillers: within 64 blocks when it
+// dies, and the player or the owner of the summon that struck the blow). Until
+// 2026-12-28 the player of the killing blow alone.
+//
+// COST: the victim's two marks are read FIRST (two lookups in a compound that is
+// already in memory); players are looked up for an Apotheosis boss or champion only.
 //
 // RELOAD-SAFE: one EntityEvents.death listener; no item reg / Forge bus.
 // Whole file is one IIFE: server scripts share a single Rhino scope.
@@ -47,33 +50,28 @@
     killer.server.runCommandSilent('execute as ' + killer.username + ' run heracles dummy ' + dummyId)
   }
 
+  // each signal is one-shot per character
+  var signal = function (player, flag, dummyId) {
+    if (player.persistentData.getBoolean(flag)) return
+    player.persistentData.putBoolean(flag, true)
+    fireDummy(player, dummyId)
+  }
+
   EntityEvents.death(icraft.guard('quests/combat_kill_signals', 'EntityEvents.death', function (event) {
     try {
-      var src = event.source
-      if (!src) return
-      var killer = src.player
-      if (!killer) return
-      var pd = killer.persistentData
-      // Already-recorded signals need no work (see COST in the header).
-      var needBoss = !pd.getBoolean(FLAG_BOSS)
-      var needChampion = !pd.getBoolean(FLAG_CHAMPION)
-      if (!needBoss && !needChampion) return
-
       var victim = event.entity
       if (!victim) return
+      // the victim's two marks first: nearly every death ends here (see COST)
       var forgeData = victim.forgePersistentData
       if (!forgeData) return
+      var isBossKill = forgeData.getBoolean('apoth.boss')
+      var isChampionKill = forgeData.contains('apoth.miniboss')
+      if (!isBossKill && !isChampionKill) return
 
-      // --- Apotheosis boss ---
-      if (needBoss && forgeData.getBoolean('apoth.boss')) {
-        pd.putBoolean(FLAG_BOSS, true)
-        fireDummy(killer, 'killed_apoth_boss')
-      }
-
-      // --- Apotheosis champion (= miniboss, see header) ---
-      if (needChampion && forgeData.contains('apoth.miniboss')) {
-        pd.putBoolean(FLAG_CHAMPION, true)
-        fireDummy(killer, 'killed_champion')
+      var killers = global.icraft.core.bossKillers(victim, event.source)
+      for (var i = 0; i < killers.length; i++) {
+        if (isBossKill) signal(killers[i], FLAG_BOSS, 'killed_apoth_boss')
+        if (isChampionKill) signal(killers[i], FLAG_CHAMPION, 'killed_champion')
       }
     } catch (err) {
       // This fires on every kill: log a failure once, not once per kill.

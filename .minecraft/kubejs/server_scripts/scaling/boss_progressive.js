@@ -51,7 +51,7 @@
 // a Java string, and then the registry switch was off.
 // =============================================================================
 
-var PK_RADIUS_SQ = 64 * 64
+var PK_BLOCKS = 64                    // as far as core.bossKillers credits a kill
 var PK_COUNTS = 'icraft_boss_kills'   // player persistentData: { "<boss id>": kills }
 var PK_FLAG = 'icraft_pk_scaled'      // boss: core.spawnBuff flag
 var PK_AT = 'icraft_pk_kills'         // boss: the count it was fixed at
@@ -89,17 +89,9 @@ function pkKills(player, id) {
   return Number(data.getCompound(PK_COUNTS).getInt(String(id)))
 }
 
-// the players within 64 blocks of `entity`, in its level (spectators do not count). getPlayers() as a
-// call: ServerLevel also inherits a players() method, and a bean of that name is not guaranteed
+// the players within 64 blocks of `entity`, in its level (spectators do not count)
 function pkPlayersNear(entity) {
-  var out = []
-  var list = entity.level.getPlayers()
-  for (var i = 0; i < list.size(); i++) {
-    var p = list.get(i)
-    if (p.isSpectator()) continue
-    if (Number(p.distanceToEntitySqr(entity)) <= PK_RADIUS_SQ) out.push(p)
-  }
-  return out
+  return global.icraft.core.playersNear(entity, PK_BLOCKS)
 }
 
 function pkPercent(x) { return Math.round(x * 100) + ' %' }

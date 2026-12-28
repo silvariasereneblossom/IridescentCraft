@@ -35,8 +35,8 @@
                   "suites/registry.js", "lib/summary.js"]]
     },
     {
-      "name": "core-helpers", "kind": "harness", "fast": true, "ci": true, "expect": 52,
-      "about": "the engine-safe helpers of global.icraft.core: idSet answers a Java string, a JS string and a ResourceLocation alike; eachMainSlot walks slots 0-35 of an inventory that has no `size`; playerTier is the highest tier stage held; blockIfLoaded never reads a block of an unloaded chunk; warnOnce and now",
+      "name": "core-helpers", "kind": "harness", "fast": true, "ci": true, "expect": 61,
+      "about": "the engine-safe helpers of global.icraft.core: idSet answers a Java string, a JS string and a ResourceLocation alike; eachMainSlot walks slots 0-35 of an inventory that has no `size`; playerTier is the highest tier stage held; blockIfLoaded never reads a block of an unloaded chunk; bossKillers names who a boss kill counts for; warnOnce and now",
       "scopes": [["lib/honest.js", "lib/prelude.js", "lib/prelude_world.js",
                   {"load": ["server:00_icraft_guard.js", "server:0_lib_core.js", "server:0_lib_registry.js"]},
                   "suites/core_helpers.js", "lib/summary.js"]]
@@ -61,7 +61,7 @@
                   "suites/dupes.js", "lib/summary.js"]]
     },
     {
-      "name": "codex-submit", "kind": "harness", "fast": true, "ci": true, "snapshot": true, "expect": 57,
+      "name": "codex-submit", "kind": "harness", "fast": true, "ci": true, "snapshot": true, "expect": 62,
       "about": "gates/codex_progression_engine.js on an inventory that behaves like the real one: submit, balance and exchange read and take from the MAIN inventory only (slots 0-35, never worn armour or the off hand), take whole units from the lowest slot up and leave the remainder, stop at a resource's lifetime cap, mint the tier the player is working towards, spend exactly a threshold for the next tier and only with the stage below held (the strict ladder, ruling 8), and pay experience at tier 4 only",
       "scopes": [["lib/honest.js", "lib/prelude.js", "lib/prelude_world.js",
                   {"load": ["server:00_icraft_guard.js", "server:0_lib_core.js", "server:0_lib_registry.js"]},
@@ -70,11 +70,30 @@
                   "suites/codex_submit.js", "lib/summary.js"]]
     },
     {
-      "name": "boss-rush", "kind": "harness", "fast": true, "ci": true, "snapshot": true, "expect": 31,
-      "about": "gates/codex_boss_rush.js through its two handlers (a player kill, and /icraft codex bosses run through the Brigadier tree it registers): a roster boss counts once, a phase counts for its boss, a kill by no player or of no roster boss counts nothing; tier 1's threshold grants tier_2; tier 2's and tier 3's grant nothing without tier_2 / tier_3 held (the strict ladder of the Codex, ruling 8, carried to the rush: decision entry 91), the kills are kept and the player is told; the kill that buys the stage below climbs on; a stage below from another route is honoured at the next report. Rosters from the boss registry (10 / 18 / 43 since 2026-10-16)",
+      "name": "boss-rush", "kind": "harness", "fast": true, "ci": true, "snapshot": true, "expect": 37,
+      "about": "gates/codex_boss_rush.js through its two handlers (a player kill, and /icraft codex bosses run through the Brigadier tree it registers): a roster boss counts once, a boss of no roster counts nothing; tier 1's threshold grants tier_2; tier 2's and tier 3's grant nothing without tier_2 / tier_3 held (the strict ladder of the Codex, ruling 8, carried to the rush: decision entry 91), the kills are kept and the player is told; the kill that buys the stage below climbs on; a stage below from another route is honoured at the next report. Every player within 64 blocks is credited, and the player behind the killing blow (core.bossKillers); the Sins and Lucifer count for no roster, a saved set that still names them does not stand in for living bosses. Rosters from the boss registry (9 / 18 / 36 since 2026-12-28)",
       "scopes": [["lib/honest.js", "lib/prelude.js", "lib/prelude_world.js",
                   {"load": ["server:00_icraft_guard.js", "server:0_lib_core.js", "server:0_lib_registry.js", "server:gates/codex_boss_rush.js"]},
                   "suites/boss_rush.js", "lib/summary.js"]]
+    },
+    {
+      "name": "kill-credit", "kind": "harness", "fast": true, "ci": true, "expect": 21,
+      "about": "the systems that pay a boss kill, each through its own death handler: exploration tokens, first-kill rewards, the Apotheosis quest signals, the Witch of Ink and the dragon's advancements credit every player core.bossKillers names (the friend 60 blocks away, the owner of the summon that struck), not `source.player` alone; Lucifer's first phase pays nothing",
+      "scopes": [["lib/honest.js", "lib/prelude.js", "lib/prelude_world.js",
+                  {"js": "global.registerServerTick = function () {}; global.registerPlayerTick = function () {}; var KC_WITCHES = []; var AStageEvents = { added: function () {} }"},
+                  {"load": ["server:00_icraft_guard.js", "server:0_lib_core.js", "server:0_lib_registry.js"]},
+                  {"js": "global.icraft.origin = { is: function (p, layer, id) { return id === 'icraft:witch_of_ink' && KC_WITCHES.indexOf(String(p.username)) >= 0 } }"},
+                  {"load": ["server:exploration/codex_exploration_kills.js", "server:loot/iss_boss_first_kill.js", "server:quests/combat_kill_signals.js", "server:origins/witch_of_ink_progression.js", "server:gates/milestone_detection.js"]},
+                  "suites/kill_credit.js", "lib/summary.js"]]
+    },
+    {
+      "name": "dragon-gate", "kind": "harness", "fast": true, "ci": true, "expect": 19,
+      "about": "end/dragon_exploration_gate.js: a Dragon Summoning Crystal opens the gate for the first dragon, starts a real respawn when the dragon is dead (four End Crystals where Better End Island looks for them, tryRespawn, and a check that it runs), and is kept when a dragon lives, a respawn runs or it cannot start; a respawn is let through for players without a flag, a saved dragon is not deleted",
+      "scopes": [["lib/honest.js", "lib/prelude.js", "lib/prelude_world.js",
+                  {"js": "global.registerServerTick = function () {}; global.registerPlayerTick = function () {}"},
+                  {"load": ["server:00_icraft_guard.js", "server:0_lib_core.js", "server:0_lib_registry.js"]},
+                  {"load": ["server:end/dragon_exploration_gate.js"]},
+                  "suites/dragon_gate.js", "lib/summary.js"]]
     },
     {
       "name": "ascension", "kind": "harness", "fast": true, "ci": true, "snapshot": true, "expect": 73,

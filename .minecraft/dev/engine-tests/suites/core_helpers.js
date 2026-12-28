@@ -145,3 +145,31 @@ T_run('warnOnce and now: the two that were there', function () {
   T_tick(20)
   ok(Number(CH.now(ch_p)) === t0 + 20, 'and it advances with the world (+20 after 20 ticks)')
 })
+
+T_run('bossKillers: who a boss kill counts for', function () {
+  var ck_names = function (list) { return list.map(function (p) { return String(p.username) }).sort().join(',') }
+  var OW = 'minecraft:overworld'
+  var MSummon = __host.loadClass('mk.W$MagicSummon'), Tamed = __host.loadClass('mk.W$Tamed')
+  // a corner of the world of its own: the players of the tests above stand at 0,64,0
+  var a = T_newPlayer('KcNear', OW, 5000, 64, 0), b = T_newPlayer('KcEdge', OW, 5064, 64, 0), far = T_newPlayer('KcFar', OW, 5065, 64, 0)
+  T_newPlayer('KcGhost', OW, 5001, 64, 0).t_spectate()
+  T_newPlayer('KcNether', 'minecraft:the_nether', 5000, 64, 0)
+  var boss = T_mob('minecraft:wither', OW, 5000, 64, 0)
+  var by = function (actual, direct) { return new MSource('minecraft:mob_attack', actual, direct === undefined ? actual : direct) }
+  ok(ck_names(CH.playersNear(boss, 64)) === 'KcEdge,KcNear', 'playersNear: 64 blocks count, 65 do not; a spectator and a player of another dimension do not (' + ck_names(CH.playersNear(boss, 64)) + ')')
+  ok(ck_names(CH.bossKillers(boss, by(null))) === 'KcEdge,KcNear', 'a boss that burns to death counts for everyone near it')
+  ok(ck_names(CH.bossKillers(boss, by(a))) === 'KcEdge,KcNear', 'a near player who strikes the blow is counted once')
+  ok(ck_names(CH.bossKillers(boss, by(far))) === 'KcEdge,KcFar,KcNear', 'a player who strikes it from 65 blocks away is counted too')
+  var summon = new MSummon('irons_spellbooks:summoned_zombie', T_OW, 5000, 64, 0)
+  summon.setSummoner(far)
+  ok(ck_names(CH.bossKillers(boss, by(summon))) === 'KcEdge,KcFar,KcNear', 'a summon strikes it: its summoner is counted')
+  var wolf = new Tamed('minecraft:wolf', T_OW, 5000, 64, 0, far.uuid)
+  ok(ck_names(CH.bossKillers(boss, by(wolf))) === 'KcEdge,KcFar,KcNear', 'a pet strikes it: its owner is counted')
+  var second = new MSummon('irons_spellbooks:summoned_vex', T_OW, 5000, 64, 0)
+  second.setSummoner(summon)
+  ok(ck_names(CH.bossKillers(boss, by(second))) === 'KcEdge,KcFar,KcNear', 'the summon of a summon: the player at the end of the chain')
+  var stray = new Tamed('minecraft:wolf', T_OW, 5000, 64, 0, null)
+  ok(ck_names(CH.bossKillers(boss, by(stray))) === 'KcEdge,KcNear' && ck_names(CH.bossKillers(boss, null)) === 'KcEdge,KcNear',
+    'a wild wolf, and a death with no source at all, add nobody')
+  ok(CH.bossKillers(T_mob('minecraft:wither', OW, 9000, 64, 0), by(null)).length === 0, 'nobody near and nobody behind the blow: an empty list')
+})

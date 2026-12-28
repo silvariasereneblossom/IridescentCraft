@@ -23,17 +23,23 @@
 // DRAGON END-ADVANCEMENTS — Dragon kill un-gates the vanilla End advancements
 // (NOT a tier grant; the framework handles the Dragon as the T4 finale).
 // -----------------------------------------------------------------------------
+const DRAGON_ADVANCEMENTS = ['kill_dragon', 'dragon_egg', 'respawn_dragon', 'dragon_breath']
+
 // Registered for the dragon only (2026-10-30, RAM audit F2): KubeJS picks the
 // handler in Java instead of this one building an id on every death.
 EntityEvents.death('minecraft:ender_dragon', icraft.guard('gates/milestone_detection', 'EntityEvents.death', event => {
+  // Every player in the dragon's level at the kill (2026-12-28): the same set the
+  // dragon gate marks (end/dragon_exploration_gate.js). Until then the player of the
+  // killing blow alone, so a group's others could not finish the Dragon capstone.
   // RHINO-SAFETY: var (not const) — closure-local in a repeatedly-invoked death handler.
-  var source = event.source
-  if (!source || !source.player) return
-  var player = source.player
-  player.server.runCommandSilent(`advancement grant ${player.username} only minecraft:end/kill_dragon`)
-  player.server.runCommandSilent(`advancement grant ${player.username} only minecraft:end/dragon_egg`)
-  player.server.runCommandSilent(`advancement grant ${player.username} only minecraft:end/respawn_dragon`)
-  player.server.runCommandSilent(`advancement grant ${player.username} only minecraft:end/dragon_breath`)
+  var players = event.entity.level.getPlayers()
+  for (var i = 0; i < players.size(); i++) {
+    var player = players.get(i)
+    if (player.isSpectator()) continue
+    DRAGON_ADVANCEMENTS.forEach(id => {
+      player.server.runCommandSilent(`advancement grant ${player.username} only minecraft:end/${id}`)
+    })
+  }
 }))
 
 // -----------------------------------------------------------------------------

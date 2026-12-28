@@ -139,51 +139,59 @@
   // ── Counter increment on boss kill ───────────────────────────────────────
   EntityEvents.death(icraft.guard('origins/witch_of_ink_progression', 'EntityEvents.death', function (event) {
     try {
-      var source = event.source
-      if (!source || !source.player) return
-      var player = source.player
-      if (!isWitchOfInk(player)) return
-
       var entity = event.entity
       if (!entity) return
-      var data = player.persistentData
-
-      var currentCount = data.getInt('icraft_witch_ink_counter') || 0
-      if (currentCount >= COUNTER_MAX) return
-
-      var addCount = isDimensionalBoss(entityId(entity)) ? 10 : minorBossPoints(entity)
-      if (addCount <= 0) return
-
-      var newCount = Math.min(currentCount + addCount, COUNTER_MAX)
-      data.putInt('icraft_witch_ink_counter', newCount)
-
-      var oldTier = Math.floor(currentCount / 10)
-      var newTier = Math.floor(newCount / 10)
-      if (newTier > oldTier) {
-        player.tell('§d[Witch of Ink]§r Your painted collection grows... (' + newCount + '/' + COUNTER_MAX + ')')
+      if (isDimensionalBoss(entityId(entity))) {
+        // a boss kill counts for everyone core.bossKillers names (2026-12-28; until
+        // then for the player of the killing blow alone)
+        var killers = global.icraft.core.bossKillers(entity, event.source)
+        for (var i = 0; i < killers.length; i++) addInk(killers[i], 10)
+        return
       }
-
-      if (newCount >= COUNTER_MAX) {
-        data.putBoolean('icraft_witch_penthesilea', true)
-        player.tell('§6§l[Blessing of Penthesilea]§r')
-        player.tell('§dYour mastery of ink and battle is complete.')
-        player.tell('§d+10% damage, +15% SP-to-AD conversion, +15% max HP.')
-        player.tell('§dPermanent: Haste I, Resistance I, Fire Resistance, Regen I.')
-        player.server.runCommandSilent(
-          'title ' + player.username + ' title {"text":"Blessing of Penthesilea","color":"light_purple","bold":true}'
-        )
-        player.server.runCommandSilent(
-          'title ' + player.username + ' subtitle {"text":"Your painted army stands eternal","color":"white"}'
-        )
-        applyPenthesileaBuffs(player)
-      }
-
-      syncToJar(player)
-      applyPenthesileaHP(player)
+      // the lesser marks stay the killer's own
+      var source = event.source
+      if (!source || !source.player || !isWitchOfInk(source.player)) return
+      addInk(source.player, minorBossPoints(entity))
     } catch (e) {
       warnThrew('boss-kill counter', e)
     }
   }))
+
+  // one player's ink for one kill (a no-op for anyone who is not a Witch of Ink)
+  function addInk(player, addCount) {
+    if (addCount <= 0 || !isWitchOfInk(player)) return
+    var data = player.persistentData
+
+    var currentCount = data.getInt('icraft_witch_ink_counter') || 0
+    if (currentCount >= COUNTER_MAX) return
+
+    var newCount = Math.min(currentCount + addCount, COUNTER_MAX)
+    data.putInt('icraft_witch_ink_counter', newCount)
+
+    var oldTier = Math.floor(currentCount / 10)
+    var newTier = Math.floor(newCount / 10)
+    if (newTier > oldTier) {
+      player.tell('§d[Witch of Ink]§r Your painted collection grows... (' + newCount + '/' + COUNTER_MAX + ')')
+    }
+
+    if (newCount >= COUNTER_MAX) {
+      data.putBoolean('icraft_witch_penthesilea', true)
+      player.tell('§6§l[Blessing of Penthesilea]§r')
+      player.tell('§dYour mastery of ink and battle is complete.')
+      player.tell('§d+10% damage, +15% SP-to-AD conversion, +15% max HP.')
+      player.tell('§dPermanent: Haste I, Resistance I, Fire Resistance, Regen I.')
+      player.server.runCommandSilent(
+        'title ' + player.username + ' title {"text":"Blessing of Penthesilea","color":"light_purple","bold":true}'
+      )
+      player.server.runCommandSilent(
+        'title ' + player.username + ' subtitle {"text":"Your painted army stands eternal","color":"white"}'
+      )
+      applyPenthesileaBuffs(player)
+    }
+
+    syncToJar(player)
+    applyPenthesileaHP(player)
+  }
 
   // ── Damage in + out are applied in Java (iridescent_tetra_expansion mod) ──
   // KubeJS's EntityEvents.hurt wrapper exposes getDamage() but no settable
