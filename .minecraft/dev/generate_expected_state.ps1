@@ -262,6 +262,11 @@ function Write-Utf8NoBom {
     [System.IO.File]::WriteAllText($Path, $Text, $enc)
 }
 
+# ConvertTo-Json is not one format: Windows PowerShell 5.1 aligns with long runs of
+# spaces, writes two after a colon and escapes ' & < > as \u00XX; PowerShell 7 does
+# none of that. The gate runs on either (the hook takes pwsh when it finds one, the
+# Action runs 5.1), so the comparison ignores that layout and nothing else.
+#
 # The manifest text as -Check compares it: LF, no trailing newline, and the VALUE
 # of the one top-level "generated_from" line blanked (see the header: provenance,
 # different in every checkout whose HEAD is not the commit it was written at).
@@ -271,7 +276,10 @@ function Get-ComparableManifest {
     param([string]$Text)
     $t = ($Text -replace "`r`n", "`n").TrimEnd("`n")
     $rx = New-Object System.Text.RegularExpressions.Regex('"generated_from"(\s*):(\s*)"[^"]*"')
-    return $rx.Replace($t, '"generated_from"$1:$2"-"', 1)
+    $t = $rx.Replace($t, '"generated_from"$1:$2"-"', 1)
+    $t = [regex]::Replace($t, '(?m)^[ \t]+', '')
+    $t = [regex]::Replace($t, '(?<="):[ \t]+', ':')
+    return $t.Replace('\u0027', "'").Replace('\u0026', '&').Replace('\u003c', '<').Replace('\u003e', '>')
 }
 
 $stale = @()

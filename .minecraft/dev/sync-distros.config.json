@@ -19,13 +19,22 @@
     "kubejs/server_scripts/example.js",
     "kubejs/server_scripts/validate_recipe_removals.js"
   ],
+  "SUBSET_WATCHED": [
+    {
+      "path": "kubejs/client_scripts",
+      "KNOWN_ABSENT": {
+        "server_distribution": ["kubejs/client_scripts/attribute_tooltips.js", "kubejs/client_scripts/sync_status_warning.js", "kubejs/client_scripts/terramity_unholy_lance_tooltip.js"],
+        "distribution/client": []
+      }
+    }
+  ],
   "_architecture_notes": {
     "the_rule": "Per CLAUDE.md 'Distribution Sync': all changes to kubejs, configs, datapacks, or lang files must be mirrored to all three distros (main, server_distribution, distribution/client). In practice this script enforces a conservative subset (server_scripts + startup_scripts) where divergence is almost always a real bug; the rest is left to manual discipline or other tools.",
     "kubejs/server_scripts": "WATCHED. Authoritative source is main; distros mirror. As of the post-cutover audit, server_distribution had 140 files vs main's 139 (one orphan) -- ground-truth which to keep before installing the hook.",
     "kubejs/startup_scripts": "WATCHED. Authoritative source is main; distros mirror.",
     "cleanup_stale_jars.ps1": "WATCHED (single file). The shared mod-hygiene script MUST be byte-identical across main + the two distros; it had silently diverged (server copy missing iridescent_relics in its allowlist) -> #70. Authoritative source is the main copy; distros mirror. NOTE: the server-runtime SEED copy at server_distribution/'IridescentCraft Dedicated Server'/ is outside this distro-root model -> now auto-mirrored via EXTRA_MIRRORS (2026-06-07); Layer 2.5 manifest-keep remains the non-fatal backstop.",
     "custom_jars_manifest.json": "WATCHED (single file). The SHA-256 manifest is the single source of truth for custom-jar identity AND (as of #70) the cleanup keep-decision. regen_custom_jars_manifest.ps1 writes all three identically; this gate verifies they stayed identical so a half-applied regen can't ship.",
-    "kubejs/client_scripts": "NOT WATCHED. server_distribution strips client_scripts that touch client-only classes (per CLAUDE.md Server Mod Compatibility Audit). distribution/client should mirror main but a single-direction-mirror check would need a per-distro WATCHED system this script doesn't yet support.",
+    "kubejs/client_scripts": "SUBSET_WATCHED (since 2026-12-28; before that nothing compared them). A distro may lack a client script, and then it is on that distro's KNOWN_ABSENT list; the ones it has are main's, byte for byte. Taking a script off the list and running -Fix ships it.",
     "kubejs/libraries": "EXCLUDED. KubeJS-generated IDE autocomplete stubs; never present in distros.",
     "kubejs/assets": "WATCHED (since 2026-06-07). The old 'varies legitimately' note was documenting DRIFT as design: audit found stale tetra lang (June 1 vs June 3) + a theabyss lang dir that never left main -> raw workbench IDs on tester screens. Client renders from ITS kubejs/assets, so distribution/client staleness is player-visible. Authoritative source is main; distros mirror.",
     "kubejs/config": "NOT WATCHED, except its icraft/ subfolder (next line). KubeJS-internal config files (probe-settings.json, etc) vary per environment.",

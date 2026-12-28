@@ -75,11 +75,14 @@ function Get-FilesUnder {
 }
 
 $mismatches = New-Object System.Collections.Generic.List[object]
+$cannot = New-Object System.Collections.Generic.List[string]     # a part of the gate that had nothing to look at
 
 foreach ($w in $Watched) {
     $mainRoot = Join-Path $Main $w
     if (-not (Test-Path $mainRoot)) {
-        Write-Host "[sync-distros] skip: $w not present under main"
+        # a watched path that is not there compares nothing: a renamed folder must be renamed
+        # in sync-distros.config.json too (until 2026-12-28 this was a "skip" line and exit 0)
+        $cannot.Add("WATCHED path '$w' does not exist under .minecraft") | Out-Null
         continue
     }
 
@@ -132,7 +135,7 @@ foreach ($pair in $ExtraMirrors) {
     $srcPath = Join-Path $Main $pair.source
     $dstPath = Join-Path $Main $pair.target
     if (-not (Test-Path $srcPath)) {
-        Write-Host "[sync-distros] skip extra-mirror: source missing: $($pair.source)"
+        $cannot.Add("EXTRA_MIRRORS source '$($pair.source)' does not exist under .minecraft") | Out-Null
         continue
     }
     $srcHash = (Get-FileHash $srcPath -Algorithm SHA256).Hash
@@ -141,6 +144,49 @@ foreach ($pair in $ExtraMirrors) {
         $mismatches.Add([pscustomobject]@{
             Kind = 'SEED'; Distro = (Split-Path $dstPath -Parent); Rel = $pair.target; Source = $srcPath; Target = $dstPath
         }) | Out-Null
+    }
+}
+
+# -----------------------------------------------------------------------------
+# SUBSET_WATCHED: folders of which a distro ships a part (kubejs/client_scripts:
+# the server has no use for most of them). What a distro has must be main's file;
+# what it lacks must be on its KNOWN_ABSENT list, so a new script nobody copied is
+# a finding too. -Fix copies both, unless the file is on the list.
+# -----------------------------------------------------------------------------
+$SubsetWatched = @()
+if ($Config.PSObject.Properties.Name -contains 'SUBSET_WATCHED') { $SubsetWatched = $Config.SUBSET_WATCHED }
+foreach ($sub in $SubsetWatched) {
+    $mainRoot = Join-Path $Main $sub.path
+    if (-not (Test-Path -LiteralPath $mainRoot)) { $cannot.Add("SUBSET_WATCHED path '$($sub.path)' does not exist under .minecraft") | Out-Null; continue }
+    foreach ($d in $Distros) {
+        $distroName = $d.Substring($Main.Length + 1) -replace '\\', '/'
+        $absent = @()
+        if ($sub.KNOWN_ABSENT.PSObject.Properties.Name -contains $distroName) { $absent = @($sub.KNOWN_ABSENT.$distroName) }
+        $seen = @{}
+        foreach ($mainFile in (Get-FilesUnder $mainRoot)) {
+            $rel = $mainFile.FullName.Substring($Main.Length + 1)
+            $relForwardSlash = $rel -replace '\\', '/'
+            if (Test-Excluded $relForwardSlash) { continue }
+            $seen[$relForwardSlash] = $true
+            $distroHash = Get-FileHashOrNull (Join-Path $d $rel)
+            if ($null -eq $distroHash) {
+                if ($absent -notcontains $relForwardSlash) {
+                    $mismatches.Add([pscustomobject]@{ Kind = 'MISSING'; Distro = $d; Rel = $rel; Source = $mainFile.FullName }) | Out-Null
+                }
+            } elseif ($distroHash -ne (Get-FileHash -LiteralPath $mainFile.FullName -Algorithm SHA256).Hash) {
+                $mismatches.Add([pscustomobject]@{ Kind = 'DIVERGED'; Distro = $d; Rel = $rel; Source = $mainFile.FullName }) | Out-Null
+            } elseif ($absent -contains $relForwardSlash) {
+                $cannot.Add("$relForwardSlash is on $distroName's KNOWN_ABSENT list in sync-distros.config.json and is there: take it off the list") | Out-Null
+            }
+        }
+        foreach ($a in $absent) { if (-not $seen.ContainsKey($a)) { $cannot.Add("$a is on $distroName's KNOWN_ABSENT list in sync-distros.config.json and main has no such file: take it off the list") | Out-Null } }
+        foreach ($distroFile in (Get-FilesUnder (Join-Path $d $sub.path))) {
+            $rel = $distroFile.FullName.Substring($d.Length + 1)
+            if (Test-Excluded ($rel -replace '\\', '/')) { continue }
+            if (-not (Test-Path -LiteralPath (Join-Path $Main $rel))) {
+                $mismatches.Add([pscustomobject]@{ Kind = 'ORPHAN'; Distro = $d; Rel = $rel; Source = $distroFile.FullName }) | Out-Null
+            }
+        }
     }
 }
 
@@ -162,7 +208,7 @@ foreach ($pair in $ExtraMirrors) {
 $GeneratorPath = Join-Path $ScriptDir 'generate_expected_state.ps1'
 $expectedStateStale = $false
 if (-not (Test-Path $GeneratorPath)) {
-    Write-Host "[sync-distros] WARN: generate_expected_state.ps1 not found - skipping expected-state freshness check." -ForegroundColor Yellow
+    $cannot.Add('generate_expected_state.ps1 not found: the freshness of expected_state.json was not checked') | Out-Null
 } else {
     if ($Fix) {
         Write-Host "[sync-distros] -Fix: regenerating expected_state.json manifests in place..."
@@ -186,10 +232,18 @@ if (-not (Test-Path $GeneratorPath)) {
 $CustomJarScript = Join-Path $ScriptDir 'verify-custom-jars.ps1'
 $customJarBad = $false
 if (-not (Test-Path $CustomJarScript)) {
-    Write-Host "[sync-distros] WARN: verify-custom-jars.ps1 not found - skipping custom-jar gate." -ForegroundColor Yellow
+    $cannot.Add('verify-custom-jars.ps1 not found: the custom jars were not checked') | Out-Null
 } else {
     if ($Fix) { & $CustomJarScript -Fix } else { & $CustomJarScript -Check }
     if ($LASTEXITCODE -ne 0) { $customJarBad = $true }
+}
+
+if ($cannot.Count -gt 0) {
+    Write-Host ""
+    foreach ($c in $cannot) { Write-Host "[sync-distros] FAIL: $c" -ForegroundColor Red }
+    if ($mismatches.Count -gt 0) { $mismatches | Format-Table Kind, Rel, @{n='Distro';e={Split-Path $_.Distro -Leaf}} -AutoSize }
+    Write-Host "[sync-distros] The gate could not look at everything it watches (above). -Fix does not repair this."
+    exit 1
 }
 
 if ($mismatches.Count -eq 0 -and -not $expectedStateStale -and -not $customJarBad) {

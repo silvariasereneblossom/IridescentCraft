@@ -45,6 +45,7 @@ function New-Tree {
         Write-File ".minecraft/$d/kubejs/server_scripts/a.js" "console.log('a')`n"
         Write-File ".minecraft/$d/kubejs/server_scripts/sub/b.js" "console.log('b')`n"
         Write-File ".minecraft/$d/config/some-mod.toml" "x = 1`n"
+        Write-File ".minecraft/$d/config/it's & co.toml" "x = 1`n"      # characters 5.1 escapes in JSON and 7 does not
         Write-File ".minecraft/$d/config/apocalypse-common.toml" "rewritten = 'at runtime'`n"
         Write-File ".minecraft/$d/mods/.index/some-mod.pw.toml" "filename = 'some-mod.jar'`n"
         # outside the managed roots, and a volatile dir: neither may ever be listed
@@ -101,7 +102,7 @@ try {
     $m = [System.IO.File]::ReadAllText((Get-ManifestPath 'server_distribution'))
     Assert-Case 'the generator lists the managed roots and nothing else' (
         $g.Code -eq 0 -and $m -match '"kubejs/server_scripts/sub/b\.js"' -and $m -match '"mods/\.index/some-mod\.pw\.toml"' -and
-        $m -notmatch 'server\.properties' -and $m -notmatch 'kubejs/exported' -and ([regex]::Matches($m, '"sha256"')).Count -eq 5 -and
+        $m -notmatch 'server\.properties' -and $m -notmatch 'kubejs/exported' -and ([regex]::Matches($m, '"sha256"')).Count -eq 6 -and
         ([regex]::Matches($m, '"volatile"')).Count -eq 1) $m
 
     # ---- FRESH ---------------------------------------------------------------
@@ -111,6 +112,15 @@ try {
     } 0 'all manifests fresh'
     Test-Check 'FRESH: the manifest has CRLF line endings (a checkout that converted it)' {
         Edit-Manifest 'server_distribution' { param($t) ($t -replace "`r`n", "`n") -replace "`n", "`r`n" }
+    } 0 'all manifests fresh'
+
+    # The other edition's ConvertTo-Json: 7 indents by two and leaves ' and & alone, 5.1 aligns and escapes them.
+    Test-Check 'FRESH: the manifest was written by the other PowerShell edition' {
+        Edit-Manifest 'server_distribution' { param($t)
+            $t = [regex]::Replace($t, '(?m)^[ \t]+', '')
+            $t = [regex]::Replace($t, '":[ \t]+', '": ')
+            if ($t -match '\\u0027') { $t.Replace('\u0027', "'").Replace('\u0026', '&') } else { $t.Replace("it's & co", 'it\u0027s \u0026 co') }
+        }
     } 0 'all manifests fresh'
 
     # ---- STALE ---------------------------------------------------------------
@@ -134,6 +144,9 @@ try {
     } 1 '[STALE] server_distribution'
     Test-Check 'STALE: a file path that holds the text generated_from is still compared' {
         Write-File '.minecraft/server_distribution/config/generated_from.toml' "k = 1`n"
+    } 1 '[STALE] server_distribution'
+    Test-Check 'STALE: a name with an apostrophe is still compared' {
+        Edit-Manifest 'server_distribution' { param($t) $t -replace '(it)(''|\\u0027)(s )', '$1$2z ' }
     } 1 '[STALE] server_distribution'
     Test-Check 'STALE: the manifest is missing' { Remove-Item -LiteralPath (Get-ManifestPath 'distribution/client') -Force } 1 '[STALE] distribution/client'
 
