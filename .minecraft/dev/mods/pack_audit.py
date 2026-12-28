@@ -1441,7 +1441,7 @@ def main():
     logs_label = None
     if logs == 'auto':
         from server_logs import find_server_logs
-        logs, logs_label = find_server_logs(args.repo)
+        logs, logs_label = find_server_logs(args.repo, live=True)
     ctx['mixin_registered'], ctx['mixin_boots'] = registered_mixin_configs(logs) if logs else (None, 0)
 
     S = OrderedDict()

@@ -15,7 +15,11 @@ There is no test server, so this checks the pack against the real jars in two ha
 
 and then joins the two. It also lists every loaded loot table the game's own parser rejects
 (TABLE_REJECTED: an item or an entry / function / condition type name that is not registered), from
-the jars and from the last mirrored server boot log. Run from anywhere (PowerShell or Git Bash):
+the jars and from a full-pack server boot. That boot is the RECORDED one by default
+(dev/registry/loot_tables_rejected.txt, written with the registry snapshot by boot.ps1
+-WriteSnapshot), so the result depends on this checkout and the jars only; `--logs live` reads the
+live server's log instead, `--logs <folder>` any folder with a latest.log. Run from anywhere
+(PowerShell or Git Bash):
 
     python -I .minecraft/dev/audit_loot.py                 # full report on stdout
     python -I .minecraft/dev/audit_loot.py --summary       # counts only (before/after numbers)
@@ -24,8 +28,9 @@ the jars and from the last mirrored server boot log. Run from anywhere (PowerShe
 
 Exit code: 1 when the ENGINE section is non-empty (a script fails to load, a LootJS.modifiers
 handler or one of its icraft.section blocks throws, a builder has no actions: each of these drops
-modifiers in the game without a word in the loot itself) or when a finding is not listed in
-dev/loot_audit/accepted.txt; 0 otherwise. The handlers run behind the pack's real event guard
+modifiers in the game without a word in the loot itself), when a finding is not listed in
+dev/loot_audit/accepted.txt, or when a line of accepted.txt matches no finding any more (the finding
+was fixed: delete the line); 0 otherwise. The handlers run behind the pack's real event guard
 (kubejs/server_scripts/00_icraft_guard.js), so a throw is reported as GUARD_FAILED.
 
 Needs: Python 3.10+, a JDK (javac/java on PATH), and the PrismLauncher instance (the only place the
@@ -433,8 +438,28 @@ def choose_scripts(repo):
     return root, ordered, loaded, loot_files, recipe_files, info
 
 
-def server_log_order(repo):
-    logs, _ = find_server_logs(repo)
+RECORDED_REJECTS = os.path.join(HERE, "registry", "loot_tables_rejected.txt")
+
+
+def boot_logs(repo, choice):
+    """--logs -> (folder with latest.log or None, description). None = the recorded boot."""
+    if choice == "recorded":
+        try:
+            with open(os.path.join(HERE, "registry", "SOURCE.json"), encoding="utf-8") as f:
+                commit = json.load(f)["commit"][:8]
+        except (OSError, ValueError, KeyError) as ex:
+            sys.exit("the recorded boot (dev/registry/SOURCE.json) could not be read: %s" % ex)
+        return None, "not read: the recorded boot of %s (dev/registry)" % commit
+    if choice == "live":
+        logs, what = find_server_logs(repo, live=True)
+    else:
+        logs, what = (choice, choice) if os.path.isfile(os.path.join(choice, "latest.log")) else (None, "no latest.log in " + choice)
+    if not logs:
+        sys.exit("--logs %s: %s" % (choice, what))      # asked for by name: never a silent "nothing rejected"
+    return logs, what
+
+
+def server_log_order(logs):
     if not logs:
         return None
     log = os.path.join(logs, "kubejs", "server.log")
@@ -449,13 +474,15 @@ def server_log_order(repo):
     return order
 
 
-def boot_log_rejects(repo):
-    """Loot tables the dedicated server itself dropped at its last mirrored boot: ForgeHooks logs
-    `Couldn't parse element loot_tables:<id>` and the exception on the next line.
-    -> (boot stamp, {table id: reason}); (None, {}) when no server log can be read (server_logs.py)."""
-    logs, _ = find_server_logs(repo)
+def boot_log_rejects(logs, what):
+    """Loot tables a dedicated server itself dropped at a boot: ForgeHooks logs
+    `Couldn't parse element loot_tables:<id>` and the exception on the next line. Without a log folder:
+    the ids the recorded boot rejected (it keeps no reasons).
+    -> (boot stamp, {table id: reason})."""
     if not logs:
-        return None, collections.OrderedDict()
+        with open(RECORDED_REJECTS, encoding="utf-8") as f:
+            ids = [line.strip() for line in f if line.strip() and not line.startswith("#")]
+        return what.split(": ", 1)[1], collections.OrderedDict((i, RECORDED_REASON) for i in ids)
     log = os.path.join(logs, "latest.log")
     out, stamp, pending = collections.OrderedDict(), None, None
     try:
@@ -474,6 +501,9 @@ def boot_log_rejects(repo):
     except OSError:
         return None, {}
     return stamp, out
+
+
+RECORDED_REASON = "rejected (dev/registry/loot_tables_rejected.txt keeps the id, not the reason)"
 
 
 def type_literals(truth, names):
@@ -827,12 +857,12 @@ def build(truth, h, repo, extra, accepted):
                       "a comment line parses as the KubeJS file property `%s = %s` (any `//` line of the form `word word` "
                       "is a property, anywhere in the file): the file may be skipped" % (bad, props[bad][-1]),
                       severity="error" if rel in h["_loot_files"] else "warn")
-    stats["server logs read from"] = find_server_logs(repo)[1]
-    log_order = server_log_order(repo)
+    stats["server logs read from"] = extra["logs_what"]
+    log_order = server_log_order(extra["logs"])
     if log_order:
         mine = [r for r in h["_order_all"] if r in set(log_order)]
         theirs = [r for r in log_order if r in set(h["_order_all"])]
-        stats["load order model == last mirrored server log"] = "yes" if mine == theirs else "NO"
+        stats["load order model == that server log"] = "yes" if mine == theirs else "NO"
         if mine != theirs:
             first = next((i for i, (a, b) in enumerate(zip(mine, theirs)) if a != b), None)
             F.add(0, "ORDER_MODEL", "mismatch", "-", "the audit's script order differs from the mirrored server log at #%s: audit=%s log=%s"
@@ -1599,7 +1629,7 @@ def build(truth, h, repo, extra, accepted):
     #   jars      an `item` entry no installed mod has; an entry / function / condition type that is
     #             neither in the vanilla 1.20.1 registry nor named in a class of the installed mod it
     #             belongs to
-    #   boot log  what the dedicated server said at its last mirrored boot. The only proof for an item
+    #   boot log  what a full-pack server said at its boot (--logs; the recorded one by default). The only proof for an item
     #             that has a model or lang key yet is never registered (leftover assets), and for what
     #             is not modelled here (enchantment / block / potion ids, NBT strings, number providers).
     #             A logged reason the loaded copy no longer contains is stale (fixed since) and skipped.
@@ -1621,7 +1651,7 @@ def build(truth, h, repo, extra, accepted):
             return "`%s`: no class of the installed mod `%s` names it" % (name, ns)
         return None
 
-    boot_stamp, boot_rejects = boot_log_rejects(repo)
+    boot_stamp, boot_rejects = boot_log_rejects(extra["logs"], extra["logs_what"])
     boot_notes = {}
     rejected = collections.OrderedDict()        # table -> [reason]
     for tid, t in sorted(T.tables.items()):
@@ -1793,6 +1823,9 @@ def main():
     ap = argparse.ArgumentParser(description="Audit the pack's loot rules against the installed jars.")
     ap.add_argument("--mods", default=DEFAULT_MODS)
     ap.add_argument("--repo", default=DEFAULT_REPO, help="the repo's .minecraft folder")
+    ap.add_argument("--logs", default="recorded",
+                    help="which boot says what the server rejected: recorded (default: dev/registry), live (the live "
+                         "server over the share, read-only), or a folder with a latest.log")
     ap.add_argument("--no-cache", action="store_true", help="rescan every jar")
     ap.add_argument("--skip-truth", action="store_true", help="reuse dev/loot_audit/.cache/truth.json as is")
     ap.add_argument("--summary", action="store_true")
@@ -1808,6 +1841,8 @@ def main():
     except AttributeError:
         pass
 
+    logs, logs_what = boot_logs(args.repo, args.logs)
+
     accepted = set()
     acc_path = os.path.join(AUDIT, "accepted.txt")
     if os.path.exists(acc_path):
@@ -1820,6 +1855,7 @@ def main():
     h = run_harness(args, truth, args.repo)
     extra = scan_dimensions_and_glms(args.mods, args.repo)
     extra = dict(extra)
+    extra["logs"], extra["logs_what"] = logs, logs_what
     extra["script_mentions"] = script_mentions(args.repo)
     not_mocked = sorted({c["name"] for c in h["load_classes"] if not c["mocked"]})
     extra["missing_classes"] = class_exists(args.mods, not_mocked)
@@ -1877,8 +1913,8 @@ def main():
         for a in stale:
             print("  " + a)
     print()
-    print("[loot-audit] engine=%d findings=%d not_accepted=%d" % (len(engine), len(F.rows), len(fresh)))
-    sys.exit(1 if engine or fresh else 0)
+    print("[loot-audit] engine=%d findings=%d not_accepted=%d stale_accepted=%d" % (len(engine), len(F.rows), len(fresh), len(stale)))
+    sys.exit(1 if engine or fresh or stale else 0)
 
 
 if __name__ == "__main__":
