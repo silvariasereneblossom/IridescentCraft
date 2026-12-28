@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "07594c3c6",
+    "generated_from":  "7e6b22c1",
     "roots":  [
                   "kubejs",
                   "config",
@@ -96,10 +96,6 @@
                                                             "sha256":  "c8f160df0461b66afa61c921f3cefbc823dbf3e38e7fb6c3ccee210d1e67ca07",
                                                             "size":  3938
                                                         },
-                  "config/InventoryHUD/curios.json":  {
-                                                          "sha256":  "6f30778eea51cff38a269e3b3aa97038fd998b6aa8ad4a53f9123dd956113ddb",
-                                                          "size":  2431
-                                                      },
                   "config/JLFork/just_leveling-client.toml":  {
                                                                   "sha256":  "1baf894eaddbdd98dbc964cce0dab9a1f2e00f0497c2e646c3b04e7ad04e0ccc",
                                                                   "size":  271
@@ -164,10 +160,6 @@
                                                      "sha256":  "7d0e9364b7c84081ec46e06c6cdd4fc10b505bd2a561271372c50508b02fe283",
                                                      "size":  17866
                                                  },
-                  "config/MouseTweaks.cfg":  {
-                                                 "sha256":  "4069ce1a439d8c37453c1b1e9f2037e0942674c7e48723a39b37eab245792ad4",
-                                                 "size":  135
-                                             },
                   "config/NoChatReports/NCR-Client.json":  {
                                                                "sha256":  "edfe78d985fe67dce28104f3d87673e94c89134144451c291ecedcd2e2c3b480",
                                                                "size":  565
@@ -2135,18 +2127,10 @@
                                                        "sha256":  "0c3ae2aa28f2bfa0b6e4338b546fa3389f292124ffe162deda84c1d3372b967c",
                                                        "size":  1877
                                                    },
-                  "config/embeddium-fingerprint.json":  {
-                                                            "sha256":  "73062ff74f525b356d96f3135587371e24b25a8a9e7afbc393da4f50841c2a78",
-                                                            "size":  427
-                                                        },
                   "config/embeddium-mixins.properties":  {
                                                              "sha256":  "66bbef3dd895941e28db52d85ef5e8a1ecda6dc26377a47ff6dc623ece2f73fa",
                                                              "size":  268
                                                          },
-                  "config/embeddium-options.json":  {
-                                                        "sha256":  "b78e1a745d5080dc2e50dd192982aeb59f32b1645626b77ac38a2b725ea52122",
-                                                        "size":  851
-                                                    },
                   "config/enchantmentlevelcapindicator.json5":  {
                                                                     "sha256":  "ff10c6fabcebebab95bc76d21ff3f0f933926c0c06391751ea9528df11f01dbf",
                                                                     "size":  711
@@ -3723,10 +3707,6 @@
                                                 "sha256":  "8866ae58ed8ce46418743c0eaf9ac78417f0c883224654c1b0506c102d8f7aa7",
                                                 "size":  2381
                                             },
-                  "config/inventoryhud-client.toml":  {
-                                                          "sha256":  "b8375f8d6a1a3eaeaf5dd38673d6fe716bc11b53380c617bc311ba4b21da4f91",
-                                                          "size":  5297
-                                                      },
                   "config/iridescent_difficulty-common.toml":  {
                                                                    "sha256":  "f1f0723cd1b905068b2b7e3373c1d644dfacd203f1a11f241e8693aa78f641fa",
                                                                    "size":  8997
@@ -3975,14 +3955,6 @@
                                                          "sha256":  "22b4560c3dc05da35a70bb6611da0ce04cff295ab8c663afd58e725c396a24b3",
                                                          "size":  325
                                                      },
-                  "config/jade/jade.json":  {
-                                                "sha256":  "8d78952d8407c8f94ff0627d22245cb4f674acf3719359ac94acdc5d72160845",
-                                                "size":  974
-                                            },
-                  "config/jade/plugins.json":  {
-                                                   "sha256":  "7cff5309aa578b51e4713ea8af0cbed06f7b673c1f71062b06b4246530a0b857",
-                                                   "size":  3432
-                                               },
                   "config/jade/server-plugin-overrides.json":  {
                                                                    "sha256":  "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
                                                                    "size":  2
@@ -4239,10 +4211,6 @@
                                                        "sha256":  "cbc1f19ad49273dde46d3f7c888005e780a2ccde34933a543454b773d34cec34",
                                                        "size":  2308
                                                    },
-                  "config/oculus.properties":  {
-                                                   "sha256":  "ca995ce3e8f3dc6351b7ed22b7d3faddd0437d9e0629c31001ed173b00fcaa40",
-                                                   "size":  246
-                                               },
                   "config/origins-common.toml":  {
                                                      "sha256":  "c367d7d405ccb2260e3d025b27720fb6186cb2b4a3a28282f039c77afb327e26",
                                                      "size":  116815
@@ -5007,10 +4975,6 @@
                                                   "sha256":  "5f85b2c857c2561cf720745f724d20befce7bb58732083259a798263c0af99f2",
                                                   "size":  585
                                               },
-                  "config/sodium-extra-options.json":  {
-                                                           "sha256":  "75ede05efce546e59008efc5152da492508d9953d6c1bd4540e15b4e919f63d2",
-                                                           "size":  1460
-                                                       },
                   "config/sodium-extra.properties":  {
                                                          "sha256":  "a2f1b47c1eaa119ab34727f1d43c2506cb3d7f17ba8fb4efb49e20c8e0b58e70",
                                                          "size":  360
@@ -5283,34 +5247,14 @@
                                                        "sha256":  "366f0ef6b5ef068aa1e5ef636fa2ec723803b8bcf1b200f958ac99ec21edde72",
                                                        "size":  91
                                                    },
-                  "config/voicechat/category-volumes.properties":  {
-                                                                       "sha256":  "3747c48bcb3a60834f88f056ee9b3a025153b11f6ca88652b4bddebb77cea009",
-                                                                       "size":  44
-                                                                   },
-                  "config/voicechat/player-volumes.properties":  {
-                                                                     "sha256":  "cd385ca1eeda4df612631e2713cc6d503793157ef8bd5518d736429e6c1ae474",
-                                                                     "size":  42
-                                                                 },
                   "config/voicechat/translations.properties":  {
                                                                    "sha256":  "b258a94a5ed60fbf93b66c452c3d6e36b044f630741f90e5b13852a4805b235e",
                                                                    "size":  1168
                                                                },
-                  "config/voicechat/username-cache.json":  {
-                                                               "sha256":  "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                                                               "size":  2
-                                                           },
-                  "config/voicechat/voicechat-client.properties":  {
-                                                                       "sha256":  "55ad8a0a10a21e43ba3009f8a58d080d54a1a18a2bb36e661d11ab110bf85d82",
-                                                                       "size":  4897
-                                                                   },
                   "config/voicechat/voicechat-server.properties":  {
                                                                        "sha256":  "3e0f57361ec3f7b1b37307ac75506ae1432376405d67e0339399c8b2b3ddf16f",
                                                                        "size":  2391
                                                                    },
-                  "config/voicechat/voicechat-volumes.properties":  {
-                                                                        "sha256":  "33afebdb8ef07a3d774086931dec8d899f4da7aeba5b448fd4eee540ba5e02a2",
-                                                                        "size":  35
-                                                                    },
                   "config/waystones-common-1.toml.bak":  {
                                                              "sha256":  "c825bb6fa45fc883bf6cc4e6ba32851ff541ded1029e13d273a7aac75d8da240",
                                                              "size":  7776

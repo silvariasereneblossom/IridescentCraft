@@ -66,8 +66,46 @@ saves/
 *.rar
 
 # Runtime-generated configs (mods write on startup)
-config/oculus.properties
 config/packetfixer.properties
+
+# The player's own settings (untracked 2026-12-29, as options.txt was on 2026-08-27): a sync
+# must never re-impose them. The list the sync goes by is $PlayerFilePatterns in
+# distribution/client/sync_client.ps1; the pack's defaults, copied only when a player has
+# no such file, are in distribution/client/player_defaults/.
+/config/oculus.properties
+/config/embeddium-options.json
+/config/embeddium-fingerprint.json
+/config/sodium-extra-options.json
+/config/MouseTweaks.cfg
+/config/InventoryHUD/curios.json
+/config/inventoryhud-client.toml
+/config/voicechat/voicechat-client.properties
+/config/voicechat/player-volumes.properties
+/config/voicechat/category-volumes.properties
+/config/voicechat/voicechat-volumes.properties
+/config/voicechat/username-cache.json
+/config/jade/jade.json
+/config/jade/plugins.json
+/config/jade/sort-order.json
+/config/jei/jei-client.ini
+/config/jei/world/
+/distribution/client/config/oculus.properties
+/distribution/client/config/embeddium-options.json
+/distribution/client/config/embeddium-fingerprint.json
+/distribution/client/config/sodium-extra-options.json
+/distribution/client/config/MouseTweaks.cfg
+/distribution/client/config/InventoryHUD/curios.json
+/distribution/client/config/inventoryhud-client.toml
+/distribution/client/config/voicechat/voicechat-client.properties
+/distribution/client/config/voicechat/player-volumes.properties
+/distribution/client/config/voicechat/category-volumes.properties
+/distribution/client/config/voicechat/voicechat-volumes.properties
+/distribution/client/config/voicechat/username-cache.json
+/distribution/client/config/jade/jade.json
+/distribution/client/config/jade/plugins.json
+/distribution/client/config/jade/sort-order.json
+/distribution/client/config/jei/jei-client.ini
+/distribution/client/config/jei/world/
 config/fabric/
 
 # KubeJS runtime files

@@ -211,8 +211,16 @@ REM .pw.toml that origin removed cannot survive as an untracked leftover and
 REM fool cleanup_stale_jars into KEEPING the removed jar (cleanup builds its
 REM "expected" set from mods\.index\*.pw.toml). `reset --hard` already fixed
 REM the TRACKED index; this purges UNTRACKED stale tomls while preserving the
-REM client-only overlay (fancymenu/konkrete/melody -- present only in
-REM distribution\client\mods\.index, never in origin's main index).
+REM client-only overlay (present only in distribution\client\mods\.index,
+REM never in origin's main index).
+REM The player's own settings (shader, video, voice, JEI, Jade): the pack does not track
+REM them any more, so the reset leaves them alone. Put back one that a reset has just
+REM removed because the commit untracked it, and seed the pack's default where the player
+REM has none. The list is in sync_client.ps1.
+if exist "!MC_DIR!\distribution\client\sync_client.ps1" (
+    powershell -ExecutionPolicy Bypass -File "!MC_DIR!\distribution\client\sync_client.ps1" -SeedPlayerFiles "!MC_DIR!\distribution\client\player_defaults" -McDir "!MC_DIR!"
+)
+
 echo [prism_prelaunch] reconcile mods\.index ^(origin main + client-only overlay^)...
 if exist "!MC_DIR!\distribution\client\reconcile_client_index.ps1" (
     powershell -ExecutionPolicy Bypass -File "!MC_DIR!\distribution\client\reconcile_client_index.ps1" -McDir "!MC_DIR!" -InstanceDir "!INSTANCE_DIR!"
@@ -232,7 +240,7 @@ if exist "!MC_DIR!\distribution\client\download_mods.ps1" (
     powershell -ExecutionPolicy Bypass -File "!MC_DIR!\distribution\client\download_mods.ps1" -IndexDir "!MC_DIR!\mods\.index" -ModsDir "!MC_DIR!\mods"
     if errorlevel 1 (
         echo [prism_prelaunch] WARNING: one or more mod downloads FAILED.
-        echo [prism_prelaunch] See "!MC_DIR!\download_log.txt" for URLs tried.
+        echo [prism_prelaunch] See "!MC_DIR!\mods\download_log.txt" for URLs tried.
         echo [prism_prelaunch] The client may be missing mods and fail handshake with the server.
     )
 ) else (
