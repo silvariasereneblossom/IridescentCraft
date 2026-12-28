@@ -36,6 +36,10 @@ $staleDirs = @(
 $staleFiles = @(
   'config\paxi\datapacks\infinity_ham_blocker.zip',          # 2. dead datapack
   'config\paxi\datapacks\regular.json',                       # 2. inert loose json
+  # 10. removed from the repo 2026-12-28 (operator ruling 5; audit DW-02, DW-04). A diff sync
+  #     deletes them by itself; a full-zip sync leaves them, and Paxi loads every zip it finds.
+  'config\paxi\datapacks\ScalingHealth_NoCrystalDrops_AllVanilla.zip',
+  'config\paxi\datapacks\Towers_Of_The_Wild_Reworked.zip',
   'config\improvedmobs-common.toml',                          # 3. dead config
   # (4. packetfixer entries REMOVED from this list 2026-06-06: the mod was RESTORED
   #  to the pack - its stringSize/nbtMaxSize patches are load-bearing; vanilla's
