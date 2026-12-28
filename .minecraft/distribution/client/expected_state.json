@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "b93c8beb",
+    "generated_from":  "c0bf8869",
     "roots":  [
                   "kubejs",
                   "config",
@@ -7040,8 +7040,8 @@
                                                                                      "size":  386
                                                                                  },
                   "kubejs/data/more_curios_slots/recipes/extra_spellstone_slot.json":  {
-                                                                                           "sha256":  "4865b5406aa30afc71df39a6bcb24e5a93a2141b289f0326bc9c0a17cbd5d1e1",
-                                                                                           "size":  392
+                                                                                           "sha256":  "b9536f9500dd4f6d7276e1131ecade4931f3744bbbc9bb3021213b1ccb2d42a6",
+                                                                                           "size":  197
                                                                                        },
                   "kubejs/data/mowziesmobs/tags/worldgen/biome/has_structure/has_mowzie_structure.json":  {
                                                                                                               "sha256":  "205f62ced50abe4f76857ddafbbe273a7be037928519a86628e1b7e93a903055",
@@ -7388,8 +7388,8 @@
                                                                              "size":  6342
                                                                          },
                   "kubejs/server_scripts/economy/relic_broker.js":  {
-                                                                        "sha256":  "f32ac963bd2545c882ade79273eb16f47514f181b32dfb9bcc304c1ce15f06b2",
-                                                                        "size":  17188
+                                                                        "sha256":  "e28d7b4fde104110d84fee5b92c3f2c5963999eac736daa641033341819b2b11",
+                                                                        "size":  18494
                                                                     },
                   "kubejs/server_scripts/economy/relic_sink.js":  {
                                                                       "sha256":  "6ab685362ffa23c8fe8800f553d04fe179d46e112b971c35c680d6c0e8a69bcf",
@@ -7652,8 +7652,8 @@
                                                                        "size":  2631
                                                                    },
                   "kubejs/server_scripts/more_curios_slots_cap.js":  {
-                                                                         "sha256":  "708316c8ea3e19a9835fae0de798bd6d0c377573294d223c7c80c91ddde30370",
-                                                                         "size":  6696
+                                                                         "sha256":  "c2dd16ce2295187f2f88f54671b860fa54c364045f38e1cee833c31306084187",
+                                                                         "size":  6784
                                                                      },
                   "kubejs/server_scripts/mutant_xp_boost.js":  {
                                                                    "sha256":  "2e976c2e8eb05938267186aa35b408e58994ff011fdb6ef7815b42921d8836a2",
@@ -8808,7 +8808,7 @@
                                                                  "size":  356
                                                              },
                   "mods/.index/iridescent-relics.pw.toml":  {
-                                                                "sha256":  "1a310ad49b51c152d147fffd8b49e7f3ed90d8dac2a7dcb87a2dc8286da3be0c",
+                                                                "sha256":  "f1026c3865c7a0825ad6b9deed2d11fa0d6b3930632380b465bc5d6f7b08233a",
                                                                 "size":  353
                                                             },
                   "mods/.index/iridescent-tetra-expansion.pw.toml":  {

@@ -20,7 +20,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Lich's Phylactery Shard -- T2 boss relic (Twilight Lich / {@code twilightforest:lich}).
- * Spellstone slot, RARE. Boss-dropped (EMPTY {@link LootData}); see relic_boss_drops.js.
+ * Charm slot (the pack has no spellstone slot), RARE. Boss-dropped (EMPTY {@link LootData}); see relic_boss_drops.js.
  *
  * <p>Worn effect (framework leveling ability):
  * <ul>

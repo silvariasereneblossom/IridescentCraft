@@ -33,14 +33,10 @@ import net.minecraftforge.registries.ForgeRegistries;
  *       exactly -4 at every relic level and never surprise-scales as the relic is upgraded.</li>
  * </ul>
  *
- * <p><b>Negative-value note (verified):</b> the framework does NOT clamp negative stat values.
- * {@code StatData.initialValue} is a {@code Pair<Double,Double>} min/max with no non-negative
- * guard; {@code IRelicItem.randomizeStat} rolls {@code randomBetween(min,max)} (deterministic
- * when min==max==-4); {@code getAbilityValue} computes {@code current + points*step} (= -4 with
- * step 0) clamped only to {@code thresholdValue} ({@code [Double.MIN_VALUE, Double.MAX_VALUE]});
- * and {@code RelicItem.getAttributeModifiers} feeds {@code Modifier.getMultiplier()} straight into
- * a Curios {@code AttributeModifier} with {@code Operation.ADDITION}. The -4 therefore applies
- * intact as a true max-health penalty.
+ * <p><b>Negative-value note:</b> {@code getAbilityValue} clamps every stat to its
+ * {@code thresholdValue}, whose default lower bound is {@code Double.MIN_VALUE}: the smallest
+ * POSITIVE double, not the most negative one. A negative stat therefore needs an explicit
+ * threshold, or it reads 0. That is what happened to this curse until 2026-12-28 (audit REL-4).
  *
  * Authored on the proven {@link RemnantRelicItem} template.
  */
@@ -77,6 +73,7 @@ public class CursedSigilPrideItem extends RelicItem {
                         .ability(AbilityData.builder("curse")
                                 .stat(StatData.builder("amount")
                                         .initialValue(-4.0D, -4.0D)
+                                        .thresholdValue(-4.0D, -4.0D)
                                         .upgradeModifier(UpgradeOperation.ADD, 0.0D)
                                         .formatValue(value -> (double) Math.round(value * 10.0D) / 10.0D)
                                         .build())

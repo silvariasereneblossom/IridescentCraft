@@ -3,7 +3,7 @@ name = 'Iridescent Relics'
 side = 'both'
 
 [download]
-hash = '8ab8933c66547ac939117816a3eedb93b7fdd7e2f45c98bf583f4d38d5045b81'
+hash = 'c32c9e6dd9c70512de404d6d46b6047532ee3dcc7dc722ab5c85f77758f3bd27'
 hash-format = 'sha256'
 mode = 'url'
 url = 'https://raw.githubusercontent.com/silvariasereneblossom/IridescentCraft/main/.minecraft/server_distribution/mods/iridescent_relics-1.0.0.jar'

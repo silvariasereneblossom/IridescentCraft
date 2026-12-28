@@ -73,7 +73,7 @@ public class IridescentRelics {
     public static final RegistryObject<Item> SUNFEATHER_CHARM = ITEMS.register("sunfeather_charm",
         () -> new SunfeatherCharmItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant()));
 
-    // Lich's Phylactery Shard -- T2 (twilightforest:lich), spellstone, RARE. +cooldown reduction (ISS soft dep).
+    // Lich's Phylactery Shard -- T2 (twilightforest:lich), charm, RARE. +cooldown reduction (ISS soft dep).
     public static final RegistryObject<Item> PHYLACTERY_SHARD = ITEMS.register("phylactery_shard",
         () -> new PhylacteryShardItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant()));
 

@@ -36,6 +36,13 @@
 //     locked for good, and "Purchases left today" always read 10/10. The jar
 //     now owns both keys (RelicBroker.beginDay) and keeps them in the
 //     player's PlayerPersisted data, so the cap also survives death.
+//
+// 2026-12-28 -- the listed price is the price, and the stock is real (audit REL-1,
+// REL-2, REL-5, REL-6). An offer's cost is clamped to ONE stack of the cost item
+// (MerchantOffer.getCostA), so every row above 128 essence was charged 128: such a
+// price is now asked as essence blocks + loose essence, the offer's two cost slots.
+// The jar remembers per player what each row sold today, so `stock` holds across
+// openings, and the daily cap locks the purchases only, not the relic buy-back.
 // Whole file is one IIFE (body left at column 0): server scripts share a single
 // Rhino scope.
 // =============================================================================
@@ -48,6 +55,7 @@ var $MerchantOffer = Java.loadClass('net.minecraft.world.item.trading.MerchantOf
 
 var BROKER_BLOCK = 'iridescent_relics:relic_broker_stand'
 var ESSENCE = 'iridescent_relics:relic_essence'
+var ESSENCE_BLOCK = 'iridescent_relics:relic_essence_block'   // 9 essence (the recipes below)
 
 // ---- B2: daily cap + rotation -------------------------------------------------
 // ~10 purchases/day (operator decision 5). Enforced jar-side in the Merchant's
@@ -62,8 +70,10 @@ var BROKER_ROT_GROUPS = 2
 
 // ---- Catalog: tier-gated enchant BOOKS (cost in Relic Essence) ---------------
 // astages tier unlocks which rows show (T1 utility -> T3 chase -> T4 exclusives
-// that are normally untradeable). Levels kept vanilla-valid for v1; Apotheosis
-// over-max books can be added in the feel pass. {tier, ench, lvl, cost, stock}.
+// that are normally untradeable). `stock` = how many of the row ONE player can buy
+// per world day (the daily cap still counts every purchase). Levels kept
+// vanilla-valid for v1; Apotheosis over-max books can be added in the feel pass.
+// {tier, ench, lvl, cost, stock}.
 var BROKER_ENCHANTS = [
   // T1 -- utility
   { tier: 1, ench: 'minecraft:unbreaking',             lvl: 3, cost: 40, stock: 3 },
@@ -159,6 +169,17 @@ function brokerOffer(costStack, resultStack, maxUses) {
   return new $MerchantOffer(costStack, resultStack, maxUses, 0, 0.0)
 }
 
+// A purchase priced in Relic Essence. One cost slot holds one stack; a dearer row
+// asks for blocks in the first slot and the loose rest in the second (350 = 38
+// blocks + 8 essence), which is the exact price.
+function brokerEssenceOffer(cost, resultStack, maxUses) {
+  if (cost <= brokerEssence(1).maxStackSize) return brokerOffer(brokerEssence(cost), resultStack, maxUses)
+  var blocks = Item.of(ESSENCE_BLOCK, Math.floor(cost / 9))
+  var loose = cost % 9
+  if (loose === 0) return brokerOffer(blocks, resultStack, maxUses)
+  return new $MerchantOffer(blocks, brokerEssence(loose), resultStack, maxUses, 0, 0.0)
+}
+
 // World-day number (overworld), the daily rotation + cap-reset key.
 function brokerDay(server) {
   return Math.floor(Number(server.overworld().getDayTime()) / 24000)
@@ -177,13 +198,13 @@ function brokerBuildOffers(player, day) {
   var offers = new $MerchantOffers()
 
   BROKER_ENCHANTS.forEach(e => {
-    if (brokerShows(e, tier, day)) offers.add(brokerOffer(brokerEssence(e.cost), brokerEnchBook(e.ench, e.lvl), e.stock))
+    if (brokerShows(e, tier, day)) offers.add(brokerEssenceOffer(e.cost, brokerEnchBook(e.ench, e.lvl), e.stock))
   })
   BROKER_MATERIALS.forEach(m => {
-    if (brokerShows(m, tier, day)) offers.add(brokerOffer(brokerEssence(m.cost), Item.of(m.id, m.count), m.stock))
+    if (brokerShows(m, tier, day)) offers.add(brokerEssenceOffer(m.cost, Item.of(m.id, m.count), m.stock))
   })
   BROKER_SCROLLS.forEach(s => {
-    if (brokerShows(s, tier, day)) offers.add(brokerOffer(brokerEssence(s.cost), Item.of('irons_spellbooks:scroll', s.count), s.stock))
+    if (brokerShows(s, tier, day)) offers.add(brokerEssenceOffer(s.cost, Item.of('irons_spellbooks:scroll', s.count), s.stock))
   })
   BROKER_CONVENIENCE.forEach(c => {
     if (brokerShows(c, tier, day)) offers.add(brokerOffer(Item.of('minecraft:emerald', c.emerald), Item.of(c.id, c.count), c.stock))

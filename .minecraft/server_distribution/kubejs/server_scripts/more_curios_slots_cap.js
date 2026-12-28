@@ -33,9 +33,10 @@
 // RightClickItem before Item.use()), decide inside the try, cancel after it.
 //
 // Slots we keep (per tester 2026-04-22): curio, ring, necklace, bracelet,
-//                                        belt, back, body, charm, spellstone.
-// Removed from craftable: head, hands, feet (recipes disabled via
-// data/more_curios_slots/recipes/ overrides).
+//                                        belt, back, body, charm.
+// Removed from craftable: head, hands, feet, spellstone (recipes disabled via
+// data/more_curios_slots/recipes/ overrides). No mod or datapack of the pack
+// defines a `spellstone` slot, so its item could only fail (2026-12-28).
 // =============================================================================
 
 // Per-slot cap overrides. Default is +3 across the board; `back` is
@@ -51,8 +52,7 @@ const ICRAFT_SLOT_CAPS = {
   belt: 3,
   back: 1,
   body: 3,
-  charm: 3,
-  spellstone: 3
+  charm: 3
 }
 const ICRAFT_SLOTS = Object.keys(ICRAFT_SLOT_CAPS)
 // true = count the slots Curios says the player already unlocked (see header).

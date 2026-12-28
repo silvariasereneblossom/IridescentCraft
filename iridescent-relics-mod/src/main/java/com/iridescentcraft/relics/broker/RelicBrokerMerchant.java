@@ -2,14 +2,19 @@ package com.iridescentcraft.relics.broker;
 
 import com.iridescentcraft.relics.IridescentRelics;
 import javax.annotation.Nullable;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * A standalone (non-entity) {@link Merchant} backing the Relic Broker Stand's trade GUI.
@@ -20,10 +25,11 @@ import net.minecraft.world.item.trading.MerchantOffers;
  * the minimum it needs to render and run trades. It is deliberately NOT a villager entity,
  * so it sidesteps MCA's {@code overwriteOriginalVillagers} replacement.
  *
- * <p>The {@code default} {@link Merchant#openTradingScreen} does the menu + offer-sync; we
- * only implement the abstract surface. {@link #notifyTrade} increments the offer's use count
- * (vanilla relies on the merchant, not the menu slot, to do this — so stock/{@code maxUses}
- * limits work). The per-purchase hook for the B2 daily cap will attach here.
+ * <p>{@link #openTradingScreen} opens a {@link RelicBrokerMenu} instead of the plain
+ * {@code MerchantMenu}, whose shift-click needs an entity merchant (see there).
+ * {@link #notifyTrade} increments the offer's use count (vanilla relies on the merchant, not
+ * the menu slot, to do this — so stock/{@code maxUses} limits work), writes the purchase into
+ * the player's stock for the day and counts it against the daily cap.
  */
 public class RelicBrokerMerchant implements Merchant {
 
@@ -40,13 +46,53 @@ public class RelicBrokerMerchant implements Merchant {
         this.dailyCap = Math.max(0, dailyCap);
     }
 
-    /** Mark every offer out of stock (greys them out). Vanilla MerchantOffer has no public
-     *  setter, so increment uses to maxUses. */
-    void lockAllOffers() {
+    /** Selling a relic to the Broker (the result is essence): an uncapped sink, so it neither
+     *  counts against the daily cap nor is locked by it, and its stock is not remembered. */
+    static boolean isBuyback(MerchantOffer offer) {
+        return offer.getResult().is(IridescentRelics.RELIC_ESSENCE.get());
+    }
+
+    /** One row of the catalog, by what it sells: item, count and NBT (the enchantment of a book). */
+    static String offerKey(MerchantOffer offer) {
+        ItemStack result = offer.getResult();
+        CompoundTag tag = result.getTag();
+        return ForgeRegistries.ITEMS.getKey(result.getItem()) + "*" + result.getCount()
+                + ((tag != null) ? tag.toString() : "");
+    }
+
+    /** Mark every purchase out of stock (greys them out); the relic buy-back stays open.
+     *  Vanilla MerchantOffer has no public setter, so increment uses to maxUses. */
+    void lockPurchases() {
         for (MerchantOffer offer : this.offers) {
+            if (isBuyback(offer)) {
+                continue;
+            }
             while (!offer.isOutOfStock()) {
                 offer.increaseUses();
             }
+        }
+    }
+
+    /** Take what the player already bought today off the stock of freshly built offers. */
+    void applyBoughtToday(CompoundTag bought) {
+        for (MerchantOffer offer : this.offers) {
+            if (isBuyback(offer)) {
+                continue;
+            }
+            int uses = bought.getInt(offerKey(offer));
+            for (int i = 0; i < uses && !offer.isOutOfStock(); i++) {
+                offer.increaseUses();
+            }
+        }
+    }
+
+    @Override
+    public void openTradingScreen(Player player, Component title, int level) {
+        var opened = player.openMenu(new SimpleMenuProvider(
+                (id, inventory, who) -> new RelicBrokerMenu(id, inventory, this), title));
+        if (opened.isPresent() && !this.offers.isEmpty()) {
+            player.sendMerchantOffers(opened.getAsInt(), this.offers, level,
+                    this.getVillagerXp(), this.showProgressBar(), this.canRestock());
         }
     }
 
@@ -77,20 +123,35 @@ public class RelicBrokerMerchant implements Merchant {
         // what makes maxUses / out-of-stock work. Mirror that.
         offer.increaseUses();
 
-        // B2 ~10/day cap: count this trade in the player's persisted data; at the cap, lock the whole
-        // catalog (so the player can't trade more today) and tell them once. Selling relics
-        // BACK to the Broker (result = essence) is an uncapped sink, so it does NOT count.
-        boolean isBuyback = offer.getResult().is(IridescentRelics.RELIC_ESSENCE.get());
-        if (this.dailyCap > 0 && this.tradingPlayer != null && !isBuyback) {
+        // Selling relics BACK to the Broker is an uncapped sink: nothing to count.
+        if (this.tradingPlayer == null || isBuyback(offer)) {
+            return;
+        }
+        // The row's stock for the day: the offers are rebuilt at every opening, so what was
+        // bought has to be remembered with the player (beginDay clears it at dawn).
+        CompoundTag bought = RelicBroker.boughtToday(this.tradingPlayer);
+        String key = offerKey(offer);
+        bought.putInt(key, bought.getInt(key) + 1);
+
+        // B2 ~10/day cap: count this trade in the player's persisted data; at the cap, lock every
+        // purchase (so the player can't buy more today) and tell them once.
+        if (this.dailyCap > 0) {
             // RelicBroker.data = PlayerPersisted: the count must survive death (see there).
             var data = RelicBroker.data(this.tradingPlayer);
             int count = data.getInt(RelicBroker.TRADES_KEY) + 1;
             data.putInt(RelicBroker.TRADES_KEY, count);
             if (count >= this.dailyCap) {
-                lockAllOffers();
+                lockPurchases();
+                // The open screen holds its own copy of the offers: without this it goes on
+                // showing the locked rows as available.
+                if (this.tradingPlayer instanceof ServerPlayer serverPlayer
+                        && serverPlayer.containerMenu instanceof MerchantMenu menu) {
+                    serverPlayer.sendMerchantOffers(menu.containerId, this.offers, 1,
+                            this.getVillagerXp(), this.showProgressBar(), this.canRestock());
+                }
                 this.tradingPlayer.displayClientMessage(Component.literal(
                         "§e[Relic Broker]§7 You've used all " + this.dailyCap
-                                + " of today's trades. The Broker restocks at dawn."), false);
+                                + " of today's purchases. The Broker restocks at dawn; it still buys relics."), false);
             }
         }
     }

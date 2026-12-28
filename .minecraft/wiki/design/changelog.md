@@ -6,6 +6,11 @@ For where systems stand today, see the [Master Design Document](master.md) and t
 
 ---
 
+## December 2026: Honing, reforging and items that did not do what they said (28 December)
+
+- **The Relic Broker takes the price it shows.** Shift-clicking a trade used to hand over the goods and leave the payment; now the payment is taken and the trade counts. A price above one stack is asked in Relic Essence Blocks plus loose essence, so the dear books cost what the list says (they had cost 128 at most). A row that is sold out stays sold out until dawn, and the Broker still buys relics after your ten purchases.
+- **Lich's Phylactery Shard is worn in a charm slot**; the slot it named before did not exist. **The Cursed Sigil of Pride now takes its 4 max health.** The curse was in the text and never applied.
+
 ## December 2026: The Abyss at Tier 3, one cap for petals, two items out (28 December)
 
 - **The Abyss can be reached at Tier 3.** Its portal needed Loran, which is mined only in the End and in the Abyss itself. Two new Tier 3 recipes: the Abyss Portal Activator from three diamonds, a crying obsidian and a stick, and Unstable Obsidian (two blocks) from four obsidian, four Ender Pearls and a crying obsidian. A frame takes ten blocks. The Loran recipes still work. Drakara, a name on the Tier 3 boss rush, waits in the Abyss.

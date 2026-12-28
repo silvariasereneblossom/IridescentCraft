@@ -1,5 +1,5 @@
 {
-    "generated_at":  "2026-12-28T19:57:58Z",
+    "generated_at":  "2026-12-28T20:07:40Z",
     "generated_by":  "regen_custom_jars_manifest.ps1 on SILVSARHH-1 by silvariazemaitis",
     "algorithm":  "SHA-256",
     "jars":  {
@@ -36,8 +36,8 @@
                                                       "size":  103503
                                                   },
                  "iridescent_relics-1.0.0.jar":  {
-                                                     "sha256":  "8ab8933c66547ac939117816a3eedb93b7fdd7e2f45c98bf583f4d38d5045b81",
-                                                     "size":  52533
+                                                     "sha256":  "c32c9e6dd9c70512de404d6d46b6047532ee3dcc7dc722ab5c85f77758f3bd27",
+                                                     "size":  55129
                                                  },
                  "iridescent_tetra_expansion-1.0.0.jar":  {
                                                               "sha256":  "5d26da7c7a50e580282c1eb3f62f8bd3063cb02272aba66a941878a24f97cbed",

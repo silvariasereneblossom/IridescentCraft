@@ -25,6 +25,9 @@ public final class RelicBroker {
     /** Key for the world day that count belongs to, inside {@link #data}. */
     public static final String DAY_KEY = "icraft_broker_day";
 
+    /** Key for what the player bought today per catalog row (offer key to count), inside {@link #data}. */
+    public static final String BOUGHT_KEY = "icraft_broker_bought";
+
     private RelicBroker() {
     }
 
@@ -57,9 +60,18 @@ public final class RelicBroker {
         return persisted;
     }
 
+    /** What the player bought today, per row; cleared by {@link #beginDay}. */
+    static CompoundTag boughtToday(Player player) {
+        CompoundTag data = data(player);
+        if (!data.contains(BOUGHT_KEY, Tag.TAG_COMPOUND)) {
+            data.put(BOUGHT_KEY, new CompoundTag());
+        }
+        return data.getCompound(BOUGHT_KEY);
+    }
+
     /**
      * KubeJS calls this when the Stand is opened, with the current world day: a new day
-     * clears the count. Returns the trades already used today. Keeping the reset here means
+     * clears the count and the per-row stock. Returns the trades already used today. Keeping the reset here means
      * the script never has to know where the counters are stored.
      */
     public static int beginDay(Player player, long day) {
@@ -67,6 +79,7 @@ public final class RelicBroker {
         if (!data.contains(DAY_KEY) || data.getLong(DAY_KEY) != day) {
             data.putLong(DAY_KEY, day);
             data.putInt(TRADES_KEY, 0);
+            data.remove(BOUGHT_KEY);
         }
         return data.getInt(TRADES_KEY);
     }
@@ -79,8 +92,9 @@ public final class RelicBroker {
     /**
      * Open the Broker trade GUI for {@code player} with the supplied {@code offers}.
      * Server-side only; silently no-ops off-thread/empty. {@code title} falls back to
-     * "Relic Broker". {@code dailyCap} (&gt;0) caps trades/day via the Merchant's notifyTrade;
-     * a same-day reopen after the cap was hit pre-locks the catalog.
+     * "Relic Broker". {@code dailyCap} (&gt;0) caps purchases/day via the Merchant's notifyTrade;
+     * a same-day reopen after the cap was hit pre-locks every purchase (not the relic buy-back).
+     * Each row's stock is per player and per day: what was bought today is taken off it here.
      */
     public static void open(Player player, MerchantOffers offers, Component title, int dailyCap) {
         if (!(player instanceof ServerPlayer serverPlayer)) {
@@ -93,10 +107,11 @@ public final class RelicBroker {
         }
         RelicBrokerMerchant merchant = new RelicBrokerMerchant(offers, dailyCap);
         merchant.setTradingPlayer(serverPlayer);
+        merchant.applyBoughtToday(boughtToday(serverPlayer));
         if (dailyCap > 0 && data(serverPlayer).getInt(TRADES_KEY) >= dailyCap) {
-            merchant.lockAllOffers();
+            merchant.lockPurchases();
         }
-        // Merchant's default openTradingScreen opens a MerchantMenu and sends the offers.
+        // Opens a RelicBrokerMenu (never the plain MerchantMenu: see there) and sends the offers.
         merchant.openTradingScreen(serverPlayer,
                 (title != null) ? title : Component.literal("Relic Broker"), 1);
     }
