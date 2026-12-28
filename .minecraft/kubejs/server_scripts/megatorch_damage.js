@@ -24,8 +24,15 @@
 //   - DAMAGE 10 with SWEEP_TICKS 10 (~= the vanilla 10-tick hurt-immunity
 //     window) lands ~once per cadence -> effective ~20 dmg/s through armor.
 //     For an instant-melt aura raise DAMAGE or lower SWEEP_TICKS.
-//   - NOTE: .monster includes BOSSES -- a megatorch placed by a boss arena will
-//     chip/melt that boss. If that's exploitable, add an HP/boss-tag exclusion.
+//   - BOSSES are left alone (operator ruling 4, 2026-12-28): #forge:bosses or the
+//     pack's boss registry, the same test as sunlight_smite.js. Until then the
+//     aura took about 20 health a second off 105 of the 111 boss types.
+//   - A mob is hit once per sweep however many megatorches reach it, and its hurt
+//     immunity is put back as it was. The aura used to refresh that immunity every
+//     10 ticks, so a player's hit of 10 or less did nothing 9 ticks out of 10.
+//
+// DUE FOR A REDESIGN (operator, 2026-12-28): spawn management is to become more
+// granular and to cost resources. Do not build on this aura.
 //
 // LOADED CHUNKS ONLY (2026-10-09, the "server OOMs every evening" leak):
 //   level.getBlock() on an UNLOADED chunk force-loads it to FULL. The registry
@@ -70,14 +77,29 @@
     }
   }
 
-  var damageAround = function (level, x, y, z) {
+  var BOSS_TAG = Java.loadClass('net.minecraft.tags.TagKey').create(
+    Java.loadClass('net.minecraft.core.registries.Registries').ENTITY_TYPE,
+    Java.loadClass('net.minecraft.resources.ResourceLocation').tryParse('forge:bosses'))
+
+  // `hit`: uuid -> true, the mobs this sweep has already damaged
+  var damageAround = function (level, x, y, z, hit) {
     var src = level.damageSources().magic()
     var ents = level.getEntitiesWithin(AABB.of(
       x - RADIUS, y - RADIUS, z - RADIUS,
       x + RADIUS, y + RADIUS, z + RADIUS))
     ents.forEach(function (e) {
       if (!e || !e.living || !e.monster) return
-      try { e.attack(src, DAMAGE) } catch (_) {}
+      try {
+        if (e.getEntityType().is(BOSS_TAG) || global.icraft.core.isBoss(e)) return
+        var id = String(e.uuid)
+        if (hit[id] === true) return
+        hit[id] = true
+        var immunity = e.invulnerableTime
+        e.attack(src, DAMAGE)
+        e.invulnerableTime = immunity
+      } catch (err) {
+        global.icraft.core.warnOnce('megatorch_damage:attack', '[megatorch-damage] a mob could not be damaged: ' + err)
+      }
     })
   }
 
@@ -85,6 +107,7 @@
     var server = event.server
     if (server.tickCount % SWEEP_TICKS !== 0) return
     try {
+      var hit = {}
       var it = server.getAllLevels().iterator()
       while (it.hasNext()) {
         var level = it.next()
@@ -100,7 +123,7 @@
           var x = pos.x, y = pos.y, z = pos.z
           // registry holds dreadlamps too -> keep only real megatorches
           if (String(level.getBlock(x, y, z).id) !== 'torchmaster:megatorch') continue
-          damageAround(level, x, y, z)
+          damageAround(level, x, y, z, hit)
         }
       }
     } catch (err) {
