@@ -866,6 +866,10 @@ public class W {
     public int getX() { return pos.getX(); }
     public int getY() { return pos.getY(); }
     public int getZ() { return pos.getZ(); }
+    public Level getLevel() { return lvl; }
+    public RL getDimension() { return new RL(lvl.dim); }
+    /** BlockContainerJS.hasTag(ResourceLocation): the tags a test gave the block with T.blockTag */
+    public boolean hasTag(RL tag) { Set<String> t = lvl.blockTags.get(getId()); return t != null && t.contains(tag.toString()); }
     public Stack getItem() { return new Stack(getId(), 1); }
     public List<Stack> getDrops() { return getDrops(null, Stack.EMPTY); }
     public List<Stack> getDrops(Entity e, Stack held) {
@@ -877,6 +881,7 @@ public class W {
       return l;
     }
     public void popItem(Stack s) { lvl.popped.add(s.id + " @ " + pos); }
+    public void popItemFromFace(Stack s, Object direction) { lvl.popped.add(s.id + " @ " + pos); }
   }
 
   public static class LevelData { final Level l; LevelData(Level l) { this.l = l; } public long getGameTime() { return l.gameTime; } }
@@ -893,6 +898,7 @@ public class W {
     final List<Entity> entities = new ArrayList<>();
     final Map<String, String> blocks = new HashMap<>();
     final Map<String, String> dropTable = new HashMap<>();
+    final Map<String, Set<String>> blockTags = new HashMap<>();
     final List<String> popped = new ArrayList<>();
     final List<String> destroyed = new ArrayList<>();
     final List<String> particles = new ArrayList<>();

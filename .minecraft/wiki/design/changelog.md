@@ -6,6 +6,18 @@ For where systems stand today, see the [Master Design Document](master.md) and t
 
 ---
 
+## December 2026: Bonus drops, death and the relic exchange (28 December)
+
+- **Bonus drops no longer pay for the block itself.** Fortune's Favor, Motherlode and Ore Processing pay extra drops from ore that grew in the world. They pay nothing when the block comes back whole (Silk Touch, ancient debris, a storage block) or when somebody placed it. Fortune's Favor now recognises ores properly, so Twilight Forest and Industrial Foregoing blocks no longer count as ore.
+- **Craft Bonus, Resourceful and Master Craftsman skip items you can craft back**, such as a storage block, its ingots and their nuggets. Every other craft works as before.
+- **Thrifty Hands returns plain building blocks only**: planks, stone, cobblestone, stone bricks, dirt, sand, wool and terracotta.
+- **Curios you can craft are worth nothing at the relic exchange.** Relics and curios you find or win from bosses keep their value.
+- **Young crops give back only what was planted.** Potatoes, carrots, wheat and beetroot pay their harvest when they are fully grown.
+- **Megatorches leave bosses alone**, and a mob between two megatorches is hurt once, not twice. Your own weak hits on a mob near a megatorch now land.
+- **The Glass Ring and the Daemonium Glass Ring are gone.** They can no longer be crafted or found, and existing rings are removed from your items when you log in or pick one up.
+- **The death penalty is taken when you respawn.** A Phantom that cheats death no longer pays it. Spectral Undeath now waits its full five minutes, whether or not you drink milk, and a real death resets it.
+- **Unused one-use items are no longer marked as broken**, and items marked that way by mistake are repaired by themselves.
+
 ## December 2026: Quests, the Codex and item texts say what the game does (28 December)
 
 - **Quest rewards can be held at the tier that pays them.** Fifteen rewards paid diamonds or manasteel to players who could not pick them up yet. They now pay gold, brass, emeralds, golden apples, mana powder and other materials of the quest's own tier. First Blood pays 50 experience points; it paid 50 levels by mistake.

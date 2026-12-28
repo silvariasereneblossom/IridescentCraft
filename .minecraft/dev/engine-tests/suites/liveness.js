@@ -146,7 +146,7 @@ T_run('liveness: the report `/icraft live` prints, filtered by name and by scrip
   var byName = icraft.live.report('tick_lv')
   ok(byName.never.join(',') === 'tick_lvBad@tick.server', 'filter "tick_lv": the one tick function that never fired (' + byName.never.join(',') + ')')
   var byScript = icraft.live.report('economy/relic_sink.js')
-  ok(byScript.never.join(',') === 'economy/relic_sink@ServerEvents.commandRegistry,economy/relic_sink@ServerEvents.tags' && byScript.features.fired.length === 2,
+  ok(byScript.never.join(',') === 'economy/relic_sink@ServerEvents.commandRegistry,economy/relic_sink@ServerEvents.loaded,economy/relic_sink@ServerEvents.tags' && byScript.features.fired.length === 2,
     'filter by script path: the registrations and the features of that script (' + byScript.never.join(',') + ' / ' + byScript.features.fired.join(',') + ')')
   var text = global.icraftLiveLines.server('relic')
   ok(/^server scripts: \d+ armed, \d+ fired, \d+ never fired, 0 FAILED; sections 0 of \d+ ran; features 2 of \d+ fired$/.test(text[0]), 'the first line counts (' + text[0] + ')')

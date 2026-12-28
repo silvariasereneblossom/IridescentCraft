@@ -93,6 +93,7 @@ public class T {
   public static void block(W.Level l, int x, int y, int z, String id) { l.blocks.put(x + "," + y + "," + z, id); }
   public static String blockAt(W.Level l, int x, int y, int z) { String s = l.blocks.get(x + "," + y + "," + z); return s == null ? "minecraft:air" : s; }
   public static void drop(W.Level l, String block, String item) { l.dropTable.put(block, item); }
+  public static void blockTag(W.Level l, String block, String tag) { l.blockTags.computeIfAbsent(block, k -> new java.util.HashSet<>()).add(tag); }
   public static void score(W.Server s, String who, String objective, int v) { s.scoreboard.set(who, objective, v); }
   public static void slot(W.Player p, int i, W.Stack s) { p.inv.slots[i] = s; }
   public static W.Hurt fireHurt(W.Living victim, W.Source source, double amount) {

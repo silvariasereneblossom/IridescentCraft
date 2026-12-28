@@ -45,8 +45,20 @@
       "name": "inventory-scan", "kind": "harness", "fast": true, "ci": true, "snapshot": true, "expect": 14,
       "about": "economy/relic_sink.js on a mock inventory that behaves like the real one: the scan visits slots, the deny list denies, the cap key is stable",
       "scopes": [["lib/honest.js", "lib/prelude.js", "lib/prelude_world.js",
-                  {"load": ["server:00_icraft_guard.js", "server:0_lib_core.js", "server:0_lib_registry.js", "server:economy/relic_sink.js"]},
+                  "lib/recipes.js",
+                  {"load": ["server:00_icraft_guard.js", "server:0_lib_core.js", "server:0_lib_registry.js", "server:0_lib_dupes.js", "server:economy/relic_sink.js"]},
                   "suites/inventory_scan.js", "lib/summary.js"]]
+    },
+    {
+      "name": "dupes", "kind": "harness", "fast": true, "ci": true, "expect": 54,
+      "about": "nothing the pack hands out for free can be run in a circle, and a death is paid for once (audit 2026-12-28). kubejs/server_scripts/0_lib_dupes.js (icraft.dupes) and the scripts that ask it, through their real handlers: Fortune's Favor, Motherlode, Ore Processing (never the block itself, never a placed block, `ore` read from the path or #forge:ores and not from `twilightforest:`), Craft Bonus and the craft refunds (never an item that crafts back; no recipe index = no bonus), Thrifty Hands (plain building blocks only), the relic sink (craftable = 0); death_penalty.js (an unused item of 1 durability is not broken, a wrong tag is cleared, the penalty is taken at the respawn and not for a cancelled death) and origins/phantom_undeath.js (milk does not re-arm it). The recipe objects are script-side stand-ins (lib/recipes.js); the same index was built from a real recipe manager on a small Forge server on 2026-12-28",
+      "scopes": [["lib/honest.js", "lib/prelude.js", "lib/prelude_world.js", "lib/hit/before_scripts.js", "lib/recipes.js",
+                  {"load": ["server:00_icraft_guard.js", "server:0_iss_guard.js", "server:0_lib_aptitudes.js", "server:0_lib_core.js", "server:0_lib_origins.js",
+                            "server:0_lib_registry.js", "server:0_lib_dupes.js", "server:0_tick_master.js",
+                            "server:death_penalty.js", "server:economy/relic_sink.js", "server:origins/phantom_undeath.js",
+                            "server:skills/justleveling_skills.js", "server:skills/skill_effects.js"]},
+                  {"js": "var DU_LIB = '${server:0_lib_dupes.js}'"},
+                  "suites/dupes.js", "lib/summary.js"]]
     },
     {
       "name": "codex-submit", "kind": "harness", "fast": true, "ci": true, "snapshot": true, "expect": 57,
@@ -135,7 +147,8 @@
       "name": "liveness", "kind": "harness", "fast": true, "ci": true, "expect": 46,
       "about": "ARMED and FIRED outside the guard: a tick function of 0_tick_master.js and a hurt handler of 0_lib_core.js are armed when registered and fired the first time they return (not when they throw, not behind a closed gate); a curated feature (the relic sink and its deny list) fires where it did its work; zzz_icraft_live.js prints the one summary line, compares with kubejs/config/icraft/live/expected.json, collects FIRED lines for a second, and never prints a player name",
       "scopes": [["lib/honest.js", "lib/prelude.js", "lib/prelude_world.js",
-                  {"load": ["server:00_icraft_guard.js", "server:0_lib_core.js", "server:0_lib_registry.js", "server:0_tick_master.js",
+                  "lib/recipes.js",
+                  {"load": ["server:00_icraft_guard.js", "server:0_lib_core.js", "server:0_lib_registry.js", "server:0_lib_dupes.js", "server:0_tick_master.js",
                             "server:economy/relic_sink.js", "server:zzz_icraft_live.js"]},
                   "suites/liveness.js", "lib/summary.js"]]
     },
