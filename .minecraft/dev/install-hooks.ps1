@@ -1,23 +1,14 @@
 # =============================================================================
 # install-hooks.ps1 - install the pre-push gate
 #
-# Writes a git pre-push hook that runs sync-distros.ps1 in detect-only mode
-# (push fails if any watched path is out of mirror across the three distros),
-# the mod index gate (dev/mods/mod_index.py check: the three mod indexes and
-# the client-only skip lists are generated from .minecraft/mods/.index),
-# the mod intake gate (dev/mods/intake.py check: every mod has an intake record
-# and a new mod owes no decision), the client asset overrides against the stamp
-# of their last check (dev/client_overrides; when a push touches a mod index, a
-# client jar or an override), a one-line report of the difficulty mod's and
-# Apotheosis's own lists against the registries (dev/rosters/external_lists.py;
-# never blocks), the Codex gate (dev/codex/codex.py check: the committed
-# iridescent_codex_data.jar is what the registries, configs and scripts build
-# now, and the book's hand-written text does not contradict them)
-# and, when a pushed commit touches a kubejs script, the three script lints
-# (lint_kubejs_rhino.js, lint_kubejs_traps.js, lint_kubejs_scope.py; any flag
-# blocks), the engine test suite, and the script load-order and catalogue
-# gate (dev/catalogue). Re-run with -Install after this template changes: the
-# installed hook is a copy, it does not follow the repo.
+# Writes a git pre-push hook that judges the commit being pushed and blocks the
+# push when a gate fails. What it runs, and when, is the comment at the top of the
+# hook itself ($hookContent below); each block explains its own gate. The same
+# state checks run on the pushed commit in the Actions kubejs-script-checks.yml,
+# delivery-checks.yml and the mod intake one, so a push from a clone without the
+# hook is still judged, after the fact.
+# Re-run with -Install after this template changes: the installed hook is a copy,
+# it does not follow the repo.
 # Bypass for emergencies: git push --no-verify.
 #
 # Run once after cloning the IridescentCraft repo on a new host:
@@ -54,46 +45,44 @@ if (-not (Test-Path $HooksDir)) {
 $PrePushPath = Join-Path $HooksDir "pre-push"
 $hookContent = @'
 #!/usr/bin/env bash
-# IridescentCraft pre-push gate. Five checks, in order:
-#   1. generate_modlist.ps1   - regenerate wiki/Mod-List.md from packwiz state
-#   2. mirror-wiki.ps1        - propagate pack-side wiki/ -> ../IridescentCraft.wiki/
-#   +  mods/mod_index.py check - the mod index gate (its own block, after step 2)
-#   +  mods/intake.py check  - the mod intake gate: every mod of the index has an intake record,
-#                                a new mod owes no decision (its own block, after the index gate)
-#   +  boot/registry_current.py - is dev/registry still a snapshot of this pack's mods (its own
-#                                block; only when a pushed commit touches the mod set or the snapshot)
+# IridescentCraft pre-push gate. The checks, in order ("+" = a self-contained block of its own):
+#   +  pushed tree             - the files the gates read are the ones of the commit being pushed. Every
+#                                gate below reads the working tree; this is what makes its answer one
+#                                about the commit
+#   1. generate_modlist.ps1    - regenerate wiki/Mod-List.md from packwiz state; blocks when that changes it
+#   +  mods/mod_index.py check - the mod index gate
+#   +  mods/intake.py check    - the mod intake gate: every mod of the index has an intake record,
+#                                a new mod owes no decision
+#   +  datapacks.py check      - every Paxi datapack zip is what its folder in datapack_sources/ holds,
+#                                and every load-order entry is shipped
+#   +  boot/registry_current.py - is dev/registry still a snapshot of this pack's mods (only when a
+#                                pushed commit touches the mod set or the snapshot)
 #   +  client_overrides.py --current - were the memory-saving client asset overrides in kubejs/assets
-#                                checked against the client jars of this tree (its own block; only when a
-#                                pushed commit touches a mod index, the client jars, an override or the stamp)
-#   +  validate_heracles_quests.py - the quest validator (its own block; only when a
-#                                pushed commit touches config/heracles/ in any distro)
-#   +  codex/codex.py check   - the Iridescent Codex against its sources: the committed jar is what the
+#                                checked against the client jars of this tree (only when a pushed commit
+#                                touches a mod index, the client jars, an override or the stamp)
+#   +  validate_heracles_quests.py - the quest validator (only when a pushed commit touches
+#                                config/heracles/ in any distro)
+#   +  codex/codex.py check    - the Iridescent Codex against its sources: the committed jar is what the
 #                                registries, configs and scripts build now, the hand-written text does not
-#                                contradict them (its own block, blocking; only when a pushed commit touches
-#                                one of `codex.py inputs`)
-#   +  rosters/external_lists.py check --summary - the difficulty mod's and Apotheosis's own
-#                                boss and dimension lists against the registries (its own block;
-#                                prints one line, NEVER blocks; only when a pushed commit touches
-#                                the registries, either config or the tool)
-#   3. KubeJS script lints    - lint_kubejs_rhino.js, lint_kubejs_traps.js,
-#                                lint_kubejs_scope.py; only when a pushed commit
-#                                touches a kubejs script (or one of the lints)
-#   +  lint_kubejs_traps.js --ratchet-base - the grandfathered counts of the commit being
-#                                pushed against the commit it is based on (its own block)
-#   3b. engine test suite     - dev/engine-tests/run.py fast + the method-ref
-#                                validator; only when a script, a test or a
-#                                pinned engine jar changed (blocking)
-#   +  catalogue/load_order.js, gen_catalogue.js --check - the script load order and every
-#                                constraint on it; the generated script catalogue is fresh (its
-#                                own block; only when a script, the catalogue or the liveness
-#                                manifest changed)
-#   4. sync-distros.ps1       - verify the three distros stayed in sync
-#   5. lessons-pre-push.ps1   - track commits-since-last-scan + optionally
-#                                auto-invoke scan-lessons.ps1 / qa-lessons.ps1
-# If steps 1-2 produce uncommitted changes, push is BLOCKED so author commits.
-# Step 3 blocks on any flag, and on a lint that could not run (no node / python):
-# these are script patterns that load without an error and never work in game.
-# Step 4 fails on divergence. Step 5 never blocks (best-effort instrumentation).
+#                                contradict them (only when a pushed commit touches one of `codex.py inputs`)
+#   +  rosters/external_lists.py check --summary - the difficulty mod's and Apotheosis's own boss and
+#                                dimension lists against the registries (prints one line, NEVER blocks; only
+#                                when a pushed commit touches the registries, either config or the tool)
+#   3. KubeJS script lints     - lint_kubejs_rhino.js, lint_kubejs_traps.js, lint_kubejs_scope.py; only
+#                                when a pushed commit touches a kubejs script (or one of the lints)
+#   +  lint_kubejs_traps.js --ratchet-base - the grandfathered counts of the commit being pushed
+#                                against the commit it is based on
+#   3b. engine test suite      - dev/engine-tests/run.py fast + the method-ref validator; only when a
+#                                script, a test or a pinned engine jar changed
+#   +  audit_loot.py           - the loot audit, on the instance's jars and the recorded boot; only when a
+#                                pushed commit touches what it reads, and only where the instance is
+#   +  catalogue/load_order.js, gen_catalogue.js --check - the script load order and every constraint on
+#                                it; the generated script catalogue is fresh (only when a script, the
+#                                catalogue or the liveness manifest changed)
+#   4. sync-distros.ps1        - the three distros are in sync, expected_state.json is fresh, the custom
+#                                jars match their manifest, their index markers and git
+# (There is no step 2 and no step 5: the wiki mirror is the Action sync-wiki.yml, the lessons
+# auto-capture was dropped.) A gate that could not run blocks too, or says that it was skipped.
 # Bypass for emergencies: git push --no-verify.
 
 # git feeds "<local ref> <local sha> <remote ref> <remote sha>" per pushed ref on
@@ -112,18 +101,77 @@ else
     PWSH=(powershell.exe -NoProfile -ExecutionPolicy Bypass)
 fi
 
+# --- The gates judge the pushed commit (blocking; one self-contained block) ---
+# Every gate below reads files from disk, and git pushes a commit. With uncommitted changes, or
+# with another commit checked out than the one being pushed, a gate passes on files nobody gets
+# (2026-12-28 audit, D12). So: the files the gates read must be those of the pushed commit, and
+# nothing untracked may lie in the folders they walk. Work in progress elsewhere (docs, the
+# launcher's other sources, scratch files) does not matter. Tags are not judged.
+# Self-contained: its own variables (TR_*), nothing but PUSHED and REPO_ROOT. Under a second.
+TR_ZERO=0000000000000000000000000000000000000000
+TR_GATED=(.minecraft/mods .minecraft/kubejs .minecraft/config .minecraft/datapack_sources
+    .minecraft/server_distribution .minecraft/distribution .minecraft/dev .minecraft/tools
+    .minecraft/wiki/Mod-List.md .minecraft/custom_jars_manifest.json .minecraft/cleanup_stale_jars.ps1
+    iridescent-launcher/icraft-core/src)
+TR_WALKED=(.minecraft/mods/.index .minecraft/kubejs/server_scripts .minecraft/kubejs/startup_scripts
+    .minecraft/kubejs/client_scripts .minecraft/kubejs/assets .minecraft/kubejs/data .minecraft/kubejs/config/icraft
+    .minecraft/config/paxi .minecraft/datapack_sources .minecraft/dev/mods/records)
+TR_MANAGED=(.minecraft/server_distribution/kubejs .minecraft/server_distribution/config
+    .minecraft/server_distribution/mods/.index .minecraft/distribution/client/kubejs
+    .minecraft/distribution/client/config .minecraft/distribution/client/mods/.index)
+TR_BAD=""
+TR_SEEN=0
+while read -r _tr_lref tr_lsha tr_rref _tr_rsha; do
+    [ -z "$tr_lsha" ] && continue
+    [ "$tr_lsha" = "$TR_ZERO" ] && continue
+    case "$tr_rref" in refs/heads/*) ;; *) continue ;; esac
+    TR_SEEN=1
+    if ! tr_out="$(git -C "$REPO_ROOT" diff --name-only "$tr_lsha" -- "${TR_GATED[@]}" 2>&1)"; then
+        echo "[pre-push] the working tree could NOT be compared with $tr_lsha: $tr_out"
+        exit 1
+    fi
+    if [ -n "$tr_out" ]; then
+        TR_BAD="$TR_BAD$(printf '%s\n' "$tr_out" | sed "s/^/  not as in ${tr_lsha:0:8}:  /")
+"
+    fi
+done <<EOF
+$PUSHED
+EOF
+if [ $TR_SEEN -eq 1 ]; then
+    # expected_state.json lists every file of the two distros' managed folders, git-ignored ones too,
+    # except the runtime folders generate_expected_state.ps1 leaves out
+    tr_out="$( { git -C "$REPO_ROOT" ls-files --others --exclude-standard -- "${TR_WALKED[@]}"
+                 git -C "$REPO_ROOT" ls-files --others -- "${TR_MANAGED[@]}" \
+                     | grep -Ev '/kubejs/(exported|logs|libraries|\.cache)/|/\.cache/'; } 2>&1 )"
+    if [ -n "$tr_out" ]; then
+        TR_BAD="$TR_BAD$(printf '%s\n' "$tr_out" | sed 's/^/  in no commit:  /')
+"
+    fi
+    if [ -n "$TR_BAD" ]; then
+        echo ""
+        echo "[pre-push] the working tree is NOT the commit being pushed, in files the gates read:"
+        printf '%s' "$TR_BAD" | head -20
+        tr_n="$(printf '%s' "$TR_BAD" | grep -c .)"
+        [ "$tr_n" -gt 20 ] && echo "  ... $tr_n in all"
+        echo "  Commit them, or leave them where they are and push the commit from a clean tree:"
+        echo "    git worktree add --detach ../icraft-push <commit>"
+        echo "    git -C ../icraft-push push origin HEAD:main"
+        echo "    git worktree remove ../icraft-push"
+        echo "  Bypass: git push --no-verify"
+        exit 1
+    fi
+fi
+
 # --- Step 1: regenerate Mod-List.md ---
 if [ -f "$DEV/generate_modlist.ps1" ]; then
-    "${PWSH[@]}" -File "$DEV/generate_modlist.ps1"
+    if ! "${PWSH[@]}" -File "$DEV/generate_modlist.ps1"; then
+        echo ""
+        echo "[pre-push] generate_modlist.ps1 FAILED (above): Mod-List.md could not be checked."
+        echo "  Bypass: git push --no-verify"
+        exit 1
+    fi
 fi
-
-# --- Step 2: mirror pack-side wiki to GitHub Wiki repo ---
-if [ -f "$DEV/mirror-wiki.ps1" ]; then
-    "${PWSH[@]}" -File "$DEV/mirror-wiki.ps1"
-fi
-
-# --- Step 1+2 check: did anything change in the main repo? If so, block ---
-if ! git diff --quiet -- .minecraft/wiki/Mod-List.md 2>/dev/null; then
+if ! git diff --quiet HEAD -- .minecraft/wiki/Mod-List.md 2>/dev/null; then
     echo ""
     echo "[pre-push] Mod-List.md regenerated and differs from HEAD."
     echo "  Run: git add .minecraft/wiki/Mod-List.md && git commit -m 'modlist: refresh'"
@@ -243,6 +291,28 @@ EOF
         fi
         echo "[pre-push] WARN: mod intake gate skipped (needs python 3.11+ on PATH); this push touches neither the mod index nor the intake records."
     fi
+fi
+
+# --- Datapack gate (blocking; one self-contained block) ---
+# The game loads the zips in config/paxi/datapacks/, never datapack_sources/: a source edited
+# without rebuilding its zip changes nothing in game. dev/datapacks.py check compares every folder
+# with its zip, wants every zip without a source on a short list with the reason, and every
+# load-order entry of the three distros on disk (its header has the whole list). Half a second, so
+# it runs on every push. Without python it is skipped with a line that says so; the Action
+# delivery-checks.yml runs it on the pushed commit either way.
+# Self-contained: its own variables (DP_*), nothing but DEV.
+DP_TOOL="$DEV/datapacks.py"
+if command -v python >/dev/null 2>&1; then
+    python -I "$DP_TOOL" check
+    DP_RC=$?
+    if [ $DP_RC -ne 0 ]; then
+        echo ""
+        echo "[pre-push] datapack gate FAILED, or could not run (exit $DP_RC; lines above)."
+        echo "  Bypass: git push --no-verify"
+        exit 1
+    fi
+else
+    echo "[pre-push] WARN: datapack gate SKIPPED (no python on PATH)."
 fi
 
 # --- Registry snapshot currency (one self-contained block) ---
@@ -664,8 +734,9 @@ fi
 # the committed files do not have. Regenerate and commit:
 #   node --expose-internals .minecraft/dev/loud/gen_liveness.js
 # Self-contained: its own variables (ET_*), nothing from the other steps but PUSHED and DEV.
-# Not run here (it needs the whole instance and about 30 s more): the loot audit, i.e.
-#   python .minecraft/dev/engine-tests/run.py          (every suite)
+# Suite recipe-removals is dev/gen_recipe_removal_targets.js --check: every item recipe a script
+# removes names a registered item, and the list in validate_recipe_removals.js is current.
+# The loot audit is a block of its own, next: it needs the whole instance.
 ET_ZERO=0000000000000000000000000000000000000000
 ET_RUN=0
 [ -z "$PUSHED" ] && ET_RUN=1
@@ -679,7 +750,7 @@ while read -r _et_lref et_lsha _et_rref et_rsha; do
     fi
     if [ -z "$et_base" ]; then ET_RUN=1; break; fi
     if git diff --name-only "$et_base" "$et_lsha" 2>/dev/null \
-        | grep -Eq 'kubejs/(server|startup|client)_scripts/.*\.js$|^\.minecraft/dev/(engine-tests|rhino_parse|rosters|registry|loud)/|^\.minecraft/kubejs/config/icraft/|^\.minecraft/tools/check_kubejs_method_refs\.sh$|^\.minecraft/mods/\.index/(kubejs|rhino|architectury-api)\.pw\.toml$'; then
+        | grep -Eq 'kubejs/(server|startup|client)_scripts/.*\.js$|^\.minecraft/dev/(engine-tests|rhino_parse|rosters|registry|loud)/|^\.minecraft/kubejs/config/icraft/|^\.minecraft/dev/gen_recipe_removal_targets\.js$|^\.minecraft/tools/check_kubejs_method_refs\.sh$|^\.minecraft/mods/\.index/(kubejs|rhino|architectury-api)\.pw\.toml$'; then
         ET_RUN=1; break
     fi
 done <<EOF
@@ -709,6 +780,64 @@ if [ $ET_RUN -eq 1 ] && [ -f "$DEV/engine-tests/run.py" ]; then
         echo "  Fix the script (or the test, if the behaviour change is intended) and re-push."
         echo "  Bypass: git push --no-verify"
         exit 1
+    fi
+fi
+
+# --- Loot audit (blocking where it can run; one self-contained block) ---
+# dev/audit_loot.py loads the pack's loot scripts on the real engine and joins every table, item and
+# entity they name with what the jars ship and with the tables the recorded full-pack boot rejected
+# (dev/registry). A new finding blocks; so does a line of dev/loot_audit/accepted.txt that matches
+# nothing any more. It never reads the live server. It needs every jar of the mod index, so no
+# Action can run it: this block is the only gate. About 40 s, so only when a pushed commit touches a
+# server script, a loot table or modifier, a Paxi datapack, the mod index or the audit itself. Where
+# it cannot run (no instance on this PC; a mod of this push is not in the instance yet) it says so
+# and does not block.
+# Self-contained: its own variables (LT_*), nothing from the other steps but PUSHED and DEV.
+LT_ZERO=0000000000000000000000000000000000000000
+LT_RUN=0
+[ -z "$PUSHED" ] && LT_RUN=1
+while read -r _lt_lref lt_lsha _lt_rref lt_rsha; do
+    [ -z "$lt_lsha" ] && continue
+    [ "$lt_lsha" = "$LT_ZERO" ] && continue
+    if [ "$lt_rsha" != "$LT_ZERO" ] && git cat-file -e "$lt_rsha^{commit}" 2>/dev/null; then
+        lt_base="$lt_rsha"
+    else
+        lt_base="$(git merge-base "$lt_lsha" origin/main 2>/dev/null)"
+    fi
+    if [ -z "$lt_base" ]; then LT_RUN=1; break; fi
+    if git diff --name-only "$lt_base" "$lt_lsha" 2>/dev/null \
+        | grep -Eq '^\.minecraft/kubejs/server_scripts/.*\.js$|^\.minecraft/kubejs/data/.*(loot|structure)|^\.minecraft/kubejs/config/icraft/registry/|^\.minecraft/config/paxi/|^\.minecraft/mods/\.index/|^\.minecraft/dev/(audit_loot\.py|loot_audit/|server_logs\.py|mods/jarscan\.py|registry/)'; then
+        LT_RUN=1; break
+    fi
+done <<EOF
+$PUSHED
+EOF
+if [ $LT_RUN -eq 1 ]; then
+    LT_MODS="${ICRAFT_INSTANCE_MODS:-$APPDATA/PrismLauncher/instances/IridescentCraft/.minecraft/mods}"
+    if [ ! -d "$LT_MODS" ]; then
+        echo "[pre-push] WARN: loot audit SKIPPED: no instance mods folder at $LT_MODS. Nothing else runs it:"
+        echo "  python .minecraft/dev/engine-tests/run.py suite loot      (on a PC with the instance)"
+    elif ! command -v python >/dev/null 2>&1; then
+        echo "[pre-push] python not found: the loot audit could NOT run. Bypass: git push --no-verify"
+        exit 1
+    else
+        echo "[pre-push] loot scripts, tables or mods changed: running the loot audit (about 40 s)"
+        lt_out="$(python -I -B "$DEV/audit_loot.py" --summary --mods "$LT_MODS" < /dev/null 2>&1)"
+        lt_rc=$?
+        if [ $lt_rc -eq 0 ]; then
+            printf '%s\n' "$lt_out" | grep '^\[loot-audit\]'
+        elif [ $lt_rc -eq 2 ]; then
+            printf '%s\n' "$lt_out" | grep '^\[loot-audit\]'
+            echo "[pre-push] WARN: loot audit SKIPPED (above). Run it when the instance has this push's mods:"
+            echo "  python .minecraft/dev/engine-tests/run.py suite loot"
+        else
+            printf '%s\n' "$lt_out" | tail -40
+            echo ""
+            echo "[pre-push] loot audit FAILED. In full: python .minecraft/dev/audit_loot.py --verbose"
+            echo "  Fix the script, or accept the finding with its reason in dev/loot_audit/accepted.txt; delete"
+            echo "  a stale line there. Bypass: git push --no-verify"
+            exit 1
+        fi
     fi
 fi
 
@@ -780,8 +909,9 @@ fi
 # --- Step 4: three-distro sync gate ---
 SCRIPT="$DEV/sync-distros.ps1"
 if [ ! -f "$SCRIPT" ]; then
-    echo "[pre-push] WARN: sync-distros.ps1 not found at $SCRIPT - skipping gate"
-    exit 0
+    echo "[pre-push] sync-distros.ps1 not found at $SCRIPT: the distros could NOT be checked."
+    echo "  Bypass: git push --no-verify"
+    exit 1
 fi
 "${PWSH[@]}" -File "$SCRIPT"
 RESULT=$?
@@ -793,15 +923,7 @@ if [ $RESULT -ne 0 ]; then
     exit 1
 fi
 
-# --- Step 5: lessons-learned tracker (best-effort, NEVER blocks push) ---
-# Tracks commits-since-last-scan + push-count-since-last-QA. If thresholds
-# are crossed AND ANTHROPIC_API_KEY is set in env, spawns scan-lessons.ps1
-# (and/or qa-lessons.ps1) as a detached background process. The push
-# returns immediately; lessons capture finishes asynchronously and writes
-# to ../IridescentCraft-internal/dev/lessons-learned*.md.
-if [ -f "$DEV/lessons-pre-push.ps1" ]; then
-    "${PWSH[@]}" -File "$DEV/lessons-pre-push.ps1" || true  # never block
-fi
+exit 0
 '@
 
 if (-not $Install) {
