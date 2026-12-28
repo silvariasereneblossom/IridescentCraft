@@ -53,3 +53,15 @@ Traps:
 Still on, and limited to new spawns (`MobSpawnEvent.FinalizeSpawn`; a chunk-load join never reaches them):
 `viewAreaEnabled = true` (no spawn where no player is in view range), `spawnLimitationMaxMobsPerPlayer = 32`
 (no further spawn of a type that already has 32 around a player), `friendlyChunkSpawnRate = 9`.
+
+## `config/mca.json` (Minecraft Comes Alive): `villagerTagsHacks = false`
+
+`false` in all three trees since 2026-12-28. The operator set it to `false` on 2026-04-09 (`246aa804`, "Fix NPC
+debug text": with the hack on, Jade showed debug text on MCA villagers), in the root tree and the server tree. Four
+days later a commit of the dev instance's own files (`512ff884`, "New Logs") put the root copy back to `true`, and
+the client distro's copy was `true` as well, so single player ran `true` and the server `false` (audit 2026-12-28,
+CFG-05: the only gameplay key on which the server and client trees disagreed). The server has run `false` since
+April; this makes single player the same. The key is read by MCA's `MixinEntityType` (how entity-type tag checks
+answer for MCA villagers), on the logical server.
+
+MCA rewrites this file when it loads: keep the three copies as it writes them, change values only.
