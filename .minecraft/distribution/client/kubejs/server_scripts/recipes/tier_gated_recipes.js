@@ -219,7 +219,7 @@ ServerEvents.recipes(icraft.guard('recipes/tier_gated_recipes', 'ServerEvents.re
     'minecraft:deepslate_diamond_ore',
   ] })
   })
-  // Botania Orechid → handled via datapack (icraft_botania_overrides)
+  // Botania Orechid → its diamond ore and ancient debris outputs are recipes, removed in recipe_audit.js E.5
   // IF Laser Drill, Occultism spirits, Thermal Insolator → config-based, manual audit
   // KEEP: Create mixing steel from iron+coal (Section 28: "bend")
 

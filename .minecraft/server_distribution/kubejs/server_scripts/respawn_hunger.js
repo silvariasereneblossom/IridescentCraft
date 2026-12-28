@@ -17,6 +17,10 @@
 //
 // Uses PlayerEvents.respawned which fires after player respawn entity is
 // fully constructed; setFoodLevel + setSaturation work cleanly there.
+//
+// The event also fires when a player leaves the End through the exit portal
+// (vanilla respawns the player with keepData = true). That is not a death, so
+// it is skipped: until 2026-12-28 the trip home cost the food bar.
 // =============================================================================
 
 const RESPAWN_HUNGER     = 6   // 3 drumsticks
@@ -27,6 +31,7 @@ try {
     try {
       var player = event.player
       if (!player) return
+      if (event.keepData) return   // End exit portal, not a death
       // Skip in creative/spectator — the user is debugging or testing
       if (player.isCreative() || player.isSpectator()) return
 

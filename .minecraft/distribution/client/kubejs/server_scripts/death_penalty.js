@@ -490,9 +490,14 @@ global.registerPlayerTick('tick_durabilityFullSweep', 10, 0)
 // =============================================================================
 // SECTION 3: BROKEN ITEM EFFECTS — Inert items provide no stats
 // When an item has the icraft_broken NBT tag:
-//   - Weapons: 0 attack damage (override via attribute modifier)
-//   - Armor: 0 armor value
-//   - Tools: cannot mine
+//   - Weapons: a direct hit deals nothing (the hurt handler below, the first
+//     of every hit since 2026-12-28)
+//   - Tools: cannot mine (BlockEvents.broken below)
+//   - A right click in the air does nothing (ItemEvents.rightClicked below)
+//   - Armour, and every other attribute the item gives: none; and the item
+//     cannot be used on a block (a hoe, flint and steel, an axe on a log).
+//     Both are in kubejs/startup_scripts/broken_item_inert.js, because they
+//     need Forge events a server script cannot register on.
 // =============================================================================
 
 // Helper: check current damage against the live INERT_THRESHOLD. If the
@@ -550,6 +555,17 @@ BlockEvents.broken(icraft.guard('death_penalty', 'BlockEvents.broken', event => 
 // hit from a player whose main-hand item is genuinely inert deals 0 and the
 // hurt event is cancelled. Projectiles and spells already in flight are left
 // alone (a broken bow / staff cannot be used: see rightClicked below).
+// 2026-12-28 (audit SC-05): it is the FIRST handler of a hit now (place
+// 'first', at the head of PLACED.first in 0_lib_core.js). It was the 13th of
+// 30, so the Just Leveling on-hit skills, the affix procs and splashes and the
+// lifesteal heal all ran before the hit was cancelled: "Your weapon is broken
+// and deals no damage" while it healed its wielder. A cancelled hit ends the
+// walk, so nothing after it runs. For a weapon that is not broken it reads
+// two things and returns: no number of an ordinary hit changes.
+// `unchecked`: the dispatcher puts a NaN / infinite amount right at the first
+// CHECKED handler, and that must stay the handler it was (the two
+// corner.infinite rows of the hit table): this one only ever leaves the amount
+// alone or sets 0.
 ;(function(){
   // This block needs the core library. A missing one is said ONCE, for every
   // script that asks (icraft.lib, 00_icraft_guard.js), not by each script.
@@ -562,7 +578,7 @@ BlockEvents.broken(icraft.guard('death_penalty', 'BlockEvents.broken', event => 
     event.amount = 0
     event.setCanceled(true)
     brokenNotice(player, 'Your weapon is broken and deals no damage. Repair it at an anvil.')
-  }, 'attackerPlayer')
+  }, 'attackerPlayer', { place: 'first', unchecked: true })
 })()
 
 // Prevent broken items from being used (right-click actions)

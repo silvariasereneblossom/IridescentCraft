@@ -156,7 +156,7 @@ function equipMob(entity, config) {
     let weapon = pick(config.weapons)
     let weaponItem = Item.of(weapon)
     if (config.enchantLevel > 0 && rng() < 0.5) {
-      enchantItem(weaponItem, config.enchantLevel)
+      weaponItem = enchantItem(weaponItem, config.enchantLevel)
     }
     entity.setItemSlot('mainhand', weaponItem)
     zeroDropChance(entity, 'mainhand')
@@ -166,25 +166,25 @@ function equipMob(entity, config) {
 
     if (fullSet || rng() < 0.6) {
       let h = Item.of(pick(config.helmets))
-      if (config.enchantLevel > 0 && rng() < 0.3) enchantItem(h, config.enchantLevel)
+      if (config.enchantLevel > 0 && rng() < 0.3) h = enchantItem(h, config.enchantLevel)
       entity.setItemSlot('head', h)
       zeroDropChance(entity, 'head')
     }
     if (fullSet || rng() < 0.5) {
       let c = Item.of(pick(config.chests))
-      if (config.enchantLevel > 0 && rng() < 0.3) enchantItem(c, config.enchantLevel)
+      if (config.enchantLevel > 0 && rng() < 0.3) c = enchantItem(c, config.enchantLevel)
       entity.setItemSlot('chest', c)
       zeroDropChance(entity, 'chest')
     }
     if (fullSet || rng() < 0.4) {
       let l = Item.of(pick(config.legs))
-      if (config.enchantLevel > 0 && rng() < 0.3) enchantItem(l, config.enchantLevel)
+      if (config.enchantLevel > 0 && rng() < 0.3) l = enchantItem(l, config.enchantLevel)
       entity.setItemSlot('legs', l)
       zeroDropChance(entity, 'legs')
     }
     if (fullSet || rng() < 0.4) {
       let b = Item.of(pick(config.boots))
-      if (config.enchantLevel > 0 && rng() < 0.3) enchantItem(b, config.enchantLevel)
+      if (config.enchantLevel > 0 && rng() < 0.3) b = enchantItem(b, config.enchantLevel)
       entity.setItemSlot('feet', b)
       zeroDropChance(entity, 'feet')
     }
@@ -194,16 +194,20 @@ function equipMob(entity, config) {
   }
 }
 
+// Returns the enchanted stack: use the RETURN VALUE. KubeJS's
+// `stack.enchant(id, level)` enchants a COPY and returns it (the game's
+// in-place method is `enchantStack` on this engine). Until 2026-12-28 the
+// result was thrown away here, so no scaled mob ever carried an enchantment
+// (audit A10), whatever `enchantLevel` its dimension has in the registry.
 function enchantItem(item, maxLevel) {
   // Simple enchantment — pick a random level 1 to maxLevel
   let level = Math.floor(Math.random() * maxLevel) + 1
-  // KubeJS enchant method
   let enchants = [
     'minecraft:sharpness', 'minecraft:protection', 'minecraft:unbreaking',
     'minecraft:fire_aspect', 'minecraft:knockback', 'minecraft:thorns'
   ]
   let chosen = pick(enchants)
-  item.enchant(chosen, Math.min(level, 3))
+  return item.enchant(chosen, Math.min(level, 3))
 }
 
 function hasExistingGear(entity) {

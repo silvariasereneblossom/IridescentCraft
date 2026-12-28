@@ -158,6 +158,50 @@
     return out
   }
 
+  // ONE ROLL A FIGHT. A boss that is several entities of one type rolls every
+  // per-entity rule once per entity. Twilight Forest's Knight Phantoms are six
+  // (KnightPhantomSpawnerBlockEntity.COUNT), each dies through LivingEntity.die
+  // and rolls twilightforest:entities/knight_phantom, so until 2026-12-28 a
+  // guaranteed drop came six times a fight and a 15% unique at 62% (audit F5,
+  // scripts-loot). A modifier for such a type gets one condition in front of
+  // everything the script adds: this is the LAST of them. "Last" is what the
+  // mod itself asks before it places the fight's chest (KnightPhantom.die: no
+  // other living Knight Phantom within 32 blocks, 8 up and down); the dying
+  // one has no health left and is not alive.
+  // If the count cannot be made the rule rolls (as before, six times) and one
+  // error line says so.
+  var ONE_ROLL_A_FIGHT = { 'twilightforest:knight_phantom': { xz: 32, y: 8 } }
+  var oneRollFailed = false
+  var lastOfFight = function (typeId, range) {
+    return function (entity) {
+      try {
+        var core = global.icraft.core
+        var living = 0
+        entity.level.getEntitiesWithin(AABB.of(
+          entity.x - range.xz, entity.y - range.y, entity.z - range.xz,
+          entity.x + range.xz, entity.y + range.y, entity.z + range.xz)).forEach(function (other) {
+          if (other.isAlive() && String(core.entityId(other)) === typeId) living++
+        })
+        return living === 0
+      } catch (e) {
+        if (!oneRollFailed) {
+          oneRollFailed = true
+          console.error(TAG + 'could not count the living ' + typeId + ' around a dying one (' + e
+            + '): its per-entity loot rules roll for EVERY one of them, not once a fight')
+        }
+        return true
+      }
+    }
+  }
+  var gated = function (builder, ids) {
+    for (var g = 0; g < ids.length; g++) {
+      if (ONE_ROLL_A_FIGHT.hasOwnProperty(ids[g])) {
+        return builder.entityPredicate(lastOfFight(ids[g], ONE_ROLL_A_FIGHT[ids[g]]))
+      }
+    }
+    return builder
+  }
+
   // Drop-in for event.addEntityLootModifier(id). ONE id per call (that is how
   // every script in loot/ uses it): for several entities, call it once per id.
   // The id is a boss's roster id or any entity id; second ids of a boss are added
@@ -176,12 +220,12 @@
     }
     okCount++               // true, or null = unchecked (fail open)
     var ids = entityIdsOf(id)
-    if (ids.length < 2) return event.addEntityLootModifier(id)
+    if (ids.length < 2) return gated(event.addEntityLootModifier(id), [String(id)])
     widened.push(ids.join(' + '))
     // (LootJS: addEntityLootModifier(EntityType...) -- one modifier, any of the types)
-    if (ids.length === 2) return event.addEntityLootModifier(ids[0], ids[1])
-    if (ids.length === 3) return event.addEntityLootModifier(ids[0], ids[1], ids[2])
-    return event.addEntityLootModifier(ids)
+    if (ids.length === 2) return gated(event.addEntityLootModifier(ids[0], ids[1]), ids)
+    if (ids.length === 3) return gated(event.addEntityLootModifier(ids[0], ids[1], ids[2]), ids)
+    return gated(event.addEntityLootModifier(ids), ids)
   }
 
   // Boot summary (one line, after the first loot build).

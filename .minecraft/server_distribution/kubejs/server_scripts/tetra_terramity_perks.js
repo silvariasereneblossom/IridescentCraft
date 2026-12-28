@@ -97,14 +97,25 @@ try {
   // Register at 2s cadence -- light enough to not affect tps
   global.registerServerTick('tick_terramityTetraPerks', 40, 30)
 
-  // The online player who owns this (tamed / owned) entity, or null.
+  // The online player who owns this entity, or null: a tamed / owned animal
+  // (getOwnerUUID), or a summon of Iron's Spellbooks (the summoned zombie,
+  // skeleton, vex, polar bear: IMagicSummon.getSummoner, which answers while
+  // the summoner is loaded). Until 2026-12-28 only the first was asked, so the
+  // Onyx "+15% minion damage" never reached a spell's summons (audit A19).
   var ownerOf = function (entity) {
     try {
-      if (typeof entity.getOwnerUUID !== 'function') return null
-      var ownerUuid = entity.getOwnerUUID()
-      if (!ownerUuid) return null
-      var owner = entity.server.playerList.getPlayer(ownerUuid)
-      return owner ? owner : null
+      if (typeof entity.getOwnerUUID === 'function') {
+        var ownerUuid = entity.getOwnerUUID()
+        if (ownerUuid) {
+          var owner = entity.server.playerList.getPlayer(ownerUuid)
+          if (owner) return owner
+        }
+      }
+      if (typeof entity.getSummoner === 'function') {
+        var summoner = entity.getSummoner()
+        if (summoner && summoner.player) return summoner
+      }
+      return null
     } catch (e) { return null }
   }
 

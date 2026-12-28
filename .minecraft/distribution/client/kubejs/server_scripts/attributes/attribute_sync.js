@@ -283,7 +283,12 @@ core.onHurt('icraft.attribute_sync.hurt', function (event, ctx) {
 // (orb pickup, mob kill bonus, furnace XP, etc.); negative diffs are
 // spends (anvil, enchanting table, death) and we just update the cache.
 //
-// Grant pattern: bonus = floor(diff * (xpMult - 1.0)). After granting
+// Grant pattern: the bonus owed is diff * (xpMult - 1.0); its whole points are
+// granted and the fraction is carried per player (persistent data
+// `icraft_xp_mult_carry`) into the next gain. Until 2026-12-28 the fraction was
+// dropped every second, so a gain under 7 points at +15% (a zombie, a cow, an
+// ore) gave nothing and the Wanderer's bonus was about 0% in ordinary play
+// (audit SC-06). After granting
 // via player.addXP(bonus), totalExperience increases by `bonus` too, so
 // we update the cache AFTER the grant to avoid a feedback loop where
 // next tick diffs against the pre-grant value and re-grants the same bonus.
@@ -310,7 +315,11 @@ global.tick_xpMultiplier = function(event) {
       }
       var xpMult = getAttr(player, 'xp_multiplier', 1.0)
       if (xpMult > 1.0) {
-        var bonus = Math.floor(diff * (xpMult - 1.0))
+        var carry = player.persistentData.getDouble('icraft_xp_mult_carry')
+        if (!(carry >= 0) || carry >= 1) carry = 0     // never stored, or not a fraction
+        carry += diff * (xpMult - 1.0)
+        var bonus = Math.floor(carry)
+        player.persistentData.putDouble('icraft_xp_mult_carry', carry - bonus)
         if (bonus > 0) {
           player.addXP(bonus)
         }

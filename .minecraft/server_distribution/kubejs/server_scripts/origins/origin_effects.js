@@ -236,18 +236,20 @@ global.registerPlayerTick('tick_enderianShift', 20, 7)
 
 // =============================================================================
 // DWARF — Miner's Appetite (halved hunger when mining)
-// On block break, apply brief Saturation to offset mining exhaustion.
+// Breaking a block costs 0.005 exhaustion (vanilla Block.playerDestroy, after
+// this event); half of it is handed back here. Until 2026-12-28 this gave
+// Saturation for 3 ticks, and that effect feeds a food point every tick: +3
+// food and +6 saturation per block broken.
 // Tag set by icraft:race/dwarf/miner_appetite power via action_on_callback.
 // =============================================================================
+const DWARF_MINING_EXHAUSTION_REFUND = 0.0025
 
 BlockEvents.broken(icraft.guard('origins/origin_effects', 'BlockEvents.broken', event => {
   let player = event.entity
   if (!player || !player.player) return
   if (!player.tags.contains('icraft_dwarf')) return
 
-  // Apply Saturation I for 3 seconds (60 ticks) to offset mining exhaustion
-  // This effectively halves the hunger cost of mining by restoring saturation
-  player.potionEffects.add('minecraft:saturation', 3, 0, false, false)
+  player.foodData.addExhaustion(-DWARF_MINING_EXHAUSTION_REFUND)
 }))
 
 // =============================================================================

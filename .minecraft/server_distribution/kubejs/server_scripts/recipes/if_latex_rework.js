@@ -5,7 +5,7 @@
 // Design intent: The vanilla IF resin-to-latex pipeline (Tree Fluid Extractor
 // slowly drips resin from placed logs) is impractical at scale. Rework to:
 //
-// 1. Logs → Latex fluid via Create crushing/mixing (bulk processing)
+// 1. Logs → Latex fluid via Create mixing or the Thermal crucible (bulk processing)
 // 2. Mekanism HDPE → Latex items at 1:9 ratio (cross-mod synergy)
 // 3. Keep the Latex Processing Unit for latex fluid → dry rubber
 //
@@ -18,7 +18,7 @@ ServerEvents.recipes(icraft.guard('recipes/if_latex_rework', 'ServerEvents.recip
   // =========================================================================
   // SECTION A: LOGS → LATEX (Create + Thermal alternatives)
   // =========================================================================
-  // Any log can be crushed/processed into latex — bulk processing replaces
+  // Any log can be processed into latex — bulk processing replaces
   // the slow Tree Fluid Extractor drip system.
 
   // Create Mixing: 4 logs + water → latex (heated)
@@ -41,13 +41,11 @@ ServerEvents.recipes(icraft.guard('recipes/if_latex_rework', 'ServerEvents.recip
     results: [{ amount: 250, fluid: 'industrialforegoing:latex' }]
   }).id('icraft:logs_to_latex_mixing')
 
-  // Create Crushing: 1 log → small amount of latex
-  event.custom({
-    type: 'create:crushing',
-    ingredients: [{ tag: 'minecraft:logs' }],
-    results: [{ amount: 50, fluid: 'industrialforegoing:latex' }],
-    processingTime: 200
-  }).id('icraft:log_crush_to_latex')
+  // (No Create crushing recipe. Until 2026-12-28 icraft:log_crush_to_latex stood
+  // here with a fluid as its only result. Crushing wheels and the millstone have
+  // no fluid output: Create logged "has more fluid outputs (1) than supported
+  // (0)" at every load and the recipe could produce nothing. The mixing recipe
+  // above and the crucible below are the two ways.)
 
   // Thermal Crucible: logs → latex fluid
   try {
@@ -206,7 +204,7 @@ ServerEvents.recipes(icraft.guard('recipes/if_latex_rework', 'ServerEvents.recip
   }).id('icraft:crusher_hdpe')
 
   console.log('[IridescentCraft] IF latex rework + HDPE circuits loaded')
-  console.log('  - Logs → latex via Create mixing/crushing + Thermal crucible')
+  console.log('  - Logs → latex via Create mixing + Thermal crucible')
   console.log('  - HDPE sheet/pellet/rod → dry rubber (1:9 / 1:3 / 1:6)')
   console.log('  - Latex fluid → dry rubber via smelting + Create compacting')
   console.log('  - HDPE Circuit Board: alternative for fission/fusion/machine recipes')

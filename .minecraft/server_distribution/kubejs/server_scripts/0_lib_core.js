@@ -1120,8 +1120,13 @@
   var OPTIONS = { gate: true, place: true, secondary: true, cancelled: true, unchecked: true }
   // The placed handlers, in the order they run inside their place: the order the
   // registry's map walked these keys in while they sat on it (above).
+  // One entry never sat on the registry: icraft.death_penalty.broken_weapon heads
+  // `first` since 2026-12-28 (audit SC-05). It cancels a direct hit made with a
+  // broken weapon, and it has to do so before any handler adds an effect, a
+  // splash or a heal to that hit. It changes no amount of any other hit.
   var PLACED = {
-    first: ['icraft.origin.blazeborn.take', 'icraft.justleveling.1', 'icraft.justleveling.2'],
+    first: ['icraft.death_penalty.broken_weapon',
+            'icraft.origin.blazeborn.take', 'icraft.justleveling.1', 'icraft.justleveling.2'],
     last: ['icraft.origin.blazeborn.deal', 'icraft.battlemage_arcane_cleave',
            'icraft.unique_tier_buff', 'icraft.class_passives_h6', 'icraft.origin.enderian.shift']
   }

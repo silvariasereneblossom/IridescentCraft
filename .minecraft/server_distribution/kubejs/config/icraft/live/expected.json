@@ -304,7 +304,6 @@
    "tick_dimEnvironmentalHazards@tick.player": "scaling/dimension_mechanics.js",
    "tick_dna_simple_staves_buffs@tick.server": "integration/dna_simple_staves_buffs.js",
    "tick_dragonSummonCrystal@tick.server": "end/dragon_exploration_gate.js",
-   "tick_dragonsInfluence@tick.player": "scaling/dimension_mechanics.js",
    "tick_durabilityFullSweep@tick.player": "death_penalty.js",
    "tick_enchantConvergence@tick.server": "enchantments/enchant_effects.js",
    "tick_enchantLunarStride@tick.server": "enchantments/enchant_effects.js",
@@ -317,7 +316,6 @@
    "tick_healingReceived@tick.player": "attributes/attribute_sync.js",
    "tick_heraclesReconcilePeriodic@tick.server": "quests/heracles_reconcile.js",
    "tick_heraclesReconcileRecheck@tick.server": "quests/heracles_reconcile.js",
-   "tick_hungerManagement@tick.server": "food/hunger_management.js",
    "tick_icraftLive@tick.server": "zzz_icraft_live.js",
    "tick_idleHungerPause@tick.server": "idle_hunger_pause.js",
    "tick_justlevelingSkills@tick.server": "skills/justleveling_skills.js",
@@ -679,6 +677,8 @@
  "startup": {
   "armed": {
    "boss_compass_item@StartupEvents.registry": "boss_compass_item.js",
+   "broken_item_inert#2@ForgeEvents.onEvent": "broken_item_inert.js",
+   "broken_item_inert@ForgeEvents.onEvent": "broken_item_inert.js",
    "cap_player_knockback@ForgeEventRegistry.registerKnockBack": "cap_player_knockback.js",
    "cap_player_levitation@ForgeEventRegistry.registerEffectApplicable": "cap_player_levitation.js",
    "codex_progression_tokens@StartupEvents.registry": "codex_progression_tokens.js",

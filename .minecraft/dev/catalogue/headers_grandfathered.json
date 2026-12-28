@@ -51,7 +51,6 @@
   "exploration/codex_exploration_kills.js",
   "fix_stone_tags.js",
   "fix_venus_sandstone_tag.js",
-  "food/hunger_management.js",
   "food_dedup_recipes.js",
   "gates/astages_restrictions.js",
   "gates/codex_boss_rush.js",

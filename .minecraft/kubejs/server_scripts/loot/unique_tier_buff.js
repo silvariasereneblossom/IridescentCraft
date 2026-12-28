@@ -57,8 +57,8 @@ try {
         return (items[id] && items[id].kind === 'bow') ? id : null
       }
       var heldId = null
-      var using = null
-      try { using = owner.getUseItem() } catch (e) {}
+      // (an owner that is not a living entity has no item in use and no hands)
+      var using = (typeof owner.getUseItem === 'function') ? owner.getUseItem() : null
       if (using && !using.isEmpty()) {
         heldId = bowOf(using)
       } else {

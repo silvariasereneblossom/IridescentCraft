@@ -10,12 +10,11 @@
 //   diamond/netherite, Thermal smelter osmium, Mekanism combining diamond).
 //
 // CONFIG-BASED FIXES (cannot be done via KubeJS, noted for manual audit):
-//   - Botania Orechid ore weights: handled via datapack (icraft_botania_overrides)
-//     See tier_gated_recipes.js line 163
 //   - IF Laser Drill ore tables: config/industrialforegoing/laser_drill/*.json
 //   - Thermal Insolator has no dimensional restriction config; gated by
 //     machine_frame recipe (requires steel = T2) in tier_gated_recipes.js B.1
-//   - botania-common.toml: No Orechid config knobs (weight-based, datapack only)
+//   - botania-common.toml: No Orechid config knobs. An Orechid output is a
+//     recipe (type botania:orechid / botania:orechid_ignem): removed in E.5.
 //   - create-common.toml: Only has worldgen toggle, no recipe controls
 //
 // A removal by output takes a LIST: each remove() call walks every recipe of
@@ -152,10 +151,19 @@ ServerEvents.recipes(icraft.guard('recipes/recipe_audit', 'ServerEvents.recipes'
   // (weight 218) without any tier gating. See audits/occultism.md in the
   // IridescentCraft-internal repo (contributors only).
 
-  // E.5: Botania Orechid — already handled via datapack (see tier_gated_recipes.js)
-  // The Orechid transforms stone into ores based on weighted tables.
-  // Diamond ore and emerald ore weights should be 0 or removed in the datapack.
-  // Cannot be modified via KubeJS recipe events.
+  // E.5: Botania Orechid — the Orechid turns stone into diamond ore and the
+  // Orechid Ignem turns netherrack into ancient debris: tier 3 and tier 4
+  // materials from a mid-game flower. In Botania 1.20.1 each output is a recipe
+  // (data/botania/recipes/orechid/<ore>.json, type botania:orechid, with a
+  // weight), so it is removed here by id.
+  // Until 2026-12-28 this was "handled via datapack": icraft_botania_overrides
+  // held five files under data/botania/orechid/ (weight 0), a folder the game
+  // never reads, and the same five stood in kubejs/data. The gate never worked
+  // (audit 2026-12-28, datapacks-content F1); the files and the pack are gone.
+  // Emerald ore (orechid/emerald_ore, orechid/deepslate_emerald_ore) is NOT
+  // removed: the datapack never named it and whether it should go is an open
+  // question for the operator.
+  event.remove({ id: /^botania:(orechid\/(deepslate_)?diamond_ore|orechid_ignem\/ancient_debris)$/ })
 
   // E.6: Botania Mana Infusion — prevent cheap gated material production
   event.remove({ type: 'botania:mana_infusion', output: ['minecraft:diamond', 'minecraft:emerald'] })
@@ -192,9 +200,8 @@ ServerEvents.recipes(icraft.guard('recipes/recipe_audit', 'ServerEvents.recipes'
   // ═══ SECTION G: SUMMARY OF CONFIG-BASED FIXES NEEDED ═══
   // These cannot be handled by KubeJS and require manual config/datapack edits:
   //
-  // 1. Botania Orechid weights:
-  //    datapack: icraft_botania_overrides (already exists per tier_gated_recipes.js)
-  //    Remove/zero-weight: diamond_ore, emerald_ore, ancient_debris
+  // 1. Botania Orechid: done in E.5 by recipe id (diamond ore, deepslate
+  //    diamond ore, ancient debris). Emerald ore is an open question.
   //
   // 2. IF Laser Drill ore tables:
   //    config/industrialforegoing/laser_drill/

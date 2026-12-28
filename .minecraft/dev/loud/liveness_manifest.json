@@ -20,8 +20,8 @@
   "server": {
    "log": "kubejs/server.log",
    "tree": "server_distribution/kubejs/server_scripts",
-   "count": 342,
-   "digest": "0cabc8c94141493e",
+   "count": 340,
+   "digest": "606bacb41be3043a",
    "late": [],
    "at_boot": [
     "0_lib_dupes@ServerEvents.loaded",
@@ -1314,10 +1314,6 @@
      "script": "end/dragon_exploration_gate.js"
     },
     {
-     "id": "tick_dragonsInfluence@tick.player",
-     "script": "scaling/dimension_mechanics.js"
-    },
-    {
      "id": "tick_durabilityFullSweep@tick.player",
      "script": "death_penalty.js"
     },
@@ -1364,10 +1360,6 @@
     {
      "id": "tick_heraclesReconcileRecheck@tick.server",
      "script": "quests/heracles_reconcile.js"
-    },
-    {
-     "id": "tick_hungerManagement@tick.server",
-     "script": "food/hunger_management.js"
     },
     {
      "id": "tick_icraftLive@tick.server",
@@ -1498,8 +1490,8 @@
   "startup": {
    "log": "kubejs/startup.log",
    "tree": "server_distribution/kubejs/startup_scripts",
-   "count": 25,
-   "digest": "44306a8f7e909c27",
+   "count": 27,
+   "digest": "4de01a5b7337c37b",
    "late": [],
    "at_boot": [
     "boss_compass_item@StartupEvents.registry",
@@ -1518,6 +1510,14 @@
     {
      "id": "boss_compass_item@StartupEvents.registry",
      "script": "boss_compass_item.js"
+    },
+    {
+     "id": "broken_item_inert#2@ForgeEvents.onEvent",
+     "script": "broken_item_inert.js"
+    },
+    {
+     "id": "broken_item_inert@ForgeEvents.onEvent",
+     "script": "broken_item_inert.js"
     },
     {
      "id": "cap_player_knockback@ForgeEventRegistry.registerKnockBack",

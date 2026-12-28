@@ -75,12 +75,50 @@ try {
   // The entity's registry id ('ns:path') is read through global.icraft.core.entityId
   // (0_lib_core.js), the one reader of it. Until 2026-10-13 a copy stood here.
 
+  // 2026-12-28 (audit, scripts-loot F4). A drop that is DESIGNED for one entity
+  // is kept for it: the three Abyss bosses' enchanted book (levels 20 to 30,
+  // 10%, operator ruling 2026-10-11; loot/abyss_boss_loot.js adds a plain book
+  // and enchantWithLevels turns it into minecraft:enchanted_book at roll time).
+  // This strip deleted it on every kill, so it never dropped. Only the listed
+  // item is kept for the listed entity; everything else on the list still goes.
+  var DESIGNED_DROPS = {
+    'theabyss:elder':            { 'minecraft:enchanted_book': 1 },
+    'theabyss:the_roka':         { 'minecraft:enchanted_book': 1 },
+    'theabyss:nightblade_boss':  { 'minecraft:enchanted_book': 1 }
+  }
+
+  // 2026-12-28 (audit, scripts-loot F7). What a dying entity CARRIED is in the
+  // same drop list as its loot (AbstractHorse.dropEquipment and the other
+  // inventory drops go through spawnAtLocation, which Forge captures). So a
+  // tamed donkey that died with diamonds in its chest lost them here, with one
+  // [STRIP-DROP] line in the server log as the only trace. An entity that has
+  // an owner, a tamed horse / donkey / mule / llama, and an entity that carries
+  // an inventory (allay, villager, piglin, pillager) is left alone: the strip
+  // is for what an ordinary wild mob should never drop.
+  var OwnableEntity_sad = null, AbstractHorse_sad = null, InventoryCarrier_sad = null
+  try {
+    OwnableEntity_sad = Java.loadClass('net.minecraft.world.entity.OwnableEntity')
+    AbstractHorse_sad = Java.loadClass('net.minecraft.world.entity.animal.horse.AbstractHorse')
+    InventoryCarrier_sad = Java.loadClass('net.minecraft.world.entity.npc.InventoryCarrier')
+  } catch (e) {
+    console.error('[IridescentCraft] strip_anomalous_drops: a class for the carried-items test does not load (' + e +
+      '): the strip also deletes what a tamed animal or an inventory mob carried')
+  }
+  var carriesItsOwn = function (entity) {
+    if (OwnableEntity_sad === null || AbstractHorse_sad === null || InventoryCarrier_sad === null) return false
+    if (entity instanceof AbstractHorse_sad && entity.isTamed()) return true
+    if (entity instanceof OwnableEntity_sad && entity.getOwnerUUID() != null) return true
+    return entity instanceof InventoryCarrier_sad
+  }
+
   var handler = function (event) {
       try {
         var entity = event.getEntity()
         if (entity == null) return
         var drops = event.getDrops()
         if (drops == null || drops.isEmpty()) return
+        if (carriesItsOwn(entity)) return
+        var designed = DESIGNED_DROPS[String(global.icraft.core.entityId(entity))]
 
         // Iterate by index in reverse so we can remove() safely.
         var removed = []
@@ -92,7 +130,7 @@ try {
           var key = ForgeRegistries_sad.ITEMS.getKey(stack.getItem())
           if (key == null) continue
           var idStr = String(key.toString())
-          if (FLAGGED_DROP_IDS[idStr] === 1) {
+          if (FLAGGED_DROP_IDS[idStr] === 1 && !(designed !== undefined && designed[idStr] === 1)) {
             removed.push({ id: idStr, count: stack.getCount() })
             drops.remove(i)
           }

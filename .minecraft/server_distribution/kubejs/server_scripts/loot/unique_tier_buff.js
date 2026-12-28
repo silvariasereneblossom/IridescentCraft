@@ -23,13 +23,26 @@
 // =============================================================================
 
 // ---- Arrow tagging: stamp the firing bow's ID onto its projectile ----
+// 2026-12-28 (audit, scripts-loot F6). Only an ARROW is tagged, and only with
+// the bow it came from. Until then every Projectile spawned while a unique bow
+// was in the main hand was tagged: a snowball, a splash potion or a spell cast
+// from the spell book got the bow's tier multiplier and its effect, and a
+// unique sword in the main hand hid a unique bow in the off hand.
+//   - AbstractArrow: vanilla arrows and all 24 arrow entities of Too Many Bows
+//     (read from its jar) are one; a snowball, a potion and Iron's Spellbooks'
+//     spell projectiles are not.
+//   - The bow: the item the shooter is USING when the arrow spawns (a bow is
+//     still in use inside BowItem.releaseUsing). A shooter using something else
+//     (a thrown trident is an AbstractArrow too) gets no tag. A shooter using
+//     nothing (a mob, whose goal stops the use before it shoots) falls back to
+//     its hands, main hand first, as before, but looking for a unique BOW.
 try {
-  var ProjectileClass = Java.loadClass('net.minecraft.world.entity.projectile.Projectile')
+  var AbstractArrowClass = Java.loadClass('net.minecraft.world.entity.projectile.AbstractArrow')
 
   EntityEvents.spawned(icraft.guard('loot/unique_tier_buff', 'EntityEvents.spawned', function (event) {
     try {
       var proj = event.entity
-      if (!proj || !(proj instanceof ProjectileClass)) return
+      if (!proj || !(proj instanceof AbstractArrowClass)) return
       var owner = proj.owner
       if (!owner) return
       // An Iron's Spellbooks caster's slot accessors are abstract (0_iss_guard.js):
@@ -38,15 +51,26 @@ try {
       if (global.icraftIsIssMob && global.icraftIsIssMob(owner)) return
       var items = global.ICRAFT_UNIQUE_ITEMS
       if (!items) return
+      var bowOf = function (stack) {
+        if (!stack || stack.isEmpty()) return null
+        var id = String(stack.id)
+        return (items[id] && items[id].kind === 'bow') ? id : null
+      }
       var heldId = null
-      try { var m = owner.mainHandItem; if (m && !m.isEmpty() && items[String(m.id)]) heldId = String(m.id) } catch (e) {}
-      if (!heldId) { try { var o = owner.offhandItem; if (o && !o.isEmpty() && items[String(o.id)]) heldId = String(o.id) } catch (e) {} }
-      if (heldId && items[heldId].kind === 'bow') {
+      var using = null
+      try { using = owner.getUseItem() } catch (e) {}
+      if (using && !using.isEmpty()) {
+        heldId = bowOf(using)
+      } else {
+        try { heldId = bowOf(owner.mainHandItem) } catch (e) {}
+        if (!heldId) { try { heldId = bowOf(owner.offhandItem) } catch (e) {} }
+      }
+      if (heldId) {
         proj.persistentData.putString('icraft_uniq_bow', heldId)
       }
     } catch (e) {}
   }))
-  console.log('[unique_tier_buff] arrow tagger armed (Projectile spawn -> bow-id tag)')
+  console.log('[unique_tier_buff] arrow tagger armed (arrow spawn -> bow-id tag)')
 } catch (e) {
   console.error('[unique_tier_buff] arrow tagger init failed: ' + e)
 }
