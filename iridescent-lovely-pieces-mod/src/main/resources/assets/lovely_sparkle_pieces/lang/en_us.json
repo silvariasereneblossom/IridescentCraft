@@ -260,7 +260,6 @@
   "tooltip.lovely_sparkle_pieces.ecoring.des": "“Shanxi people obtain coal by beating Wither Skeletons.”",
   "tooltip.lovely_sparkle_pieces.ecoring.des1": "Killing Wither Skeletons drops an additional 8-12 coal.",
   "tooltip.lovely_sparkle_pieces.ecoring.des2": "But you can no longer get coal by mining coal ore.",
-  "tooltip.lovely_sparkle_pieces.ecoring.des3": "Once equipped, you can only unequip it near a trinket workbench.",
   "item.lovely_sparkle_pieces.boundary_stone.no_anchor": "No Anchor Set. Shift + Right-Click to Set.",
   "item.lovely_sparkle_pieces.boundary_stone.anchored_to": "Anchored to: X:%s Y:%s Z:%s (Dimension: %s)",
   "tooltip.lovely_sparkle_pieces.domain_stone_des": "After setting an anchor, you can teleport back to the anchor.",

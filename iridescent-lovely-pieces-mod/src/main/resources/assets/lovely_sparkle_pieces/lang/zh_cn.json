@@ -256,7 +256,6 @@
   "tooltip.lovely_sparkle_pieces.ecoring.des": "“山西人通过殴打凋零骷髅获得煤炭”",
   "tooltip.lovely_sparkle_pieces.ecoring.des1": "击杀凋零骷髅额外掉落8-12枚煤炭",
   "tooltip.lovely_sparkle_pieces.ecoring.des2": "但你无法再通过挖掘煤矿石掉落煤炭",
-  "tooltip.lovely_sparkle_pieces.ecoring.des3": "穿戴上，你只能在饰品工作站的附近解除",
   "item.lovely_sparkle_pieces.boundary_stone.no_anchor": "No Anchor Set. Shift + Right-Click to Set.",
   "item.lovely_sparkle_pieces.boundary_stone.anchored_to": "Anchored to: X:%s Y:%s Z:%s (Dimension: %s)",
   "tooltip.lovely_sparkle_pieces.domain_stone_des": "设定好锚点后，可以传送回到锚点",

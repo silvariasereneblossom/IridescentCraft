@@ -27,12 +27,7 @@ public class CrushedStoneRingItem extends UniversalCurio {
     public CrushedStoneRingItem(Properties properties) {
         super(properties.stacksTo(1));
     }
-    @Override
-    public Multimap<Attribute, AttributeModifier> getAttributeModifiers(SlotContext slotContext, UUID id, ItemStack stack) {
-        Multimap<Attribute,AttributeModifier> modifiers = HashMultimap.create();
-        modifiers.put(Attributes.ATTACK_SPEED, new AttributeModifier(id, "crush_stone_ring", 0.15, AttributeModifier.Operation.MULTIPLY_BASE));
-        return modifiers;
-    }
+    // IRIDESCENT: the mining speed is in ModEvents/Rings/MiningSpeedEvent
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         tooltipComponents.add(Component.translatable("tooltip.lovely_sparkle_pieces.level2"));

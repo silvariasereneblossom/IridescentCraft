@@ -1,5 +1,5 @@
 {
-    "generated_at":  "2026-12-28T20:07:59Z",
+    "generated_at":  "2026-12-28T20:08:17Z",
     "generated_by":  "regen_custom_jars_manifest.ps1 on SILVSARHH-1 by silvariazemaitis",
     "algorithm":  "SHA-256",
     "jars":  {
@@ -52,8 +52,8 @@
                                                          "size":  187287
                                                      },
                  "lovely_sparkle_pieces-0.1.0.0-iridescent.2.jar":  {
-                                                                        "sha256":  "1e10b1db9924db5430f778eb47cd58c18f0b897be8971c5c8fdf8577d8bbcb81",
-                                                                        "size":  639434
+                                                                        "sha256":  "dc14324584b5a53b0752b465cafc392876445f77da6e460f88f4aa50e0cdb2a0",
+                                                                        "size":  640764
                                                                     },
                  "mek_walkable_cables-1.0.1.jar":  {
                                                        "sha256":  "e90d65edd5a3cdfeec4a551147f034b36841a58101369f1fb8a4a29b8b3c495c",

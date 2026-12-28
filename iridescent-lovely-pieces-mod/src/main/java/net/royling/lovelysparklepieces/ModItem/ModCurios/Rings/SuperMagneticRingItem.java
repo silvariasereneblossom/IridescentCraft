@@ -74,7 +74,7 @@ public class SuperMagneticRingItem extends UniversalCurio {
     @Override
     public boolean canEquip(SlotContext slotContext, ItemStack stack) {
         if(slotContext.entity() instanceof Player player){
-            return !ModCurios.hasCurio(player,this)&&!ModCurios.hasCurio(player,ModCurios.MAGMA_AMULET.get());
+            return !ModCurios.hasCurio(player,this)&&!ModCurios.hasCurio(player,ModCurios.MAGNETIC_RING.get());
         }
         return true;
     }

@@ -256,7 +256,6 @@
   "tooltip.lovely_sparkle_pieces.ecoring.des": "„Menschen aus Shanxi bekommen Kohle, indem sie Wither-Skelette verprügeln.“",
   "tooltip.lovely_sparkle_pieces.ecoring.des1": "Zusätzliche 8-12 Kohlebrocken von getöteten Wither-Skeletten.",
   "tooltip.lovely_sparkle_pieces.ecoring.des2": "Du kannst Kohle nicht mehr durch das Abbauen von Kohleerz erhalten.",
-  "tooltip.lovely_sparkle_pieces.ecoring.des3": "Nach dem Anlegen kann es nur in der Nähe einer Ornament-Werkstatt entfernt werden.",
   "item.lovely_sparkle_pieces.boundary_stone.no_anchor": "Kein Anker gesetzt. Shift + Rechtsklick zum Setzen.",
   "item.lovely_sparkle_pieces.boundary_stone.anchored_to": "Verankert an: X:%s Y:%s Z:%s (Dimension: %s)",
   "tooltip.lovely_sparkle_pieces.domain_stone_des": "Nachdem ein Ankerpunkt gesetzt wurde, kann man zu diesem teleportiert werden.",

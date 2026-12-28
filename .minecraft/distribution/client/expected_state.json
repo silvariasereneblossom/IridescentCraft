@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "d91c5382",
+    "generated_from":  "d3dea105",
     "roots":  [
                   "kubejs",
                   "config",
@@ -7572,8 +7572,8 @@
                                                                         "size":  198525
                                                                     },
                   "kubejs/server_scripts/loot/lovely_pieces_loot.js":  {
-                                                                           "sha256":  "f2cdb23a2f9c458b11c6339c28b2f7f93c5b052ce3a3656e166dd60b7451f427",
-                                                                           "size":  14594
+                                                                           "sha256":  "b73053884b48febc63de2827040e8b85b436cf97d8ea13da4cd048b9b83bb3f3",
+                                                                           "size":  14715
                                                                        },
                   "kubejs/server_scripts/loot/mahou_synergy_drops.js":  {
                                                                             "sha256":  "8e8b66496e11de216f4c2179cab0062e6f5adb5a4d178ea72e62a24a3fec02e4",
@@ -8800,7 +8800,7 @@
                                                                        "size":  374
                                                                    },
                   "mods/.index/iridescent-lovely-pieces.pw.toml":  {
-                                                                       "sha256":  "ee67b7a99e4aefb923f36a1e9cc424b6c00abb54f2044b559a08012ade9e591d",
+                                                                       "sha256":  "10e45cc1763f71a35de0a5a21a9b657498e1613742da879b1894e05aedbc00de",
                                                                        "size":  398
                                                                    },
                   "mods/.index/iridescent-origins.pw.toml":  {

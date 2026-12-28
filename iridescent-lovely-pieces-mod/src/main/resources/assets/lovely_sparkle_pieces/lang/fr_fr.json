@@ -256,7 +256,6 @@
   "tooltip.lovely_sparkle_pieces.ecoring.des": "« Les Shanxiens obtiennent du charbon en battant des squelettes de Wither »",
   "tooltip.lovely_sparkle_pieces.ecoring.des1": "Les squelettes de Wither lâchent 8 à 12 charbons supplémentaires",
   "tooltip.lovely_sparkle_pieces.ecoring.des2": "Mais vous ne pouvez plus obtenir de charbon en minant du minerai de charbon",
-  "tooltip.lovely_sparkle_pieces.ecoring.des3": "Une fois équipé, il ne peut être retiré qu'à proximité d'un poste de travail d'ornement",
   "item.lovely_sparkle_pieces.boundary_stone.no_anchor": "Aucune ancre définie. Maj + Clic droit pour définir.",
   "item.lovely_sparkle_pieces.boundary_stone.anchored_to": "Ancré à : X:%s Y:%s Z:%s (Dimension : %s)",
   "tooltip.lovely_sparkle_pieces.domain_stone_des": "Une fois l'ancre définie, vous pouvez vous téléporter à l'ancre",

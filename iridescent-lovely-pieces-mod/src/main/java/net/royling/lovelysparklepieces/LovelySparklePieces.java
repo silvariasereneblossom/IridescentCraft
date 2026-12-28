@@ -30,7 +30,9 @@ import net.royling.lovelysparklepieces.ModEvents.Legendarys.NewbieUmbrellaEvent;
 import net.royling.lovelysparklepieces.ModEvents.PlayerDamageModifierEvent;
 import net.royling.lovelysparklepieces.ModEvents.PlayerJoinHandler;
 import net.royling.lovelysparklepieces.ModEvents.Rings.AutoSmeltHandler;
+import net.royling.lovelysparklepieces.ModEvents.Rings.MiningSpeedEvent;
 import net.royling.lovelysparklepieces.ModEvents.boot.DoubleJumpEvent;
+import net.royling.lovelysparklepieces.ModEvents.boot.HighJumpEvent;
 import net.royling.lovelysparklepieces.ModEvents.boot.SteelBoot;
 import net.royling.lovelysparklepieces.ModEvents.necklace.LavaDefance;
 import net.royling.lovelysparklepieces.ModItem.ModCurios.ModCurios;
@@ -91,6 +93,8 @@ public class LovelySparklePieces {
         MinecraftForge.EVENT_BUS.register(BowHandler.class);
         MinecraftForge.EVENT_BUS.register(SteelBoot.class);
         MinecraftForge.EVENT_BUS.register(DoubleJumpEvent.class);
+        MinecraftForge.EVENT_BUS.register(HighJumpEvent.class);
+        MinecraftForge.EVENT_BUS.register(MiningSpeedEvent.class);
         MinecraftForge.EVENT_BUS.register(LavaDefance.class);
         MinecraftForge.EVENT_BUS.register(NewbieUmbrellaEvent.class);
         MinecraftForge.EVENT_BUS.register(AutoSmeltHandler.class);

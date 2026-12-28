@@ -1,12 +1,7 @@
 package net.royling.lovelysparklepieces.ModItem.ModCurios.boot;
 
-import com.google.common.collect.HashMultimap;
-import com.google.common.collect.Multimap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -20,7 +15,6 @@ import top.theillusivec4.curios.api.type.capability.ICurio;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.List;
-import java.util.UUID;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
@@ -28,12 +22,7 @@ public class FoxBootItem extends UniversalCurio {
     public FoxBootItem(Properties properties) {
         super(properties.stacksTo(1));
     }
-    @Override
-    public Multimap<Attribute, AttributeModifier> getAttributeModifiers(SlotContext slotContext, UUID id, ItemStack stack) {
-        Multimap<Attribute,AttributeModifier> modifiers = HashMultimap.create();
-        modifiers.put(Attributes.JUMP_STRENGTH, new AttributeModifier(id, "fox_jump", 0.3, AttributeModifier.Operation.ADDITION));
-        return modifiers;
-    }
+    // IRIDESCENT: the jump bonus is in ModEvents/boot/HighJumpEvent (1.20.1 players have no jump attribute)
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         tooltipComponents.add(Component.translatable("tooltip.lovely_sparkle_pieces.level3"));

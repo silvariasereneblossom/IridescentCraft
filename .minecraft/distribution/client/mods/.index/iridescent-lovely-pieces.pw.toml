@@ -3,7 +3,7 @@ name = 'Iridescent Lovely Pieces'
 side = 'both'
 
 [download]
-hash = '1e10b1db9924db5430f778eb47cd58c18f0b897be8971c5c8fdf8577d8bbcb81'
+hash = 'dc14324584b5a53b0752b465cafc392876445f77da6e460f88f4aa50e0cdb2a0'
 hash-format = 'sha256'
 mode = 'url'
 url = 'https://raw.githubusercontent.com/silvariasereneblossom/IridescentCraft/main/.minecraft/distribution/client/mods/lovely_sparkle_pieces-0.1.0.0-iridescent.2.jar'

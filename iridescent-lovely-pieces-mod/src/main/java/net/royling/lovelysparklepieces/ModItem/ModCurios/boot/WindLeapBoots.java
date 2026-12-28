@@ -29,7 +29,7 @@ public class WindLeapBoots extends UniversalCurio {
     @Override
     public Multimap<Attribute, AttributeModifier> getAttributeModifiers(SlotContext slotContext, UUID id, ItemStack stack) {
         Multimap<Attribute,AttributeModifier> modifiers = HashMultimap.create();
-        modifiers.put(Attributes.JUMP_STRENGTH, new AttributeModifier(id, "wind_leap_jump", 0.3, AttributeModifier.Operation.ADDITION));
+        // IRIDESCENT: the jump bonus is in ModEvents/boot/HighJumpEvent (1.20.1 players have no jump attribute)
         modifiers.put(Attributes.MOVEMENT_SPEED, new AttributeModifier(id, "wind_leap_movement_speed", 0.2, AttributeModifier.Operation.MULTIPLY_BASE));
         return modifiers;
     }

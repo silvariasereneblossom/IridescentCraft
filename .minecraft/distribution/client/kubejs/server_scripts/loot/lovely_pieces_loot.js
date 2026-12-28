@@ -20,6 +20,12 @@
 //   katana — upstream dead asset (never had an item)
 //   blackstone_heart — a curio with no effect (nothing in the fork or the pack
 //     reads it; its own name says "(Not Implemented)"); out of LSP_T3 2026-10-18
+//   memory_ring / night_owl_ring / newbie_umbrella / mirror_and_water - out
+//     2026-12-28, each waits for the operator's answer (audit CB-05):
+//     memory_ring is a flat x2 attack damage (the counter it reads has no
+//     writer), night_owl_ring reads the server's wall clock, newbie_umbrella
+//     acts on dropped items and the pack keeps inventories, mirror_and_water
+//     does nothing, by its author's design. A piece a player already has is untouched.
 //   flat_ice / solid_ice / molten_dirt / molten_stone / soul_light — blocks,
 //     placed-world only (cake.png is an upstream dead texture, no item); moja_cola
 //     folds into T1 as a flavor find.
@@ -88,8 +94,6 @@ LootJS.modifiers(icraft.guard('loot/lovely_pieces_loot', 'LootJS.modifiers', fun
 
   var LSP_T2 = [
     LootEntry.of('lovely_sparkle_pieces:crit_ring').withWeight(2),
-    LootEntry.of('lovely_sparkle_pieces:memory_ring').withWeight(1),
-    LootEntry.of('lovely_sparkle_pieces:night_owl_ring').withWeight(1),
     LootEntry.of('lovely_sparkle_pieces:crush_stone_ring').withWeight(1),
     LootEntry.of('lovely_sparkle_pieces:eco_ring').withWeight(1),
     LootEntry.of('lovely_sparkle_pieces:marksman_goggles').withWeight(2),
@@ -236,11 +240,9 @@ LootJS.modifiers(icraft.guard('loot/lovely_pieces_loot', 'LootJS.modifiers', fun
   // ---------------------------------------------------------------------------
   icraft.section('loot/lovely_pieces_loot/t4-legendaries-boss-drops-only-.-10-per', function () {
   var LSP_LEGENDARY_BOSSES = {
-    'lovely_sparkle_pieces:newbie_umbrella':      ['twilightforest:naga', 'blue_skies:summoner'],
     'lovely_sparkle_pieces:blasphemous_contract': ['twilightforest:lich', 'aether:sun_spirit'],
     'lovely_sparkle_pieces:enchant_eye':          ['twilightforest:snow_queen', 'blue_skies:alchemist'],
     'lovely_sparkle_pieces:soul_quiver':          ['twilightforest:knight_phantom', 'blue_skies:arachnarch'],
-    'lovely_sparkle_pieces:mirror_and_water':     ['aether:valkyrie_queen', 'blue_skies:starlit_crusher'],
     'lovely_sparkle_pieces:dragon_heart':         ['twilightforest:hydra', 'deep_aether:eots_controller'],
     'lovely_sparkle_pieces:sky_beast_shoes':      ['twilightforest:ur_ghast', 'aether:slider', 'twilightforest:alpha_yeti']
   }

@@ -256,7 +256,6 @@
   "tooltip.lovely_sparkle_pieces.ecoring.des": "“La gente de Shanxi obtiene carbón golpeando esqueletos Wither.”",
   "tooltip.lovely_sparkle_pieces.ecoring.des1": "Los esqueletos Wither muertos sueltan 8-12 carbones adicionales.",
   "tooltip.lovely_sparkle_pieces.ecoring.des2": "Pero ya no puedes obtener carbón minando menas de carbón.",
-  "tooltip.lovely_sparkle_pieces.ecoring.des3": "Una vez equipado, solo se puede desequipar cerca de una estación de trabajo de adornos.",
   "item.lovely_sparkle_pieces.boundary_stone.no_anchor": "No hay ancla establecida. Shift + Clic derecho para establecer.",
   "item.lovely_sparkle_pieces.boundary_stone.anchored_to": "Anclado a: X:%s Y:%s Z:%s (Dimensión: %s)",
   "tooltip.lovely_sparkle_pieces.domain_stone_des": "Una vez establecido un punto de anclaje, puedes teletransportarte de vuelta a él.",

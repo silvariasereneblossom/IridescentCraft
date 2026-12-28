@@ -19,10 +19,8 @@ public class EcoRingItem extends UniversalCurio {
         super(properties.stacksTo(1));
     }
 
-    @Override
-    public boolean canUnequip(SlotContext slotContext, ItemStack stack) {
-        return !(slotContext.entity() instanceof Player player) || player.isCreative();
-    }
+    // IRIDESCENT: upstream lets it be taken off only at its trinket workbench, a block this fork does
+    // not have: in survival the ring stayed on for good. It comes off like any other ring.
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
@@ -30,7 +28,6 @@ public class EcoRingItem extends UniversalCurio {
         tooltipComponents.add(Component.translatable("tooltip.lovely_sparkle_pieces.ecoring.des").withStyle(ChatFormatting.GOLD));
         tooltipComponents.add(Component.translatable("tooltip.lovely_sparkle_pieces.ecoring.des1").withStyle(ChatFormatting.GOLD));
         tooltipComponents.add(Component.translatable("tooltip.lovely_sparkle_pieces.ecoring.des2").withStyle(ChatFormatting.GOLD));
-        tooltipComponents.add(Component.translatable("tooltip.lovely_sparkle_pieces.ecoring.des3").withStyle(ChatFormatting.GOLD));
     }
     @Override
     public boolean canEquip(SlotContext slotContext, ItemStack stack) {

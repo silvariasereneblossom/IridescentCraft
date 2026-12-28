@@ -253,7 +253,6 @@
   "tooltip.lovely_sparkle_pieces.ecoring.des": "「山西人はウィザースケルトンを倒して石炭を稼ぐ」",
   "tooltip.lovely_sparkle_pieces.ecoring.des1": "ウィザースケルトンが追加で8～12個の石炭をドロップする",
   "tooltip.lovely_sparkle_pieces.ecoring.des2": "ただし、石炭鉱石を採掘しても石炭は手に入らなくなる",
-  "tooltip.lovely_sparkle_pieces.ecoring.des3": "一度装備すると、アクセサリー作業台の近くでしか解除できない",
   "item.lovely_sparkle_pieces.boundary_stone.no_anchor": "アンカーが設定されていません。Shift + 右クリックで設定してください。",
   "item.lovely_sparkle_pieces.boundary_stone.anchored_to": "アンカー設定済み: X:%s Y:%s Z:%s (ディメンション: %s)",
   "tooltip.lovely_sparkle_pieces.domain_stone_des": "アンカーを設定すると、そのアンカーにテレポートできる",

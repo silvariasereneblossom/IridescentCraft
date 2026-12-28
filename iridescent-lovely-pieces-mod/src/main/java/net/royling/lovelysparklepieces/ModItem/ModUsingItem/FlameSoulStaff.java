@@ -88,7 +88,7 @@ public class FlameSoulStaff extends Item {
             List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, box,
                     e -> e != player && e.isAlive());
             for (LivingEntity target : targets) {
-                DamageSource magicWithPlayer = player.damageSources().indirectMagic(player, null);
+                DamageSource magicWithPlayer = player.damageSources().indirectMagic(player, player);
                 target.setRemainingFireTicks(FIRE_DURATION);
                 target.hurt(magicWithPlayer, DAMAGE);
                 //target.setDeltaMovement(target.getDeltaMovement().add(look.normalize().scale(0.3)));

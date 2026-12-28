@@ -16,8 +16,10 @@ public class ChipsData {
     }
     public static void addChip(Player player,int count){
         int oricount = getChips(player);
-        player.getPersistentData().putInt("lsp_chip_count",Math.min(1000,oricount+count));
-        NetworkHandler.sendToPlayer(new PlayerChipPacket(Math.min(1000,oricount+count)), (ServerPlayer) player);
+        // IRIDESCENT: never below 0. A roll with bad luck is negative, and the packet throws on a negative count.
+        int chips = Math.max(0,Math.min(1000,oricount+count));
+        player.getPersistentData().putInt("lsp_chip_count",chips);
+        NetworkHandler.sendToPlayer(new PlayerChipPacket(chips), (ServerPlayer) player);
     }
     public static void removeChip(Player player,int count){
         int oricount = getChips(player);
