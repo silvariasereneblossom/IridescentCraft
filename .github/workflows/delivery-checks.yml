@@ -1,0 +1,130 @@
+name: Delivery checks
+
+# What the live server and every client receive is the commit on main: they re-sync from it. This
+# judges that commit, on a clean checkout, after every push. The same scripts run in the pre-push
+# hook (.minecraft/dev/install-hooks.ps1), which a clone may not have installed and which --no-verify
+# skips; until 2026-12-28 nothing else ran them (audit TC-02).
+#
+#   parity       Windows PowerShell 5.1, the shell the consumers use:
+#                  sync-distros.ps1 (detect only)     the three distros hold the same scripts, assets,
+#                                                     data, registries and datapacks
+#                  generate_expected_state.ps1 -Check the two expected_state.json list the files the
+#                                                     commit has (the launcher deletes and downloads by
+#                                                     that list)
+#                  verify-custom-jars.ps1             the custom jars = their manifest = their markers in
+#                                                     the three mod indexes = what git carries
+#                  generate_modlist.ps1               wiki/Mod-List.md is what the index generates
+#   datapacks    dev/datapacks.py check: every Paxi zip is what its folder in datapack_sources/ holds,
+#                every load-order entry is shipped; and the check's own test
+#   client-sync  the client sync against a throwaway pack and instance (dev/delivery/test_client_sync.ps1)
+#
+# All of it reads the checkout only: no secrets, no instance, no server. Line endings come from
+# .gitattributes, so the bytes are the same on every runner.
+# On a red run: the log names the file and the command that repairs it.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.minecraft/**'
+      - '.gitattributes'
+      - '.github/workflows/delivery-checks.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.minecraft/**'
+      - '.gitattributes'
+      - '.github/workflows/delivery-checks.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: delivery-checks-${{ github.ref }}
+  cancel-in-progress: true    # the checks judge a state, not a diff: the newest commit answers for the older ones
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    name: Distros, expected state, custom jars, Mod-List
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: powershell    # Windows PowerShell 5.1
+    steps:
+      - name: Long paths
+        run: git config --system core.longpaths true
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: sync-distros.ps1 (detect only)
+        run: |
+          & .\.minecraft\dev\sync-distros.ps1
+          exit $LASTEXITCODE
+      # sync-distros.ps1 runs the next two as well. On their own they are named in a red run.
+      - name: generate_expected_state.ps1 -Check
+        if: always()
+        run: |
+          & .\.minecraft\dev\generate_expected_state.ps1 -Check
+          exit $LASTEXITCODE
+      - name: verify-custom-jars.ps1
+        if: always()
+        run: |
+          & .\.minecraft\dev\verify-custom-jars.ps1
+          exit $LASTEXITCODE
+      - name: Mod-List.md is what the mod index generates
+        if: always()
+        run: |
+          & .\.minecraft\dev\generate_modlist.ps1
+          if (-not $?) { exit 1 }
+          git diff --exit-code -- .minecraft/wiki/Mod-List.md
+          exit $LASTEXITCODE
+
+  datapacks:
+    name: Datapacks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: datapacks.py check
+        run: python -I .minecraft/dev/datapacks.py check
+      - name: datapacks_test.py (the check still refuses what it exists to refuse)
+        if: always()
+        run: python -I .minecraft/dev/datapacks_test.py
+
+  # ---------------------------------------------------------------------------------------------
+  # CLIENT SYNC HARNESS: .minecraft/dev/delivery/test_client_sync.ps1. It must build its own pack and
+  # instance in a temp folder, and exit 0 only when every case behaves. While the file is not in the
+  # commit, this job prints a warning and passes.
+  # ---------------------------------------------------------------------------------------------
+  client-sync:
+    name: Client sync harness
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Long paths
+        shell: powershell
+        run: git config --system core.longpaths true
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: test_client_sync.ps1 (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          $test = '.minecraft\dev\delivery\test_client_sync.ps1'
+          if (-not (Test-Path -LiteralPath $test)) {
+            Write-Host "::warning::$test is not in this commit: the client sync was not tested"
+            exit 0
+          }
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File $test
+          exit $LASTEXITCODE

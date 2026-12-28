@@ -6,11 +6,12 @@ name: KubeJS script checks
 #           lint_kubejs_scope.py). Until 2026-10-12 they ran only in the hook of a clone that had
 #           installed it.
 #   engine  .minecraft/dev/engine-tests/run.py ci: the pack's scripts on the PRODUCTION script engine
-#           (the rhino-forge jar, downloaded from the URL in its packwiz metafile and verified by its
-#           hash) over mocks that are held to the real classes, plus ParseAll (every script compiles
-#           on the real parser). See .minecraft/dev/engine-tests/README.md. Suite liveness-manifest
+#           (the rhino-forge jar, and KubeJS and Architectury for suite event-guard, downloaded from the
+#           URLs in their packwiz metafiles and verified by hash) over mocks that are held to the real
+#           classes, plus ParseAll (every script of the three trees compiles on the real parser). See .minecraft/dev/engine-tests/README.md. Suite liveness-manifest
 #           (gen_liveness.js --check, needs Node) fails when the committed liveness manifest
-#           or kubejs/config/icraft/live/expected.json is not what the scripts register today.
+#           or kubejs/config/icraft/live/expected.json is not what the scripts register today; suite
+#           recipe-removals fails when a removed recipe's item is not one the game registers.
 #   ratchet the grandfathered counts of lint_kubejs_traps.js (so many silent catches per file) against
 #           the tip BEFORE this push: a count that went up, or a file that appeared with a count,
 #           fails. The lint alone compares the scripts with the counts file of the same tree, so a
@@ -24,7 +25,11 @@ name: KubeJS script checks
 #           And gen_catalogue.js --check: the committed script catalogue (dev/catalogue/CATALOGUE.md,
 #           catalogue.json) is what the scripts are today. The engine job also runs the tools' own
 #           test (suite script-model: the model against the answers recorded on a real server).
-# Not here: the loot audit (it needs the whole instance) and the real-engine boot (a Forge server).
+# A push that edits only a distro's copy of a script starts this too (the live server loads
+# server_distribution/kubejs): load_order.js and suite parse read all three trees, and that a copy
+# equals the canonical script is delivery-checks.yml's to say.
+# Not here: the loot audit (it needs the whole instance; the pre-push hook has it) and the
+# real-engine boot (a Forge server).
 # The bare-method-reference check has its own workflow (kubejs-method-ref-validator.yml).
 
 on:
@@ -34,6 +39,8 @@ on:
       - '.minecraft/kubejs/server_scripts/**'
       - '.minecraft/kubejs/startup_scripts/**'
       - '.minecraft/kubejs/client_scripts/**'
+      - '.minecraft/server_distribution/kubejs/*_scripts/**'
+      - '.minecraft/distribution/client/kubejs/*_scripts/**'
       - '.minecraft/dev/lint_kubejs_*'
       - '.minecraft/dev/lint-fixtures/**'
       - '.minecraft/dev/engine-tests/**'
@@ -43,6 +50,7 @@ on:
       - '.minecraft/dev/catalogue/**'
       - '.minecraft/dev/rosters/**'
       - '.minecraft/dev/registry/**'
+      - '.minecraft/dev/gen_recipe_removal_targets.js'
       - '.minecraft/mods/.index/kubejs.pw.toml'
       - '.minecraft/mods/.index/rhino.pw.toml'
       - '.minecraft/mods/.index/architectury-api.pw.toml'
@@ -53,6 +61,8 @@ on:
       - '.minecraft/kubejs/server_scripts/**'
       - '.minecraft/kubejs/startup_scripts/**'
       - '.minecraft/kubejs/client_scripts/**'
+      - '.minecraft/server_distribution/kubejs/*_scripts/**'
+      - '.minecraft/distribution/client/kubejs/*_scripts/**'
       - '.minecraft/dev/lint_kubejs_*'
       - '.minecraft/dev/lint-fixtures/**'
       - '.minecraft/dev/engine-tests/**'
@@ -62,6 +72,7 @@ on:
       - '.minecraft/dev/catalogue/**'
       - '.minecraft/dev/rosters/**'
       - '.minecraft/dev/registry/**'
+      - '.minecraft/dev/gen_recipe_removal_targets.js'
   workflow_dispatch:
 
 concurrency:
@@ -151,6 +162,6 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/engine-jars
-          key: engine-jars-${{ hashFiles('.minecraft/mods/.index/rhino.pw.toml') }}
+          key: engine-jars-${{ hashFiles('.minecraft/mods/.index/rhino.pw.toml', '.minecraft/mods/.index/kubejs.pw.toml', '.minecraft/mods/.index/architectury-api.pw.toml') }}
       - name: run.py ci
         run: python -I -B .minecraft/dev/engine-tests/run.py ci --fetch-dir "$RUNNER_TEMP/engine-jars"
