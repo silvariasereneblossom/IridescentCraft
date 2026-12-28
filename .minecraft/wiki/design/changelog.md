@@ -6,6 +6,30 @@ For where systems stand today, see the [Master Design Document](master.md) and t
 
 ---
 
+## December 2026: Mob drops, hunger, broken gear and animals that stay (28 December)
+
+- **Vanilla mobs drop their own loot again.** A leftover datapack had replaced the drops of 33 vanilla mobs with one fixed item each. Skeletons drop arrows again, spiders spider eyes, witches their ingredients, wither skeletons bones and now and then a skull, and iron golems 3 to 5 iron. Looting works on them again. Blazes, endermen, shulkers and phantoms no longer drop their item on every death, and pillagers no longer drop a crossbow every time. Hoglins drop Nether's Delight's hoglin loin.
+- **The Wither drops one Nether Star.** It dropped two; the second came from that datapack. The Ultimate Wither still drops five.
+- **Farm animals, mounts and golems no longer vanish.** A performance mod's spawn limiter could delete unnamed animals, tamed horses and donkeys, leashed animals and iron golems when you came back to your base. The limiter is off.
+- **Sleeping costs hunger again, and standing still no longer fills the food bar.** A sleep, or 20 minutes without moving, used to refill the whole bar. A sleep now costs what it was meant to (6 hunger). Hunger still pauses after two minutes without moving or looking around.
+- **Iron Stomach halves your hunger drain.** It used to keep the bar full for good. **A Dwarf's Miner's Appetite halves the hunger mining costs.** It used to feed the Dwarf with every block broken.
+- **Leaving the End through the exit portal no longer empties your food bar.**
+- **Broken gear does nothing until it is repaired.** Broken armour gives no armour, a broken tool cannot be used on a block (no tilling, no lighting fires), and a hit with a broken weapon triggers no skill, affix or lifesteal. You can still open chests and doors with a broken item in hand. Every broken item shows BROKEN in its tooltip, not only armour.
+- **Mobs in the harder dimensions can carry enchanted gear.** The enchantment was never applied, so those mobs are a little stronger than they have been.
+- **The Wanderer's experience bonus counts small gains.** It gave nothing for a gain under 7 points.
+- **The Compass of Return no longer mistakes bedrock for a bed.**
+- **Elder, The Roka and Nightblade can drop their enchanted book** (levels 20 to 30, one kill in ten). It was always removed.
+- **The Knight Phantoms pay once a fight.** Each of the six used to roll every drop.
+- **A tamed animal that dies drops what it carried**, such as the contents of a donkey's chest.
+- **A unique bow's bonus applies to its own arrows only**, not to snowballs, potions or spells cast while holding it.
+- **The Orechid no longer makes diamond ore, and the Orechid Ignem no ancient debris.**
+- **Four When Dungeons Arise treasure maps lead somewhere.** They were blank.
+- **Cows and chickens spawn in the Cherry River Valley**, and the pack's cherry villages count as villages for anything that looks for one.
+- **Derelict Towers of the Wild stand closer together in newly generated land.**
+- **Ender Displacement no longer moves you into a wall or over the void.**
+- **Onyx weapons strengthen spell summons too**, not only tamed animals.
+- **The message about the Dragon empowering nearby enemies is gone.** Nothing did that.
+
 ## December 2026: Bonus drops, death and the relic exchange (28 December)
 
 - **Bonus drops no longer pay for the block itself.** Fortune's Favor, Motherlode and Ore Processing pay extra drops from ore that grew in the world. They pay nothing when the block comes back whole (Silk Touch, ancient debris, a storage block) or when somebody placed it. Fortune's Favor now recognises ores properly, so Twilight Forest and Industrial Foregoing blocks no longer count as ore.
