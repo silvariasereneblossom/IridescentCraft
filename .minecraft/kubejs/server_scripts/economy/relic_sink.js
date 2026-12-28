@@ -22,7 +22,19 @@
 // #icraft:relic_sinkable tag resolving -- the tag (built below) is for the
 // Broker/Heracles UI. relic_essence itself is NEVER sinkable (no currency->currency).
 //
-// RELOAD-SAFETY: registers ONLY ServerEvents (commandRegistry + tags) -- no item
+// CRAFTABLE = WORTH NOTHING (2026-12-28, audit finding F2): an item that any live
+// recipe makes sinks for 0, whatever the tables below say. 116 crafting and
+// smithing recipes make More Artifacts and Celestial Artifacts items, some out of
+// wool or leather (a balloon paid 25 essence for 8 wool and a string), against the
+// design's guardrail "no farmable infinite loop". The recipes are read from the
+// recipe manager (global.icraft.dupes, 0_lib_dupes.js), so a recipe the pack adds
+// or removes is followed by itself; the list is logged when the server has loaded.
+// When the recipes cannot be read, nothing sinks. Chosen over an allow list of
+// drop-only relics: that list goes stale with the next mod update, this cannot.
+// The tag #icraft:relic_sinkable is built before the recipes exist and still holds
+// the craftable items; it only says what the quest may ask for, never what is paid.
+//
+// RELOAD-SAFETY: registers ONLY ServerEvents (commandRegistry, tags, loaded) -- no item
 // creation (the currency is a JAR item), no raw Forge bus listener. (Same #60
 // rationale as the codex engine.)
 //
@@ -140,6 +152,14 @@ const RELIC_SINK_CAP_OVERRIDE = {
 // VALUE RESOLVER -- essence per item, or 0 if not sinkable. The single source of
 // truth shared by the sweep here AND the Relic Broker buy trades (Phase B1).
 // =============================================================================
+function relicTableValue(itemId) {
+  if (RELIC_SINK_VALUE[itemId] !== undefined) return RELIC_SINK_VALUE[itemId]
+  if (RELIC_SINK_ALLOW[itemId] !== undefined) return RELIC_SINK_ALLOW[itemId]
+  var ns = itemId.split(':')[0]
+  if (RELIC_SINK_NS_VALUE[ns] !== undefined) return RELIC_SINK_NS_VALUE[ns]
+  return 0
+}
+
 function relicEssenceValue(itemId) {
   // A stack's id reaches a script as a java.lang.String, which rhino hands over
   // as a wrapped OBJECT: a JS Set never matches it (two wrappers of the same
@@ -154,11 +174,11 @@ function relicEssenceValue(itemId) {
     icraft.live.fired('relic-sink-deny')
     return 0
   }
-  if (RELIC_SINK_VALUE[itemId] !== undefined) return RELIC_SINK_VALUE[itemId]
-  if (RELIC_SINK_ALLOW[itemId] !== undefined) return RELIC_SINK_ALLOW[itemId]
-  var ns = itemId.split(':')[0]
-  if (RELIC_SINK_NS_VALUE[ns] !== undefined) return RELIC_SINK_NS_VALUE[ns]
-  return 0
+  var value = relicTableValue(itemId)
+  if (value <= 0) return 0
+  // paid only on a clear `false`: craftable, or recipes that could not be read, is 0
+  var dupes = global.icraft.dupes
+  return (dupes && dupes.craftable(itemId) === false) ? value : 0
 }
 
 function relicSinkCap(itemId) {
@@ -223,7 +243,7 @@ function relicSubmit(player, confirm) {
   const ids = Object.keys(found)
 
   if (ids.length === 0) {
-    player.tell(Text.gold('[Relics] ').append(Text.gray('No surplus relics or curios in your inventory to convert. (Worn relics are safe: only your backpack is scanned.)')))
+    player.tell(Text.gold('[Relics] ').append(Text.gray('No surplus relics or curios in your inventory to convert. (Worn relics are safe: only your backpack is scanned. Curios you can craft are worth nothing.)')))
     return 0
   }
 
@@ -379,6 +399,15 @@ ServerEvents.tags('item', icraft.guard('economy/relic_sink', 'ServerEvents.tags'
     + added + ' broad namespaces + ' + Object.keys(RELIC_SINK_VALUE).length
     + ' overrides + ' + Object.keys(RELIC_SINK_ALLOW).length + ' allow, minus '
     + RELIC_SINK_DENY.count() + ' deny)')
+}))
+
+// What the recipes take out of the tables above, once per server start.
+ServerEvents.loaded(icraft.guard('economy/relic_sink', 'ServerEvents.loaded', event => {
+  if (!icraft.lib.need('dupes', 'economy/relic_sink')) return
+  var craftable = global.icraft.dupes.craftableItems().filter(function (id) {
+    return relicTableValue(id) > 0 && !RELIC_SINK_DENY.has(id)
+  })
+  console.log('[IridescentCraft][RelicSink] ' + craftable.length + ' craftable curios sink for 0 essence: ' + craftable.join(', '))
 }))
 
 console.log('[IridescentCraft] Relic sink loaded (/icraft relics submit [confirm] | balance)')
