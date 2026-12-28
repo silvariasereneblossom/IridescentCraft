@@ -106,7 +106,7 @@ An entry that matches nothing fails, so the list cannot rot.
 | 1000 | `00_icraft_guard.js` | every script calls `icraft.guard` while it loads |
 | 900 | `0_iss_guard.js` | the first `EntityEvents.spawned` handler of the pack |
 | 890, 880, 870, 860 | `0_lib_aptitudes.js`, `0_lib_core.js`, `0_lib_origins.js`, `0_lib_registry.js` | libraries |
-| 850 | `0_lib_dupes.js` | library `dupes`: asked by feature scripts, needs none of the others |
+| 850 | `0_lib_dupes.js` | library `dupes`: asked by feature scripts, needs `core` |
 | 850 | `0_server_ready_banner.js` | keeps the place its name gave it; nothing depends on it |
 | 840 | `0_tick_master.js` | library |
 | 0 | every other script | |
