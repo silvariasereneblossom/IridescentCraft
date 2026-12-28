@@ -1,5 +1,7 @@
 {
 	"type":"origins:multiple",
+	"name":"icraft.power.origin.demi_god.phase.name",
+	"description":"icraft.power.origin.demi_god.phase.description",
 	"resource":{
 		"type":"origins:resource",
 		"max":300,

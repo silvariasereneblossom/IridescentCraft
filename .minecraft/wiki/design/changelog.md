@@ -16,6 +16,7 @@ For where systems stand today, see the [Master Design Document](master.md) and t
 - **Reforging keeps your progress.** The first workbench craft on vanilla armor, wands and spell books keeps affixes, gems, name, trim, enchantments and inscribed spells, and the piece starts at full durability.
 - **The workbench offers a module only the materials it is made for.** Others were accepted before, spent, and turned into a different material. The themed Fire material is made from a Blaze Rod, since Cinder Essence belongs to Tyros. Mage armor no longer takes the wand enchants, which did nothing on it.
 - **Pickaxes, axes and shovels dig at their real speed.** Vanilla-type tools had dug twice as fast for everyone, whatever their aptitudes: an iron pickaxe now breaks deepslate in 15 ticks instead of 8. The Building passive adds its share on top, and it now works for Tetra tools too.
+- **A Slimebodied can eat again.** Food gives 25 % and always at least half a drumstick; at 5 % it had rounded down to nothing. A Revenant who changes race loses the race's resistance in the dark. The Demi-God's phasing and the Construct's fall protection have names and descriptions, and several origin texts now say what the power does.
 
 ## December 2026: The Abyss at Tier 3, one cap for petals, two items out (28 December)
 

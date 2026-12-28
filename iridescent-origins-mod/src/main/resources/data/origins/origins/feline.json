@@ -13,5 +13,5 @@
   },
   "order": 0,
   "impact": 1,
-  "replace": true
+  "loading_priority": 1
 }

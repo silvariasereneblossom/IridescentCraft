@@ -1,5 +1,7 @@
 {
 	"type":"origins:modify_damage_taken",
+	"name":"icraft.power.origin.artificial_construct.less_fall_damage.name",
+	"description":"icraft.power.origin.artificial_construct.less_fall_damage.description",
 	"modifier":{
 		"operation":"addition",
 		"value":-3

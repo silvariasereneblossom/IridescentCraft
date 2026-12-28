@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "59af79ff",
+    "generated_from":  "b90b8f58",
     "roots":  [
                   "kubejs",
                   "config",
@@ -8804,7 +8804,7 @@
                                                                        "size":  398
                                                                    },
                   "mods/.index/iridescent-origins.pw.toml":  {
-                                                                 "sha256":  "077bfcd8e84abbb88f6eaf12b2b893ae51759935f6caca0ad03a2969d05a9b7b",
+                                                                 "sha256":  "7cac399b485e78e565440176df534153fb771a115f653093972a851d0c989bd7",
                                                                  "size":  356
                                                              },
                   "mods/.index/iridescent-relics.pw.toml":  {
