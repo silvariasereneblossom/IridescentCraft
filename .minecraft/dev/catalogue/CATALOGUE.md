@@ -69,7 +69,7 @@ A library announces itself as its last statement (`icraft.lib.announce`); the ga
 | Library | Script | Priority | Sets | Scripts that read it | of them while loading |
 |---|---|---|---|---|---|
 | `aptitudes` | `server:0_lib_aptitudes.js` | 890 | `icraft.aptitude` | 3 | 0 |
-| `core` | `server:0_lib_core.js` | 880 | `icraft.core` | 68 | 31 |
+| `core` | `server:0_lib_core.js` | 880 | `icraft.core` | 70 | 31 |
 | `dupes` | `server:0_lib_dupes.js` | 850 | `icraft.dupes` | 3 | 1 |
 | `entity-mod` | `server:loot/0_entity_id_validator.js` | 0 | `global.icraftEntityIdOk`, `global.icraftEntityMod` | 20 | 0 |
 | `iss-guard` | `server:0_iss_guard.js` | 900 | `global.ICRAFT_ISS_NS`, `global.icraftIsIssMob`, `global.icraftIssResId`, `global.icraftSkipIssMob` | 4 | 0 |
@@ -881,7 +881,7 @@ own one-shot `global._*` flags.
 | `icraft.aptitude` | `server:0_lib_aptitudes.js` | `server:endgame/ascension.js`, `server:skills/justleveling_skills.js`, `server:skills/mastery_tax.js` |
 | `icraft.attr` | `server:attributes/attribute_sync.js` | `server:attributes/attribute_commands.js` |
 | `icraft.bosses` | `server:0_lib_registry.js` | 19 scripts (4 while loading): `server:0_lib_core.js`, `server:affix_overworld_strip.js`, `server:affix_skyshatter_mob_strip.js`, `server:bonfire/boss_arena_registry.js`, `server:exploration/codex_exploration_kills.js`, `server:gates/codex_boss_rush.js`, ... |
-| `icraft.core` | `server:0_lib_core.js` | 68 scripts (31 while loading): `server:0_lib_dupes.js`, `server:abyss/abyss_armor_effects.js`, `server:abyss/abyss_ring_effects.js`, `server:affix_overworld_strip.js`, `server:affix_skyshatter_mob_strip.js`, `server:affixes/affix_effects.js`, ... |
+| `icraft.core` | `server:0_lib_core.js` | 70 scripts (31 while loading): `server:0_lib_dupes.js`, `server:abyss/abyss_armor_effects.js`, `server:abyss/abyss_ring_effects.js`, `server:affix_overworld_strip.js`, `server:affix_skyshatter_mob_strip.js`, `server:affixes/affix_effects.js`, ... |
 | `icraft.dims` | `server:0_lib_registry.js` | 10 scripts (2 while loading): `server:death_penalty.js`, `server:exploration/codex_exploration_kills.js`, `server:gates/astages_restrictions.js`, `server:loot/codex_exploration_drops.js`, `server:loot/loot_overhaul.js`, `server:loot/lootjs_overhaul.js`, ... |
 | `icraft.dupes` | `server:0_lib_dupes.js` | `server:economy/relic_sink.js`, `server:skills/justleveling_skills.js` (load), `server:skills/skill_effects.js` |
 | `icraft.heracles` | `server:quests/heracles_reconcile.js` | `server:quests/onboarding_bridge.js` |
@@ -1470,7 +1470,7 @@ own one-shot `global._*` flags.
 - place 59 of 167
 - events: `EntityEvents.death`, `ServerEvents.commandRegistry`
 - registries: bosses
-- reads: `icraft.bosses` of `0_lib_registry.js` (load), `icraft.guard` of `00_icraft_guard.js` (load)
+- reads: `icraft.bosses` of `0_lib_registry.js` (load), `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `gates/codex_progression_engine.js`
 
@@ -1896,7 +1896,7 @@ own one-shot `global._*` flags.
 
 - place 123 of 167
 - events: `EntityEvents.death`
-- reads: `icraft.guard` of `00_icraft_guard.js` (load)
+- reads: `icraft.core` of `0_lib_core.js`, `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `quests/heracles_reconcile.js`
 

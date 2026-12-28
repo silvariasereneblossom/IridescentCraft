@@ -3996,7 +3996,7 @@
      ],
      "sections": 0,
      "ownSlots": 2,
-     "names": 10,
+     "names": 22,
      "reads": [
       {
        "name": "icraft.core",
@@ -4278,7 +4278,7 @@
       "dimensions"
      ],
      "ownSlots": 1,
-     "names": 11,
+     "names": 12,
      "reads": [
       {
        "name": "icraft.bosses",
@@ -4636,6 +4636,12 @@
        "when": "load"
       },
       {
+       "name": "icraft.core",
+       "kind": "global",
+       "from": "0_lib_core.js",
+       "when": "handler"
+      },
+      {
        "name": "icraft.guard",
        "kind": "global",
        "from": "00_icraft_guard.js",
@@ -4753,7 +4759,7 @@
      ],
      "sections": 0,
      "ownSlots": 1,
-     "names": 2,
+     "names": 3,
      "reads": [
       {
        "name": "icraft.guard",
@@ -5806,7 +5812,7 @@
       "bosses"
      ],
      "ownSlots": 0,
-     "names": 2,
+     "names": 3,
      "reads": [
       {
        "name": "icraft.bosses",
@@ -7887,6 +7893,12 @@
      "ownSlots": 0,
      "names": 0,
      "reads": [
+      {
+       "name": "icraft.core",
+       "kind": "global",
+       "from": "0_lib_core.js",
+       "when": "handler"
+      },
       {
        "name": "icraft.guard",
        "kind": "global",
@@ -13170,6 +13182,10 @@
      "when": "handler"
     },
     {
+     "script": "server:gates/codex_boss_rush.js",
+     "when": "handler"
+    },
+    {
      "script": "server:gates/codex_progression_engine.js",
      "when": "handler"
     },
@@ -13247,6 +13263,10 @@
     },
     {
      "script": "server:origins/witherborn_slimebodied.js",
+     "when": "handler"
+    },
+    {
+     "script": "server:quests/combat_kill_signals.js",
      "when": "handler"
     },
     {
@@ -14012,6 +14032,7 @@
     "server:end/dragon_exploration_gate.js",
     "server:exploration/codex_exploration_kills.js",
     "server:fix_empty_display_name.js",
+    "server:gates/codex_boss_rush.js",
     "server:gates/codex_progression_engine.js",
     "server:icraft_despawn_command.js",
     "server:integration/dna_simple_staves_strip.js",
@@ -14032,6 +14053,7 @@
     "server:origins/ss_unique_spellsword_scaling.js",
     "server:origins/witch_of_ink_progression.js",
     "server:origins/witherborn_slimebodied.js",
+    "server:quests/combat_kill_signals.js",
     "server:quests/onboarding_bridge.js",
     "server:relic_boss_drops.js",
     "server:respec/class_respec.js",
