@@ -19,7 +19,11 @@ defect this pack has had, or the validator's own contract:
   a loot-table reward whose table the parser rejected
   a task item that is no item, an advancement task naming no advancement, an icon that is no item (WARN)
   the item list missing, with --require-entity-list
-  (and two that must pass: a table the pack ships before the snapshot lists it, an item reward that exists)
+  an XP reward without `xptype`                 (2026-12-28: ten kills paid 50 LEVELS)
+  a reward staged above the tier the quest completes at (2026-12-28: 15 quests paid items the player drops)
+  the stage script or the dimension registry missing, with --require-entity-list
+  (and those that must pass: a table the pack ships before the snapshot lists it, an item reward that exists,
+  a staged reward behind its own tier by a dependency, a staged task item or a gated dimension)
 
 Nothing in the real tree is touched. Usage: python .minecraft/tools/validate_heracles_quests_test.py
 Exit 0 when every case behaves, 1 otherwise.
@@ -61,11 +65,25 @@ GOOD = {
 ENTITY_TYPES = ["minecraft:zombie", "minecraft:wither", "minecraft:pig"]
 # the rest of the snapshot (dev/registry) the tree is checked against
 SNAPSHOT = {
-    "items.txt": ["minecraft:iron_ingot", "minecraft:iron_pickaxe"],
+    "items.txt": ["minecraft:iron_ingot", "minecraft:iron_pickaxe", "minecraft:diamond", "minecraft:gold_ingot",
+                  "techmod:machine"],
     "loot_tables.txt": ["minecraft:chests/simple_dungeon", "minecraft:chests/broken_by_parser"],
     "loot_tables_rejected.txt": ["minecraft:chests/broken_by_parser"],
-    "advancements.txt": ["minecraft:story/iron_tools"],
+    "advancements.txt": ["minecraft:story/iron_tools", "icraft:stage_tier_3"],
 }
+# the tier gates, in the shape of the pack's own files; the gold ingot stands in a comment only
+STAGE_SCRIPT = os.path.join("kubejs", "server_scripts", "gates", "astages_restrictions.js")
+DIMENSION_LIST = os.path.join("kubejs", "config", "icraft", "registry", "dimensions.json")
+STAGES = """function registerStageRestrictions() {
+  stageMod('tier_2', 'techmod', 'modpack/mod_tech')
+  stageItems('tier_3', [
+    // 'minecraft:gold_ingot' is NOT staged
+    'minecraft:diamond',  // 'minecraft:gold_ingot' neither
+  ], 'modpack/item_t3')
+}
+"""
+DIMENSIONS = {"dimensions": {"minecraft:overworld": {"tier": 1},
+                             "minecraft:the_nether": {"tier": 3, "stageGate": "modpack/dim_nether"}}}
 SHIPPED_TABLE = os.path.join("kubejs", "data", "pack", "loot_tables", "magic", "shipped.json")
 
 
@@ -92,6 +110,11 @@ def build(tmp, quests, entity_list=True, raw=None, drop=()):
                 continue
             with open(os.path.join(tmp, "dev", "registry", name), "w", encoding="utf-8") as f:
                 f.write("\n".join(ids) + "\n")
+    for rel, text in ((STAGE_SCRIPT, STAGES), (DIMENSION_LIST, json.dumps(DIMENSIONS))):
+        if entity_list and os.path.basename(rel) not in drop:
+            os.makedirs(os.path.dirname(os.path.join(tmp, rel)), exist_ok=True)
+            with open(os.path.join(tmp, rel), "w", encoding="utf-8") as f:
+                f.write(text)
     os.makedirs(os.path.dirname(os.path.join(tmp, SHIPPED_TABLE)), exist_ok=True)
     with open(os.path.join(tmp, SHIPPED_TABLE), "w", encoding="utf-8") as f:
         f.write('{"type": "minecraft:chest", "pools": []}')
@@ -165,6 +188,31 @@ def icon(q):
     q["onboarding/iron_tools.json"]["display"]["icon"]["item"] = "minecraft:no_such_pickaxe"
 
 
+def no_xptype(q):
+    del q["combat/kill_zombies.json"]["rewards"]["xp"]["xptype"]
+
+
+def selectable_staged(q):
+    q["combat/kill_two.json"]["rewards"]["pick"] = {"type": "heracles:selectable", "rewards": {
+        "a": {"type": "heracles:item", "item": {"id": "minecraft:diamond", "count": 1}}}}
+
+
+def diamond_behind(task, amount=None, second=None):
+    """kill_two pays a diamond and depends on kill_zombies, which gets `task` (in a composite when amount is given)"""
+    def f(q):
+        t = {"gate": task} if amount is None else {"any": {"type": "heracles:composite", "amount": amount,
+                                                           "tasks": {"gate": task, "other": second}}}
+        q["combat/kill_zombies.json"]["tasks"].update(t)
+        q["combat/kill_two.json"]["rewards"]["gem"] = {"type": "heracles:item", "item": {"id": "minecraft:diamond"}}
+    return f
+
+
+STAGE_3 = {"type": "heracles:advancement", "advancements": ["icraft:stage_tier_3"]}
+HOLD_DIAMOND = {"type": "heracles:item", "item": "minecraft:diamond", "amount": 1}
+TO_NETHER = {"type": "heracles:changed_dimension", "to": "minecraft:the_nether"}
+HOLD_IRON = {"type": "heracles:item", "item": "minecraft:iron_ingot", "amount": 1}
+
+
 # (name, quests, expected exit code, text the output must hold, extra arguments for build / run)
 CASES = [
     ("the good tree passes", GOOD, 0, "--- ERRORS: 0 ---", {}),
@@ -199,6 +247,24 @@ CASES = [
      {"drop": ("items.txt",), "flags": ["--require-entity-list"]}),
     ("no loot-table list: a NOTE without the flag", variant(reward_table("icraft:magic/scroll_t1")), 0,
      "the loot-table rewards are NOT checked", {"drop": ("loot_tables.txt",)}),
+    ("an XP reward without xptype", variant(no_xptype), 1, "has no 'xptype': Heracles then pays 1 LEVELS", {}),
+    ("a reward staged above the quest's tier", variant(reward_item("minecraft:diamond")), 1,
+     "reward 'minecraft:diamond' is staged at tier 3 and the quest can be completed at tier 1", {}),
+    ("a reward of a staged mod", variant(reward_item("techmod:machine")), 1, "reward 'techmod:machine' is staged at tier 2", {}),
+    ("a staged reward inside a selectable reward", variant(selectable_staged), 1, "rewards.pick.rewards.a (heracles:item) reward", {}),
+    ("an id in a comment of the stage script is not staged", variant(reward_item("minecraft:gold_ingot")), 0, "--- ERRORS: 0 ---", {}),
+    ("a staged reward behind its tier's advancement", variant(diamond_behind(STAGE_3)), 0, "--- ERRORS: 0 ---", {}),
+    ("a staged reward behind a task that holds the item", variant(diamond_behind(HOLD_DIAMOND)), 0, "--- ERRORS: 0 ---", {}),
+    ("a staged reward behind a gated dimension", variant(diamond_behind(TO_NETHER)), 0, "--- ERRORS: 0 ---", {}),
+    ("one of two, the other open at tier 1, proves nothing", variant(diamond_behind(STAGE_3, 1, HOLD_IRON)), 1,
+     "can be completed at tier 1", {}),
+    ("both of two prove the higher tier", variant(diamond_behind(STAGE_3, 2, HOLD_IRON)), 0, "--- ERRORS: 0 ---", {}),
+    ("no stage script: a NOTE without the flag", variant(reward_item("minecraft:diamond")), 0,
+     "item rewards are NOT checked against the tier stages", {"drop": ("astages_restrictions.js",)}),
+    ("no stage script: exit 2 with --require-entity-list", GOOD, 2, "CANNOT RUN: kubejs/server_scripts/gates",
+     {"drop": ("astages_restrictions.js",), "flags": ["--require-entity-list"]}),
+    ("no dimension registry: exit 2 with --require-entity-list", GOOD, 2, "CANNOT RUN: kubejs/config/icraft",
+     {"drop": ("dimensions.json",), "flags": ["--require-entity-list"]}),
 ]
 
 

@@ -372,7 +372,8 @@ fi
 # (2026-10-13). Runs when a pushed commit changes a file under any distro's
 # config/heracles/, the validator, a list of the registry snapshot it checks ids against
 # (dev/registry: entity types, items, loot tables and the rejected ones, advancements), or a
-# loot table under any distro's kubejs/data (a reward may name it; since 2026-10-17);
+# loot table under any distro's kubejs/data (a reward may name it; since 2026-10-17), or the
+# stage script / dimension registry (a reward must be holdable at the quest's tier; 2026-12-28);
 # all three quest trees, under a second each.
 # Self-contained: its own variables (HQ_*), nothing from the other steps but PUSHED and REPO_ROOT.
 HQ_TOOL="$REPO_ROOT/.minecraft/tools/validate_heracles_quests.py"
@@ -390,7 +391,7 @@ if [ -f "$HQ_TOOL" ]; then
         fi
         if [ -z "$hq_base" ]; then HQ_RUN=1; break; fi
         if git diff --name-only "$hq_base" "$hq_lsha" 2>/dev/null \
-            | grep -Eq '(^|/)config/heracles/|^\.minecraft/tools/validate_heracles_quests|^\.minecraft/dev/registry/(entity_types|items|loot_tables|loot_tables_rejected|advancements)\.txt$|(^|/)kubejs/data/[^/]+/loot_tables/'; then
+            | grep -Eq '(^|/)config/heracles/|^\.minecraft/tools/validate_heracles_quests|^\.minecraft/dev/registry/(entity_types|items|loot_tables|loot_tables_rejected|advancements)\.txt$|(^|/)kubejs/data/[^/]+/loot_tables/|(^|/)kubejs/server_scripts/gates/astages_restrictions\.js$|(^|/)kubejs/config/icraft/registry/dimensions\.json$'; then
             HQ_RUN=1; break
         fi
     done <<EOF

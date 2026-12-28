@@ -19,6 +19,12 @@ Catches the documented footguns BEFORE they reach the (server-authoritative) liv
     a task item that is no item, an advancement that does not exist. A table the quest tree's own pack
     ships under kubejs/data/<ns>/loot_tables/ counts before the snapshot is refreshed; a table the game's
     parser rejected (dev/registry/loot_tables_rejected.txt) does not. An icon that is no item is a WARN.
+  - an XP reward with no `xptype`: Heracles then pays LEVELS, not points (first_blood paid 50 levels for
+    ten kills until 2026-12-28)
+  - an item reward the player cannot hold when the quest completes: the item is staged above the tier the
+    quest completes at, so it is thrown out of the inventory (15 quests paid diamonds, manasteel or ender
+    eyes that way until 2026-12-28). The stages are read from the pack's own scripts, see load_stages();
+    how a quest's tier is worked out is in quest_tier().
 
 Also emits non-fatal NOTES for pack-specific smells (placeholder `kubejs:*` tokens,
 "BUILD NOTE"/"placeholder"/"TODO" copy, references to the non-existent
@@ -31,7 +37,7 @@ Usage: python3 validate_heracles_quests.py [QUESTS_ROOT] [--require-entity-list]
                                found above the quests root, instead of skipping that check with a NOTE.
                                The gates pass it: a checkout that lacks a list must not look like a pass.
 Exit code 1 if any ERROR is found, 2 when the run could not be made (no quest file, or a snapshot list
-missing with --require-entity-list). An error in a file listed in OWED is printed under OWED and does not fail
+or a stage file missing with --require-entity-list). An error in a file listed in OWED is printed under OWED and does not fail
 the run: the quest is known to be broken and waits for a decision.
 
 Where it runs (since 2026-10-13; before that nobody ran it, and 51 kill tasks of the bare-string shape
@@ -111,6 +117,7 @@ ITEMS = None          # its items (dev/registry/items.txt)
 LOOT_TABLES = None    # its loaded loot tables + the tables the tree's own pack ships, minus the rejected ones
 REJECTED_TABLES = set()
 ADVANCEMENTS = None   # its advancements (dev/registry/advancements.txt)
+STAGES = None         # what the tier gates hold back (load_stages)
 PACK_DATA = None      # the kubejs/data folder whose loot tables count (the quest tree's own distribution)
 
 
@@ -144,6 +151,91 @@ def pack_loot_tables(root: Path):
                 shown = data.as_posix()
             return shown, ids
     return None, set()
+
+
+STAGE_SCRIPT = ("kubejs", "server_scripts", "gates", "astages_restrictions.js")
+DIMENSION_LIST = ("kubejs", "config", "icraft", "registry", "dimensions.json")
+
+
+def load_stages(root: Path):
+    """What the pack's tier gates hold back: {"items": {id: tier}, "mods": {namespace: tier},
+    "dimensions": {id: tier}}, read from the stage script and the dimension registry nearest above the
+    quests root. Returns (stages, None), or (None, why it could not be read)."""
+    for up in [root.resolve()] + list(root.resolve().parents):
+        script, dims = up.joinpath(*STAGE_SCRIPT), up.joinpath(*DIMENSION_LIST)
+        if script.is_file():
+            break
+    else:
+        return None, "/".join(STAGE_SCRIPT) + " not found"
+    if not dims.is_file():
+        return None, "/".join(DIMENSION_LIST) + " not found"
+    # a comment may quote an item id that is NOT staged: cut comments before reading the ids
+    src = re.sub(r"(?m)(^|\s)//.*$", "", script.read_text(encoding="utf-8"))
+    items, mods = {}, {}
+    for tier, mod in re.findall(r"stageMod\(\s*'tier_(\d)'\s*,\s*'([^']+)'", src):
+        mods[mod] = max(int(tier), mods.get(mod, 0))
+    for tier, block in re.findall(r"stageItems\(\s*'tier_(\d)'\s*,\s*\[(.*?)\]", src, re.S):
+        for iid in re.findall(r"'([a-z0-9_.-]+:[a-z0-9_./-]+)'", block):
+            items[iid] = max(int(tier), items.get(iid, 0))
+    if not items or not mods:
+        return None, "/".join(STAGE_SCRIPT) + " holds no stageItems / stageMod list this tool can read"
+    rows = json.loads(dims.read_text(encoding="utf-8")).get("dimensions", {})
+    rows = rows.items() if isinstance(rows, dict) else ((d.get("id"), d) for d in rows)
+    gated = {i: int(d["tier"]) for i, d in rows if isinstance(d, dict) and d.get("stageGate")}
+    return {"items": items, "mods": mods, "dimensions": gated}, None
+
+
+def item_stage(iid):
+    """the lowest tier that can hold the item (1 = never staged)"""
+    return max(STAGES["items"].get(iid, 1), STAGES["mods"].get(iid.partition(":")[0], 1))
+
+
+def task_tier(t):
+    """the lowest tier a player can be at when this task completes (1 = the task proves nothing)"""
+    if not isinstance(t, dict):
+        return 1
+    kind = t.get("type")
+    if kind == "heracles:advancement":
+        advs = t.get("advancements")
+        found = [re.fullmatch(r"icraft:stage_tier_(\d)", a) for a in (advs if isinstance(advs, list) else [])
+                 if isinstance(a, str)]
+        return max([int(m.group(1)) for m in found if m], default=1)
+    if kind == "heracles:item" and isinstance(t.get("item"), str) and not t["item"].startswith("#"):
+        return item_stage(t["item"])
+    if kind == "heracles:changed_dimension":
+        return STAGES["dimensions"].get(t.get("to"), 1)
+    if kind == "heracles:composite" and isinstance(t.get("tasks"), dict):
+        tiers = sorted(task_tier(x) for x in t["tasks"].values())
+        need = t.get("amount")
+        # the player picks which `amount` of them to do: the easiest ones count
+        return tiers[min(need, len(tiers)) - 1] if tiers and isinstance(need, int) and need > 0 else 1
+    return 1
+
+
+def quest_tier(qid, parsed, seen=()):
+    """the lowest tier a player can be at when the quest completes: its own tasks (all of them are needed)
+    and every quest it depends on. A kill or a look at a structure proves no tier, so a quest that should
+    pay a staged item needs `reach_tier_N` (or another quest of that tier) among its dependencies."""
+    if qid in seen or qid not in parsed or not isinstance(parsed[qid][1], dict):
+        return 1
+    data = parsed[qid][1]
+    tasks, deps = data.get("tasks"), data.get("dependencies")
+    own = [task_tier(t) for t in tasks.values()] if isinstance(tasks, dict) else []
+    above = [quest_tier(d, parsed, seen + (qid,)) for d in deps] if isinstance(deps, list) else []
+    return max(own + above, default=1)
+
+
+def check_reward_stage(f, rewards, tier, ctx="rewards"):
+    """every item reward (also inside a selectable reward) against the tier the quest completes at"""
+    for key, r in (rewards.items() if isinstance(rewards, dict) else ()):
+        if not isinstance(r, dict):
+            continue
+        if r.get("type") == "heracles:selectable":
+            check_reward_stage(f, r.get("rewards"), tier, f"{ctx}.{key}.rewards")
+        iid = item_id_of(r.get("item")) if r.get("type") == "heracles:item" else None
+        if iid and item_stage(iid) > tier:
+            err(f, f"{ctx}.{key} (heracles:item) reward '{iid}' is staged at tier {item_stage(iid)} and the quest "
+                   f"can be completed at tier {tier}: the player cannot hold it, it is thrown on the ground")
 
 
 def check_kill_entity(f, where, ent):
@@ -286,6 +378,9 @@ def validate_rewards(f, rewards, ctx="rewards"):
             err(f, f"{ctx}.{key} ({rtype}) missing required field '{rq}'")
         if rtype == "heracles:xp" and "xpType" in r:
             err(f, f"{ctx}.{key} XP REWARD uses task-casing 'xpType'; reward field is 'xptype'")
+        elif rtype == "heracles:xp" and "xptype" not in r:
+            err(f, f"{ctx}.{key} (heracles:xp) has no 'xptype': Heracles then pays {r.get('amount', 1)} LEVELS. "
+                   f"Write \"xptype\": \"POINTS\", or \"LEVEL\" when levels are meant")
         if rtype == "heracles:item":
             check_item_token(f, f"{ctx}.{key} reward", r.get("item"))
             check_item_registered(f, f"{ctx}.{key} (heracles:item)", r.get("item"), "reward item")
@@ -313,7 +408,7 @@ def main():
     files = sorted(root.rglob("*.json"))
     if not files:
         print(f"No quest JSON under {root}"); sys.exit(2)
-    global ENTITY_TYPES, ITEMS, LOOT_TABLES, REJECTED_TABLES, ADVANCEMENTS, PACK_DATA
+    global STAGES, ENTITY_TYPES, ITEMS, LOOT_TABLES, REJECTED_TABLES, ADVANCEMENTS, PACK_DATA
     ENTITY_TYPES = load_entity_types(root)
     if ENTITY_TYPES is None:
         if "--require-entity-list" in flags:
@@ -337,6 +432,13 @@ def main():
                       f"the {what} could not be checked against the game's own list")
                 sys.exit(2)
             note(Path("."), f"dev/registry/{name} not found above the quests root: the {what} are NOT checked")
+    STAGES, why = load_stages(root)
+    if STAGES is None:
+        if "--require-entity-list" in flags:
+            print(f"CANNOT RUN: {why} above {root} (--require-entity-list): the item rewards could not be "
+                  f"checked against the tier stages")
+            sys.exit(2)
+        note(Path("."), f"{why} above the quests root: item rewards are NOT checked against the tier stages")
 
     ids = {}
     parsed = {}
@@ -393,6 +495,8 @@ def main():
             note(rel, "no tasks -> quest is a label/auto-complete node")
         if "rewards" in data:
             validate_rewards(rel, data["rewards"])
+            if STAGES is not None:
+                check_reward_stage(rel, data["rewards"], quest_tier(qid, parsed))
         # copy smells
         blob = json.dumps(data)
         for flagword in ("BUILD NOTE", "placeholder", "TODO", "FIXME"):

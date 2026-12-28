@@ -28,6 +28,12 @@ on:
       - '.minecraft/kubejs/data/*/loot_tables/**'
       - '.minecraft/server_distribution/kubejs/data/*/loot_tables/**'
       - '.minecraft/distribution/client/kubejs/data/*/loot_tables/**'
+      - '.minecraft/kubejs/server_scripts/gates/astages_restrictions.js'
+      - '.minecraft/kubejs/config/icraft/registry/dimensions.json'
+      - '.minecraft/server_distribution/kubejs/server_scripts/gates/astages_restrictions.js'
+      - '.minecraft/server_distribution/kubejs/config/icraft/registry/dimensions.json'
+      - '.minecraft/distribution/client/kubejs/server_scripts/gates/astages_restrictions.js'
+      - '.minecraft/distribution/client/kubejs/config/icraft/registry/dimensions.json'
       - '.github/workflows/heracles-quests.yml'
   pull_request:
     branches: [main]
@@ -44,6 +50,12 @@ on:
       - '.minecraft/kubejs/data/*/loot_tables/**'
       - '.minecraft/server_distribution/kubejs/data/*/loot_tables/**'
       - '.minecraft/distribution/client/kubejs/data/*/loot_tables/**'
+      - '.minecraft/kubejs/server_scripts/gates/astages_restrictions.js'
+      - '.minecraft/kubejs/config/icraft/registry/dimensions.json'
+      - '.minecraft/server_distribution/kubejs/server_scripts/gates/astages_restrictions.js'
+      - '.minecraft/server_distribution/kubejs/config/icraft/registry/dimensions.json'
+      - '.minecraft/distribution/client/kubejs/server_scripts/gates/astages_restrictions.js'
+      - '.minecraft/distribution/client/kubejs/config/icraft/registry/dimensions.json'
   workflow_dispatch:
 
 permissions:
@@ -57,7 +69,8 @@ jobs:
     steps:
       # Only what the validator reads: the three quest trees, the tool and its test, the lists
       # of the last full-pack boot (entity types, items, loot tables, advancements: every id a
-      # task or reward names is checked against them) and the loot tables each distro ships.
+      # task or reward names is checked against them), the loot tables each distro ships and the
+      # tier gates (a reward must be holdable at the tier its quest completes at).
       - name: Checkout (quests, validator, registry lists, shipped loot tables)
         uses: actions/checkout@v4
         with:
@@ -78,6 +91,12 @@ jobs:
             /.minecraft/kubejs/data/*/loot_tables/
             /.minecraft/server_distribution/kubejs/data/*/loot_tables/
             /.minecraft/distribution/client/kubejs/data/*/loot_tables/
+            /.minecraft/kubejs/server_scripts/gates/astages_restrictions.js
+            /.minecraft/kubejs/config/icraft/registry/dimensions.json
+            /.minecraft/server_distribution/kubejs/server_scripts/gates/astages_restrictions.js
+            /.minecraft/server_distribution/kubejs/config/icraft/registry/dimensions.json
+            /.minecraft/distribution/client/kubejs/server_scripts/gates/astages_restrictions.js
+            /.minecraft/distribution/client/kubejs/config/icraft/registry/dimensions.json
 
       - name: Set up Python
         uses: actions/setup-python@v5

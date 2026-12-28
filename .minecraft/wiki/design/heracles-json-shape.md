@@ -650,6 +650,8 @@ Source: `XpQuestReward$Type`. Codec strings: `xptype`, `amount`.
 
 `xptype` is lowercase `xptype`, NOT `xpType` — distinct from the XP TASK field. See §10 footnote D for the naming inconsistency.
 
+Always write `xptype`: without it `amount: 50` pays 50 **levels**. The quest validator refuses an XP reward that leaves it out. It also refuses an item reward that is staged above the tier at which the quest can be completed, because the player cannot hold it.
+
 ```jsonc
 "give_5_levels": {
   "type": "heracles:xp",
