@@ -689,11 +689,6 @@
    "why": "printed while the file loads, in a script that makes 6 registration(s) the generated set lists by id"
   },
   {
-   "id": "armed:example.js",
-   "owner": "kubejs/server_scripts/example.js",
-   "why": "the stock KubeJS example file: its line proves only that it loaded, which the LOADED tier checks"
-  },
-  {
    "id": "armed:exploration/codex_exploration_kills.js",
    "owner": "kubejs/server_scripts/exploration/codex_exploration_kills.js",
    "why": "printed while the file loads, in a script that makes 2 registration(s) the generated set lists by id"

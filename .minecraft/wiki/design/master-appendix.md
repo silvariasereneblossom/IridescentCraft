@@ -1224,7 +1224,7 @@ Per `astages_restrictions.js`:
 
 ## H. Datapack Override Index
 
-Validated by `tools/validate_datapack_references.sh`. Each entry is a Paxi datapack zip in `config/paxi/datapacks/` referenced from `config/paxi/datapack_load_order.json`.
+Checked by `dev/datapacks.py check` (hook and CI). Each entry is a Paxi datapack zip in `config/paxi/datapacks/` referenced from `config/paxi/datapack_load_order.json`.
 
 | Datapack | Purpose | Audit context |
 |----------|---------|---------------|
@@ -1407,7 +1407,7 @@ A one-line summary of each file in `kubejs/server_scripts/` and `kubejs/startup_
 - 6 startup scripts (custom_items, endgame_items, custom_enchantments, iridescent_codex, mekasuit_mk2_stats, example), plus the new `mekasuit_mk2_tooltip.js` in `client_scripts/`.
 - ~12 disabled scripts kept for reference (`*.disabled`).
 - 1 migration script (rift_shard_rename, audit Phase 2.2).
-- 2 validator scripts: `validate_recipe_removals.js` (server-side) + `tools/validate_datapack_references.sh` (dev-time, outside server_scripts).
+- 2 validator scripts: `validate_recipe_removals.js` (server-side) + `dev/datapacks.py check` (dev-time, outside server_scripts).
 
 ---
 

@@ -206,14 +206,6 @@ yungs_*/
 .minecraft/distribution/client/opengl32.dll
 .minecraft/distribution/client/libgallium_wgl.dll
 
-# Lessons-learned auto-capture state + logs. State file persists across
-# pushes to track last-scanned-sha + push-count-since-last-QA. Logs are
-# per-invocation diagnostics. Both are local-only operator artifacts;
-# never committed.
-.minecraft/dev/.lessons-state.json
-.minecraft/dev/.lessons-scan.log
-.minecraft/dev/.lessons-qa.log
-
 # loot audit build products / jar-scan cache (dev/audit_loot.py)
 .minecraft/dev/loot_audit/.cache/
 # per-jar inventory: full records, jar hashes, the pack audit's default output (dev/mods/*.py)

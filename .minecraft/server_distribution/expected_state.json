@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "f3a86cc4",
+    "generated_from":  "5057bedc",
     "roots":  [
                   "kubejs",
                   "config",
@@ -5996,8 +5996,8 @@
                                                                        "size":  4157
                                                                    },
                   "kubejs/client_scripts/jei_hiding.js":  {
-                                                              "sha256":  "98b7963eef091b3726262b1dcaf3b548fbb21e29fd86e3b8fbbb0024b19d6305",
-                                                              "size":  5016
+                                                              "sha256":  "3942d05e7ab90ade12e0081c8dcf3b9b7aca73c244643ecc78dfacf01f14d7ef",
+                                                              "size":  5340
                                                           },
                   "kubejs/client_scripts/mekasuit_mk2_tooltip.js":  {
                                                                         "sha256":  "1c8bd6187ee451611be597fd48d9dab103f27bf9db6762db189ff73eabf629e8",
@@ -7503,10 +7503,6 @@
                                                                                            "sha256":  "cfbda2daba6a76eceecae8f818ce1f7aa4e0a0a272a0a40488d51dfdb707a320",
                                                                                            "size":  5128
                                                                                        },
-                  "kubejs/server_scripts/example.js":  {
-                                                           "sha256":  "a19b7c81a150bd965b153ded9c45ee7649eaad9e10d0a5ec1d662e7b15ceadb2",
-                                                           "size":  126
-                                                       },
                   "kubejs/server_scripts/exploration/codex_exploration_kills.js":  {
                                                                                        "sha256":  "9b9a6c03213add853b6028d3f80942b1cf4fec6f315860064516d03dd96d9d7f",
                                                                                        "size":  11748

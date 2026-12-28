@@ -16,7 +16,6 @@
     "*.log",
     "*.disabled",
     "kubejs/server_scripts/loot/DEPRECATED*",
-    "kubejs/server_scripts/example.js",
     "kubejs/server_scripts/validate_recipe_removals.js"
   ],
   "SUBSET_WATCHED": [
