@@ -11,6 +11,11 @@
 #   powershell -File kubejs-log-digest.ps1 -Out after.txt -Baseline before.txt
 #
 # Read-only. Default root = the live box over Z:.
+#
+# Exit 0 = both logs were read. Exit 1 = a log is missing, or no 'Loaded script'
+# line was in them: the digest then says so and prints no count, writes no -Out
+# file and compares nothing (until 2026-12-28 a wrong or unmapped root printed
+# '0 distinct problem line(s)', the output of a clean server).
 # =============================================================================
 [CmdletBinding()]
 param(
@@ -27,9 +32,11 @@ function Read-Shared([string]$path) {
 
 $digest = New-Object 'System.Collections.Generic.Dictionary[string,int]'
 $loaded = 0
+$unread = @()
 foreach ($name in 'startup.log', 'server.log') {
-    $p = Join-Path $ServerRoot "logs\kubejs\$name"
-    if (-not (Test-Path -LiteralPath $p)) { continue }
+    # not Join-Path: it throws when the drive (Z:) is not mapped
+    $p = $ServerRoot.TrimEnd('\') + "\logs\kubejs\$name"
+    if (-not (Test-Path -LiteralPath $p)) { $unread += $p; continue }
     foreach ($line in ((Read-Shared $p) -split "`r?`n")) {
         if ($line -match 'Loaded script ') { $loaded++ }
         if ($line -notmatch '\[(ERROR|WARN)\]|\bError\b|Exception|TypeError|ReferenceError|is not defined|Cannot find function|redeclaration') { continue }
@@ -41,6 +48,13 @@ foreach ($name in 'startup.log', 'server.log') {
         $key = "[$($name -replace '\.log$','')] $norm"
         if ($digest.ContainsKey($key)) { $digest[$key]++ } else { $digest[$key] = 1 }
     }
+}
+
+if ($unread.Count -gt 0 -or $loaded -eq 0) {
+    foreach ($p in $unread) { Write-Host "[kubejs-digest] NOT READ: $p does not exist (is Z: mapped? is -ServerRoot the folder that holds logs\?)" }
+    if ($unread.Count -eq 0) { Write-Host "[kubejs-digest] the logs under $ServerRoot\logs\kubejs hold no 'Loaded script' line: not the logs of a finished KubeJS load" }
+    Write-Host '[kubejs-digest] NO DIGEST: this says nothing about the scripts.'
+    exit 1
 }
 
 $rows = $digest.GetEnumerator() | Sort-Object Key | ForEach-Object { '{0,5}x  {1}' -f $_.Value, $_.Key }
