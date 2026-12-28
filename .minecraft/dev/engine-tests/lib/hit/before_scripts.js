@@ -8,9 +8,10 @@
 //   net.minecraft.world.effect.MobEffects             the five static fields tmb_plain_bow_effects.js reads;
 //                                                     here they are effect ids, which is what the mock's
 //                                                     MobEffectInstance is built from
-//   net.minecraft.world.entity.projectile.Projectile  only for `x instanceof Projectile` in the arrow tagger of
-//                                                     unique_tier_buff.js (no test entity is one; the tests
-//                                                     tag their arrows themselves)
+//   net.minecraft.world.entity.projectile.AbstractArrow  only for `x instanceof AbstractArrow` in the arrow tagger
+//                                                     of unique_tier_buff.js (no test entity is one; the tests
+//                                                     tag their arrows themselves). It was Projectile until
+//                                                     2026-12-28, when the tagger was narrowed to arrows.
 // The real classes are what the full-pack probe runs on (internal dev/hit-table-d-2026-10-13/).
 
 // both maps empty, on fresh tables: a ConcurrentHashMap that once held twelve keys walks in another order
@@ -37,7 +38,7 @@ var HT_STUBS = {
     BLINDNESS: 'minecraft:blindness', WEAKNESS: 'minecraft:weakness', MOVEMENT_SLOWDOWN: 'minecraft:slowness',
     WITHER: 'minecraft:wither', LEVITATION: 'minecraft:levitation'
   },
-  'net.minecraft.world.entity.projectile.Projectile': function () {}
+  'net.minecraft.world.entity.projectile.AbstractArrow': function () {}
 }
 var HT_loadClass = Java.loadClass
 Java.loadClass = function (name) {

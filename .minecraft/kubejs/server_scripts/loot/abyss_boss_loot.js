@@ -208,8 +208,10 @@ LootJS.modifiers(icraft.guard('loot/abyss_boss_loot', 'LootJS.modifiers', event 
 
   // The marquee's enchanted book (levels 20-30), now per kill. The entry is a
   // plain minecraft:book: enchantWithLevels only stores enchantments on that
-  // (see loot/zz_pack_enchanted_books.js). No strip in the pack removes
-  // enchanted books from entity loot, so it can be registered from here.
+  // (see loot/zz_pack_enchanted_books.js). strip_anomalous_drops.js removes
+  // minecraft:enchanted_book from every mob's drops, at LOWEST priority: these
+  // three bosses are on its DESIGNED_DROPS list for the book (2026-12-28; until
+  // then the book was deleted on every kill and never dropped).
   var AbyssalUniform = Java.loadClass('net.minecraft.world.level.storage.loot.providers.number.UniformGenerator')
   ;['theabyss:elder', 'theabyss:the_roka', 'theabyss:nightblade_boss'].forEach(function (boss) {
     global.icraftEntityMod(event, boss)
