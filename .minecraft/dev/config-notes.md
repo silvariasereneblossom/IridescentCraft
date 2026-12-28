@@ -27,3 +27,29 @@ The comments of this file are the mod's (`iridescent-difficulty-mod`, `Difficult
 change the spec and release the jar (`custom-jar-release`), then copy what Forge writes into the three repo copies.
 Until 2026-10-15 the repo copies carried a shortened `damageMultiplierPct` comment and Forge rewrote the file at
 every boot.
+
+## `config/adaptive_performance_tweaks/spawn.toml` and `spawn/*.toml` (APTweaks: Spawn 11.6.1)
+
+Operator ruling 6 of 2026-12-28: the spawn limiter is off. The module must not be able to cancel an entity join,
+because it cancels `EntityJoinLevelEvent` for entities loading back in with their chunk as well, and a cancelled
+entity is not saved again (unnamed vanilla animals, tamed horses, donkeys and llamas, leashed animals, iron golems).
+
+What is set, and what each value does (read from the jar's bytecode, `SpawnManager.handleSpawnEvent`):
+
+- `spawnLimitationLimiter = 0`: was 16, which cancelled every 17th spawn or join event of any type. `> 0` is the test.
+- `spawnLimitationMaxMobsPerWorld = 0` and `spawnLimitationMaxMobsPerServer = 0`: were 128 and 512 entities of one
+  type; at the cap every further spawn or join of that type was cancelled. `> 0` is the test for both.
+- `Enabled = false` in all 17 files under `spawn/`: each list gives its mobs a per-world and per-server limit that
+  cancels spawns and joins while the server is under high load. The limits have a minimum of 1, so the lists can
+  only be switched off. A mob on no list falls back to the two global caps above, which are now 0 (off).
+  `NetherSpawn.toml`'s own `Enabled` is never read: its lists follow `MinecraftSpawn.toml`.
+
+Traps:
+
+- `spawnLimitationEnabled` only chooses whether four lines are logged at server start. Setting it to `false` turns
+  nothing off.
+- Do not set a cap back above 0 or re-enable a list to "tune" spawns: every one of them cancels chunk-load joins.
+
+Still on, and limited to new spawns (`MobSpawnEvent.FinalizeSpawn`; a chunk-load join never reaches them):
+`viewAreaEnabled = true` (no spawn where no player is in view range), `spawnLimitationMaxMobsPerPlayer = 32`
+(no further spawn of a type that already has 32 around a player), `friendlyChunkSpawnRate = 9`.

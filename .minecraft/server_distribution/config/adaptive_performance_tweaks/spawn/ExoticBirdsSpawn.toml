@@ -1,7 +1,7 @@
 
 #Adaptive Performance Tweaks: Spawn
 ["Exotic Birds Spawn Config"]
-	Enabled = true
+	Enabled = false
 	Id = "exoticbirds"
 	#Range: 1 ~ 64
 	MaxPassiveMobsPerPlayer = 4
