@@ -156,9 +156,14 @@ function Invoke-ExpectedStatePass {
     foreach ($root in $managedRoots) {
         $rootFsRel = $root -replace '/', '\'
         $rootPath = Join-Path $DestRoot $rootFsRel
-        if (-not (Test-Path $rootPath)) { continue }
-        $base = (Resolve-Path $DestRoot).Path
+        if (-not (Test-Path -LiteralPath $rootPath)) { continue }
+        # Resolve-Path keeps an 8.3 short name (C:\Users\LONGNA~1) while the children's
+        # FullName is expanded: every relative path was then cut in the wrong place and
+        # every managed file looked like one the repo had dropped. A path that is not
+        # under the base is skipped, never listed.
+        $base = (Get-Item -LiteralPath $DestRoot).FullName.TrimEnd('\')
         Get-ChildItem -LiteralPath $rootPath -Recurse -File -Force -ErrorAction SilentlyContinue | ForEach-Object {
+            if (-not $_.FullName.StartsWith("$base\", [System.StringComparison]::OrdinalIgnoreCase)) { return }
             $rel = $_.FullName.Substring($base.Length + 1) -replace '\\', '/'
             if (& $isVolatileDir $rel) { return }       # never delete runtime dirs
             if (-not $expected.ContainsKey($rel)) {
@@ -175,7 +180,7 @@ function Invoke-ExpectedStatePass {
         $isVol = $false
         if ($entry.PSObject.Properties.Name -contains 'volatile') { $isVol = [bool]$entry.volatile }
 
-        if (-not (Test-Path $target)) {
+        if (-not (Test-Path -LiteralPath $target)) {
             $toRepair.Add($rel) | Out-Null
             continue
         }
@@ -212,7 +217,7 @@ function Invoke-ExpectedStatePass {
         if ($dry) {
             Write-Host "$LogPrefix [expected-state]   would-repair $rel" -ForegroundColor DarkYellow
         } else {
-            if ($srcFile -and (Test-Path $srcFile)) {
+            if ($srcFile -and (Test-Path -LiteralPath $srcFile)) {
                 $targetDir = Split-Path $target -Parent
                 if (-not (Test-Path $targetDir)) { New-Item -ItemType Directory -Path $targetDir -Force | Out-Null }
                 Copy-Item -LiteralPath $srcFile -Destination $target -Force -ErrorAction SilentlyContinue
@@ -231,6 +236,51 @@ function Invoke-ExpectedStatePass {
     if ($keptVolatile -gt 0) { $summary += ", kept-volatile $keptVolatile" }
     if ($fetchNeeded -gt 0) { $summary += ", fetch-needed $fetchNeeded" }
     Write-Host $summary -ForegroundColor Green
+}
+
+# .gitattributes stores these with LF and checks them out with CRLF. A clone and the zip
+# carry CRLF; raw.githubusercontent.com serves the stored LF, and cmd.exe can lose a label
+# or part of a line in an LF batch file. So a file fetched from there is converted.
+# (CRLF_EXTENSIONS and checkout_line_endings in iridescent-launcher/icraft-core/src/sync.rs.)
+$CrlfExtensions = @('.bat', '.cmd', '.ps1', '.psm1', '.psd1')
+function Set-RepoLineEndings([string]$Path, [string]$RepoPath) {
+    if ($CrlfExtensions -notcontains [System.IO.Path]::GetExtension($RepoPath).ToLower()) { return }
+    $latin = [System.Text.Encoding]::GetEncoding(28591)   # every byte survives the round trip
+    $text = [System.IO.File]::ReadAllText($Path, $latin)
+    $new = $text.Replace("`r`n", "`n").Replace("`n", "`r`n")
+    if ($new -cne $text) { [System.IO.File]::WriteAllText($Path, $new, $latin) }
+}
+
+# Downloads one repo file next to its target, then renames it into place. Invoke-WebRequest
+# -OutFile truncates its target as the response opens, so writing straight to the target
+# would leave half a file, and no other copy, after a dropped connection. Throws on failure.
+function Save-RepoFile([string]$RepoPath, [string]$Sha, [string]$Target) {
+    $dir = Split-Path $Target -Parent
+    if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    $url = "https://raw.githubusercontent.com/$owner/$repo/$Sha/" + (($RepoPath -split '/' | ForEach-Object { [System.Uri]::EscapeDataString($_) }) -join '/')
+    # The temporary name has no brackets: -OutFile reads [ ] as a wildcard.
+    $tmp = Join-Path $dir ('icraft_' + [guid]::NewGuid().ToString('N') + '.icrafttmp')
+    try {
+        Invoke-WebRequest -Uri $url -OutFile $tmp -UseBasicParsing -TimeoutSec 30 -ErrorAction Stop
+        if (-not (Test-Path -LiteralPath $tmp)) { throw 'nothing was downloaded' }
+        Set-RepoLineEndings $tmp $RepoPath
+        Move-Item -LiteralPath $tmp -Destination $Target -Force -ErrorAction Stop
+    } finally {
+        if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
+    }
+}
+
+# What the diff sync may do with a repo path: 'skip' (not this server's part of the repo, or
+# an excluded folder), 'owned' (this server's own file), 'self' (staged as .new) or 'file'.
+function Get-SyncKind([string]$RepoPath) {
+    if (-not $RepoPath.StartsWith($prefix)) { return 'skip' }
+    $rel = $RepoPath.Substring($prefix.Length)
+    foreach ($ex in $exclude) {
+        if ($rel.StartsWith("$ex/") -or $rel -eq $ex) { return 'skip' }
+    }
+    if ($serverOwned -contains $rel) { return 'owned' }
+    if ($selfUpdateFiles -contains $rel) { return 'self' }
+    return 'file'
 }
 
 # -- Step 1: Get remote SHA --
@@ -285,75 +335,65 @@ if (-not $useDiff) {
 
 # -- Step 3A: Diff-based sync (fast path) --
 if ($useDiff) {
-    $rawBase = "https://raw.githubusercontent.com/$owner/$repo/$remoteSha"
     $synced = 0; $removed = 0; $skipped = 0; $staged = 0; $errors = 0
 
+    # Every path the new commit still has, going by the change list. An old path that is
+    # in here is never deleted: another file took the name, or only its case changed
+    # (the same file on Windows).
+    $current = @{}
     foreach ($file in $changedFiles) {
+        if ($file.status -ne 'removed') { $current[$file.filename.ToLower()] = $true }
+    }
+    $toDelete = @()
+
+    foreach ($file in $changedFiles) {
+        if ($file.status -eq 'removed') { $toDelete += $file.filename; continue }
+
+        $ok = $true
         $path = $file.filename
-
-        # Only process files under our prefix
-        if (-not $path.StartsWith($prefix)) { $skipped++; continue }
-        $relPath = $path.Substring($prefix.Length)
-
-        # Skip excluded directories
-        $skip = $false
-        foreach ($ex in $exclude) {
-            if ($relPath.StartsWith("$ex/") -or $relPath -eq $ex) { $skip = $true; break }
-        }
-        if ($skip) { $skipped++; continue }
-        if ($serverOwned -contains $relPath) {
-            Write-Host "    [kept] $relPath is this server's own: the pack's change to it is not applied" -ForegroundColor DarkGray
-            $skipped++; continue
-        }
-
-        $target = Join-Path $ServerDir $relPath
-
-        # Handle deletions
-        if ($file.status -eq 'removed') {
-            if (Test-Path $target) {
-                Remove-Item $target -Force -ErrorAction SilentlyContinue
-                $removed++
-            }
-            continue
-        }
-
-        # Handle self-update files (stage as .new)
-        if ($selfUpdateFiles -contains $relPath) {
-            $stageTarget = "$target.new"
+        $kind = Get-SyncKind $path
+        if ($kind -eq 'skip') { $skipped++ }
+        elseif ($kind -eq 'owned') {
+            Write-Host "    [kept] $($path.Substring($prefix.Length)) is this server's own: the pack's change to it is not applied" -ForegroundColor DarkGray
+            $skipped++
+        } else {
+            $relPath = $path.Substring($prefix.Length)
+            $target = Join-Path $ServerDir $relPath
+            if ($kind -eq 'self') { $target = "$target.new" }   # applied by the bat, not under itself
             try {
-                $targetDir = Split-Path $stageTarget -Parent
-                if (-not (Test-Path $targetDir)) { New-Item -ItemType Directory -Path $targetDir -Force | Out-Null }
-                Invoke-WebRequest -Uri "$rawBase/$path" -OutFile $stageTarget -UseBasicParsing -TimeoutSec 30
-                $staged++
-                Write-Host "    [staged] $relPath" -ForegroundColor Cyan
+                Save-RepoFile $path $remoteSha $target
+                if ($kind -eq 'self') {
+                    $staged++
+                    Write-Host "    [staged] $relPath" -ForegroundColor Cyan
+                } else { $synced++ }
             } catch {
                 Write-Host "    [FAIL] $relPath : $($_.Exception.Message)" -ForegroundColor Red
                 $errors++
+                $ok = $false
             }
-            continue
         }
+        # A renamed file is one entry: the new path, and the old one in previous_filename.
+        # Until 2026-12-28 the old path stayed behind for good. It goes once the new file is
+        # on disk; a new path outside this server's part of the repo retires the old one too.
+        if ($ok -and $file.status -eq 'renamed' -and $file.previous_filename) { $toDelete += $file.previous_filename }
+    }
 
-        # Download changed/added file
-        try {
-            $targetDir = Split-Path $target -Parent
-            if (-not (Test-Path $targetDir)) { New-Item -ItemType Directory -Path $targetDir -Force | Out-Null }
-            # Crash-safe write: download to a sidecar .icrafttmp first, then
-            # atomically replace the live file once the download is fully on
-            # disk. Invoke-WebRequest -OutFile truncates its target as the
-            # response stream opens, so writing straight to $target would leave
-            # a partial/empty file if the download is interrupted (network drop,
-            # crash, kill) - destroying the only copy. Writing to a temp and
-            # Move-Item -Force'ing into place (a rename on the same volume) means
-            # the existing file is only removed once a complete replacement exists.
-            $tmpTarget = "$target.icrafttmp"
-            Remove-Item $tmpTarget -Force -ErrorAction SilentlyContinue
-            Invoke-WebRequest -Uri "$rawBase/$path" -OutFile $tmpTarget -UseBasicParsing -TimeoutSec 30
-            Move-Item -Path $tmpTarget -Destination $target -Force
-            $synced++
-        } catch {
-            Remove-Item "$target.icrafttmp" -Force -ErrorAction SilentlyContinue
-            Write-Host "    [FAIL] $relPath : $($_.Exception.Message)" -ForegroundColor Red
-            $errors++
+    foreach ($old in $toDelete) {
+        if ($current.ContainsKey($old.ToLower())) { continue }
+        $kind = Get-SyncKind $old
+        if ($kind -eq 'skip') { $skipped++; continue }
+        $relPath = $old.Substring($prefix.Length)
+        if ($kind -eq 'owned') {
+            Write-Host "    [kept] $relPath is this server's own: the pack's change to it is not applied" -ForegroundColor DarkGray
+            $skipped++; continue
+        }
+        $target = Join-Path $ServerDir $relPath
+        if (Test-Path -LiteralPath $target) {
+            Remove-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
+            if (Test-Path -LiteralPath $target) {
+                Write-Host "    [FAIL] could not delete $relPath" -ForegroundColor Red
+                $errors++
+            } else { $removed++ }
         }
     }
 
@@ -404,8 +444,8 @@ try {
             Copy-Item "$($item.FullName)\.index\*" "$dest\mods\.index" -Recurse -Force
             Get-ChildItem "$dest\mods\.index" -Filter '*.pw.toml' -ErrorAction SilentlyContinue | ForEach-Object {
                 $srcToml = Join-Path "$($item.FullName)\.index" $_.Name
-                if (-not (Test-Path $srcToml)) {
-                    Remove-Item $_.FullName -Force
+                if (-not (Test-Path -LiteralPath $srcToml)) {
+                    Remove-Item -LiteralPath $_.FullName -Force
                     Write-Host "    [cleanup] Removed stale: $($_.Name)" -ForegroundColor Yellow
                 }
             }
@@ -426,12 +466,12 @@ try {
                 for ($attempt = 1; $attempt -le 3 -and -not $copied; $attempt++) {
                     try {
                         $jarTmp = "$jarDst.icrafttmp"
-                        Remove-Item $jarTmp -Force -ErrorAction SilentlyContinue
-                        Copy-Item $jarSrc $jarTmp -Force -ErrorAction Stop
-                        Move-Item -Path $jarTmp -Destination $jarDst -Force -ErrorAction Stop
+                        Remove-Item -LiteralPath $jarTmp -Force -ErrorAction SilentlyContinue
+                        Copy-Item -LiteralPath $jarSrc $jarTmp -Force -ErrorAction Stop
+                        Move-Item -LiteralPath $jarTmp -Destination $jarDst -Force -ErrorAction Stop
                         $copied = $true
                     } catch {
-                        Remove-Item "$jarDst.icrafttmp" -Force -ErrorAction SilentlyContinue
+                        Remove-Item -LiteralPath "$jarDst.icrafttmp" -Force -ErrorAction SilentlyContinue
                         if ($attempt -lt 3) {
                             Start-Sleep -Milliseconds 500
                         } else {
@@ -475,16 +515,17 @@ try {
     if ((Test-Path $paxiSrc) -and (Test-Path $paxiDest)) {
         Get-ChildItem $paxiSrc -Filter '*.zip' | ForEach-Object {
             $target = Join-Path $paxiDest $_.Name
-            if ((-not (Test-Path $target)) -or ((Get-Item $target).Length -ne $_.Length)) {
+            # By content: a rebuild can have the size of the file it replaces.
+            if ((-not (Test-Path -LiteralPath $target)) -or ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash)) {
                 # Crash-safe replace: stage to a sidecar .icrafttmp then
                 # atomically rename over the live datapack zip. Copy-Item -Force
                 # truncates the destination as it opens it, so an interrupted
                 # copy would leave a truncated zip while the only intact copy is
                 # the extract dir we delete during cleanup.
                 $zipTmp = "$target.icrafttmp"
-                Remove-Item $zipTmp -Force -ErrorAction SilentlyContinue
-                Copy-Item $_.FullName $zipTmp -Force
-                Move-Item -Path $zipTmp -Destination $target -Force
+                Remove-Item -LiteralPath $zipTmp -Force -ErrorAction SilentlyContinue
+                Copy-Item -LiteralPath $_.FullName $zipTmp -Force
+                Move-Item -LiteralPath $zipTmp -Destination $target -Force
                 Write-Host "    [sync] $($_.Name)" -ForegroundColor Yellow
             }
         }
@@ -497,14 +538,15 @@ try {
     if (Test-Path $modsSrc) {
         Get-ChildItem $modsSrc -Filter '*.jar' | ForEach-Object {
             $target = Join-Path "$dest\mods" $_.Name
-            if ((-not (Test-Path $target)) -or ((Get-Item $target).Length -ne $_.Length)) {
+            # By content: a rebuild can have the size of the file it replaces.
+            if ((-not (Test-Path -LiteralPath $target)) -or ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash)) {
                 # Crash-safe replace: stage to a sidecar .icrafttmp then
                 # atomically rename over the live JAR (see the mods/.index
                 # block above for the rationale).
                 $jarTmp = "$target.icrafttmp"
-                Remove-Item $jarTmp -Force -ErrorAction SilentlyContinue
-                Copy-Item $_.FullName $jarTmp -Force
-                Move-Item -Path $jarTmp -Destination $target -Force
+                Remove-Item -LiteralPath $jarTmp -Force -ErrorAction SilentlyContinue
+                Copy-Item -LiteralPath $_.FullName $jarTmp -Force
+                Move-Item -LiteralPath $jarTmp -Destination $target -Force
                 Write-Host "    [sync] $($_.Name)" -ForegroundColor Yellow
             }
         }
