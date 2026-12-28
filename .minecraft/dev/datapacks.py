@@ -36,8 +36,6 @@ DISTROS = [("main", ""), ("server_distribution", "server_distribution"), ("distr
 
 # Zips with no folder in datapack_sources/. Third-party ones are shipped as they were downloaded.
 ZIP_WITHOUT_SOURCE = {
-    "ScalingHealth_NoCrystalDrops_AllVanilla.zip": "third-party, shipped as downloaded",
-    "Towers_Of_The_Wild_Reworked.zip": "third-party, shipped as downloaded",
     "Towers_Of_The_Wild_Reworked_v4.2.1_Waystone.zip": "third-party, shipped as downloaded",
     "keepinventory_datapack.zip": "added as a ready-made zip; its source was never in the repo",
     "icraft_origins_overrides.zip": "the pack's own, but no source folder is in the repo: the zip is the source",
