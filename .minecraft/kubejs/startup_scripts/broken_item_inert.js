@@ -23,8 +23,9 @@
 //      pickaxe opens a chest or a door as before. KubeJS's BlockEvents
 //      .rightClicked could only cancel both.
 //
-// "Broken" is what death_penalty.js calls genuinely inert: the tag, on a
-// damageable item, with the damage at max - 1 or beyond. A stale tag on a
+// "Broken" is what death_penalty.js calls genuinely inert (isGenuinelyInert /
+// isWornOut there; keep the two in step): the tag, on a damageable item that
+// has been used at all, with the damage at max - 1 or beyond. A stale tag on a
 // repaired item does nothing here (the server script clears it).
 //
 // NOT COVERED: modifiers another mod adds in a listener that runs after this
@@ -50,7 +51,8 @@
     var nbt = stack.nbt
     if (nbt == null || !nbt.getBoolean(BROKEN_TAG)) return false
     if (!stack.isDamageableItem()) return false
-    return stack.damageValue >= stack.maxDamage - INERT_THRESHOLD
+    var damage = stack.damageValue
+    return damage > 0 && damage >= stack.maxDamage - INERT_THRESHOLD
   }
   // For the offline rig's probe and the engine tests; nothing else uses it.
   global.icraftBrokenInert = inert
