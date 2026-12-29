@@ -8,13 +8,30 @@
 // mobGriefing true; we don't fight that -- the override is gated by a
 // persistent flag so it only fires once per world.
 //
-// Effects of mobGriefing=false:
-//   - Creepers don't break blocks (still damage entities)
-//   - Endermen don't pick up blocks
-//   - Wither doesn't break blocks during boss fight
-//   - Ravagers don't smash leaves
-//   - Withers/Ender Dragon block destruction suppressed
-//   - Villager farming via mob actions (zombies pillaging, etc.) blocked
+// What mobGriefing=false stops (read from the Forge 47.4.6 classes and the mod
+// jars, 2026-12-29), for every mob that is not on the allow list below:
+//   - a creeper's, ghast's or Wither's explosion breaks no block (it still
+//     hurts entities), and a mob's fireball lights no fire
+//   - the Wither and the Ender Dragon break no blocks by touching them
+//   - endermen neither pick up nor place blocks; silverfish do not enter or
+//     leave stone; ravagers do not smash leaves or crops
+//   - a mob does not pick items up: no zombie in a dead player's armor, no
+//     villager taking food, no allay, no piglin gold
+//   - the plain game's farmer task does not run, rabbits and foxes leave crops and
+//     berries alone, sheep leave the grass block, snow golems leave no snow,
+//     evokers do not recolor sheep, falling mobs do not trample farmland
+//
+// What it does NOT stop:
+//   - village farmers: Townstead gives MCA villagers its own harvest and replant
+//     task, which never asks the rule
+//   - sheep growing their wool back (EatBlockGoal calls ate() outside the check)
+//   - arena damage by the Cataclysm bosses whose config ignores the rule
+//     (config/cataclysm-common.toml, ignore_mobgriefing = true)
+//
+// THE ALLOW LIST: startup_scripts/mob_griefing_allow_list.js lets the entity
+// types of the tag #icraft:mob_griefing_allowed act as if the rule were true:
+// minecraft:villager, allays, snow golems, foxes, piglins and sheep. MCA's own
+// villager types are left off. Ruled by the operator 2026-12-28 / 29.
 //
 // Trade-off the user accepted: cleaner bases at the cost of some
 // emergent gameplay (e.g., creeper-as-mining-tool patterns). Most

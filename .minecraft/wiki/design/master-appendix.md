@@ -1275,7 +1275,7 @@ A one-line summary of each file in `kubejs/server_scripts/` and `kubejs/startup_
 | `icraft_despawn_command.js` | `/icraft_despawn` admin command |
 | `icraftsets_command.js` | `/icraftsets` admin command: opens the rpgseteffects Set Equipment Screen (a backup for the broken inventory button) |
 | `magic_crit_hook.js` | ISS magic-crit attribute trigger mechanic |
-| `mobgriefing_default.js` | Sets mobGriefing=false default for new worlds |
+| `mobgriefing_default.js` | Sets mobGriefing=false default for new worlds; the entity types of the tag `#icraft:mob_griefing_allowed` are exempt (`startup_scripts/mob_griefing_allow_list.js`) |
 | `more_curios_slots_cap.js` | Caps additional curio slots |
 | `mutant_monsters_no_grief.js` / `mutant_monsters_no_griefing.js` | BlockEvents.broken cancellation for mutantmonsters: namespace (mutant zombie pillar-up + mutant creeper explosion bypass mobGriefing) |
 | `player_t1_damage_softener.js` | T1-tier damage softener (early-game survival) |
@@ -1404,6 +1404,7 @@ A one-line summary of each file in `kubejs/server_scripts/` and `kubejs/startup_
 | `mekasuit_mk2_stats.js` | Startup. Additive pinnacle stat layer for MekaSuit Mk2 via `ItemAttributeRegistry`, applied only to a worn `mekanism:mekasuit_*` piece carrying the `icraft_mekasuit_mk2: 1b` NBT marker. Provisional +2 armor / +1 toughness / +0.05 knockback resistance per piece; never removes a native attribute |
 | `custom_enchantments.js` | 29 custom enchantment registrations |
 | `iridescent_codex.js` | Patchouli codex setup helpers |
+| `mob_griefing_allow_list.js` | Lets allays, snow golems, foxes, piglins, sheep and `minecraft:villager` act as if mobGriefing were on. MCA's villager types are not listed. The list is the entity type tag `#icraft:mob_griefing_allowed` |
 | `mekasuit_mk2_tooltip.js` *(client_scripts/)* | Marker-keyed tooltip: per-id `addAdvanced` line on `mekanism:mekasuit_*` stacks carrying the `icraft_mekasuit_mk2` NBT marker, independent of the recipe-set display Name/Lore |
 
 ### I.11 Counts

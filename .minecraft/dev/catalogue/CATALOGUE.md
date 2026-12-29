@@ -9,12 +9,12 @@ How this file is made and checked: `.minecraft/dev/catalogue/README.md`.
 
 | Script type | Scripts | Registrations | Sections | Features |
 |---|---|---|---|---|
-| startup | 27 | 27 | 26 | 4 |
+| startup | 28 | 28 | 26 | 5 |
 | server | 166 | 341 | 242 | 31 |
 | client | 15 | 10 | 0 | 1 |
 
 The counts are those of the canonical tree. Not in every distribution: `server:validate_recipe_removals.js` (not in server_distribution/kubejs, distribution/client/kubejs), `client:attribute_tooltips.js` (not in server_distribution/kubejs), `client:sync_status_warning.js` (not in server_distribution/kubejs), `client:terramity_unholy_lance_tooltip.js` (not in server_distribution/kubejs). The registrations the
-dedicated server makes are the liveness manifest's (`[icraft.live] ARMED server: 340`, `startup: 27`).
+dedicated server makes are the liveness manifest's (`[icraft.live] ARMED server: 340`, `startup: 28`).
 
 ## How to read it
 
@@ -32,7 +32,7 @@ dedicated server makes are the liveness manifest's (`[icraft.live] ARMED server:
 
 ## Order constraints
 
-Every order between two scripts that the code proves or a header declares: 277. 270 are structural (the script that must load first has the higher priority: the guard and the libraries); 7 hold only because of the file names and are declared with `// @after` in the script that needs them. `load_order.js` fails when one is broken.
+Every order between two scripts that the code proves or a header declares: 278. 271 are structural (the script that must load first has the higher priority: the guard and the libraries); 7 hold only because of the file names and are declared with `// @after` in the script that needs them. `load_order.js` fails when one is broken.
 
 | Script | must load after | Because | Held by |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Structural, by the script that loads first:
 
 | Loads first | Priority | Scripts that need it while they load | They read |
 |---|---|---|---|
-| `startup:00_icraft_guard.js` | 1000 | 24 | `icraft.guard`, `icraft.handler`, `icraft.live` |
+| `startup:00_icraft_guard.js` | 1000 | 25 | `icraft.guard`, `icraft.handler`, `icraft.live` |
 | `server:00_icraft_guard.js` | 1000 | 155 | `icraft.guard`, `icraft.lib`, `icraft.live` |
 | `server:0_lib_core.js` | 880 | 31 | `icraft.core` |
 | `server:0_lib_registry.js` | 860 | 5 | `icraft.bosses`, `icraft.dims` |
@@ -102,12 +102,13 @@ A library announces itself as its last statement (`icraft.lib.announce`); the ga
 | 19 |  | `loot/lootr_convert_on_open.js` | `ForgeEvents.onEvent` |
 | 20 |  | `magic_weapon_category.js` | `LootCategory.register` |
 | 21 |  | `mekasuit_mk2_stats.js` | `ItemAttributeRegistry.register` |
-| 22 |  | `sigil_registry.js` | `StartupEvents.registry` |
-| 23 |  | `terramity_weapon_attributes.js` | `ItemAttributeRegistry.register` |
-| 24 |  | `terramity_weapon_durability.js` | `ItemEvents.modification` |
-| 25 |  | `virtual_gold_clamp.js` | `ItemAttributeRegistry.register` |
-| 26 |  | `virtual_gold_durability.js` | `ItemEvents.modification` |
-| 27 | -1000 | `zzz_icraft_live.js` |  |
+| 22 |  | `mob_griefing_allow_list.js` | `ForgeEvents.onEvent` |
+| 23 |  | `sigil_registry.js` | `StartupEvents.registry` |
+| 24 |  | `terramity_weapon_attributes.js` | `ItemAttributeRegistry.register` |
+| 25 |  | `terramity_weapon_durability.js` | `ItemEvents.modification` |
+| 26 |  | `virtual_gold_clamp.js` | `ItemAttributeRegistry.register` |
+| 27 |  | `virtual_gold_durability.js` | `ItemEvents.modification` |
+| 28 | -1000 | `zzz_icraft_live.js` |  |
 
 ## server scripts: load order
 
@@ -304,12 +305,13 @@ A library announces itself as its last statement (`icraft.lib.announce`); the ga
 
 ### Events (handlers through `icraft.guard`)
 
-**`ForgeEvents.onEvent`** (4)
+**`ForgeEvents.onEvent`** (5)
 
 1. `broken_item_inert.js`, for `net.minecraftforge.event.ItemAttributeModifierEvent`
 2. `broken_item_inert.js` as `broken_item_inert#2`, for `net.minecraftforge.event.entity.player.PlayerInteractEvent$RightClickBlock`
 3. `gates/iss_pocket_dimension_gate.js`, for `io.redspace.ironsspellbooks.api.events.SpellPreCastEvent`
 4. `loot/lootr_convert_on_open.js`, for `net.minecraftforge.event.entity.player.PlayerInteractEvent$RightClickBlock`
+5. `mob_griefing_allow_list.js`, for `net.minecraftforge.event.entity.EntityMobGriefingEvent`
 
 **`ItemEvents.modification`** (3)
 
@@ -910,68 +912,68 @@ own one-shot `global._*` flags.
 
 ### `00_icraft_guard.js`
 
-- place 1 of 27, priority 1000
+- place 1 of 28, priority 1000
 
 ### `boss_compass_item.js`
 
-- place 2 of 27
+- place 2 of 28
 - events: `StartupEvents.registry` for `item`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `broken_item_inert.js`
 
-- place 3 of 27; header: @events @file
+- place 3 of 28; header: @events @file
 - events: `ForgeEvents.onEvent` for `net.minecraftforge.event.ItemAttributeModifierEvent`, `ForgeEvents.onEvent` for `net.minecraftforge.event.entity.player.PlayerInteractEvent$RightClickBlock` as `broken_item_inert#2`
 - sets: `global.icraftBrokenInert`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `cap_player_knockback.js`
 
-- place 4 of 27
+- place 4 of 28
 - registry handlers: `ForgeEventRegistry.registerKnockBack`
 - reads: `icraft.handler` of `00_icraft_guard.js` (load)
 
 ### `cap_player_levitation.js`
 
-- place 5 of 27
+- place 5 of 28
 - registry handlers: `ForgeEventRegistry.registerEffectApplicable`
 - reads: `icraft.handler` of `00_icraft_guard.js` (load)
 
 ### `codex_progression_tokens.js`
 
-- place 6 of 27
+- place 6 of 28
 - events: `StartupEvents.registry` for `item`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `cursed_pyramid_items.js`
 
-- place 7 of 27
+- place 7 of 28
 - events: `StartupEvents.registry` for `item`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `custom_enchantments.js`
 
-- place 8 of 27
+- place 8 of 28
 - events: `StartupEvents.registry` for `enchantment`
 - sections: 7
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `custom_items.js`
 
-- place 9 of 27
+- place 9 of 28
 - events: `StartupEvents.registry` for `item`, `StartupEvents.registry` for `item` as `custom_items#2`
 - sections: 9
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `deathskin_undead_bonus.js`
 
-- place 10 of 27
+- place 10 of 28
 - registry handlers: `DamageModifierRegistry.register`
 - reads: `icraft.core` of `server:0_lib_core.js`, `icraft.handler` of `00_icraft_guard.js` (load)
 
 ### `enchants/icraft_magic_enchants.js`
 
-- place 11 of 27
+- place 11 of 28
 - registry handlers: `ItemAttributeRegistry.register`, `DamageModifierRegistry.registerLate`
 - features: `arcane-decap`
 - registries: bosses
@@ -979,7 +981,7 @@ own one-shot `global._*` flags.
 
 ### `enchants/vorpal_rework.js`
 
-- place 12 of 27
+- place 12 of 28
 - registry handlers: `ItemAttributeRegistry.register`, `DamageModifierRegistry.registerLate`
 - features: `vorpal-decap`
 - registries: bosses
@@ -987,41 +989,41 @@ own one-shot `global._*` flags.
 
 ### `endgame_items.js`
 
-- place 13 of 27
+- place 13 of 28
 - events: `StartupEvents.registry` for `item`
 - sections: 10
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `example.js`
 
-- place 14 of 27
+- place 14 of 28
 
 ### `gates/iss_pocket_dimension_gate.js`
 
-- place 15 of 27; header: @events @file @live
+- place 15 of 28; header: @events @file @live
 - events: `ForgeEvents.onEvent` for `io.redspace.ironsspellbooks.api.events.SpellPreCastEvent`
 - features: `pocket-dimension-refused`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.live` of `00_icraft_guard.js`
 
 ### `hulk_hammer_attributes.js`
 
-- place 16 of 27
+- place 16 of 28
 - registry handlers: `ItemAttributeRegistry.register`
 - reads: `icraft.handler` of `00_icraft_guard.js` (load)
 
 ### `hulk_hammer_durability.js`
 
-- place 17 of 27
+- place 17 of 28
 - events: `ItemEvents.modification`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `iridescent_codex.js`
 
-- place 18 of 27
+- place 18 of 28
 
 ### `loot/lootr_convert_on_open.js`
 
-- place 19 of 27; header: @events @file @live
+- place 19 of 28; header: @events @file @live
 - events: `ForgeEvents.onEvent` for `net.minecraftforge.event.entity.player.PlayerInteractEvent$RightClickBlock`
 - features: `lootr-converted-on-open`
 - sets: `global.icraftLootrConvert`
@@ -1029,49 +1031,56 @@ own one-shot `global._*` flags.
 
 ### `magic_weapon_category.js`
 
-- place 20 of 27
+- place 20 of 28
 - registry handlers: `LootCategory.register`
 - reads: `icraft.handler` of `00_icraft_guard.js` (load)
 
 ### `mekasuit_mk2_stats.js`
 
-- place 21 of 27
+- place 21 of 28
 - registry handlers: `ItemAttributeRegistry.register`
 - reads: `icraft.handler` of `00_icraft_guard.js` (load)
 
+### `mob_griefing_allow_list.js`
+
+- place 22 of 28; header: @events @file @live
+- events: `ForgeEvents.onEvent` for `net.minecraftforge.event.entity.EntityMobGriefingEvent`
+- features: `mob-griefing-allowed`
+- reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.live` of `00_icraft_guard.js`
+
 ### `sigil_registry.js`
 
-- place 22 of 27
+- place 23 of 28
 - events: `StartupEvents.registry` for `item`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `terramity_weapon_attributes.js`
 
-- place 23 of 27
+- place 24 of 28
 - registry handlers: `ItemAttributeRegistry.register`
 - reads: `icraft.handler` of `00_icraft_guard.js` (load)
 
 ### `terramity_weapon_durability.js`
 
-- place 24 of 27
+- place 25 of 28
 - events: `ItemEvents.modification`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `virtual_gold_clamp.js`
 
-- place 25 of 27
+- place 26 of 28
 - registry handlers: `ItemAttributeRegistry.register`
 - reads: `icraft.handler` of `00_icraft_guard.js` (load)
 
 ### `virtual_gold_durability.js`
 
-- place 26 of 27
+- place 27 of 28
 - events: `ItemEvents.modification`
 - reads: `icraft.guard` of `00_icraft_guard.js` (load)
 
 ### `zzz_icraft_live.js`
 
-- place 27 of 27, priority -1000
+- place 28 of 28, priority -1000
 - sets: `global.icraftLiveLines`
 - reads: `icraft.live` of `00_icraft_guard.js` (load)
 

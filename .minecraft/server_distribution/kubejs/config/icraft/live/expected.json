@@ -699,6 +699,7 @@
    "loot/lootr_convert_on_open@ForgeEvents.onEvent": "loot/lootr_convert_on_open.js",
    "magic_weapon_category@LootCategory.register": "magic_weapon_category.js",
    "mekasuit_mk2_stats@ItemAttributeRegistry.register": "mekasuit_mk2_stats.js",
+   "mob_griefing_allow_list@ForgeEvents.onEvent": "mob_griefing_allow_list.js",
    "sigil_registry@StartupEvents.registry": "sigil_registry.js",
    "terramity_weapon_attributes@ItemAttributeRegistry.register": "terramity_weapon_attributes.js",
    "terramity_weapon_durability@ItemEvents.modification": "terramity_weapon_durability.js",
@@ -744,6 +745,7 @@
   "features": {
    "arcane-decap": "enchants/icraft_magic_enchants.js",
    "lootr-converted-on-open": "loot/lootr_convert_on_open.js",
+   "mob-griefing-allowed": "mob_griefing_allow_list.js",
    "pocket-dimension-refused": "gates/iss_pocket_dimension_gate.js",
    "vorpal-decap": "enchants/vorpal_rework.js"
   },

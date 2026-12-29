@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "39a7c286",
+    "generated_from":  "400cf88c",
     "roots":  [
                   "kubejs",
                   "config",
@@ -5960,8 +5960,8 @@
                                                           "size":  329
                                                       },
                   "kubejs/config/icraft/live/expected.json":  {
-                                                                  "sha256":  "613d04dd0887ff1c1782df0dee6355b2f3ef2a7879ce966fdd8beeb4c9d49787",
-                                                                  "size":  50638
+                                                                  "sha256":  "a5329f2015cbc8aec38998cc55a44ecdd2835beecfada0f3897b0624d51734bf",
+                                                                  "size":  50775
                                                               },
                   "kubejs/config/icraft/registry/bosses.json":  {
                                                                     "sha256":  "c39f25238fb0d45fbf838aef9c726b6b56730d7c4294a61a9096ca9d20722361",
@@ -6551,6 +6551,10 @@
                                                                                         "sha256":  "f83cab22a97c277ce957ae190504b533c841138976f4b872fb613ee8ff82c7a0",
                                                                                         "size":  922
                                                                                     },
+                  "kubejs/data/icraft/tags/entity_types/mob_griefing_allowed.json":  {
+                                                                                         "sha256":  "b96db60664d170298fd5c12aaa8edd4ef3c8b4d7a3a220040cb38a7364801500",
+                                                                                         "size":  186
+                                                                                     },
                   "kubejs/data/icraft/tags/entity_types/registry_bosses.json":  {
                                                                                     "sha256":  "f6d975fc3fc928ae23c3fc334a7bda039f368a142432c91f6bf3dd5e522c6c66",
                                                                                     "size":  6688
@@ -7648,8 +7652,8 @@
                                                                     "size":  6628
                                                                 },
                   "kubejs/server_scripts/mobgriefing_default.js":  {
-                                                                       "sha256":  "f20458214de8580f5ed1e2b5b1aa2643148491dae8b5a5e0dda6bb78cbffc579",
-                                                                       "size":  2631
+                                                                       "sha256":  "fd125408823f004dd822dc115dcb6483d395adb2ac2513511a5ce26aaaf72db1",
+                                                                       "size":  3827
                                                                    },
                   "kubejs/server_scripts/more_curios_slots_cap.js":  {
                                                                          "sha256":  "c2dd16ce2295187f2f88f54671b860fa54c364045f38e1cee833c31306084187",
@@ -7971,6 +7975,10 @@
                                                                        "sha256":  "c2f903b28fd3500f5ad083f9f6edd5a32198583cc847fbb7e91a443040bbaabd",
                                                                        "size":  7685
                                                                    },
+                  "kubejs/startup_scripts/mob_griefing_allow_list.js":  {
+                                                                            "sha256":  "a05c1d44fb33afa98a39388af649f51d65fdd6e5455ed9cbb072ae59cb9a520f",
+                                                                            "size":  3421
+                                                                        },
                   "kubejs/startup_scripts/sigil_registry.js":  {
                                                                    "sha256":  "4f2f0911f860fdcf4073f2f90c32a76c9819bd44d8db03454cb451669d821d1f",
                                                                    "size":  3135

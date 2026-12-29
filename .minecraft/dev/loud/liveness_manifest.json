@@ -1490,8 +1490,8 @@
   "startup": {
    "log": "kubejs/startup.log",
    "tree": "server_distribution/kubejs/startup_scripts",
-   "count": 27,
-   "digest": "4de01a5b7337c37b",
+   "count": 28,
+   "digest": "4e3fe67963a6318e",
    "late": [],
    "at_boot": [
     "boss_compass_item@StartupEvents.registry",
@@ -1594,6 +1594,10 @@
     {
      "id": "mekasuit_mk2_stats@ItemAttributeRegistry.register",
      "script": "mekasuit_mk2_stats.js"
+    },
+    {
+     "id": "mob_griefing_allow_list@ForgeEvents.onEvent",
+     "script": "mob_griefing_allow_list.js"
     },
     {
      "id": "sigil_registry@StartupEvents.registry",
@@ -2882,6 +2886,10 @@
     {
      "name": "lootr-converted-on-open",
      "script": "loot/lootr_convert_on_open.js"
+    },
+    {
+     "name": "mob-griefing-allowed",
+     "script": "mob_griefing_allow_list.js"
     },
     {
      "name": "pocket-dimension-refused",

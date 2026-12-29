@@ -127,6 +127,22 @@ Majrusz's Progressive Difficulty has a treasure bag system. The bags for all 7 b
 - Bleeding: kept (symmetrical design with player combat)
 - Enderium: removed
 
+## Mob Griefing
+
+Mob griefing is off by default: creepers hurt you but break no blocks, endermen carry nothing away, and zombies do not pick up your gear. A short list of peaceful or useful mobs is exempt, because the same switch would stop their normal behavior:
+
+| Mob | What it still does |
+|-----|--------------------|
+| Allays | Pick up and carry items |
+| Piglins | Pick up gold from the ground |
+| Foxes | Eat sweet berries and pick up items |
+| Snow golems | Leave a trail of snow |
+| Sheep | Eat the grass block they graze on (wool grows back either way) |
+
+Village farmers harvest and replant as usual, but villagers do not pick up items from the ground.
+
+Exempt piglins and sheep can also trample farmland if they fall onto it, as in the plain game, so keep a fence between sheep and crops. Some Cataclysm bosses ignore the switch and still break blocks in their arenas.
+
 ## Custom Enchantments (24 total)
 
 | Category | Enchantments |

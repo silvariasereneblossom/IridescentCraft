@@ -6,6 +6,12 @@ For where systems stand today, see the [Master Design Document](master.md) and t
 
 ---
 
+## December 2026: Allays carry items again (29 December)
+
+- **Allays carry items, piglins take gold from the ground, foxes eat sweet berries, snow golems leave a snow trail and sheep eat the grass they graze.** Mob griefing is off in this pack, and that switch had stopped all five. Sheep always grew their wool back; only the grass was left standing.
+- **Your builds stay safe.** Creepers still break no blocks and endermen still take none. Piglins and sheep can now trample farmland when they fall onto it, as in the plain game.
+- **Nothing changes for villagers.** Farmers harvest and replant as before, and villagers still leave items on the ground.
+
 ## December 2026: 76 affixes that were written and never dropped (28 December)
 
 - **76 more affixes can roll on your gear.** Their effects were in the pack, but no item could carry them. 39 are for weapons, 33 for armor and 4 for shields. Bleeding, Harvesting and Mending Touch start low; Harbinger's Mark, Immortal and Void Gaze start at Mythic.

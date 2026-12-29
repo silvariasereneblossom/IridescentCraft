@@ -8,7 +8,7 @@
  "schema": 1,
  "types": {
   "startup": {
-   "count": 27,
+   "count": 28,
    "scripts": [
     {
      "path": "00_icraft_guard.js",
@@ -770,8 +770,56 @@
      ]
     },
     {
-     "path": "sigil_registry.js",
+     "path": "mob_griefing_allow_list.js",
      "place": 22,
+     "priority": 0,
+     "registers": [
+      {
+       "kind": "guard",
+       "group": "ForgeEvents.onEvent",
+       "name": "mob_griefing_allow_list",
+       "target": "net.minecraftforge.event.entity.EntityMobGriefingEvent"
+      }
+     ],
+     "sections": 0,
+     "features": [
+      "mob-griefing-allowed"
+     ],
+     "ownSlots": 0,
+     "names": 0,
+     "reads": [
+      {
+       "name": "icraft.guard",
+       "kind": "global",
+       "from": "00_icraft_guard.js",
+       "when": "load"
+      },
+      {
+       "name": "icraft.live",
+       "kind": "global",
+       "from": "00_icraft_guard.js",
+       "when": "handler"
+      }
+     ],
+     "after": [
+      {
+       "script": "00_icraft_guard.js",
+       "basis": "load",
+       "on": [
+        "icraft.guard"
+       ],
+       "held": "priority"
+      }
+     ],
+     "header": [
+      "events",
+      "file",
+      "live"
+     ]
+    },
+    {
+     "path": "sigil_registry.js",
+     "place": 23,
      "priority": 0,
      "registers": [
       {
@@ -805,7 +853,7 @@
     },
     {
      "path": "terramity_weapon_attributes.js",
-     "place": 23,
+     "place": 24,
      "priority": 0,
      "registers": [
       {
@@ -838,7 +886,7 @@
     },
     {
      "path": "terramity_weapon_durability.js",
-     "place": 24,
+     "place": 25,
      "priority": 0,
      "registers": [
       {
@@ -871,7 +919,7 @@
     },
     {
      "path": "virtual_gold_clamp.js",
-     "place": 25,
+     "place": 26,
      "priority": 0,
      "registers": [
       {
@@ -904,7 +952,7 @@
     },
     {
      "path": "virtual_gold_durability.js",
-     "place": 26,
+     "place": 27,
      "priority": 0,
      "registers": [
       {
@@ -937,7 +985,7 @@
     },
     {
      "path": "zzz_icraft_live.js",
-     "place": 27,
+     "place": 28,
      "priority": -1000,
      "sections": 0,
      "sets": [
@@ -1022,6 +1070,12 @@
       "script": "loot/lootr_convert_on_open.js",
       "name": "loot/lootr_convert_on_open",
       "target": "net.minecraftforge.event.entity.player.PlayerInteractEvent$RightClickBlock",
+      "kind": "guard"
+     },
+     {
+      "script": "mob_griefing_allow_list.js",
+      "name": "mob_griefing_allow_list",
+      "target": "net.minecraftforge.event.entity.EntityMobGriefingEvent",
       "kind": "guard"
      }
     ],
