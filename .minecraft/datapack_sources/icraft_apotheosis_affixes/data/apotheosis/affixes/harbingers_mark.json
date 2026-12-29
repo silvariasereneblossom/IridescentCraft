@@ -1,0 +1,24 @@
+{
+  "_comment": "Thin carrier; the affix itself is in kubejs/server_scripts/affixes/affix_effects.js: hits mark the target for 5 s: every player's hits on it deal +25%.",
+  "type": "apotheosis:attribute",
+  "attribute": "minecraft:generic.attack_damage",
+  "operation": "ADDITION",
+  "values": {
+    "mythic": {
+      "min": 2.5,
+      "steps": 3,
+      "step": 0.5
+    },
+    "ancient": {
+      "min": 3.0,
+      "steps": 4,
+      "step": 0.5
+    }
+  },
+  "types": [
+    "sword",
+    "heavy_weapon",
+    "trident",
+    "magic_weapon"
+  ]
+}

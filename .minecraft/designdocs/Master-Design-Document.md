@@ -4718,6 +4718,43 @@ Titanic (damage up, speed down) vs Blinding Speed (speed up, damage down) — ca
 Berserker’s (wants low HP) vs Vital (wants high HP) — different build philosophies
 Grounding (no knockback on enemies) vs Knockback — opposite effects
 
+Shipped effects (2026-12-28)
+
+All affixes above that need a script now have a definition and can roll. Where the shipped effect differs from the table, the shipped one is:
+
+| Affix | Table | Shipped |
+|---|---|---|
+| Bleeding | 1 HP/s per stack, 3 to 5 stacks | poison that stacks to 5, gone 5 s after the last hit |
+| Corroding | -1 to -3 armor, stacks | Weakness that stacks, gone 5 s after the last hit; the armor loss is the stat the affix carries |
+| Deepwound | -30% healing received | Wither I for 5 s |
+| Harvesting | +10 to 25% XP | 1 or 2 extra XP a kill |
+| Silencing | blocks mob abilities | Slowness IV and Weakness III for 3 s |
+| Shockwave, Starfall, Warden's Echo | on a charged attack | on a cooldown: every 2 s; every 10 s and 15 s on a sprinting hit |
+| Stormforged | on critical hits | 8% of all hits, 5 damage to the target and mobs within 3 blocks |
+| Celestial Radiance | heals allies | also +25% damage to undead |
+| Primordial Force | ignores 30% of armor | bonus damage of 15% of the target's armor points |
+| Necrotic Supremacy | heals from Wither damage | Wither II for 4 s, heals 10% of the hit |
+| Harbinger's Mark | +25% from all sources | +25% from every player's hits |
+| Spectral Wail | mobs flee | mobs are slowed and weakened for 5 s |
+| Summoner's Accord | a phantom ally | an allied vex for 30 s |
+| End's Dominion | also weakens teleport | damage only |
+| Repulsing | knockback on block | Slowness on block |
+| Mending Touch | +10 to 25% healing | Regeneration I for 2 s when hit |
+| Nightvision | a slight boost | full Night Vision |
+| Magma Walker | 1 s on magma, 10 s cooldown | Fire Resistance in the Nether |
+| Ironwood's Resilience | in forests, with repair | Resistance I in the Twilight Forest |
+| Twilight's Embrace | in forests, at night | Regeneration I and Speed I in the Twilight Forest |
+| Aether-touched | +10% damage | Speed I in the Aether |
+| Stratospheric | +15% speed everywhere | Speed I and no Levitation in the Aether |
+| Phantom Dash | a double-tap dash | a hit taken while sprinting misses, every 8 s |
+| Convergence | needs mixed tech and magic gear | Strength I and Resistance I while worn |
+| Dimensional Attunement | +5% stats in explored dimensions | Strength I while worn |
+| Perfected Form | +2% per Mythic item | Strength I, Strength II with four Mythic items |
+| Ignis Core | fire heals | fire heals up to 1 HP a second |
+| Dragon's Dominion | mobs within 8 blocks | -15% damage from anything alive |
+
+Rarity: each one starts at the lowest rarity of its table entry and rolls up to Ancient; boss-themed ones start at Epic (Tier 2 bosses) or Mythic (Tier 3 and 4). They roll in the general pool: no affix is tied to a dimension or a boss.
+
 Custom Affix Implementation
 
 All custom affixes implemented via Apotheosis datapack JSON files: -for affix definitions -

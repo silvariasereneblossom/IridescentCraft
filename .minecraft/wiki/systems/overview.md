@@ -195,7 +195,9 @@ These mods ship as custom bytecode-patched JARs (on the custom JAR allowlist in 
 
 ## Apotheosis Affixes
 
-About 95 were designed and 149 are implemented (84 JSON datapacks + 65 event-driven). The JSON affix definitions all come from one custom datapack: an earlier duplicate copy next to the scripts was removed in the 2026-06-06 cleanup, so each affix has exactly one home.
+As of 2026-12-28 the pack adds 188 affixes of its own to Apotheosis. 99 of them do something beyond their stat: on a hit, on a kill, on a block, or while worn. Until that date 76 of those 99 could not appear on an item, because their effect was written and their definition was not.
+
+The tooltip shows only the stat an affix carries. The Codex entry "Affix Effects" (Systems) lists what each of the 99 does and the rarity it starts at. Any affix can roll in any dimension; the dimension decides how rare a drop can be.
 
 Categories: Generic Power, Weapon (Offensive/Utility), Armor (Defensive/Mobility/Utility), Shield, Dimensional, Boss-Themed, Tier-Gated.
 

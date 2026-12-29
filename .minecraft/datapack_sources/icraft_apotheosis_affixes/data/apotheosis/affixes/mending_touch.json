@@ -1,0 +1,39 @@
+{
+  "_comment": "Thin carrier; the affix itself is in kubejs/server_scripts/affixes/affix_effects.js: being hit grants Regeneration I for 2 s.",
+  "type": "apotheosis:attribute",
+  "attribute": "attributeslib:healing_received",
+  "operation": "MULTIPLY_TOTAL",
+  "values": {
+    "uncommon": {
+      "min": 0.04,
+      "steps": 2,
+      "step": 0.01
+    },
+    "rare": {
+      "min": 0.05,
+      "steps": 3,
+      "step": 0.01
+    },
+    "epic": {
+      "min": 0.07,
+      "steps": 3,
+      "step": 0.01
+    },
+    "mythic": {
+      "min": 0.09,
+      "steps": 3,
+      "step": 0.01
+    },
+    "ancient": {
+      "min": 0.11,
+      "steps": 4,
+      "step": 0.01
+    }
+  },
+  "types": [
+    "helmet",
+    "chestplate",
+    "leggings",
+    "boots"
+  ]
+}

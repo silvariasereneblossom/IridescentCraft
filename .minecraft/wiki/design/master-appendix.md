@@ -678,7 +678,7 @@ unclamped (up to Ancient at any tier). Now the Abyss's Frost World is clamped as
 Tier 2 (Common-Epic), and the five Ad Astra planets, their six orbits, Iron's Spellbooks' pocket dimension and the Reality Marble
 as the End (Epic-Ancient). The lists are generated from the pack's dimension registry.
 
-The JSON affix definitions have been single-sourced since 2026-06-06: they ship only through the `icraft_apotheosis_affixes` Paxi datapack zip (the 83-file `kubejs/data/.../affixes/` shadow tree was retired in all 3 distros). Per-dimension tier inference is still configured in `config/apotheosis/adventure.cfg`. Total: 84 JSON affixes + 65 event-driven affixes (`affixes/affix_effects.js`). Single-sourcing did not change the count, since it moved definitions without adding or removing any. The same 2026-06-06 pass fixed 9 `mob_effect`-carrier affix schemas to use per-rarity duration/amplifier.
+The JSON affix definitions have been single-sourced since 2026-06-06: they ship only through the `icraft_apotheosis_affixes` Paxi datapack zip (the 83-file `kubejs/data/.../affixes/` shadow tree was retired in all 3 distros). Per-dimension tier inference is still configured in `config/apotheosis/adventure.cfg`. Total since 2026-12-28: 189 definitions, 188 of them the pack's own and one an override of a built-in affix. 99 also have an effect in `affixes/affix_effects.js`; 76 of those got their definition on 2026-12-28 and could not roll before. The same 2026-06-06 pass fixed 9 `mob_effect`-carrier affix schemas to use per-rarity duration/amplifier.
 
 > **Scorching (ex-Igniting).** The fire affix was reworked on 2026-06-06. Its old `mob_effect` carrier gave fire_resistance to the *attack target*, which helped the enemy. It is now a thin `attack_damage` carrier whose real effect is an on-hit fire-vulnerability mark (15 to 50% by rarity, provisional), applied through `DamageModifierRegistry` in `affix_effects.js`. The player-facing name changed from Igniting to Scorching in lang; the affix JSON file is still `igniting.json` (the id was kept to preserve in-world stacks).
 
@@ -1237,7 +1237,7 @@ Checked by `dev/datapacks.py check` (hook and CI). Each entry is a Paxi datapack
 | Datapack | Purpose | Audit context |
 |----------|---------|---------------|
 | `icraft_aethersteel_overrides` | T4 Aethersteel chain ore replacement (aether_debris, aetherslate) | T4 metal chain |
-| `icraft_apotheosis_affixes` | Custom Apotheosis affix definitions | 84 JSON affixes ship here |
+| `icraft_apotheosis_affixes` | Custom Apotheosis affix definitions | 189 JSON affixes ship here |
 | `icraft_dungeon_crawl_overrides` | Dungeon Crawl tier alignment | Loot tier consistency |
 | `icraft_loot_overrides` | Global loot table overrides (incl. the Supplementaries ash_blacklist that keeps passive mobs out of ash drops, since the mod's own config toggle is dead code) | Misc loot tuning |
 | `icraft_occultism_overrides` | Audit Phase 1 (2026-04-27). 7 miner-recipe overrides: diamond/emerald/arcane_crystal/osmium/nether_gold/xpetrified_ore moved from the `ores` tag (any miner) to the `deeps` tag (T3+ Afrit/Marid), and dimensional_shard_ore restricted to `master` (T4 Marid only). Nether quartz ore went back to Occultism's own `ores` entry on 2026-10-22 (quartz is tier 1). | P0 fix |
@@ -1383,7 +1383,7 @@ A one-line summary of each file in `kubejs/server_scripts/` and `kubejs/startup_
 | `skills/justleveling_skills.js` | Magic skill tree integration |
 | `economy/villager_trades.js` | The villager rework (October 2026): at server start it drops every villager and wandering-trader trade whose offer is an enchanted book, diamond / netherite gear, a beacon, an eye of ender or an enchanted golden apple, and adds horse armor, an anvil and a shield to the smith levels that sold diamond gear and two XP bottle trades to the cleric. (Quartz was on the list, with calcite for the master mason, until 2026-10-22.) A villager keeps the offers it already has |
 | `enchantments/enchant_effects.js` | Effect handlers for 25 of the 29 custom enchantments (Warp Shield, Thermal Regulation, Pressure Shell and Void Adaptation are handled in the dimension mechanics script, I.5) |
-| `affixes/affix_effects.js` | 65 event-driven Apotheosis affix handlers |
+| `affixes/affix_effects.js` | The effects of the 99 affixes that do more than raise a stat |
 | `food/hunger_management.js` | Hunger Overhaul integration |
 | `items/compass_of_return.js` | Compass-of-Return item behavior |
 | `pregen/auto_chunky.js` | Chunky pre-generation automation |

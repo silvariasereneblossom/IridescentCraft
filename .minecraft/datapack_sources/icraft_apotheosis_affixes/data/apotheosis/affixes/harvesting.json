@@ -1,0 +1,44 @@
+{
+  "_comment": "Thin carrier; the affix itself is in kubejs/server_scripts/affixes/affix_effects.js: kills pay 1 to 2 extra experience on top of the carrier.",
+  "type": "apotheosis:attribute",
+  "attribute": "attributeslib:experience_gained",
+  "operation": "ADDITION",
+  "values": {
+    "common": {
+      "min": 0.05,
+      "steps": 3,
+      "step": 0.01
+    },
+    "uncommon": {
+      "min": 0.08,
+      "steps": 3,
+      "step": 0.01
+    },
+    "rare": {
+      "min": 0.12,
+      "steps": 3,
+      "step": 0.01
+    },
+    "epic": {
+      "min": 0.15,
+      "steps": 3,
+      "step": 0.01
+    },
+    "mythic": {
+      "min": 0.18,
+      "steps": 4,
+      "step": 0.01
+    },
+    "ancient": {
+      "min": 0.22,
+      "steps": 4,
+      "step": 0.01
+    }
+  },
+  "types": [
+    "sword",
+    "heavy_weapon",
+    "trident",
+    "magic_weapon"
+  ]
+}

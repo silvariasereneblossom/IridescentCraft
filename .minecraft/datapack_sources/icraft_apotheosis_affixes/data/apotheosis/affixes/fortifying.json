@@ -1,0 +1,31 @@
+{
+  "_comment": "Thin carrier; the affix itself is in kubejs/server_scripts/affixes/affix_effects.js: a blocked hit grants Resistance I for 3 s.",
+  "type": "apotheosis:attribute",
+  "attribute": "minecraft:generic.armor",
+  "operation": "ADDITION",
+  "values": {
+    "rare": {
+      "min": 2.0,
+      "steps": 2,
+      "step": 0.5
+    },
+    "epic": {
+      "min": 3.0,
+      "steps": 3,
+      "step": 0.5
+    },
+    "mythic": {
+      "min": 4.0,
+      "steps": 3,
+      "step": 0.5
+    },
+    "ancient": {
+      "min": 5.0,
+      "steps": 4,
+      "step": 0.5
+    }
+  },
+  "types": [
+    "shield"
+  ]
+}

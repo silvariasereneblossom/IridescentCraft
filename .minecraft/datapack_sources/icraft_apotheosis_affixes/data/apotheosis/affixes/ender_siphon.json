@@ -1,0 +1,29 @@
+{
+  "_comment": "Thin carrier; the affix itself is in kubejs/server_scripts/affixes/affix_effects.js: kills restore 5% of the weapon's durability.",
+  "type": "apotheosis:attribute",
+  "attribute": "minecraft:generic.attack_speed",
+  "operation": "MULTIPLY_BASE",
+  "values": {
+    "epic": {
+      "min": 0.09,
+      "steps": 3,
+      "step": 0.01
+    },
+    "mythic": {
+      "min": 0.11,
+      "steps": 3,
+      "step": 0.01
+    },
+    "ancient": {
+      "min": 0.13,
+      "steps": 4,
+      "step": 0.01
+    }
+  },
+  "types": [
+    "sword",
+    "heavy_weapon",
+    "trident",
+    "magic_weapon"
+  ]
+}

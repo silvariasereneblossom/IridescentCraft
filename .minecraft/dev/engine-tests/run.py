@@ -382,7 +382,33 @@ def gen_registry_expect(ctx):
     return "var T_REG = " + json.dumps(doc, ensure_ascii=False) + "\n"
 
 
-GENERATED = {"registry-expect": gen_registry_expect}
+def gen_affix_defs(ctx):
+    """`var T_AFFIX = {...}`: the affix definitions the pack ships, the display names, and every name affix_effects.js tests."""
+    src_dir = os.path.join(ctx.pack, "datapack_sources", "icraft_apotheosis_affixes", "data", "apotheosis", "affixes")
+    defs = {}
+    for d, _, files in os.walk(src_dir):
+        for f in sorted(files):
+            if f.endswith(".json"):
+                path = os.path.join(d, f)
+                with open(path, encoding="utf-8") as fh:
+                    o = json.load(fh)
+                defs[os.path.relpath(path, src_dir).replace(os.sep, "/")[:-5]] = {
+                    "type": o.get("type"), "types": o.get("types") or [], "rarities": sorted(o.get("values") or {}),
+                    # a carrier of an effect of affix_effects.js that says so in its comment
+                    "thin": str(o.get("_comment", "")).startswith("Thin carrier")}
+    if not defs:
+        raise RunnerError("no affix definitions under %s" % src_dir)
+    with open(os.path.join(ctx.pack, "kubejs", "assets", "apotheosis", "lang", "en_us.json"), encoding="utf-8") as fh:
+        lang = sorted(k for k in json.load(fh) if k.startswith("affix.apotheosis:"))
+    with open(ctx.resolve("server:affixes/affix_effects.js"), encoding="utf-8") as fh:
+        code = re.sub(r"(?m)^\s*//.*$", "", fh.read())
+    found = re.findall(r"""\b(?:has|anyHas)\((?:readAffixes\(\w+\)|\w+), (?:'((?:[^'\\]|\\.)*)'|"([^"]*)")\)""", code)
+    calls = len(re.findall(r"\b(?:has|anyHas)\((?!gear\.list\[i\])", code))
+    doc = {"defs": defs, "lang": lang, "names": sorted(set(a or b for a, b in found)), "read": len(found), "calls": calls}
+    return "var T_AFFIX = " + json.dumps(doc, ensure_ascii=False) + "\n"
+
+
+GENERATED = {"registry-expect": gen_registry_expect, "affix-defs": gen_affix_defs}
 
 
 def run_rosters(ctx, suite, snap=None):

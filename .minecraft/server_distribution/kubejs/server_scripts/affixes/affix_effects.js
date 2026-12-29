@@ -15,8 +15,9 @@
 //   - Tier-gated affixes with conditional triggers
 //   - On-hit procs (bleeding, electrified, corroding, etc.)
 //
-// Detection: an item "has" an affix when the affix's name (lower case, spaces
-// and apostrophes as underscores: "Void Touched" -> void_touched) is a
+// Detection: an item "has" an affix when the affix's name (lower case, no
+// apostrophes, spaces and hyphens as underscores: "Void Touched" ->
+// void_touched, "End's Dominion" -> ends_dominion) is a
 // substring of one of the affix ids in the item's Apotheosis data
 // (affix_data.affixes, e.g. apotheosis:skyshatter), or when the name appears
 // verbatim in the item's lore (display.Lore) -- the lore route is what makes
@@ -50,6 +51,27 @@
 //   never took its max-health bonus off again; the Aether-touched speed test
 //   had its && / || the wrong way round.
 //
+// 2026-12-28 -- every name has a definition now (audit A4, ruling "Build them").
+// Until then 80 of the 108 names tested here matched no affix the game could
+// load, so those branches had never run. Their carriers are in
+// datapack_sources/icraft_apotheosis_affixes; the engine suite `affixes` holds the
+// two together and runs each branch. Repaired before they were let loose:
+//   * Undying Flame and Immortal tested the hit BEFORE armour, so a hit the
+//     armour would have taken put a healthy player on 1 HP. They act on the
+//     death itself now (EntityEvents.death), after armour and a totem;
+//   * Summoner's Accord summoned a plain, hostile vex. It is an Iron's
+//     Spellbooks summon with the player as its owner now;
+//   * Stormforged's real lightning also struck and burned the attacker;
+//   * the shield affixes worked on every hit with a shield in the off hand,
+//     blocked or not; Magnetic gave speed and moved no item; Updraft looked at
+//     the player once every 5 s; Bleeding, Corroding and Entropic stacks never
+//     ran out; Voidwalker spent its cooldown without a jump;
+//   * End's Dominion (a weapon) also switched on Dragon's Dominion, and Chorus
+//     Shift the regeneration of Chorus Mending: substring matches;
+//   * numbers out of line with the affixes that already worked were brought in
+//     line: Celestial Radiance, Harvesting, Ignis Core, Repairing, Berserker's,
+//     Perfected Form (each says its old value where it stands).
+//
 // Whole file is one IIFE (body left at column 0); nothing here is used by
 // another script.
 // =============================================================================
@@ -66,7 +88,7 @@ var nameKeys = {}   // "Void Touched" -> "void_touched"
 var keyOf = function (affixName) {
   var k = nameKeys[affixName]
   if (k === undefined) {
-    k = String(affixName).toLowerCase().replace(/[' ]/g, '_')
+    k = String(affixName).toLowerCase().replace(/'/g, '').replace(/[ -]/g, '_')
     nameKeys[affixName] = k
   }
   return k
@@ -135,17 +157,18 @@ var getEquipItem = function (player, slot) {
 }
 
 var GEAR_SLOTS = ['head', 'chest', 'legs', 'feet', 'mainhand', 'offhand']
-// -> { any: bool, list: [info...], offhand: info|null, items: [stack per slot] }
-var gearOf = function (player) {
-  var gear = { any: false, list: [], offhand: null, items: [] }
-  for (var i = 0; i < GEAR_SLOTS.length; i++) {
+var WORN_SLOTS = 4   // the first four of them: armour only
+// -> { any: bool, list: [info...], items: [stack per slot] }; slots: how many of GEAR_SLOTS (default all)
+var gearOf = function (player, slots) {
+  var gear = { any: false, list: [], items: [] }
+  var n = slots === undefined ? GEAR_SLOTS.length : slots
+  for (var i = 0; i < n; i++) {
     var item = getEquipItem(player, GEAR_SLOTS[i])
     var info = readAffixes(item)
     gear.items.push(item)
     if (!info) continue
     gear.any = true
     gear.list.push(info)
-    if (GEAR_SLOTS[i] === 'offhand') gear.offhand = info
   }
   return gear
 }
@@ -221,6 +244,77 @@ var puff = function (entity, particle, dy, dx, spreadY, dz, count, speed) {
   }
 }
 
+// Magnetic: what a kill just dropped comes to the killer. The drops enter the
+// world after the death event, so the pull runs two ticks later, and it takes
+// only items that are new (age in ticks), not what already lay there.
+var PULL_BLOCKS = 5
+var pullDrops = function (player, x, y, z) {
+  var level = player.level
+  player.server.scheduleInTicks(2, function () {
+    try {
+      if (!player.isAlive() || player.level !== level) return
+      level.getEntitiesWithin(
+        AABB.of(x - PULL_BLOCKS, y - PULL_BLOCKS, z - PULL_BLOCKS, x + PULL_BLOCKS, y + PULL_BLOCKS, z + PULL_BLOCKS)
+      ).forEach(function (e) {
+        if (core.entityId(e) !== 'minecraft:item' || Number(e.getAge()) > 10) return
+        e.setPosition(player.x, player.y + 0.5, player.z)
+      })
+    } catch (e) {
+      core.warnOnce('affix.magnetic', '[affix_effects] Magnetic: pulling the drops threw: ' + e)
+    }
+  })
+}
+
+// Summoner's Accord: a vex of Iron's Spellbooks that belongs to the player and
+// is unsummoned by that mod when its time is up. Owner first, then the world:
+// whatever looks at a mob as it joins already sees a summon.
+var ALLY_TICKS = 600   // 30 s
+var summonAlly = function (player, x, y, z) {
+  var manager = Java.loadClass('io.redspace.ironsspellbooks.capabilities.magic.SummonManager')
+  var vex = player.level.createEntity('irons_spellbooks:summoned_vex')
+  vex.setPosition(x, y, z)
+  manager.setOwner(vex, player)
+  manager.setDuration(vex, ALLY_TICKS)
+  vex.spawn()
+}
+
+// Undying Flame and Immortal: called when the player would die. true: the player
+// stands at 1 HP again and the death HAS to be cancelled. Not for the void and
+// /kill: a player at 1 HP there dies again on the next tick and the cooldown is gone.
+var cheatDeath = function (player, source) {
+  var saved = false
+  try {
+    if (core.isVoid(source) || core.dmgId(source) === 'minecraft:generic_kill') return false
+    var gear = gearOf(player)
+    if (!gear.any) return false
+    var now = core.now(player)
+    var pdata = player.persistentData
+
+    // ── Undying Flame: Survive a lethal hit at 1 HP + fire nova (5 min cooldown) ──
+    if ((anyHas(gear, 'Undying') || anyHas(gear, 'Undying Flame')) && since(pdata, 'icraft_undying_cd', now) > 6000) {
+      player.setHealth(1)
+      saved = true
+      pdata.putLong('icraft_undying_cd', now)
+      getNearbyHostiles(player, 5).forEach(function (e) {
+        try { e.setSecondsOnFire(5) } catch (ex) { core.warnOnce('affix.undying-flame.fire', '[affix_effects] Undying Flame: setting a nearby mob on fire threw: ' + ex) }
+        core.dealDamage(e, 'player', 8, player)
+      })
+      return true
+    }
+
+    // ── Immortal: Negate the killing blow (10 min cooldown) ──
+    if (anyHas(gear, 'Immortal') && since(pdata, 'icraft_immortal_cd', now) > 12000) {
+      player.setHealth(1)
+      saved = true
+      pdata.putLong('icraft_immortal_cd', now)
+      player.potionEffects.add('minecraft:resistance', 40, 3, false, true)
+    }
+  } catch (e) {
+    core.warnOnce('affix.cheat-death', '[affix_effects] Undying Flame / Immortal threw: ' + e)
+  }
+  return saved
+}
+
 // Relentless: attacker uuid -> { '<target uuid>': game time of the last hit }.
 // In memory (a 3 s window does not need to survive a restart); it used to be
 // one persistentData key per target, never removed.
@@ -270,11 +364,30 @@ core.onHurt('icraft.affixes.offensive', function (event, ctx) {
     }
   }
 
+  var targetType = core.entityId(target)
+
+  // Three armour affixes raise the wearer's own hits, whatever the weapon.
+  var worn = gearOf(player, WORN_SLOTS)
+  if (worn.any) {
+    // ── Berserker's: +1% damage per 5% missing HP, up to +20% ──
+    // (was Strength I to IV from the tick, up to +12 on every hit)
+    if (anyHas(worn, 'Berserker')) {
+      event.amount = event.amount * (1 + (1 - healthFraction(player)) * 0.20)
+    }
+    // ── Valkyrie Ascension: +15% dealt while airborne (the -15% taken is below) ──
+    if (anyHas(worn, 'Ascension') && !player.onGround()) {
+      event.amount = event.amount * 1.15
+    }
+    // ── Challenger's Spirit: +10% dealt to bosses (the -10% taken is below) ──
+    if (anyHas(worn, 'Challenger') && core.isBoss(targetType)) {
+      event.amount = event.amount * 1.10
+    }
+  }
+
   var weapon = player.mainHandItem
   var w = readAffixes(weapon)
   if (!w) return
   var pdata = player.persistentData
-  var targetType = core.entityId(target)
 
   // ── Skyshatter: T4 thematic affix. Vertical launch on hit. ──
   // 20% per qualifying hit, 2s cooldown per attacker, 0.65 upward
@@ -324,12 +437,12 @@ core.onHurt('icraft.affixes.offensive', function (event, ctx) {
     }
   }
 
-  // ── Entropic: +5% per consecutive hit on same target ──
+  // ── Entropic: +5% per consecutive hit on same target (gone after 3 s without one) ──
   if (has(w, 'Entropic')) {
     var entropicTarget = String(target.uuid)
     var lastTarget = pdata.contains('icraft_entropic_target')
       ? String(pdata.getString('icraft_entropic_target')) : ''
-    if (lastTarget === entropicTarget) {
+    if (lastTarget === entropicTarget && since(pdata, 'icraft_entropic_time', now) <= 60) {
       var entropicStacks = Math.min(pdata.getInt('icraft_entropic_stacks') + 1, 10)
       pdata.putInt('icraft_entropic_stacks', entropicStacks)
       event.amount = event.amount * (1 + entropicStacks * 0.05)
@@ -337,11 +450,13 @@ core.onHurt('icraft.affixes.offensive', function (event, ctx) {
       pdata.putString('icraft_entropic_target', entropicTarget)
       pdata.putInt('icraft_entropic_stacks', 0)
     }
+    pdata.putLong('icraft_entropic_time', now)
   }
 
-  // ── Bleeding: Stacking bleed (1 HP/s per stack, max 5) ──
+  // ── Bleeding: Stacking bleed, max 5 stacks, gone after 5 s without a hit ──
   if (has(w, 'Bleeding')) {
-    var bleedStacks = Math.min(tdata.getInt('icraft_bleed_stacks') + 1, 5)
+    var bleedBefore = since(tdata, 'icraft_bleed_time', now) <= 100 ? tdata.getInt('icraft_bleed_stacks') : 0
+    var bleedStacks = Math.min(bleedBefore + 1, 5)
     tdata.putInt('icraft_bleed_stacks', bleedStacks)
     tdata.putLong('icraft_bleed_time', now)
     // Apply poison as bleed proxy — amplifier = stacks - 1
@@ -357,11 +472,13 @@ core.onHurt('icraft.affixes.offensive', function (event, ctx) {
     }
   }
 
-  // ── Corroding: Reduce target armor by applying Weakness ──
+  // ── Corroding: stacking Weakness, gone after 5 s without a hit ──
+  // (the armour it eats is the carrier's own armour shred)
   if (has(w, 'Corroding')) {
-    var corrosion = Math.min(tdata.getInt('icraft_corrode_stacks') + 1, 5)
+    var corroded = since(tdata, 'icraft_corrode_time', now) <= 100 ? tdata.getInt('icraft_corrode_stacks') : 0
+    var corrosion = Math.min(corroded + 1, 5)
     tdata.putInt('icraft_corrode_stacks', corrosion)
-    // Weakness stacks approximate armor reduction
+    tdata.putLong('icraft_corrode_time', now)
     target.potionEffects.add('minecraft:weakness', 100, Math.min(corrosion - 1, 2), false, false)
   }
 
@@ -551,9 +668,11 @@ core.onHurt('icraft.affixes.offensive', function (event, ctx) {
       var vdist = Math.sqrt(vdx * vdx + vdz * vdz)
       if (vdist > 3) {
         var ratio = 3 / vdist
-        safeTeleport(player, player.x + vdx * ratio, player.y, player.z + vdz * ratio)
+        // (the cooldown is for a jump that happened)
+        if (safeTeleport(player, player.x + vdx * ratio, player.y, player.z + vdz * ratio)) {
+          pdata.putLong('icraft_voidwalk_cd', now)
+        }
       }
-      pdata.putLong('icraft_voidwalk_cd', now)
     }
   }
 
@@ -584,10 +703,12 @@ core.onHurt('icraft.affixes.offensive', function (event, ctx) {
     }
   }
 
-  // ── Celestial Radiance: 2x damage to undead + healing light ──
+  // ── Celestial Radiance: +25% damage to undead + healing light ──
+  // (was 2x, the design's number, from before the on-hit affixes worked: the
+  // others that favour one kind of target give +15% to +25%)
   if (has(w, 'Celestial')) {
     if (idHasAny(targetType, UNDEAD_WORDS)) {
-      event.amount = event.amount * 2.0
+      event.amount = event.amount * 1.25
     }
     // Heal nearby allies
     getNearbyEntities(player, 5).forEach(function (e) {
@@ -622,13 +743,19 @@ core.onHurt('icraft.affixes.offensive', function (event, ctx) {
     }
   }
 
-  // ── Stormforged: 8% chance to call lightning on crits ──
+  // ── Stormforged: 8% chance to call lightning ──
+  // The bolt is for the eye: a real one strikes everything within 3 blocks, the
+  // attacker with it, and sets the ground on fire. Its 5 damage is dealt here.
   if (has(w, 'Stormforged') && Math.random() < 0.08) {
     try {
-      target.level.spawnLightning(target.x, target.y, target.z, false, player)
+      target.level.spawnLightning(target.x, target.y, target.z, true)
     } catch (e) {
       core.warnOnce('affix.stormforged', '[affix_effects] Stormforged lightning threw: ' + e)
     }
+    getNearbyHostiles(target, 3).forEach(function (e) {
+      core.dealDamage(e, 'lightning', 5, player)
+    })
+    event.amount = event.amount + 5 // the struck target (see Warden's Echo)
   }
 
   // ── Warden's Echo: Charged sonic boom (15s cooldown) ──
@@ -707,6 +834,10 @@ EntityEvents.death(icraft.guard('affixes/affix_effects', 'EntityEvents.death', f
   var entity = event.entity
   if (!entity || !entity.living) return
   var source = event.source
+  // The player's own death, called off by an affix. cancel() leaves by throwing
+  // and ends the chain (this script is the first of it, so no death is counted,
+  // no penalty taken): revive first, cancel last, outside any try.
+  if (entity.player && cheatDeath(entity, source)) event.cancel()
   if (!source || !source.player) return
   var player = source.player
   var weapon = player.mainHandItem
@@ -736,8 +867,9 @@ EntityEvents.death(icraft.guard('affixes/affix_effects', 'EntityEvents.death', f
   }
 
   // ── Harvesting: Kills grant bonus XP ──
+  // (was 5 to 14, one to three times what a common mob pays; the design says +10-25%)
   if (has(w, 'Harvesting')) {
-    player.giveExperiencePoints(Math.floor(Math.random() * 10) + 5)
+    player.giveExperiencePoints(Math.floor(Math.random() * 2) + 1)
   }
 
   // ── Ender Siphon: Kills restore durability ──
@@ -757,21 +889,13 @@ EntityEvents.death(icraft.guard('affixes/affix_effects', 'EntityEvents.death', f
     }
   }
 
-  // ── Magnetic: Items attracted to player after kill ──
-  if (has(w, 'Magnetic')) {
-    // Give player a brief speed boost so items gravitate (proxy)
-    player.potionEffects.add('minecraft:speed', 40, 0, false, false)
-  }
+  // ── Magnetic: what the kill drops comes to the player ──
+  if (has(w, 'Magnetic')) pullDrops(player, entity.x, entity.y, entity.z)
 
-  // ── Summoner's Accord: 5% chance to spawn friendly phantom ally ──
+  // ── Summoner's Accord: 5% chance for a vex that fights for the player, 30 s ──
   if (has(w, 'Summoner') && Math.random() < 0.05) {
-    try {
-      player.level.server.runCommandSilent(
-        'summon minecraft:vex ' + entity.x + ' ' + (entity.y + 1) + ' ' + entity.z +
-        ' {Life:600,Tags:["icraft_summoned_ally"],ActiveEffects:[{Id:11,Amplifier:0,Duration:600}]}'
-      )
-    } catch (e) {
-      core.warnOnce('affix.summoners-accord.summon', '[affix_effects] Summoner\'s Accord: the summon command threw: ' + e)
+    try { summonAlly(player, entity.x, entity.y + 1, entity.z) } catch (e) {
+      core.warnOnce('affix.summoners-accord.summon', '[affix_effects] Summoner\'s Accord: the summon threw: ' + e)
     }
   }
 
@@ -812,13 +936,23 @@ core.onHurt('icraft.affixes.defensive', function (event, ctx) {
     }
   }
 
-  // ── Ignis Core: Fire damage heals instead ──
+  // ── Ignis Core: Fire damage heals instead, at most 1 HP a second ──
+  // (half the damage with no limit was 4 HP a second for standing in lava)
   if (core.isFire(source)) {
     if (anyHas(gear, 'Ignis Core') || anyHas(gear, 'Ignis')) {
-      var ignisHeal = core.finite(event.amount * 0.5, 0)
+      var ignisHeal = Math.min(core.finite(event.amount * 0.5, 0), 1)
       event.amount = 0
-      if (ignisHeal > 0) player.heal(ignisHeal)
+      if (ignisHeal > 0 && since(pdata, 'icraft_ignis_heal', now) >= 20) {
+        player.heal(ignisHeal)
+        pdata.putLong('icraft_ignis_heal', now)
+      }
     }
+  }
+
+  // ── Updraft: half the fall damage, and the air carries the player a moment ──
+  if (core.isFall(source) && anyHas(gear, 'Updraft')) {
+    event.amount = event.amount * 0.5
+    player.potionEffects.add('minecraft:slow_falling', 40, 0, false, false)
   }
 
   // ── Sculkheart: On hit, sonic pulse damages nearby mobs ──
@@ -831,7 +965,7 @@ core.onHurt('icraft.affixes.defensive', function (event, ctx) {
     }
   }
 
-  // ── Challenger's Spirit: -10% dmg taken from bosses ──
+  // ── Challenger's Spirit: -10% dmg taken from bosses (the +10% dealt is in the offensive part) ──
   if (attacker && core.isBoss(attacker)) {
     if (anyHas(gear, 'Challenger')) {
       event.amount = event.amount * 0.90
@@ -839,7 +973,8 @@ core.onHurt('icraft.affixes.defensive', function (event, ctx) {
   }
 
   // ── Dragon's Dominion: -15% damage from all mobs ──
-  if (anyHas(gear, 'Dominion')) {
+  // (the whole name: "Dominion" alone is also End's Dominion, a weapon)
+  if (attacker && anyHas(gear, "Dragon's Dominion")) {
     event.amount = event.amount * 0.85
   }
 
@@ -853,33 +988,7 @@ core.onHurt('icraft.affixes.defensive', function (event, ctx) {
     }
   }
 
-  // ── Undying Flame: Survive lethal hit at 1 HP + fire nova (5 min cooldown) ──
-  if (anyHas(gear, 'Undying') || anyHas(gear, 'Undying Flame')) {
-    if (event.amount >= player.health) {
-      if (since(pdata, 'icraft_undying_cd', now) > 6000) { // 5 min cooldown
-        event.amount = 0
-        player.health = 1
-        // Fire nova
-        getNearbyHostiles(player, 5).forEach(function (e) {
-          try { e.setSecondsOnFire(5) } catch (ex) { core.warnOnce('affix.undying-flame.fire', '[affix_effects] Undying Flame: setting a nearby mob on fire threw: ' + ex) }
-          core.dealDamage(e, 'player', 8, player)
-        })
-        pdata.putLong('icraft_undying_cd', now)
-      }
-    }
-  }
-
-  // ── Immortal: Negate killing blow (10 min cooldown) ──
-  if (anyHas(gear, 'Immortal')) {
-    if (event.amount >= player.health) {
-      if (since(pdata, 'icraft_immortal_cd', now) > 12000) { // 10 min cooldown
-        event.amount = 0
-        player.health = 1
-        player.potionEffects.add('minecraft:resistance', 40, 3, false, true)
-        pdata.putLong('icraft_immortal_cd', now)
-      }
-    }
-  }
+  // (Undying Flame and Immortal: cheatDeath, on the death itself)
 
   // ── Phantom Dash: Double-tap sprint for invulnerable dash (8s cooldown) ──
   // Approximation: when hit while sprinting, negate damage
@@ -921,10 +1030,6 @@ core.onHurt('icraft.affixes.defensive', function (event, ctx) {
     }
   }
 
-  // ── Berserker's: +1% damage dealt per 5% missing HP ──
-  // Defensive component: no reduction, but track for offensive use
-  // (offensive part is in tick section)
-
   // ── Reflective (armor): 10% chance to reflect 35% of the damage ──
   if (attacker && anyHas(gear, 'Reflective')) {
     if (Math.random() < 0.10) {
@@ -959,27 +1064,31 @@ core.onHurt('icraft.affixes.defensive', function (event, ctx) {
     }
   }
 
+  // ── The shield affixes: only for a hit that meets the raised shield ──
+  // (a hit it takes whole still arrives here, with nothing left of its amount)
+  var raised = player.isBlocking() ? readAffixes(player.getUseItem()) : null
+
   // ── Gloomward: Chance to blind attackers on block (shield affix) ──
-  if (attacker && has(gear.offhand, 'Gloomward')) {
+  if (attacker && has(raised, 'Gloomward')) {
     if (Math.random() < 0.15) {
       try { attacker.potionEffects.add('minecraft:blindness', 40, 0, false, false) } catch (e) { core.warnOnce('affix.gloomward.blindness', '[affix_effects] Gloomward: blindness on the attacker threw: ' + e) }
     }
   }
 
   // ── Repulsing: Blocking creates knockback wave ──
-  if (has(gear.offhand, 'Repulsing')) {
+  if (has(raised, 'Repulsing')) {
     getNearbyHostiles(player, 2).forEach(function (e) {
       try { e.potionEffects.add('minecraft:slowness', 20, 3, false, false) } catch (ex) { core.warnOnce('affix.repulsing.slowness', '[affix_effects] Repulsing: slowness on a nearby mob threw: ' + ex) }
     })
   }
 
   // ── Absorbing: Blocking restores HP ──
-  if (has(gear.offhand, 'Absorbing')) {
+  if (has(raised, 'Absorbing')) {
     player.heal(0.5)
   }
 
   // ── Fortifying: Blocking grants Resistance I ──
-  if (has(gear.offhand, 'Fortifying')) {
+  if (has(raised, 'Fortifying')) {
     player.potionEffects.add('minecraft:resistance', 60, 0, false, true)
   }
 
@@ -1094,7 +1203,8 @@ var tickPlayer = function (player) {
   }
 
   // ── Chorus Mending: Passive regen in The End ──
-  if (dim === 'minecraft:the_end' && anyHas(gear, 'Chorus')) {
+  // (the whole name: "Chorus" alone is also Chorus Shift)
+  if (dim === 'minecraft:the_end' && anyHas(gear, 'Chorus Mending')) {
     if (hurt) player.heal(0.5)
   }
 
@@ -1130,8 +1240,10 @@ var tickPlayer = function (player) {
     try { player.setTicksFrozen(0) } catch (e) { core.warnOnce('affix.warm.thaw', '[affix_effects] Warm: clearing the freeze ticks threw: ' + e) }
   }
 
-  // ── Repairing: Very slow passive durability regen ──
-  if (anyHas(gear, 'Repairing')) {
+  // ── Repairing: Very slow passive durability regen, 1 point a minute ──
+  // (was 1 point every 5 s, the pace of this pass; the design says 60 to 120 s)
+  if (anyHas(gear, 'Repairing') && since(pdata, 'icraft_repairing_time', core.now(player)) >= 1200) {
+    pdata.putLong('icraft_repairing_time', core.now(player))
     for (var r = 0; r < gear.items.length; r++) {
       try {
         var item = gear.items[r]
@@ -1153,7 +1265,8 @@ var tickPlayer = function (player) {
     player.potionEffects.add('minecraft:resistance', 120, 0, false, false)
   }
 
-  // ── Perfected Form: +2% per Mythic equipped ──
+  // ── Perfected Form: Strength I, Strength II with four or more Mythic pieces ──
+  // (was one level per piece up to III, +9 on every hit; the design says +2% a piece)
   // Count mythic items (rolled rarity, or "mythic" in the lore)
   if (anyHas(gear, 'Perfected')) {
     var mythicCount = 0
@@ -1162,7 +1275,7 @@ var tickPlayer = function (player) {
           gear.list[m].lore.toLowerCase().indexOf('mythic') >= 0) mythicCount++
     }
     if (mythicCount > 0) {
-      player.potionEffects.add('minecraft:strength', 120, Math.min(mythicCount - 1, 2), false, false)
+      player.potionEffects.add('minecraft:strength', 120, mythicCount >= 4 ? 1 : 0, false, false)
     }
   }
 
@@ -1171,28 +1284,14 @@ var tickPlayer = function (player) {
     player.potionEffects.add('minecraft:strength', 120, 0, false, false)
   }
 
-  // ── Berserker's: +1% damage per 5% missing HP ──
-  if (anyHas(gear, 'Berserker')) {
-    var missingPct = 1 - healthFraction(player)
-    if (missingPct > 0.2) {
-      // Strength amplifier scales with missing HP
-      var amp = Math.min(Math.floor(missingPct * 4), 3) // 0-3 amplifier
-      player.potionEffects.add('minecraft:strength', 120, amp, false, false)
-    }
-  }
-
   // ── Hellforged: Melee attackers take fire damage (passive aura) ──
   // Passive component: fire res
   if (anyHas(gear, 'Hellforged')) {
     player.potionEffects.add('minecraft:fire_resistance', 120, 0, false, false)
   }
 
-  // ── Updraft: Taking fall damage creates updraft ──
-  // Proxy: slow falling after being above certain height
+  // (Updraft acts on the fall itself, in the defensive part)
   var airborne = !player.onGround()
-  if (airborne && anyHas(gear, 'Updraft')) {
-    player.potionEffects.add('minecraft:slow_falling', 40, 0, false, false)
-  }
 
   // ── Featherweight + Acrobatic: Fall damage reduction ──
   if (airborne && (anyHas(gear, 'Featherweight') || anyHas(gear, 'Acrobatic'))) {
@@ -1216,5 +1315,5 @@ global.tick_affixEffects = function (event) {
 global.registerServerTick('tick_affixEffects', 100, 80)
 
 
-console.log('[IridescentCraft] affix_effects.js loaded — 65+ boss/dimensional/complex affix effects')
+console.log('[IridescentCraft] affix_effects.js loaded — boss, dimensional and other complex affix effects')
 })()

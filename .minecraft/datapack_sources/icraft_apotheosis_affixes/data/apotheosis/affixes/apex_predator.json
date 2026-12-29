@@ -1,0 +1,29 @@
+{
+  "_comment": "Thin carrier; the affix itself is in kubejs/server_scripts/affixes/affix_effects.js: +5% damage per champion or boss killed in the last 10 minutes, up to +25%.",
+  "type": "apotheosis:attribute",
+  "attribute": "minecraft:generic.attack_damage",
+  "operation": "ADDITION",
+  "values": {
+    "epic": {
+      "min": 2.0,
+      "steps": 3,
+      "step": 0.5
+    },
+    "mythic": {
+      "min": 2.5,
+      "steps": 3,
+      "step": 0.5
+    },
+    "ancient": {
+      "min": 3.0,
+      "steps": 4,
+      "step": 0.5
+    }
+  },
+  "types": [
+    "sword",
+    "heavy_weapon",
+    "trident",
+    "magic_weapon"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "_comment": "Thin carrier; the affix itself is in kubejs/server_scripts/affixes/affix_effects.js: a hit taken while sprinting deals nothing (every 8 s).",
+  "type": "apotheosis:attribute",
+  "attribute": "minecraft:generic.movement_speed",
+  "operation": "MULTIPLY_BASE",
+  "values": {
+    "epic": {
+      "min": 0.04,
+      "steps": 3,
+      "step": 0.01
+    },
+    "mythic": {
+      "min": 0.05,
+      "steps": 3,
+      "step": 0.01
+    },
+    "ancient": {
+      "min": 0.06,
+      "steps": 4,
+      "step": 0.01
+    }
+  },
+  "types": [
+    "helmet",
+    "chestplate",
+    "leggings",
+    "boots"
+  ]
+}

@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "49533d550",
+    "generated_from":  "39a7c286",
     "roots":  [
                   "kubejs",
                   "config",
@@ -4308,8 +4308,8 @@
                                                                                  "size":  4122
                                                                              },
                   "config/paxi/datapacks/icraft_apotheosis_affixes.zip":  {
-                                                                              "sha256":  "cac6f4ac7612620b45f274ee0a340c462305cdb15b67275c4c5ed9c62a2629b0",
-                                                                              "size":  51874
+                                                                              "sha256":  "95fc221a5c0f760f42e6473e876bc098c5951e3b8117ecfb40239619813ac536",
+                                                                              "size":  86693
                                                                           },
                   "config/paxi/datapacks/icraft_ca_overrides.zip":  {
                                                                         "sha256":  "04567e2458108fb48659c490b46c0ac902d9c24bc4ee33f1ab8da374dbcc367b",
@@ -5836,8 +5836,8 @@
                                                                            "size":  224
                                                                        },
                   "kubejs/assets/apotheosis/lang/en_us.json":  {
-                                                                   "sha256":  "09b213f31cf140b770ddb5737e34a9b3d59595fc8be0dc94662f832eb37ef055",
-                                                                   "size":  32277
+                                                                   "sha256":  "dbaabb96647ca7d26c99941dd9f8203b1df82567bde1f8f1d2ffeacf7acc73ad",
+                                                                   "size":  54086
                                                                },
                   "kubejs/assets/ars_nouveau/lang/en_us.json":  {
                                                                     "sha256":  "4ebeedaf7cd3492fbdc7e9ea7dd9b7d16e22ce080edfbc79151499b0462f3bd4",
@@ -7328,8 +7328,8 @@
                                                                               "size":  4796
                                                                           },
                   "kubejs/server_scripts/affixes/affix_effects.js":  {
-                                                                         "sha256":  "d3f7fff2e5caae421d0723bb9056fdd369583fffc473fb174b09d6bf1e7612e4",
-                                                                         "size":  51249
+                                                                         "sha256":  "2f77feabaa1e551cf11ba66a91d4aebfc16d2b69201258e8702f1d08048b8ae5",
+                                                                         "size":  57272
                                                                      },
                   "kubejs/server_scripts/apotheosis_gem_repair.js":  {
                                                                          "sha256":  "3f8936445f567dc4fcc8a891000cd9966a53690ace5beb1428dca3d4af339c49",
@@ -8752,7 +8752,7 @@
                                                                 "size":  353
                                                             },
                   "mods/.index/iridescent-codex.pw.toml":  {
-                                                               "sha256":  "e1d2636c37ba4d4d4d7d7f36665fb2cb225ab46295bf1306e392758882f1a750",
+                                                               "sha256":  "83d4d090c814d96d3ba7020ae8954508d6c798f8dea078fb30aecc2575fd4f94",
                                                                "size":  348
                                                            },
                   "mods/.index/iridescent-difficulty.pw.toml":  {

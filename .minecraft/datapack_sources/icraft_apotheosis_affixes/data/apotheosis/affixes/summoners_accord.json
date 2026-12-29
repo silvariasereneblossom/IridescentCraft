@@ -1,0 +1,29 @@
+{
+  "_comment": "Thin carrier; the affix itself is in kubejs/server_scripts/affixes/affix_effects.js: 5% chance per kill: a vex that fights for the player for 30 s.",
+  "type": "apotheosis:attribute",
+  "attribute": "irons_spellbooks:summon_damage",
+  "operation": "MULTIPLY_BASE",
+  "values": {
+    "epic": {
+      "min": 0.08,
+      "steps": 3,
+      "step": 0.01
+    },
+    "mythic": {
+      "min": 0.11,
+      "steps": 3,
+      "step": 0.01
+    },
+    "ancient": {
+      "min": 0.14,
+      "steps": 4,
+      "step": 0.01
+    }
+  },
+  "types": [
+    "sword",
+    "heavy_weapon",
+    "trident",
+    "magic_weapon"
+  ]
+}

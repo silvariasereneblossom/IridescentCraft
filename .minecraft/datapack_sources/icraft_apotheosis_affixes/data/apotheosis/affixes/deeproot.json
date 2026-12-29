@@ -1,0 +1,34 @@
+{
+  "_comment": "Thin carrier; the affix itself is in kubejs/server_scripts/affixes/affix_effects.js: +15% maximum health below Y 0.",
+  "type": "apotheosis:attribute",
+  "attribute": "minecraft:generic.max_health",
+  "operation": "ADDITION",
+  "values": {
+    "rare": {
+      "min": 1.5,
+      "steps": 1,
+      "step": 0.5
+    },
+    "epic": {
+      "min": 2.0,
+      "steps": 3,
+      "step": 0.5
+    },
+    "mythic": {
+      "min": 2.5,
+      "steps": 3,
+      "step": 0.5
+    },
+    "ancient": {
+      "min": 3.0,
+      "steps": 4,
+      "step": 0.5
+    }
+  },
+  "types": [
+    "helmet",
+    "chestplate",
+    "leggings",
+    "boots"
+  ]
+}

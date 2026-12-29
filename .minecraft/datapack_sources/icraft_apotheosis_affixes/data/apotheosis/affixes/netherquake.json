@@ -1,0 +1,29 @@
+{
+  "_comment": "Thin carrier; the affix itself is in kubejs/server_scripts/affixes/affix_effects.js: every 8 s a sprinting hit deals 50% of its damage to mobs within 4 blocks and slows them.",
+  "type": "apotheosis:attribute",
+  "attribute": "minecraft:generic.attack_knockback",
+  "operation": "ADDITION",
+  "values": {
+    "epic": {
+      "min": 0.7,
+      "steps": 3,
+      "step": 0.1
+    },
+    "mythic": {
+      "min": 0.9,
+      "steps": 3,
+      "step": 0.1
+    },
+    "ancient": {
+      "min": 1.1,
+      "steps": 4,
+      "step": 0.1
+    }
+  },
+  "types": [
+    "sword",
+    "heavy_weapon",
+    "trident",
+    "magic_weapon"
+  ]
+}

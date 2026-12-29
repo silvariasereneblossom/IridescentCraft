@@ -147,6 +147,13 @@
                   "lib/spawn/lib.js", "suites/per_kill.js"]]
     },
     {
+      "name": "affixes", "kind": "harness", "fast": true, "ci": true, "expect": 166,
+      "about": "affixes/affix_effects.js and the affix definitions it needs: every name the script tests has a definition with its display names, no definition switches on another affix's effect beyond a known list; every scripted effect run once on an item with the real affix id: multipliers, stacks and their end, area effects, kills, the called-off death, the raised shield, the 5 s pass",
+      "scopes": [["lib/honest.js", "lib/prelude.js", "lib/prelude_world.js", {"gen": "affix-defs"}, "lib/affix/before_scripts.js",
+                  {"load": ["server:00_icraft_guard.js", "server:0_lib_core.js", "server:0_lib_registry.js", "server:affixes/affix_effects.js"]},
+                  "suites/affixes.js", "lib/summary.js"]]
+    },
+    {
       "name": "event-guard", "kind": "guard", "fast": true, "ci": true, "expect": 73,
       "about": "kubejs/*_scripts/00_icraft_guard.js on KubeJS's REAL handler chain (EventHandlerContainer.handle from the KubeJS jar): a guarded cancel / success / exit reaches KubeJS intact, a throw is reported once and the chain goes on, an engine-level throw is isolated WITH a line and never masks an exit, a java.lang.Error is not isolated; switched off, it behaves like no guard; its three copies are one file. Liveness (icraft.live): a registration is ARMED when made, FIRED once the first time its handler finishes, a cancel counts as fired, a throw is FAILED and not fired; the summary line, NOT ARMED / UNLISTED against an expected list, the digest gen_liveness.js computes. Libraries (icraft.lib): a library that announced itself is there, a missing one is ONE error line that names the first script that asked, the announced ones are compared with the expected list (NOT LOADED, an ERROR line)"
     },

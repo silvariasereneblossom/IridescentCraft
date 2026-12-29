@@ -449,6 +449,7 @@ public class W {
     type("minecraft:hot_floor", "hotFloor", "#is_fire");
     type("minecraft:fall", "fall", "#is_fall");
     type("minecraft:out_of_world", "outOfWorld");
+    type("minecraft:generic_kill", "genericKill");
     type("minecraft:wither", "wither");
     type("minecraft:explosion", "explosion", "#is_explosion");
     type("minecraft:player_explosion", "explosion.player", "#is_explosion");
@@ -664,6 +665,8 @@ public class W {
     public ItemEntity(Level l, double x, double y, double z, Stack s) { super("minecraft:item", l, x, y, z); stack = s; }
     @Override public Stack kjs$getItem() { return stack; }
     public void setDefaultPickUpDelay() { }
+    int age = 0;
+    public int getAge() { return age; }
   }
 
   @RemapPrefixForJS("kjs$")
@@ -716,6 +719,8 @@ public class W {
     public Stack kjs$getFeetArmorItem() { return getItemBySlot(Slot.FEET); }
     public int getArmorValue() { return armor; }
     public boolean isBlocking() { return blocking; }
+    /** the stack in use: here a test only ever raises the shield of the off hand */
+    public Stack getUseItem() { return blocking ? getOffhandItem() : Stack.EMPTY; }
     public boolean isBaby() { return false; }
     public void knockback(double strength, double kx, double kz) {
       // vanilla: pushed along -(kx, kz)
@@ -1009,6 +1014,10 @@ public class W {
     public void kjs$tell(Object m) { }
     public boolean isSameThread() { return true; }
     @RemapForJS("getPersistentData") public Tag kjs$getPersistentData() { return data; }
+    /** MinecraftServerKJS.scheduleInTicks(ticks, callback): kept in the order asked for; a test takes them with t_due() and calls them */
+    final List<Object> scheduled = new ArrayList<>();
+    public void kjs$scheduleInTicks(long ticks, Object callback) { scheduled.add(callback); }
+    public List<Object> t_due() { List<Object> l = new ArrayList<>(scheduled); scheduled.clear(); return l; }
   }
 
   // ------------------------------------------------------------------ Ars (SpellDamageEvent.Pre)

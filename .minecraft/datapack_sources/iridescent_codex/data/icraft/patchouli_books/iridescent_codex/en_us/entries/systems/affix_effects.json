@@ -1,0 +1,117 @@
+{
+  "name": "Affix Effects",
+  "icon": "minecraft:enchanted_golden_apple",
+  "category": "icraft:systems",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The number in an affix tooltip is only the stat the affix carries. $(bold)99 affixes$() also do something in a fight, on a kill or while you wear them, and these pages say what.$(br2)Each list starts at the rarity where its affixes begin. They roll up to $(bold)Ancient$() from there, on any gear that fits."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Weapons: Common",
+      "text": "$(bold)Arcane Resonance$(): 15% more damage to End mobs.$(br)$(bold)Ender Resonance$(): 15% more damage to End mobs.$(br)$(bold)Executioner$(): 20% more damage to a target below 30% health.$(br)$(bold)Harvesting$(): 1 or 2 extra experience a kill.$(br)$(bold)Invigorating$(): A kill grants Speed for 5 s.$(br)$(bold)Phantom Glow$(): The target glows.$(br)$(bold)Scorching$(): The target takes 15% to 50% more fire damage for a while."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Weapons: Common, cont.",
+      "text": "$(bold)Siphoning$(): A kill restores 1 to 3 hunger.$(br)$(bold)Void$(): 15% chance to lift the target for a second."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Weapons: Uncommon",
+      "text": "$(bold)Bleeding$(): Poison that stacks up to 5 times.$(br)$(bold)Electrified$(): 12% chance to shock up to 3 mobs near the target.$(br)$(bold)Magnetic$(): What a kill drops flies to you.$(br)$(bold)Twilit$(): 15% more damage in dim light."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Weapons: Rare",
+      "text": "$(bold)Corroding$(): Weakness that stacks.$(br)$(bold)Deepwound$(): Wither for 5 s.$(br)$(bold)End's Dominion$(): 25% more damage to End mobs and phantoms.$(br)$(bold)Permafrost$(): Slows; every fifth hit freezes for 2 s.$(br)$(bold)Relentless$(): 10% more damage to a target you hit in the last 3 s.$(br)$(bold)Rotbane$(): 25% more damage to Undergarden mobs, and a hit cures your poison."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Weapons: Rare, cont.",
+      "text": "$(bold)Shockwave$(): Every 2 s a hit spreads 40% of its damage.$(br)$(bold)Silencing$(): 8% chance to slow and weaken for 3 s.$(br)$(bold)Valkyrie's Strike$(): 25% more damage while you are in the air."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Weapons: Epic",
+      "text": "$(bold)Abyssal Edge$(): 20% more damage in darkness, and blinds with Darkness.$(br)$(bold)Apex Predator$(): 5% more damage for each boss killed in 10 minutes, up to 25%.$(br)$(bold)Celestial Radiance$(): 25% more damage to undead; hits heal nearby players.$(br)$(bold)Ender Siphon$(): A kill repairs 5% of the weapon.$(br)$(bold)Entropic$(): 5% more damage a hit on the same target, up to 50%."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Weapons: Epic, cont.",
+      "text": "$(bold)Hydra's Fury$(): 30% of a hit splashes to mobs beside the target.$(br)$(bold)Netherquake$(): Every 8 s a sprinting hit shakes the ground for 50% of its damage.$(br)$(bold)Serpent's Coil$(): Poison, stronger every third hit.$(br)$(bold)Soulfire$(): Burns, even through Fire Resistance.$(br)$(bold)Soulstealer$(): A kill grants Absorption II for 10 s.$(br)$(bold)Spectral Wail$(): A kill slows and weakens mobs nearby."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Weapons: Epic, cont.",
+      "text": "$(bold)Starfall$(): Every 10 s a sprinting hit calls 6 magic damage on the area.$(br)$(bold)Stormforged$(): 8% chance of lightning for 5 damage.$(br)$(bold)Summoner's Accord$(): 5% chance that a kill gives you an allied vex for 30 s."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Weapons: Mythic",
+      "text": "$(bold)Forgotten King's Authority$(): 3% chance to kill a target below 15% health, never a boss.$(br)$(bold)Gaia's Judgment$(): Up to 50% more damage as the target loses health.$(br)$(bold)Harbinger's Mark$(): For 5 s everyone deals 25% more damage to the target.$(br)$(bold)Nature's Wrath$(): Every fifth hit poisons the target and mobs around it.$(br)$(bold)Necrotic Supremacy$(): Wither II, and you heal 10% of the damage."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Weapons: Mythic, cont.",
+      "text": "$(bold)Primordial Force$(): Extra damage from 15% of the target's armor.$(br)$(bold)Reality Fracture$(): 5% chance to stop the target for 1.5 s.$(br)$(bold)Skyshatter$(): 20% chance to throw the target into the air.$(br)$(bold)Voidwalker$(): Every 5 s a hit from afar pulls you 3 blocks closer.$(br)$(bold)Warden's Echo$(): Every 15 s a sprinting hit booms for 8 damage."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Weapons: Mythic, cont.",
+      "text": "$(bold)Worldbreaker$(): 15% more damage to everything."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Armor: Common",
+      "text": "$(bold)Acrobatics$(): Breaks a long fall.$(br)$(bold)Chorus Mending$(): Slow healing in the End.$(br)$(bold)Empyrean$(): Resistance for 2 s when hit.$(br)$(bold)End Walker$(): Speed II in the End.$(br)$(bold)Featherweight$(): Breaks a long fall.$(br)$(bold)Frostward$(): Slows whoever hits you.$(br)$(bold)Hardening$(): 3% less damage for each hostile mob nearby, up to 15%."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Armor: Common, cont.",
+      "text": "$(bold)Hellforge$(): Fire Resistance.$(br)$(bold)Null Gravity$(): You always fall slowly.$(br)$(bold)Shulker Guard$(): 10% chance of Resistance when hit, and Resistance in the End.$(br)$(bold)Surefootedness$(): No Slowness.$(br)$(bold)Thorns$(): 2 damage to whoever hits you.$(br)$(bold)Unbreakable$(): No Slowness or Levitation.$(br)$(bold)Warmth$(): You never freeze."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Armor: Uncommon",
+      "text": "$(bold)Aether-touched$(): Speed in the Aether.$(br)$(bold)Mending Touch$(): Regeneration for 2 s when hit.$(br)$(bold)Nightvision$(): Night Vision.$(br)$(bold)Reflective$(): 10% chance to return 35% of a hit.$(br)$(bold)Sporeguard$(): No poison, nausea or weakness in the Undergarden."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Armor: Rare",
+      "text": "$(bold)Battle Hardened$(): 3% less damage for each hostile mob nearby, up to 15%.$(br)$(bold)Deeproot$(): 15% more health below Y 0.$(br)$(bold)Everdawn$(): Slow healing above Y 128 in Everbright and Everdawn.$(br)$(bold)Ironwood's Resilience$(): Resistance in the Twilight Forest.$(br)$(bold)Magma Walker$(): Fire Resistance in the Nether.$(br)$(bold)Repairing$(): Mends itself, 1 durability a minute."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Armor: Rare, cont.",
+      "text": "$(bold)Sculk Resonance$(): Hostile mobs within 8 blocks glow.$(br)$(bold)Second Wind$(): Regeneration II when hit below 30% health, once a minute.$(br)$(bold)Stratospheric$(): Speed in the Aether, and no Levitation.$(br)$(bold)Twilight's Embrace$(): Regeneration and Speed in the Twilight Forest.$(br)$(bold)Updraft$(): Half fall damage."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Armor: Epic",
+      "text": "$(bold)Adaptable$(): 10% less damage from the type that hit you last.$(br)$(bold)Berserker$(): Up to 20% more damage as you lose health.$(br)$(bold)Blazeforged$(): Below 30% health, a hit on you burns mobs nearby.$(br)$(bold)Chorus Shift$(): A hit below 20% health teleports you, every 30 s.$(br)$(bold)Convergence$(): Strength and Resistance.$(br)$(bold)Echolocating$(): Hostile mobs within 16 blocks glow."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Armor: Epic, cont.",
+      "text": "$(bold)Phantom Dash$(): Every 8 s a hit misses you while you sprint.$(br)$(bold)Undying Flame$(): A killing blow leaves you at 1 HP and burns mobs nearby, every 5 minutes.$(br)$(bold)Valkyrie Ascension$(): In the air you deal 15% more and take 15% less damage."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Armor: Mythic",
+      "text": "$(bold)Challenger's Spirit$(): 10% more damage to bosses, 10% less from them.$(br)$(bold)Dimensional Attunement$(): Strength.$(br)$(bold)Dragon's Dominion$(): 15% less damage from anything alive.$(br)$(bold)Ignis Core$(): Fire heals you, up to 1 HP a second.$(br)$(bold)Immortal$(): A killing blow leaves you at 1 HP, every 10 minutes.$(br)$(bold)Perfected Form$(): Strength, or Strength II with four mythic items."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Armor: Mythic, cont.",
+      "text": "$(bold)Sculkheart$(): Every 10 s a hit on you booms for 6 damage.$(br)$(bold)Void Gaze$(): Everything alive within 32 blocks glows."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Shields",
+      "text": "Shield affixes work on a hit you $(bold)block$(), apart from Reflection.$(br)$(br)$(bold)Absorbing$(): Heals you a little.$(br)$(bold)Fortifying$(): Resistance for 3 s.$(br)$(bold)Gloomward$(): 15% chance to blind the attacker for 2 s.$(br)$(bold)Reflection$(): 10% chance to return 35% of a hit.$(br)$(bold)Repulsing$(): Slows mobs beside you for a second.$(br2)$(bold)Next: $(l:icraft:loot/gems)Apotheosis Gems$(/l).$()"
+    }
+  ]
+}

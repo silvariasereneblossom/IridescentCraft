@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Chase affixed drops: mob and boss weapons and armor that roll random modifiers. $(thing)IridescentCraft$() adds $(bold)88 custom affix entries$() to Apotheosis's built-in pool, 5 of them End-themed and found only in End dimension loot.$(br2)Affixes also bring $(bold)gem sockets$(), more at higher rarity: see $(l:icraft:loot/gems)Apotheosis Gems$(/l)."
+      "text": "Chase affixed drops: mob and boss weapons and armor that roll random modifiers. $(thing)IridescentCraft$() adds $(bold)188 affixes$() to Apotheosis's built-in pool. 99 of them do more than raise a stat: see $(l:icraft:systems/affix_effects)Affix Effects$(/l).$(br2)Affixes also bring $(bold)gem sockets$(), more at higher rarity: see $(l:icraft:loot/gems)Apotheosis Gems$(/l)."
     },
     {
       "type": "patchouli:text",
@@ -20,8 +20,8 @@
     },
     {
       "type": "patchouli:text",
-      "title": "End-Themed Affixes",
-      "text": "End loot can roll $(bold)5 exclusive affixes$(). They work off the End's own mechanics (Void Proximity damage scaling, Ender Displacement teleportation, Void Corruption) and rank among the strongest in the game.$(br2)This gear pairs well with the $(bold)Voidward$() and $(bold)Warp Shield$() enchantments for End survival.$(br2)$(bold)Next: socket your best drop ($(l:icraft:loot/gems)Gems$(/l)).$()"
+      "title": "Affixes and Places",
+      "text": "Some affixes only work in one dimension, or on its mobs. $(bold)End Walker$(), $(bold)Chorus Mending$() and $(bold)Shulker Guard$() wake up in the End, $(bold)Rotbane$() bites Undergarden mobs, and $(bold)Everdawn$() needs the heights of the Blue Skies.$(br2)You can find any of them anywhere. The dimension sets how rare a drop can be, not which affixes it rolls.$(br2)$(bold)Next: socket your best drop ($(l:icraft:loot/gems)Gems$(/l)).$()"
     }
   ]
 }

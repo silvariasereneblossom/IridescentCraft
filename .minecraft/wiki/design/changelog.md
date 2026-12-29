@@ -6,6 +6,14 @@ For where systems stand today, see the [Master Design Document](master.md) and t
 
 ---
 
+## December 2026: 76 affixes that were written and never dropped (28 December)
+
+- **76 more affixes can roll on your gear.** Their effects were in the pack, but no item could carry them. 39 are for weapons, 33 for armor and 4 for shields. Bleeding, Harvesting and Mending Touch start low; Harbinger's Mark, Immortal and Void Gaze start at Mythic.
+- **The Codex says what each one does.** An affix tooltip shows only the stat the affix carries. The new entry "Affix Effects" under Systems lists all 99 affixes that do more than that.
+- **Shield affixes ask you to block.** Absorbing, Fortifying, Gloomward and Repulsing work on a hit your raised shield stops.
+- **Undying Flame and Immortal act on the killing blow**, after armor and after a Totem of Undying. They do not save you from the void.
+- **Numbers brought into line before release.** Celestial Radiance adds 25% against undead, Berserker up to 20% damage, Harvesting 1 or 2 experience a kill, Repairing 1 durability a minute, and Ignis Core heals up to 1 health a second.
+
 ## December 2026: Honing, reforging and items that did not do what they said (28 December)
 
 - **The Relic Broker takes the price it shows.** Shift-clicking a trade used to hand over the goods and leave the payment; now the payment is taken and the trade counts. A price above one stack is asked in Relic Essence Blocks plus loose essence, so the dear books cost what the list says (they had cost 128 at most). A row that is sold out stays sold out until dawn, and the Broker still buys relics after your ten purchases.

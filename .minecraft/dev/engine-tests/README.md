@@ -18,6 +18,7 @@ again and prints a diff for anything that changed, exit code 1. Add suite names 
 |---|---|
 | `loot` | every handler, modifier (targets, conditions, actions, in registration order), filter and recorded recipe call of the loot harness, plus the console lines. Line numbers are left out, so moving code keeps it equal. |
 | `spawn-buff` | per scenario: max health, health, damage, speed, the modifier names on each attribute (`*` = not saved), the persistent flags; every check; every console line. |
+| `affixes` | `affixes/affix_effects.js`: every name the script tests has an affix definition the game can load, every new definition has its five lang keys, and each branch does what its comment says (on-hit, on-kill, blocked hits, killing blow, tick) on the real script over the mocks |
 | `hit-table` | every check of both scopes (the walk of the registry, the options, the order line, each row against its golden line), every console line, and the final mock world. The rows themselves are a COMMITTED golden file, so this snapshot adds the console lines and the world. |
 | `ascension`, `ascension-open`, `onboarding-bridge`, `inventory-scan`, `codex-submit`, `boss-rush` | every check, every console line, and the final mock world: per entity its health, attribute modifiers, effects, gear, inventory, saved data and the messages it was sent; commands the server ran. |
 

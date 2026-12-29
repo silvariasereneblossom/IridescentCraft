@@ -1,0 +1,39 @@
+{
+  "_comment": "Thin carrier; the affix itself is in kubejs/server_scripts/affixes/affix_effects.js: 12% chance per hit: lightning damage to 1 to 3 mobs near the target.",
+  "type": "apotheosis:attribute",
+  "attribute": "minecraft:generic.attack_speed",
+  "operation": "MULTIPLY_BASE",
+  "values": {
+    "uncommon": {
+      "min": 0.05,
+      "steps": 2,
+      "step": 0.01
+    },
+    "rare": {
+      "min": 0.07,
+      "steps": 3,
+      "step": 0.01
+    },
+    "epic": {
+      "min": 0.09,
+      "steps": 3,
+      "step": 0.01
+    },
+    "mythic": {
+      "min": 0.11,
+      "steps": 3,
+      "step": 0.01
+    },
+    "ancient": {
+      "min": 0.13,
+      "steps": 4,
+      "step": 0.01
+    }
+  },
+  "types": [
+    "sword",
+    "heavy_weapon",
+    "trident",
+    "magic_weapon"
+  ]
+}
