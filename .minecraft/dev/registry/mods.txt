@@ -236,6 +236,7 @@ mcw-roofs-2.3.2-mc1.20.1forge.jar
 mcw-trapdoors-1.1.5-mc1.20.1forge.jar
 mcwbiomesoplenty-1.20.1-1.5.jar
 meetyourfight-1.20.1-1.6.0.jar
+mek_walkable_cables-1.0.2.jar
 Mekanism-1.20.1-10.4.16.80.jar
 mekanism-ad-astra-ores-forge-1.20.1-1.1.0.jar
 mekanism_ponders-1.0.2-1.20.1.jar
