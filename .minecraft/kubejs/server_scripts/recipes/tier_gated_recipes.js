@@ -170,11 +170,11 @@ ServerEvents.recipes(icraft.guard('recipes/tier_gated_recipes', 'ServerEvents.re
     A:'mekanism:alloy_atomic', U:'mekanism:ultimate_control_circuit'
   }).id('icraft:mekasuit_boots_t4')
 
-  event.remove({ id: 'mekanism:meka_tool' })
-  event.shaped('mekanism:meka_tool', ['ANA','ACA',' U '], {
-    A:'mekanism:alloy_atomic', N:'minecraft:netherite_ingot',
-    C:'mekanism:configurator', U:'mekanism:ultimate_control_circuit'
-  }).id('icraft:meka_tool_t4')
+  // (No Meka-Tool recipe. Until 2026-12-28 this section put one back at tier 4,
+  //  icraft:meka_tool_t4, though recipes/recipe_audit.js section J removes the
+  //  Meka-Tool as an overpowered multi-tool. Operator ruling 2026-12-28: "Remove".
+  //  The tool cannot be crafted; it is hidden in client_scripts/jei_hiding.js.
+  //  The four MekaSuit recipes above stay.)
 
   // B.4-B.5: Ars Nouveau (T2), Occultism (T3) — natural material fit, no changes
   // B.7: Mahou Tsukai (T4) — AStages + natural material gate, no changes

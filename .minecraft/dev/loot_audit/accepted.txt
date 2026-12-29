@@ -44,6 +44,8 @@ RECIPE_REMOVED_NO_LOOT_SOURCE recipes/recipe_audit.js terramity:glass_ring  # bo
 RECIPE_REMOVED_NO_LOOT_SOURCE recipes/tier_gated_recipes.js simplyswords:contained_remnant  # removed by design 2026-10-18 (decision list entry 12): in a player's inventory it turns into a random unique weapon (Simply Swords' player mixin), a path around the tier-gated boss drops
 RECIPE_REMOVED_NO_LOOT_SOURCE recipes/recipe_audit.js terramity:nyxium  # ingot families, tools, blocks: removed by design (I.4)
 RECIPE_REMOVED_NO_LOOT_SOURCE recipes/recipe_audit.js mekanism:atomic_disassembler  # recipe id removed by design (J)
+RECIPE_REMOVED_NO_LOOT_SOURCE recipes/recipe_audit.js mekanism:meka_tool  # out of the pack on purpose (operator ruling 4, 2026-12-28, "Remove"): the tier-4 recipe tier_gated_recipes.js added back is gone; hidden in JEI
+RECIPE_REMOVED_NO_LOOT_SOURCE recipes/ad_astra_gating.js ad_astra:nasa_workbench  # out of the pack on purpose (operator ruling 5, 2026-12-28, "Hide it"): its four rocket recipes were removed, it builds nothing; hidden in JEI
 RECIPE_REMOVED_NO_LOOT_SOURCE recipes/recipe_audit.js cataclysm:mechanical_fusion_anvil  # merged into void_forge / infernal_forge (J.3)
 RECIPE_REMOVED_NO_LOOT_SOURCE recipes/recipe_audit.js theabyss:ring_of_black_strike_attack  # native Abyss rings replaced by the kubejs rings (K)
 RECIPE_REMOVED_NO_LOOT_SOURCE recipes/recipe_audit.js theabyss:arcane_workbench  # ring station retired (K.4)

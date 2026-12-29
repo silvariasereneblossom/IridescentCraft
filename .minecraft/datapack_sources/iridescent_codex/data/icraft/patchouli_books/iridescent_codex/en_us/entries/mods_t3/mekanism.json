@@ -14,7 +14,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)T4 upgrade:$() The MekaTool, MekaSuit, QIO Network, Fusion Reactor and Antimatter production are T4 content, so T3 time is well spent planning your infrastructure for those upgrades.$(br2)$(bold)Artificer synergy:$() Efficient Engineering speeds up every Mekanism factory. A T3 Artificer has the fastest path to T4."
+      "text": "$(bold)T4 upgrade:$() The MekaSuit, QIO Network, Fusion Reactor and Antimatter production are T4 content, so T3 time is well spent planning your infrastructure for those upgrades.$(br2)$(bold)Artificer synergy:$() Efficient Engineering speeds up every Mekanism factory. A T3 Artificer has the fastest path to T4."
     },
     {
       "type": "patchouli:text",

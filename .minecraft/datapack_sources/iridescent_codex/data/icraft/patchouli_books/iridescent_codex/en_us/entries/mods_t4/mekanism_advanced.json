@@ -6,11 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Tier 4 Mekanism unlocks the top of the tech line: the MekaSuit, MekaTool, QIO Network, Fusion Reactor and Antimatter production."
+      "text": "Tier 4 Mekanism unlocks the top of the tech line: the MekaSuit, QIO Network, Fusion Reactor and Antimatter production."
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)MekaSuit:$() The best armor in the pack for tech-path players, modular and upgradeable. Making it takes extensive Mekanism infrastructure.$(br2)$(bold)MekaTool:$() One tool that replaces pick, axe, shovel, hoe and sword, with configurable modes. It is the default endgame tool."
+      "text": "$(bold)MekaSuit:$() The best armor in the pack for tech-path players, modular and upgradeable. Making it takes extensive Mekanism infrastructure.$(br2)$(bold)No Meka-Tool:$() the Meka-Tool and the Atomic Disassembler cannot be crafted in this pack."
     },
     {
       "type": "patchouli:text",

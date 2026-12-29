@@ -1,6 +1,6 @@
 {
   "name": "Getting to Space",
-  "icon": "ad_astra:nasa_workbench",
+  "icon": "ad_astra:tier_1_rocket",
   "category": "icraft:stars",
   "sortnum": 0,
   "pages": [
@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Rockets$()$(br)Every rocket is built at a $(bold)crafting table$(), never at the Rocket Workbench. From the second on, each asks for stone from the world before it.$(br2)$(bold)Fuel Refining$()$(br)Ad Astra fuel is refined with RF, and the refining takes $(italic)significant$() power: a coal generator will not cut it. Bring your Mekanism Fusion Reactor or Thermal Dynamos."
+      "text": "$(bold)Rockets$()$(br)Every rocket is built at a $(bold)crafting table$(): the pack has no Rocket Workbench. From the second on, each asks for stone from the world before it.$(br2)$(bold)Fuel Refining$()$(br)Ad Astra fuel is refined with RF, and the refining takes $(italic)significant$() power: a coal generator will not cut it. Bring your Mekanism Fusion Reactor or Thermal Dynamos."
     },
     {
       "type": "patchouli:text",
