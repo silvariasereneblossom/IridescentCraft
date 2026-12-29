@@ -5710,6 +5710,7 @@ lootr:blocks/lootr_trapped_chest
 lootr:blocks/trophy
 lootr:chests/elytra
 lootr:trophy
+lovely_sparkle_pieces:gameplay/fish_treasure
 mahoutsukai:blocks/fog_projector
 mahoutsukai:blocks/mahoujin_projector
 mahoutsukai:blocks/mana_circuit

@@ -136,6 +136,7 @@ integrated_api-common.mixins.json
 integrated_api-forge.mixins.json
 integrated_stronghold-common.mixins.json
 iridescent_durability_clamp.emptylevel.mixins.json
+iridescent_durability_clamp.lootr.mixins.json
 iridescent_durability_clamp.mixins.json
 iridescent_grand_compass.mixins.json
 iridescent_tetra_expansion.mixins.json

@@ -1,5 +1,5 @@
 {
-  "commit": "1055225d768b1d46521d6af2e4bd4d9940403151",
+  "commit": "925dd051b81f4c8246f20bbaee34082599ac3ebd",
   "entries": {
     "advancements.txt": 1983,
     "attributes.txt": 256,
@@ -15,16 +15,16 @@
     "game_rule_values.tsv": 134,
     "game_rules.txt": 134,
     "items.txt": 30269,
-    "loot_tables.txt": 14656,
+    "loot_tables.txt": 14657,
     "loot_tables_rejected.txt": 10,
-    "mixin_configs_applied.txt": 270,
+    "mixin_configs_applied.txt": 271,
     "mob_effects.txt": 424,
     "mods.txt": 407,
     "mods_recorded.tsv": 407,
     "potions.txt": 152,
-    "recipe_type_counts.tsv": 178,
+    "recipe_type_counts.tsv": 177,
     "recipe_types.txt": 189,
-    "recipes.tsv": 28484,
+    "recipes.tsv": 28473,
     "structure_sets.txt": 298,
     "structures.txt": 652,
     "villager_professions.txt": 31

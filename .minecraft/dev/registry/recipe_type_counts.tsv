@@ -1,7 +1,6 @@
 ad_astra:alloying	1
 ad_astra:compressing	10
 ad_astra:cryo_freezing	4
-ad_astra:nasa_workbench	4
 ad_astra:oxygen_loading	2
 ad_astra:refining	1
 ad_astra:space_station_recipe	6
@@ -37,8 +36,8 @@ botania:brew	20
 botania:elven_trade	15
 botania:mana_infusion	140
 botania:marimorphosis	8
-botania:orechid	16
-botania:orechid_ignem	3
+botania:orechid	14
+botania:orechid_ignem	2
 botania:petal_apothecary	45
 botania:pure_daisy	9
 botania:runic_altar	17
@@ -57,7 +56,7 @@ chipped:mason_table	1
 chipped:tinkering_table	1
 chiselsandbits:modification_table	6
 create:compacting	12
-create:crushing	129
+create:crushing	128
 create:cutting	930
 create:deploying	113
 create:emptying	42
@@ -130,7 +129,7 @@ mekanism:separating	3
 mekanism:washing	7
 minecraft:blasting	279
 minecraft:campfire_cooking	117
-minecraft:crafting	16119
+minecraft:crafting	16116
 minecraft:smelting	574
 minecraft:smithing	276
 minecraft:smoking	132
