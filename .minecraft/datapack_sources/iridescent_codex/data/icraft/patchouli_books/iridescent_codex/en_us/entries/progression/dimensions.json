@@ -18,7 +18,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Tier 3 Dimensions$()$(br2)$(l:icraft:mods_t3/undergarden)The Undergarden$(/l): toxic attrition from constant poison. Survival builds matter.$(br2)$(l:icraft:mods_t3/deeper_darker)Deeper and Darker$(/l): horror survival and sculk mechanics. Noise draws mobs; stealth pays.$(br2)$(bold)The Nether$(): relentless. Everything is always aggro and Piglins hunt in packs.$(br2)$(bold)The Abyss$(): optional. Its $(l:icraft:mods_t3/the_abyss)key$(/l) needs Loran, from the End."
+      "text": "$(bold)Tier 3 Dimensions$()$(br2)$(l:icraft:mods_t3/undergarden)The Undergarden$(/l): toxic attrition from constant poison. Survival builds matter.$(br2)$(l:icraft:mods_t3/deeper_darker)Deeper and Darker$(/l): horror survival and sculk mechanics. Noise draws mobs; stealth pays.$(br2)$(bold)The Nether$(): relentless. Everything is always aggro and Piglins hunt in packs.$(br2)$(bold)The Abyss$(): Drakara's home. Its $(l:icraft:mods_t3/the_abyss)key$(/l) is a Tier 3 recipe."
     },
     {
       "type": "patchouli:text",

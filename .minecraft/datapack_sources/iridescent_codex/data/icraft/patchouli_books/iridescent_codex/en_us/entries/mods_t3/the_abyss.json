@@ -6,12 +6,12 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "The Abyss is an optional Tier 3 dimension with its own ores, magic and bosses. No quest or tier asks for it, though your first arrival banks Exploration tokens."
+      "text": "The Abyss is a Tier 3 dimension with its own ores, magic and bosses. The token route never asks for it. The Tier 3 boss rush does: Drakara waits here, underground. Your first arrival banks Exploration tokens."
     },
     {
       "type": "patchouli:text",
-      "title": "The Key: Loran",
-      "text": "Craft an $(item)Abyss Portal Activator$() from 4 Loran and a stick, and Unstable Obsidian from obsidian, crying obsidian and Loran. Build a Nether-shaped frame of the obsidian and light it with the Activator.$(br2)$(warn)Loran is mined in the End$() (and in the Abyss itself), so in practice the Abyss opens after your first trip to the End."
+      "title": "The Key",
+      "text": "Craft an $(item)Abyss Portal Activator$(): three diamonds and a crying obsidian over a stick. Craft $(item)Unstable Obsidian$() from four obsidian, four Ender Pearls and a crying obsidian, two blocks a craft. Build a Nether-shaped frame of it, ten blocks, and light it with the Activator.$(br2)Both recipes open at Tier 3. Loran, mined in the Abyss and in the End, also makes both."
     }
   ],
   "advancement": "icraft:stage_tier_3"

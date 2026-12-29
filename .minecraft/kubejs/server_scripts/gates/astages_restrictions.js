@@ -570,7 +570,9 @@ function registerStageRestrictions() {
   try {
     stageCraftingRecipes('tier_3', [
       'icraft:hephaestus_forge_t3',       // recipes/tier_gated_recipes.js B.6
-      'icraft:reforging_table_t3'         // recipes/tier_gated_recipes.js F
+      'icraft:reforging_table_t3',        // recipes/tier_gated_recipes.js F
+      'icraft:abyss_portal_activator_t3', // recipes/tier_gated_recipes.js L (the Abyss key without Loran)
+      'icraft:unstable_obsidian_t3'       // recipes/tier_gated_recipes.js L (its portal frame)
     ], 'modpack/recipe')
     stageCraftingRecipes('tier_4', [
       'icraft:netherite_ingot_t4',        // recipes/tier_gated_recipes.js A.6

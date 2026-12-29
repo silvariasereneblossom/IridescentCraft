@@ -12,8 +12,7 @@
       "mints the highest pool token; there is no separate T4 token, and the",
       "Ender Dragon is the finale, not a threshold).",
       "",
-      "§7Reach both below. The Abyss pays a bonus too: its portal takes Loran,",
-      "§7which you mine in the End."
+      "§7Reach both below."
     ],
     "groups": {
       "Exploration": { "position": [480, 0] }
