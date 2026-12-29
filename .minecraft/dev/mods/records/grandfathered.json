@@ -28782,8 +28782,8 @@
    "schema": 1,
    "mod": "mek-walkable-cables",
    "name": "Walkable Mekanism Cables",
-   "jar": "mek_walkable_cables-1.0.1.jar",
-   "hash": "sha256:e90d65edd5a3cdfeec4a551147f034b36841a58101369f1fb8a4a29b8b3c495c",
+   "jar": "mek_walkable_cables-1.0.2.jar",
+   "hash": "sha256:e9dd493e637cd56badad2f63b8aada90c1248b39a6d2c5f522fe72ca661dffb8",
    "side": "both",
    "own": true,
    "mod_ids": [
@@ -28794,11 +28794,26 @@
    ],
    "raised": "grandfather",
    "made": {
-    "date": "2026-10-13",
+    "date": "2026-12-28",
     "tool": 1,
-    "registry": "dev/registry @59ee40da",
-    "jar_sha256": "e90d65edd5a3cdfeec4a551147f034b36841a58101369f1fb8a4a29b8b3c495c",
+    "registry": "dev/registry @925dd051",
+    "jar_sha256": "e9dd493e637cd56badad2f63b8aada90c1248b39a6d2c5f522fe72ca661dffb8",
     "audit": "pack audit 2026-10-12 (loot section)"
+   },
+   "boot": {
+    "result": "update-mek-walkable-cables",
+    "base": "925dd051b81f",
+    "verdict": "PASS",
+    "when": "2026-12-28",
+    "regressions": [],
+    "registered": {},
+    "lines": [
+     "mod set: 408 jars; added mek_walkable_cables-1.0.2.jar; removed none",
+     "boot: reached Done and stopped cleanly; Done 52.547s (base 63.038s); 20.0 TPS; live heap 2157 MB (base 2159 MB)",
+     "mixin configs: registered +flywheel.impl.forge.mixins.json -none; started applying: none",
+     "registered and applying nothing on a dedicated server (client mixins, or a target that was not loaded): flywheel.impl.forge.mixins.json",
+     "config files the boot generated that the tree does not track: config/forgeendertech/Biomes/ad_astra$lunar_wastelands.cfg"
+    ]
    },
    "adds": {
     "dimensions": 0,
@@ -28811,6 +28826,22 @@
    },
    "decisions": [
     {
+     "key": "boot",
+     "surface": "boot",
+     "status": "decided",
+     "answer": "pass",
+     "basis": "boot update-mek-walkable-cables against 925dd051b81f",
+     "on": "2026-12-28",
+     "evidence": [
+      "mod set: 408 jars; added mek_walkable_cables-1.0.2.jar; removed none",
+      "boot: reached Done and stopped cleanly; Done 52.547s (base 63.038s); 20.0 TPS; live heap 2157 MB (base 2159 MB)",
+      "mixin configs: registered +flywheel.impl.forge.mixins.json -none; started applying: none",
+      "registered and applying nothing on a dedicated server (client mixins, or a target that was not loaded): flywheel.impl.forge.mixins.json",
+      "config files the boot generated that the tree does not track: config/forgeendertech/Biomes/ad_astra$lunar_wastelands.cfg"
+     ],
+     "raised": "update"
+    },
+    {
      "key": "side",
      "surface": "side",
      "status": "decided",
@@ -28819,10 +28850,10 @@
      "on": "2026-12-28",
      "note": "operator 2026-12-28: the 1.0.2 fix removes the collision, which the server has to agree on (docket #73)",
      "evidence": [
-      "mek_walkable_cables-1.0.1.jar: loader forge; mixins common/client/server 0/0/0; 0 of 0 classes name client packages"
+      "mek_walkable_cables-1.0.2.jar: loader forge; mixins common/client/server 0/0/0; 0 of 0 classes name client packages"
      ],
      "pack": [
-      "the index installs it on: client"
+      "the index installs it on: both"
      ],
      "raised": "grandfather"
     }
@@ -28845,6 +28876,12 @@
     "worldgen",
     "shared-data",
     "codex"
+   ],
+   "history": [
+    {
+     "date": "2026-12-28",
+     "what": "updated mek_walkable_cables-1.0.1.jar -> mek_walkable_cables-1.0.2.jar: 0 id(s) vanished; decisions gone: none; new: boot"
+    }
    ]
   },
   "mekanism": {
