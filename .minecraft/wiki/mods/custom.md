@@ -97,9 +97,9 @@ The legacy `imodspells_slots` NBT system (Phase 1-5) is still active for stat-bo
 **Build:** `bash iridescent-tetra-expansion-mod/wsl-build.sh` (Gradle wrapper; builds the bundled `iridescent_tetra_expansion-1.0.0.jar` and deploys to all 3 distros). The per-mod `build_mod.sh` scripts are stale.
 **Build deps:** ISS, Curios, Ars Nouveau and GeckoLib (transitive, because Ars's SpellBook implements GeoItem), plus Tetra/Geckolib for the Reforging half; all are `compileOnly` via `flatDir libs/`.
 
-### mek_walkable_cables-1.0.1.jar
+### mek_walkable_cables-1.0.2.jar
 
-A Mekanism coremod that makes cables walkable instead of letting players pass through them.
+A Mekanism coremod that lets players and mobs walk straight through cables, pipes, tubes, transporters and conductors. They keep their outline, so you can still aim at them, configure them and break them. Runs on the client and the server.
 
 ### zeta_racefix-1.0.0.jar
 

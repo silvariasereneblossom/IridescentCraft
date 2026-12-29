@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "b90b8f58",
+    "generated_from":  "49533d550",
     "roots":  [
                   "kubejs",
                   "config",
@@ -8991,6 +8991,10 @@
                                                               "sha256":  "6879a916bbf677dd4eb8378922d7e9d44ca72f89de3a494439a9ffd7f939f932",
                                                               "size":  558
                                                           },
+                  "mods/.index/mek-walkable-cables.pw.toml":  {
+                                                                  "sha256":  "c85c7a1967659a64076ea438fc522447faa4275420d3c7e988220206855dfe22",
+                                                                  "size":  364
+                                                              },
                   "mods/.index/mekanism-ad-astra-ores.pw.toml":  {
                                                                      "sha256":  "8b65178f144921236ddeac556c6f6e9cea771e1369fd1f37d3e31c0aebcc3505",
                                                                      "size":  597

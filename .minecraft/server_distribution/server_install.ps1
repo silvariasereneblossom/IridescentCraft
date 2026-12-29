@@ -130,7 +130,6 @@ $forceSkip = @(
     'jeed-',
     'jmi-',
     'JustEnoughMekanismMultiblocks-',
-    'mek_walkable_cables-',
     'MouseTweaks-',
     'OverflowingBars-',
     'Prism-',

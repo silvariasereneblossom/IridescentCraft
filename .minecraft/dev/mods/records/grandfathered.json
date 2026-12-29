@@ -28784,7 +28784,7 @@
    "name": "Walkable Mekanism Cables",
    "jar": "mek_walkable_cables-1.0.1.jar",
    "hash": "sha256:e90d65edd5a3cdfeec4a551147f034b36841a58101369f1fb8a4a29b8b3c495c",
-   "side": "client",
+   "side": "both",
    "own": true,
    "mod_ids": [
     "mek_walkable_cables"
@@ -28814,8 +28814,10 @@
      "key": "side",
      "surface": "side",
      "status": "decided",
-     "answer": "client",
-     "basis": "index",
+     "answer": "both",
+     "by": "operator",
+     "on": "2026-12-28",
+     "note": "operator 2026-12-28: the 1.0.2 fix removes the collision, which the server has to agree on (docket #73)",
      "evidence": [
       "mek_walkable_cables-1.0.1.jar: loader forge; mixins common/client/server 0/0/0; 0 of 0 classes name client packages"
      ],

@@ -1152,7 +1152,7 @@ The pack's own jars, its managed forks and three bytecode-patched copies of othe
 | `justlevelingfork-1.2.1-iridescent.1.jar` | Iridescent Aptitudes (managed fork of JustLeveling-Fork) | No |
 | `linearxp-1.0.0-iridescent.1.jar` | Linear Experience (managed fork) | No |
 | `lovely_sparkle_pieces-0.1.0.0-iridescent.2.jar` | Iridescent Lovely Pieces (managed fork; Curios accessories) | No |
-| `mek_walkable_cables-1.0.1.jar` | Walkable Mekanism cables coremod | No |
+| `mek_walkable_cables-1.0.2.jar` | Walkable Mekanism cables coremod | No |
 | `offlineskins-1.20.1-v1.jar` | Offline-mode skin support | No |
 | `Patchouli-1.20.1-85-FORGE.jar` | Codex framework | **Yes** (athrow→pop in Book.class) |
 | `class-artifacts-forge-2.0.5.jar` | Epic RPG: Class Artifacts | **Yes** (the inventory "Sets" button moved off the recipe-book button) |

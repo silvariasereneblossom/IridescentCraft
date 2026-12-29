@@ -144,7 +144,6 @@ FORCE_EXCLUDE["jeed-1.20-2.2.5.jar"]=1
 FORCE_EXCLUDE["jmi-forge-1.20.1-0.14-48.jar"]=1
 FORCE_EXCLUDE["JustEnoughMekanismMultiblocks-1.20.1-4.17.jar"]=1
 FORCE_EXCLUDE["light-overlay-8.0.0-forge.jar"]=1
-FORCE_EXCLUDE["mek_walkable_cables-1.0.1.jar"]=1
 FORCE_EXCLUDE["MouseTweaks-forge-mc1.20.1-2.25.1.jar"]=1
 FORCE_EXCLUDE["oculus-mc1.20.1-1.8.0.jar"]=1
 FORCE_EXCLUDE["OverflowingBars-v8.0.1-1.20.1-Forge.jar"]=1

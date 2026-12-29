@@ -34,7 +34,6 @@ jeed-1.20-2.2.5.jar
 jmi-forge-1.20.1-0.14-48.jar
 JustEnoughMekanismMultiblocks-1.20.1-4.17.jar
 light-overlay-8.0.0-forge.jar
-mek_walkable_cables-1.0.1.jar
 MouseTweaks-forge-mc1.20.1-2.25.1.jar
 oculus-mc1.20.1-1.8.0.jar
 OverflowingBars-v8.0.1-1.20.1-Forge.jar

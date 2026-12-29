@@ -1,0 +1,8 @@
+modLoader="lowcodefml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="mek_walkable_cables"
+version="1.0.2"
+displayName="Walkable Mekanism Cables"
+description="Removes collision from Mekanism transmitters"

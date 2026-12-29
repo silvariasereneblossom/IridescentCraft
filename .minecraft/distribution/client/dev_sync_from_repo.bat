@@ -179,7 +179,7 @@ powershell -ExecutionPolicy Bypass -Command ^
     "  'iridescent_codex_data.jar', 'iridescent_origins-1.0.0.jar'," ^
     "  'iridescent_biomes-1.0.0.jar', 'iridescent_tetra_expansion-1.0.0.jar'," ^
     "  'iridescent_durability_clamp-0.1.0.jar', 'iridescent_difficulty-0.1.0.jar','iridescent_grand_compass-1.0.0.jar'," ^
-    "  'justlevelingfork-1.2.1-iridescent.1.jar', 'mek_walkable_cables-1.0.1.jar'," ^
+    "  'justlevelingfork-1.2.1-iridescent.1.jar', 'mek_walkable_cables-1.0.2.jar'," ^
     "  'offlineskins-1.20.1-v1.jar', 'Patchouli-1.20.1-85-FORGE.jar'," ^
     "  'ars_nouveau-1.20.1-4.12.7-all.jar', 'class-artifacts-forge-2.0.5.jar'," ^
     "  'saturn-mc1.20.1-0.1.3.jar', 'async-locator-forge-1.20-1.3.0.jar'," ^

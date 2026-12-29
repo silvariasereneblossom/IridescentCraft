@@ -1,5 +1,5 @@
 {
-    "generated_at":  "2026-12-28T20:09:22Z",
+    "generated_at":  "2026-12-28T20:18:14Z",
     "generated_by":  "regen_custom_jars_manifest.ps1 on SILVSARHH-1 by silvariazemaitis",
     "algorithm":  "SHA-256",
     "jars":  {
@@ -55,9 +55,9 @@
                                                                         "sha256":  "dc14324584b5a53b0752b465cafc392876445f77da6e460f88f4aa50e0cdb2a0",
                                                                         "size":  640764
                                                                     },
-                 "mek_walkable_cables-1.0.1.jar":  {
-                                                       "sha256":  "e90d65edd5a3cdfeec4a551147f034b36841a58101369f1fb8a4a29b8b3c495c",
-                                                       "size":  1585
+                 "mek_walkable_cables-1.0.2.jar":  {
+                                                       "sha256":  "e9dd493e637cd56badad2f63b8aada90c1248b39a6d2c5f522fe72ca661dffb8",
+                                                       "size":  3435
                                                    },
                  "offlineskins-1.20.1-v1.jar":  {
                                                     "sha256":  "ac4eb2a373b83a0383cd89e5dbb763f61776415ccb6371ec168365a8ea1bcddf",

@@ -66,8 +66,7 @@ JARS = {
     "justlevelingfork-1.2.1-iridescent.1.jar":       ("justlevelingfork.pw.toml",           "Just Leveling Fork (Iridescent)", "both"),
     "linearxp-1.0.0-iridescent.1.jar":               ("linear-experience.pw.toml",          "Linear Experience (Iridescent)",  "both"),
     "lovely_sparkle_pieces-0.1.0.0-iridescent.2.jar":("iridescent-lovely-pieces.pw.toml",   "Iridescent Lovely Pieces",        "both"),
-    # client-only (absent from server_distribution -- see docket #73)
-    "mek_walkable_cables-1.0.1.jar":                 ("mek-walkable-cables.pw.toml",        "Walkable Mekanism Cables",        "client"),
+    "mek_walkable_cables-1.0.2.jar":                 ("mek-walkable-cables.pw.toml",        "Walkable Mekanism Cables",        "both"),
     # PATCHED third-party jars -- committed (patched) copy is authoritative; the
     # marker must point at our raw-GitHub copy, NOT the upstream Modrinth/CF URL,
     # or packwiz-installer would re-fetch the unpatched upstream. (See header.)
@@ -149,7 +148,7 @@ def main():
                 continue
             pw_default, name, side = by_stem[stem(jar)]
             if side == "client" and dkey == "server":
-                skipped += 1        # mek_walkable_cables is not in the server distro
+                skipped += 1        # a client-only jar is not in the server distro
                 continue
             jar_path = os.path.join(mods_dir, jar)
             if not os.path.isfile(jar_path):

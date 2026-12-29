@@ -23,8 +23,8 @@
 #   1. Custom-jar parity - every jar committed to origin's
 #      server_distribution/mods/ tree must exist on the live server with the
 #      manifest's SHA-256. Manifest jars NOT in that tree (the per-distro
-#      manifest is a SUPERSET copy of main's and carries client-side jars like
-#      mek_walkable_cables) are skipped: they are not deployed to a server.
+#      manifest is a SUPERSET copy of main's and can carry client-side
+#      jars) are skipped: they are not deployed to a server.
 #   2. Git-marker parity - the server's .icraft_last_sha vs origin/main:
 #      commits-behind, classified NOISE (only .icraft_head_sha / .icraft_last_sha
 #      / TesterLogs/** / "stamp HEAD [skip ci]" auto-mirror commits) vs real

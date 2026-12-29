@@ -354,7 +354,7 @@ Tectonic worldgen is tuned for much lower, flatter terrain: vertical_scale is cu
 
 ## Walkable Mekanism Cables
 
-A coremod (v1.0.1) that makes Mekanism cables and pipes walkable instead of giving them tiny hitboxes. It includes a LocalVariableTable fix.
+A coremod (v1.0.2) that lets you walk straight through Mekanism cables, pipes, tubes, transporters and conductors. You can still aim at them, configure them and break them.
 
 ## HDPE & Rubber Pipeline
 

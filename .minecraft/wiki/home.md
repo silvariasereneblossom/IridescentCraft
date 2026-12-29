@@ -91,7 +91,7 @@ The canonical design reference for all modpack systems.
 | Tectonic terrain tuning | Implemented | Flatter vertical terrain |
 | Cherry spawn village | Implemented | A new world spawns at a village in the Cherry River Valley, with no hostile mobs within 96 blocks and a priest tower placed if the village has none. A new seed for the live server's land outside the kept base is planned (ruled 25 October 2026, not run yet) |
 | Early magic access | Implemented | Iron's Spells scrolls + copper spell book in Overworld chests |
-| Walkable Mekanism cables | Implemented | Mekanism cables are walkable |
+| Walkable Mekanism cables | Implemented | You can walk straight through Mekanism cables and pipes |
 | HDPE/rubber pipeline | Implemented | HDPE Circuit Board + alternative Mekanism rubber recipes |
 | LootJS clutter/food tuning | Implemented | Clutter loot removed, food drops reduced |
 | Apotheosis affix tuning | Implemented | Overworld affix generation reduced |

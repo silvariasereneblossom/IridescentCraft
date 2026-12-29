@@ -1,0 +1,9 @@
+filename = 'mek_walkable_cables-1.0.2.jar'
+name = 'Walkable Mekanism Cables'
+side = 'both'
+
+[download]
+hash = 'e9dd493e637cd56badad2f63b8aada90c1248b39a6d2c5f522fe72ca661dffb8'
+hash-format = 'sha256'
+mode = 'url'
+url = 'https://raw.githubusercontent.com/silvariasereneblossom/IridescentCraft/main/.minecraft/server_distribution/mods/mek_walkable_cables-1.0.2.jar'

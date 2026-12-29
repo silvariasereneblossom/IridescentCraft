@@ -119,7 +119,7 @@ Other: CC: Tweaked, Quark, Disenchanting (T1-gated recipe), Enchantment Transfer
 | LootJS | scripts | Clutter removal (horse armor, spider eyes), food reduction 70%→90%. |
 | Apotheosis | config | Dimension key prefixes fixed, Overworld Affix Item generation 50%→25%. |
 | Iron's Spells | loot tables | Scrolls + copper spell book added to Overworld chest loot for early magic access. |
-| Walkable Cables | coremod | v1.0.1: makes Mekanism cables walkable; LocalVariableTable fix. |
+| Walkable Cables | coremod | v1.0.2: walk straight through Mekanism cables and pipes; they can be clicked and broken again. |
 | Mekanism (HDPE) | recipes | HDPE Circuit Board recipe, alternative machine recipes using HDPE components. |
 | Industrial Foregoing | recipes | Latex/rubber pipeline rework: logs→latex via Create/Thermal, HDPE→dry rubber. |
 | Origins | power JSONs | All 9 vanilla origins rebalanced (no lethal effects; food preferences instead of restrictions). 4 custom origins added (Witch of Ink, Artificial Construct, Witherborn, Slimebodied). No Mundane, no Human. |

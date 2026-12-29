@@ -338,8 +338,8 @@ pub fn github_diff(cfg: &ServerConfig, force: bool) -> Result<()> {
 /// drifted install fully current (the verify-server.ps1 "STALE" finding).
 ///
 /// A manifest jar that is ABSENT is fetched only when the server's own mod index
-/// has it: the manifest is a 3-distro SUPERSET that also lists client-only jars
-/// (`mek_walkable_cables`), which are rightly not on a server.
+/// has it: the manifest is a 3-distro SUPERSET that can also list client-only jars,
+/// which are rightly not on a server.
 /// Soft-fails per jar (logs), and a failure changes nothing on disk: the
 /// drifted jar stays, `mods::cleanup_stale_jars` reports it, and the next start
 /// tries again (this runs on every sync, whatever the marker says).
