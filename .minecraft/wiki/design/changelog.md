@@ -6,6 +6,14 @@ For where systems stand today, see the [Master Design Document](master.md) and t
 
 ---
 
+## December 2026: The Abyss at Tier 3, one cap for petals, two items out (28 December)
+
+- **The Abyss can be reached at Tier 3.** Its portal needed Loran, which is mined only in the End and in the Abyss itself. Two new Tier 3 recipes: the Abyss Portal Activator from three diamonds, a crying obsidian and a stick, and Unstable Obsidian (two blocks) from four obsidian, four Ender Pearls and a crying obsidian. A frame takes ten blocks. The Loran recipes still work. Drakara, a name on the Tier 3 boss rush, waits in the Abyss.
+- **Petals and runes have one cap each.** Mystical Petals of all sixteen colours together pay up to 50 tokens (4,000 petals), and the sixteen runes together up to 80 (16 runes). Each colour and each rune used to have that cap to itself. What you have already submitted counts toward the one cap, and tokens you earned stay yours. `/icraft codex balance` shows how far both are filled, and petals of different colours add up to a unit of 80.
+- **Nine more Tier 1 Magic submissions.** Livingrock, livingwood logs, Mana Powder, Mana Quartz, Managlass, Mana Infused String, the Petal Apothecary, the Pure Daisy and Hydroangeas now pay Tier 1 tokens. A Tier 1 player on Magic alone can reach 620 of the 500 needed.
+- **The Meka-Tool cannot be crafted.** It was removed as an overpowered multi-tool, and a Tier 4 recipe had brought it back. The MekaSuit is not affected.
+- **The Rocket Workbench is out of the pack.** It had nothing left to build: rockets are made at a crafting table.
+- **The five Refined Storage recipes on the magic path keep their Mana Diamond.** Refined Storage opens at Tier 3, where diamonds are.
 ## December 2026: Mob drops, hunger, broken gear and animals that stay (28 December)
 
 - **Vanilla mobs drop their own loot again.** A leftover datapack had replaced the drops of 33 vanilla mobs with one fixed item each. Skeletons drop arrows again, spiders spider eyes, witches their ingredients, wither skeletons bones and now and then a skull, and iron golems 3 to 5 iron. Looting works on them again. Blazes, endermen, shulkers and phantoms no longer drop their item on every death, and pillagers no longer drop a crossbow every time. Hoglins drop Nether's Delight's hoglin loin.

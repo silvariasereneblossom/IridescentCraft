@@ -13,7 +13,7 @@ The pack's mods, sorted by function and by the tier at which each becomes availa
 | Industrial Foregoing (advanced) | 3 | Laser Drill, Mob Crusher, auto-mining |
 | Mekanism (basic) | 3 | Up to 5x ore processing, basic machines (2x RF costs, generator nerfs) |
 | Refined Storage | 3 | Digital storage (dual-path recipes: tech or magic) |
-| Mekanism (advanced) | 4 | Digital Miner (recipe changed), Fusion Reactor, MekaTool, Mekasuit, QIO. Tool/armor recipes removed. Fusion/fission output buffed (ERA 4) so reactors carry the late-game power load. |
+| Mekanism (advanced) | 4 | Digital Miner (recipe changed), Fusion Reactor, Mekasuit, QIO. The Meka-Tool and the Atomic Disassembler cannot be crafted. Fusion/fission output buffed (ERA 4) so reactors carry the late-game power load. |
 | RFTools Dimensions | 4 | Dimension creation |
 
 ## Core Magic (Tiered)
@@ -55,7 +55,7 @@ Twilight Forest, Blue Skies, The Aether, The Undergarden, Deeper and Darker, Dee
 | The Undergarden | 3 | AStages-gated. 4 metals integrated into Tetra. |
 | Deeper and Darker | 3 | AStages-gated |
 | The Abyss | 3 | Dimension mechanics: oppressive darkness, corruption, fear aura. 30 ring recipes removed, 8 custom rings, 7 armor set bonuses, boss drop gating. |
-| Ad Astra (Moon, Mars, Mercury, Venus, Glacio, and their six orbits) | 4 | Each planet and orbit has its own Tier 4 gate; the rocket workbench is a Tier 4 recipe. Tier 4 difficulty curve. Loot and space enchantments still in progress. |
+| Ad Astra (Moon, Mars, Mercury, Venus, Glacio, and their six orbits) | 4 | Each planet and orbit has its own Tier 4 gate; the rockets are Tier 4 crafting-table recipes (there is no Rocket Workbench). Tier 4 difficulty curve. Loot and space enchantments still in progress. |
 | Iron's Spellbooks pocket dimension, Mahou Tsukai Reality Marble | 4 | The Pocket Dimension spell is refused before Tier 4. |
 
 ## Boss Mods
@@ -104,7 +104,7 @@ Other: CC: Tweaked, Quark, Disenchanting (T1-gated recipe), Enchantment Transfer
 | Aethersteel | datapack/config | T4 endgame. Worldgen disabled, 17 items AStages-restricted, ore replacement. |
 | Terramity | recipes | 22 gun recipes removed, 64 armor pieces removed, gunsmith station removed. |
 | Tetra | datapack (`icraft_tetra_materials`) | 27 modded metal material definitions including Blue Skies, Undergarden, F&A, and theabyss (TATOS) metals (4 live theabyss entries: garnite/knight/phantom/unorithe). Diamond hammer tier. |
-| Ad Astra | recipes/config | Tier 4 space dimensions: rocket workbench locked to Tier 4, a Tier 4 gate on every planet and orbit, the Tier 4 difficulty curve, death penalty 22-30 %. Loot and space enchantments in progress. |
+| Ad Astra | recipes/config | Tier 4 space dimensions: rockets built at a crafting table from Tier 4 materials (no Rocket Workbench), a Tier 4 gate on every planet and orbit, the Tier 4 difficulty curve, death penalty 22-30 %. Loot and space enchantments in progress. |
 | Mekanism | config/recipes | Generator nerfs, 2x RF costs, Digital Miner recipe change, tool/armor removal. ERA 4 (2026-06-06): fusion output buffed (`energyPerFusionFuel` 15M, x1.5) and fission output buffed (`energyPerFissionFuel` 1.5M, x1.25) so big reactors keep up with the higher machine costs; radiation and meltdowns disabled (an over-damaged fission reactor force-shuts-down instead of exploding, which is dangerous but recoverable); new T4 stage pins on the fusion chain, SPS/antimatter, the Digital Miner and ultimate-tier facilities (intermediate machines left open). |
 | Blue Skies | recipes/loot | Dusk Arc removed, Shadow Armor removed, Runic Arc boss-drop only. Diopside/Charoite/Horizonite nerfed to T2. |
 | Custom Abyss-themed rings | scripts | 8 `kubejs:ring_*` curios form a curated T3 chain that replaces the 30 stock rings of theabyss (TATOS) (the stock rings and the arcane workbench are stripped in `recipe_audit.js` §K); they drop from TATOS chests and Abyss bosses (`abyss_boss_loot.js`). The Abyss darkness/corruption/fear/void-whispers effects fire in `theabyss:the_abyss`. |

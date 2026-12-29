@@ -255,7 +255,7 @@ A dimension is a content arc, not a place to grind. Each one has a thematic iden
 | The Aether | T4 (T2 until 2026-10-16) | Slider / Valkyrie Queen / Sun Spirit | Vertigo, thin air, scarce holystone, flight rewarded |
 | Deep Aether (biomes inside the Aether, no dimension of its own) | T4 | EotS Controller, custom T4 sky-end | Aethersteel chain (15+ items + 2 ore replacements). The planned End Compass is to be crafted from the Aether's materials. |
 | The End | T4 | Ender Dragon (the pack finale) + Ender Guardian | Reached with Eyes of Ender, staged at T4 (a planned End Compass → End Bastion route would replace them); multi-zone scaling; Voidheart Blade Mythic Forge venue; the Dragon kill is the finale (it opens nothing further) |
-| Ad Astra (Moon, Mars, Mercury, Venus, Glacio, and the six orbits) | T4 | Per-planet | Reached by rocket: the rocket workbench is a T4 recipe and every planet and orbit has its own T4 gate (designed as the post-game after the Ender Dragon; since 2026-10-17 the design has no dragon gate either); 4-tier rocket gate; Glacio is the T4 endgame (MekaSuit Mk2 reagent) |
+| Ad Astra (Moon, Mars, Mercury, Venus, Glacio, and the six orbits) | T4 | Per-planet | Reached by rocket: the rockets are T4 crafting-table recipes (the Rocket Workbench has no recipe and builds nothing) and every planet and orbit has its own T4 gate (designed as the post-game after the Ender Dragon; since 2026-10-17 the design has no dragon gate either); 4-tier rocket gate; Glacio is the T4 endgame (MekaSuit Mk2 reagent) |
 | Iron's Spellbooks' pocket dimension, Mahou Tsukai's Reality Marble | T4 | none | Small personal dimensions: the Pocket Dimension spell cannot be cast before T4; the Reality Marble comes with Mahou Tsukai, a T4 mod |
 | Witch of Ink dimension *(planned origin-specific content surface; not yet a separate dimension in pack)* | T3+ (Origin-tied) | none | Origin-specific content surface |
 
@@ -621,7 +621,7 @@ T3 is the major tech jump:
 
 ### Tier 4: Mekanism (advanced) + RFTools Dimensions + Ad Astra
 
-The T4 stage opens Mekanism advanced (Digital Miner, Fusion Reactor Controller, MekaTool, MekaSuit + 4 pieces, Antiprotonic Nucleosynthesizer, SPS, with the advanced chain staged item by item) and RFTools Dimensions (Dimension Builder, Dimension Editor, dimensional_shard_ore at T4 master only).
+The T4 stage opens Mekanism advanced (Digital Miner, Fusion Reactor Controller, MekaSuit + 4 pieces, Antiprotonic Nucleosynthesizer, SPS, with the advanced chain staged item by item) and RFTools Dimensions (Dimension Builder, Dimension Editor, dimensional_shard_ore at T4 master only).
 
 > The advanced-power bargain: Mekanism's machine energy costs are deliberately raised at the top end, and the reward chain itself answers that cost. Fusion and the SPS-to-antimatter run are the power sources that make advanced Mekanism worth building, and antimatter doubles as the top reagent that ties the tech endgame into the Mythic chain. Radiation and reactor meltdowns are force-disabled. The design is dangerous but recoverable: top-tier reactors stay a build-and-tune challenge, not a save-erasing catastrophe.
 
@@ -668,7 +668,7 @@ Other weapon sub-systems:
 - Iron's Spellbooks: staves and spell scrolls (T1 to T4 progression).
 - Cataclysm: boss weapons that drop from Cataclysm bosses.
 - Mahou Tsukai: T4 ritual-cast weapons.
-- Mekanism MekaTool: T4 tech multitool.
+- Mekanism MekaTool: removed (no recipe; an overpowered multi-tool, like the Atomic Disassembler).
 - Too Many Bows: 14 named EPIC bows allocated T2 to T4 across chest pools.
 - Better Combat: passive animation/feel overhaul, always active.
 - Apotheosis affixes: a modifier layer on top of any weapon.

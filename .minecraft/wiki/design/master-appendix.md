@@ -180,16 +180,25 @@ The boss-rush denominator is the per-tier boss roster: the `rush` field of each 
 
 This lane draws only from the generation, cultivation and ritual side (mana/source farms, infusion altars), never from spellcasting. Its sources are Reagents (capped, "the ore") and Apparatus (low cap, high value, "the machines").
 
-**T1: Botania, 920 reachable at T1**
+**T1: Botania, 620 reachable at T1 (124% of 500); 750 with the three rows that wait for T2**
 
 | Source | Cap | Rate/Value | Tokens |
 |---|---:|---|---:|
-| Mystical Petals (each of 16 colours) | 4000 | 1/80 | 50 a colour, 800 in all (designed: 50 for all) |
-| Runic Altar runes (each of 16; made from T2 materials) | 16 | 5 | 80 a rune, 1280 in all (designed: 80 for all) |
-| Runic Altar / Mana Pool | 2 / 4 | 20 / 10 | 80 |
-| Mana Spreaders | 4 | 10 | 40 |
-| Generating flora (Endoflame…) | 8 | 5 | 40 |
-| Alchemy Catalyst | 2 | 5 | 10 |
+| Mystical Petals (all 16 colours share ONE cap) | 4000 | 1/80 | 50 |
+| Livingrock · Livingwood logs *(added 2026-12-28)* | 2000 ea | 1/40 | 100 |
+| Mana Powder *(added 2026-12-28)* | 1000 | 1/10 | 100 |
+| Mana Quartz *(added 2026-12-28)* | 1000 | 1/20 | 50 |
+| Managlass *(added 2026-12-28)* | 2000 | 1/40 | 50 |
+| Mana Infused String *(added 2026-12-28)* | 500 | 1/10 | 50 |
+| Mana Pool · Mana Spreaders | 4 ea | 10 | 80 |
+| Generating flora: Endoflame · Hydroangeas *(added 2026-12-28)* | 8 ea | 5 | 80 |
+| Pure Daisy *(added 2026-12-28)* | 8 | 5 | 40 |
+| Petal Apothecary *(added 2026-12-28)* | 2 | 10 | 20 |
+| *After T2, still T1 tokens:* Runic Altar runes (all 16 kinds share ONE cap; made from manasteel) | 16 | 5 | 80 |
+| *After T2:* Runic Altar | 2 | 20 | 40 |
+| *After T2:* Alchemy Catalyst | 2 | 5 | 10 |
+
+> Until 2026-12-28 every petal colour and every rune carried the row's cap (800 and 1,280 tokens for the two rows). What a player submitted per colour or per rune before then counts toward the row's one cap; tokens already paid are kept. The nine rows marked *added* keep "any one lane reaches the threshold alone" true for Magic at T1: each is made with petals, a Pure Daisy or a Mana Pool and nothing staged above T1.
 
 **T2: Ars Nouveau + mana-infused Botania, subtotal 1540**
 
@@ -285,7 +294,7 @@ Every `event.remove` and `event.shaped` (override) call in `kubejs/server_script
 - I.3 (audit Phase 4.1, 2026-04-27): 7 non-gun melee EPIC weapons + 8 EPIC curios recipes removed.
 
 **Section J (Mekanism multi-tools + Refined Obsidian armor)**:
-- J.1: `mekanism:atomic_disassembler`, `mekanism:meka_tool` recipes removed (re-added to T4 with custom recipe in `tier_gated_recipes.js`).
+- J.1: `mekanism:atomic_disassembler`, `mekanism:meka_tool` recipes removed. Neither can be crafted (the T4 Meka-Tool recipe that `tier_gated_recipes.js` added back was removed 2026-12-28).
 - J.2: 4 Refined Obsidian armor pieces recipes removed.
 - J.3 (audit Phase 8.4, 2026-04-27): `cataclysm:mechanical_fusion_anvil` recipe removed (merged with `void_forge`/`infernal_forge`).
 
@@ -311,7 +320,7 @@ Every `event.remove` and `event.shaped` (override) call in `kubejs/server_script
 **Section B (Tech progression workstations)**:
 - B.1: Lodestone re-gated to T4 (chiseled stone bricks + netherite ingot).
 - B.2: Beacon naturally gated (nether star = Wither = T3+).
-- B.3: Mekanism Meka-Tool re-recipe at T4 (alloy_atomic + netherite + configurator + ultimate_control_circuit + reality_progression_token_t4).
+- B.3: (the Mekanism Meka-Tool re-recipe at T4 was removed 2026-12-28: the Meka-Tool has no recipe.)
 - B.4-B.5: Ars Nouveau (T2), Occultism (T3): natural material gate, no override.
 - B.6: Forbidden Arcanus Hephaestus Forge re-recipe at T3 (deorum + obsidian + diamond + dimensional_progression_token_t3).
 - B.7: Mahou Tsukai (T4): natural material + AStages gate, no override.
@@ -1290,7 +1299,7 @@ A one-line summary of each file in `kubejs/server_scripts/` and `kubejs/startup_
 | Script | Role |
 |--------|------|
 | `recipe_audit.js` | Cross-mod tier-skip blocks (Sections A-N): create:mixing, ars:imbuement, mek:enriching/combining/purifying/injecting, F&A clibano, terramity guns/armor, mek tools, theabyss rings + abyss boss armor *(Section K live; TATOS in pack)*, BS dusk_arc / shadow / runic_arc, BS Diopside/Charoite/Horizonite material strip, mech_fusion_anvil. ~67 removals |
-| `tier_gated_recipes.js` | Re-recipe overrides for tier-gated workstations (Hephaestus Forge T3, Meka-Tool T4, RFTools dim builders T4, etc.) + Section E Simply Swords removal list (43 entries post-audit-Phase-3.1) |
+| `tier_gated_recipes.js` | Re-recipe overrides for tier-gated workstations (Hephaestus Forge T3, the Abyss key T3, RFTools dim builders T4, etc.) + Section E Simply Swords removal list (43 entries post-audit-Phase-3.1) |
 | `tier_skip.js` | Retired on 2026-06-01 (B.3). The Rift Keystone recipe moved to the Mythic Forge script (I.6), and the boss-material conversions to a recipe script of their own |
 | `ad_astra_gating.js` | Ad Astra rocket progression (4-tier) + NASA Workbench T4-gate + 4 MekaSuit Mk2 piece recipes (crafting table) |
 | `cooking_conversion.js` | 70 vanilla-recipe → Farmer's Delight cooking conversion |

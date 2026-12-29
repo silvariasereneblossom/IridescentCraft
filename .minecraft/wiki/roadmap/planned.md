@@ -111,7 +111,7 @@ current T2 Blue Skies feels vs the T1 version before committing.
 
 ### Ad Astra Endgame Completion
 - 5 planets and their 6 orbits as Tier 4 content
-- Done (October 2026): rocket workbench locked to Tier 4, a Tier 4 gate on every planet and orbit, the Tier 4 difficulty curve, death penalties, affix rarity clamps, invader bosses on the planets
+- Done (October 2026): rockets locked to Tier 4 (since December 2026 at a crafting table only; the Rocket Workbench is out of the pack), a Tier 4 gate on every planet and orbit, the Tier 4 difficulty curve, death penalties, affix rarity clamps, invader bosses on the planets
 - Remaining: loot tables, space enchantments
 
 ### Config Hot-Reload System

@@ -35,7 +35,7 @@ To submit, use `/icraft codex submit`: it takes the counted items from your main
 You can reach each tier with a single pure playstyle, and hybrids mix freely.
 
 - Engineering: submit bulk metals (capped, 1 token / 100) and milestone machine blocks (Create @ T1 · Thermal @ T2 · Mekanism @ T3). Per-tier subtotals ~580 / 1210 / 2400 (the tables are the *complete* conversion set, with no unlisted long tail).
-- Magic: submit generation/cultivation/ritual reagents (the "ore", capped) and apparatus blocks (the "machines"), never spellcasting (Botania's petals, pools and spreaders @ T1 · Manasteel, Mana Pearls and Ars Nouveau @ T2 · advanced Botania + Occultism + F&A @ T3). A pure Magic player can reach about 920 / 1540 / 2530.
+- Magic: submit generation/cultivation/ritual reagents (the "ore", capped) and apparatus blocks (the "machines"), never spellcasting (Botania's petals, livingrock and livingwood, mana-infused powder, quartz, glass and string, pools, spreaders and its first flowers @ T1 · Manasteel, Mana Pearls and Ars Nouveau @ T2 · advanced Botania + Occultism + F&A @ T3). Petals of every colour share one cap, and so do runes of every kind. A pure Magic player can reach about 620 / 1540 / 2530.
 - Exploration: miniboss/boss first-kill and repeat-kill tokens, non-overworld dimension entry, chest/barrel finds.
 - Combat: boss and miniboss kills, which feed the pool *and* count toward the boss-rush %.
 

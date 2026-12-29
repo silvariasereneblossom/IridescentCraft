@@ -220,7 +220,7 @@ Scorching (formerly Ignition) is the fire-themed weapon affix. It was reworked o
 | Iron's Spells | Magic combat | Crafting + loot |
 | Cataclysm | Signature boss weapons | Cataclysm boss drops |
 | Mahou Tsukai | Ultimate magic combat | Tier 4 crafting |
-| Mekanism | Tech endgame (MekaTool) | Tier 4 crafting |
+| Mekanism | Tech endgame (MekaSuit) | Tier 4 crafting |
 
 ## Class Artifacts (Epic RPG)
 
@@ -311,7 +311,7 @@ It was removed together with ScalingMobs and Improved Mobs when the custom `irid
 
 ## Mekanism Balance
 
-Every machine's RF cost is raised to 2.5x stock. This is the demand-side lever: generator outputs stay stock, and as of ERA 4 the fusion and fission outputs are buffed so reactors carry the late-game load. The Digital Miner recipe needs higher-tier materials. Mekanism tool and armor recipes are removed (MekaTool and MekaSuit stay T4-only through the existing gating).
+Every machine's RF cost is raised to 2.5x stock. This is the demand-side lever: generator outputs stay stock, and as of ERA 4 the fusion and fission outputs are buffed so reactors carry the late-game load. The Digital Miner recipe needs higher-tier materials. The Meka-Tool and the Atomic Disassembler cannot be crafted; the MekaSuit is a Tier 4 recipe.
 
 ERA 4 endgame rebalance (2026-06-06): with machine costs raised, the late-game reactors are the intended answer. Fusion output is buffed x1.5 (energy-per-fusion-fuel up to 15M) and fission output x1.25 (energy-per-fission-fuel up to 1.5M), so building a real reactor pays off. Radiation and meltdowns are both disabled: an over-damaged fission reactor force-shuts-down instead of exploding or irradiating your base, so a fission build can go wrong and still be recovered. The fusion chain, SPS/antimatter, the Digital Miner and the ultimate-tier facilities sit behind the T4 stage, while the intermediate machines that lead up to them stay open so the ramp still feels continuous.
 
