@@ -16,6 +16,15 @@
 //
 // AStages already prevents crafting RS items before Tier 3 via item_gates.js.
 // These recipes just ensure the MATERIALS required are tier-appropriate.
+//
+// THE MANA DIAMOND STAYS in the five magic recipes that ask for one (machine
+// casing, improved processor, controller, disk drive, 4K storage part). Ruling
+// of 2026-12-28 on them: "Same treatment" as the four tier-2 recipes that lost
+// their Mana Diamond (it is made from a diamond, a tier-3 item), unless a
+// recipe is meant for tier 3 or later. All five are: every Refined Storage item
+// is staged tier_3 (gates/astages_restrictions.js, stageMod refinedstorage), so
+// nobody below tier 3 can hold what they make, and a tier-3 player has diamonds.
+// Left as they are, on that reading, for the operator's review.
 // =============================================================================
 
 ServerEvents.recipes(icraft.guard('recipes/refined_storage_dualpath', 'ServerEvents.recipes', event => {

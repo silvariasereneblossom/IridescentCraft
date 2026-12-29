@@ -5,33 +5,24 @@
 // Design Doc: Ad Astra Integration — Recipe Modifications
 //
 // Gates Ad Astra content behind T4 materials:
-//   - Rocket Workbench: Netherite + Mekanism Steel Casing, recipe stage-locked
-//     to tier_4 (gates/astages_restrictions.js, STAGE-GATED RECIPES)
+//   - Rocket Workbench: no recipe (it has nothing left to build, see section A);
+//     hidden in client_scripts/jei_hiding.js
 //   - Jet Suit: Removed entirely (MekaSuit fills this niche)
 //   - Tier 1-4 Rockets: Gated behind progressive planet materials
 // =============================================================================
 
 ServerEvents.recipes(icraft.guard('recipes/ad_astra_gating', 'ServerEvents.recipes', event => {
 
-  // ═══ SECTION A: ROCKET WORKBENCH — Gateway Item ═══
-  // Remove default recipe, replace with T4-gated version.
-  // 2026-10-10: this needed 2x kubejs:reality_progression_token_t4, a legacy
-  // token with no source since the token currency was retired (2026-06-01) --
-  // so the workbench, and with it every rocket, could not be crafted at all.
-  // Operator decision: gate by tier stage. The token slots are gone; the
-  // recipe is locked to tier_4 by its id in gates/astages_restrictions.js.
+  // ═══ SECTION A: ROCKET WORKBENCH — no recipe ═══
+  // The Workbench's four rocket recipes are removed (sections C to F), so it
+  // builds nothing: the rockets are crafting-table recipes. Operator ruling
+  // 2026-12-28: "Hide it." Its own recipe is removed and not replaced (until then
+  // a tier-4 recipe, icraft:nasa_workbench_t4: netherite, steel casings, a steel
+  // block), and the item is hidden in client_scripts/jei_hiding.js. No chest and
+  // no structure of Ad Astra or Ad Astra: More Structures holds one (read from
+  // both jars, 2026-12-28).
   icraft.section('recipes/ad_astra_gating/section-a-rocket-workbench-gateway-item', function () {
   event.remove({ output: 'ad_astra:nasa_workbench' })
-
-  event.shaped('ad_astra:nasa_workbench', [
-    'N N',
-    'CSC',
-    'N N'
-  ], {
-    N: 'minecraft:netherite_ingot',
-    C: 'mekanism:steel_casing',
-    S: 'ad_astra:steel_block'
-  }).id('icraft:nasa_workbench_t4')
   })
 
 
@@ -58,7 +49,8 @@ ServerEvents.recipes(icraft.guard('recipes/ad_astra_gating', 'ServerEvents.recip
   // { output: 'ad_astra:tier_1_rocket' } matched nothing: all four rockets could
   // still be built in the Rocket Workbench from Ad Astra's own materials, past the
   // netherite, Aethersteel and planet stones below. With them gone the Workbench
-  // makes nothing; the rockets are crafting-table recipes.
+  // makes nothing; the rockets are crafting-table recipes (and the Workbench has
+  // no recipe of its own any more, section A).
   icraft.section('recipes/ad_astra_gating/section-c-tier-1-rocket', function () {
   event.remove({ id: 'ad_astra:nasa_workbench/tier_1_rocket_from_nasa_workbench' })
 

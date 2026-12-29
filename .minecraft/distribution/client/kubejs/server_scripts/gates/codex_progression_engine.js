@@ -20,6 +20,8 @@
 //       Each resource has a per-resource lifetime CAP (tracked in
 //       player.persistentData) so a resource can only ever yield its capped
 //       token total.
+//       A row that names a group of items (petals of any colour, runes of any
+//       kind) has ONE cap for the group: CODEX_ROWS.
 //
 //   • Submission mechanic — `/icraft codex submit` scans the player's
 //     inventory, converts eligible materials to the right tier's tokens
@@ -83,6 +85,11 @@ const CODEX_XP_PER_TOKEN = { 1: 2, 2: 4, 3: 8 }   // #69 operator-ratified 2026-
 //     7500/15000/30000; copper·gold·redstone 2500/15000/30000) all apply, so
 //     pure-engineering can close T2 + T3, not just T1. value/per are shared
 //     across tiers (the §2 rate is 1/100 at every tier).
+//
+//   ROW MEMBER  { row }
+//     One of several items that share ONE row of the design table: the tier, the
+//     rate and the lifetime cap are the row's (CODEX_ROWS below), and what a
+//     player submits of any member counts against the one cap.
 //
 // Item IDs verified against TesterLogs/Item Audit/all_items.tsv +
 // the mod jars' en_us.json registries (2026-06-01).
@@ -181,55 +188,77 @@ const CODEX_CONVERSIONS = {
   // drop, botania:gaia_ingot) is DROPPED per the design's non-combat invariant.
   // All IDs jar+audit confirmed 2026-06-01; design → real-ID notes inline.
 
-  // ----- T1 — BOTANIA -----
+  // ----- T1 — BOTANIA — 620 for a tier-1 player (124% of 500); 750 with the rows that wait for tier 2 -----
   // Manasteel and the Mana Pearl are tier 2 (operator ruling 2026-12-28, "Manasteel
-  // tier 2"): their rows are in the T2 table. What a tier-1 player can submit: the
-  // petals and the pool / spreader / Endoflame blocks. The runes, the Runic Altar
-  // and the Alchemy Catalyst are made from manasteel and mana pearls, so they come
-  // after tier 2 and pay T1 tokens then.
-  // Mystical Petals (any colour) — all 16 share one logical resource + cap pool
-  // is impossible across distinct keys, so each colour carries the full row cap
-  // (design "Mystical Petals (any)" 4000 @ 1/80 → 50). Per-colour cap 4000.
-  'botania:white_petal':       { tier: 1, value: 1, per: 80,  cap: 4000 },  // → 50
-  'botania:orange_petal':      { tier: 1, value: 1, per: 80,  cap: 4000 },
-  'botania:magenta_petal':     { tier: 1, value: 1, per: 80,  cap: 4000 },
-  'botania:light_blue_petal':  { tier: 1, value: 1, per: 80,  cap: 4000 },
-  'botania:yellow_petal':      { tier: 1, value: 1, per: 80,  cap: 4000 },
-  'botania:lime_petal':        { tier: 1, value: 1, per: 80,  cap: 4000 },
-  'botania:pink_petal':        { tier: 1, value: 1, per: 80,  cap: 4000 },
-  'botania:gray_petal':        { tier: 1, value: 1, per: 80,  cap: 4000 },
-  'botania:light_gray_petal':  { tier: 1, value: 1, per: 80,  cap: 4000 },
-  'botania:cyan_petal':        { tier: 1, value: 1, per: 80,  cap: 4000 },
-  'botania:purple_petal':      { tier: 1, value: 1, per: 80,  cap: 4000 },
-  'botania:blue_petal':        { tier: 1, value: 1, per: 80,  cap: 4000 },
-  'botania:brown_petal':       { tier: 1, value: 1, per: 80,  cap: 4000 },
-  'botania:green_petal':       { tier: 1, value: 1, per: 80,  cap: 4000 },
-  'botania:red_petal':         { tier: 1, value: 1, per: 80,  cap: 4000 },
-  'botania:black_petal':       { tier: 1, value: 1, per: 80,  cap: 4000 },
-  // Runic Altar runes — 16 elemental/seasonal/sin runes, design "runes" 16 @ 5 → 80.
-  // Per-rune cap 16 (the design cap is the row total; each rune key carries it).
-  'botania:rune_water':        { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_fire':         { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_earth':        { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_air':          { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_spring':       { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_summer':       { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_autumn':       { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_winter':       { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_mana':         { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_lust':         { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_gluttony':     { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_greed':        { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_sloth':        { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_wrath':        { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_envy':         { tier: 1, value: 5, per: 1, cap: 16 },
-  'botania:rune_pride':        { tier: 1, value: 5, per: 1, cap: 16 },
+  // tier 2"): their rows are in the T2 table. The runes, the Runic Altar and the
+  // Alchemy Catalyst are made from manasteel and mana pearls, so they come after
+  // tier 2 and pay T1 tokens then (130 of the 750).
+  // What a tier-1 player can make and hold, 620 in all:
+  //   petals 50 · Mana Pool 40 · Mana Spreader 40 · Endoflame 40                (170)
+  //   livingrock 50 · livingwood 50 · Mana Powder 100 · Mana Quartz 50 ·
+  //   Managlass 50 · Mana Infused String 50                                     (350)
+  //   Petal Apothecary 20 · Pure Daisy 40 · Hydroangeas 40                      (100)
+  // The second and third lines were added 2026-12-28 (on recommendation, for the
+  // operator's review): with one cap for the petal row a tier-1 Magic player reached
+  // 170 of 500, and the Codex says any one lane reaches the threshold alone. Each is
+  // made with petals, a Pure Daisy or a Mana Pool and nothing staged: no manasteel,
+  // no rune, no mob drop that has no farmed source (string: wool in a Mana Pool).
+  // Mystical Petals: ONE row for all 16 colours (design "Mystical Petals (any)",
+  // 4000 @ 1/80 → 50). The rate and the cap are the row's (CODEX_ROWS.petals), and
+  // petals of different colours add up to a unit of 80. Until 2026-12-28 each colour
+  // carried the full row cap: 800 tokens where the design had 50 (ruling "Per row").
+  'botania:white_petal':       { row: 'petals' },
+  'botania:orange_petal':      { row: 'petals' },
+  'botania:magenta_petal':     { row: 'petals' },
+  'botania:light_blue_petal':  { row: 'petals' },
+  'botania:yellow_petal':      { row: 'petals' },
+  'botania:lime_petal':        { row: 'petals' },
+  'botania:pink_petal':        { row: 'petals' },
+  'botania:gray_petal':        { row: 'petals' },
+  'botania:light_gray_petal':  { row: 'petals' },
+  'botania:cyan_petal':        { row: 'petals' },
+  'botania:purple_petal':      { row: 'petals' },
+  'botania:blue_petal':        { row: 'petals' },
+  'botania:brown_petal':       { row: 'petals' },
+  'botania:green_petal':       { row: 'petals' },
+  'botania:red_petal':         { row: 'petals' },
+  'botania:black_petal':       { row: 'petals' },
+  // Runic Altar runes: ONE row for all 16 runes (design "runes", 16 @ 5 → 80;
+  // CODEX_ROWS.runes). Until 2026-12-28 each rune carried the row cap: 1280 for 80.
+  // Runes are made from manasteel, so the row is reached after tier 2.
+  'botania:rune_water':        { row: 'runes' },
+  'botania:rune_fire':         { row: 'runes' },
+  'botania:rune_earth':        { row: 'runes' },
+  'botania:rune_air':          { row: 'runes' },
+  'botania:rune_spring':       { row: 'runes' },
+  'botania:rune_summer':       { row: 'runes' },
+  'botania:rune_autumn':       { row: 'runes' },
+  'botania:rune_winter':       { row: 'runes' },
+  'botania:rune_mana':         { row: 'runes' },
+  'botania:rune_lust':         { row: 'runes' },
+  'botania:rune_gluttony':     { row: 'runes' },
+  'botania:rune_greed':        { row: 'runes' },
+  'botania:rune_sloth':        { row: 'runes' },
+  'botania:rune_wrath':        { row: 'runes' },
+  'botania:rune_envy':         { row: 'runes' },
+  'botania:rune_pride':        { row: 'runes' },
   // Apparatus (blocks).
   'botania:runic_altar':       { tier: 1, value: 20, per: 1, cap: 2 },     // → 40  (Runic Altar)
   'botania:mana_pool':         { tier: 1, value: 10, per: 1, cap: 4 },     // → 40  (Mana Pool)
   'botania:mana_spreader':     { tier: 1, value: 10, per: 1, cap: 4 },     // → 40  (Mana Spreaders)
   'botania:endoflame':         { tier: 1, value: 5,  per: 1, cap: 8 },     // → 40  (Generating flora)
   'botania:alchemy_catalyst':  { tier: 1, value: 5,  per: 1, cap: 2 },     // → 10  (Alchemy Catalyst)
+  // Tier-1 reagents: what a Pure Daisy and a Mana Pool make from plain materials.
+  'botania:livingrock':        { tier: 1, value: 1, per: 40,  cap: 2000 },  // → 50  (Pure Daisy on stone)
+  'botania:livingwood_log':    { tier: 1, value: 1, per: 40,  cap: 2000 },  // → 50  (Pure Daisy on a log)
+  'botania:mana_powder':       { tier: 1, value: 1, per: 10,  cap: 1000 },  // → 100 (pool: sugar, redstone, gunpowder or glowstone; 500 mana)
+  'botania:quartz_mana':       { tier: 1, value: 1, per: 20,  cap: 1000 },  // → 50  (Mana Quartz; pool: quartz, 250 mana)
+  'botania:mana_glass':        { tier: 1, value: 1, per: 40,  cap: 2000 },  // → 50  (Managlass; pool: glass, 150 mana)
+  'botania:mana_string':       { tier: 1, value: 1, per: 10,  cap: 500 },   // → 50  (Mana Infused String; pool: string, 1250 mana)
+  // Tier-1 apparatus: the first three things a Botania garden is built from.
+  'botania:apothecary_default':{ tier: 1, value: 10, per: 1, cap: 2 },     // → 20  (Petal Apothecary)
+  'botania:pure_daisy':        { tier: 1, value: 5,  per: 1, cap: 8 },     // → 40  (Pure Daisy)
+  'botania:hydroangeas':       { tier: 1, value: 5,  per: 1, cap: 8 },     // → 40  (Hydroangeas: the other generating flower made from petals alone)
 
   // ----- T2 — ARS NOUVEAU + mana-infused BOTANIA — subtotal ≈ 1540 -----
   'botania:manasteel_ingot':       { tier: 2, value: 1, per: 50,  cap: 10000 }, // → 200 (a T1 row until 2026-12-28)
@@ -270,6 +299,32 @@ const CODEX_CONVERSIONS = {
   'botania:conjuration_catalyst':       { tier: 3, value: 20, per: 1, cap: 2 },    // → 40   (Conjuration Catalyst — re-tiered T1→T3, Alfheim chain)
 }
 
+// ---- Shared rows: one cap for a group of items (ruling "Per row", 2026-12-28) --
+// A row of the design table that names a group ("Mystical Petals (any)", "runes")
+// has ONE lifetime cap, counted in items over every member, and members add up to
+// a conversion unit (40 white and 40 orange petals are one unit of 80). The count
+// is one saved number per row (codexRowKey).
+//   name  — what the submit report and `/icraft codex balance` call the row
+//   tier / value / per / cap — as in a FIXED-tier entry
+const CODEX_ROWS = {
+  petals: { name: 'Mystical Petals (any colour)', tier: 1, value: 1, per: 80, cap: 4000 },  // → 50
+  runes:  { name: 'Runes (any kind)',             tier: 1, value: 5, per: 1,  cap: 16 },    // → 80
+}
+
+// row id → its member item ids, in the order of CODEX_CONVERSIONS (the order a
+// submission takes them in).
+const CODEX_ROW_MEMBERS = (function () {
+  var members = {}
+  for (var rowId in CODEX_ROWS) members[rowId] = []
+  for (var itemId in CODEX_CONVERSIONS) {
+    var rowOf = CODEX_CONVERSIONS[itemId].row
+    if (!rowOf) continue
+    if (!members[rowOf]) throw new Error('[Codex] ' + itemId + ' names the row "' + rowOf + '", which CODEX_ROWS does not have')
+    members[rowOf].push(itemId)
+  }
+  return members
+})()
+
 // ---- Lane classification (Engineering vs Magic material lanes) -------------
 // CODEX_CONVERSIONS carries no explicit lane field — lane is implicit in the
 // item's namespace. Engineering = vanilla bulk metals + Create/Thermal/Mekanism;
@@ -298,6 +353,29 @@ function codexLaneOf(itemId) {
 function codexCapKey(itemId, tier) {
   const base = 'icraft_codex_sub_' + itemId.replace(/[:\/]/g, '_')
   return tier ? base + '_t' + tier : base
+}
+
+// persistentData key of a shared row's lifetime-submitted count (item units).
+function codexRowKey(rowId) {
+  return 'icraft_codex_row_' + rowId
+}
+
+// How many items a player has submitted against a shared row, all members together.
+// Until 2026-12-28 every member had a count of its own (codexCapKey(itemId)). The
+// first time a row is read for a player those counts are added up and saved as the
+// row's count; from then on only the row's count is read and written. Nothing is
+// given back and nothing is taken: a player who submitted 4000 petals of each of
+// two colours has 8000 against a cap of 4000, keeps the 100 tokens that paid, and
+// the row is complete. The old per-item counts are left where they are. A player
+// with nothing to add up gets no saved number until a submission writes one.
+function codexRowCount(pdata, rowId) {
+  var key = codexRowKey(rowId)
+  if (pdata.contains(key)) return pdata.getInt(key)
+  var members = CODEX_ROW_MEMBERS[rowId]
+  var sum = 0
+  for (var i = 0; i < members.length; i++) sum += pdata.getInt(codexCapKey(members[i]))
+  if (sum > 0) pdata.putInt(key, sum)
+  return sum
 }
 
 // The player's CURRENT transition tier = the lowest tier whose unlock stage is
@@ -369,6 +447,8 @@ function codexSubmit(player, lane) {
 
   // Iterate each conversion entry; sum the matching item across all slots,
   // then consume whole conversion units up to the remaining cap.
+  // row id → true once the row has been converted in this submission
+  const rowsDone = {}
   for (const itemId in CODEX_CONVERSIONS) {
     let conv = CODEX_CONVERSIONS[itemId]
 
@@ -376,6 +456,43 @@ function codexSubmit(player, lane) {
     // so only that lane's materials convert. Bare `submit` (lane undefined)
     // converts everything, exactly as before.
     if (lane && codexLaneOf(itemId) !== lane) continue
+
+    // A member of a shared row: the whole row is converted once, at its first
+    // member, as ONE resource (one count, one cap, units made of any members).
+    if (conv.row) {
+      if (rowsDone[conv.row]) continue
+      rowsDone[conv.row] = true
+      let row = CODEX_ROWS[conv.row]
+      let members = CODEX_ROW_MEMBERS[conv.row]
+      let heldOf = []
+      let rowAvailable = 0
+      for (let m = 0; m < members.length; m++) {
+        heldOf[m] = codexCountItem(player, members[m])
+        rowAvailable += heldOf[m]
+      }
+      if (rowAvailable <= 0) continue
+      anyEligible = true
+
+      let rowAlready = codexRowCount(pdata, conv.row)
+      let rowRemaining = row.cap - rowAlready
+      if (rowRemaining <= 0) { anyCapped = true; continue }
+
+      let rowTokens = Math.floor(Math.min(rowAvailable, rowRemaining) / row.per) * row.value
+      if (rowTokens <= 0) continue
+      let rowConsumed = (rowTokens / row.value) * row.per
+
+      // Take the units from the members in table order.
+      let rowLeft = rowConsumed
+      for (let m = 0; m < members.length && rowLeft > 0; m++) {
+        let takeOf = Math.min(heldOf[m], rowLeft)
+        if (takeOf > 0) { codexTakeItem(player, members[m], takeOf); rowLeft -= takeOf }
+      }
+
+      pdata.putInt(codexRowKey(conv.row), rowAlready + rowConsumed)
+      earned[row.tier] += rowTokens
+      lines.push({ name: row.name, consumed: rowConsumed, tokens: rowTokens, tier: row.tier })
+      continue
+    }
 
     // Resolve the target tier, cap, and per-tier cap key for this entry.
     let targetTier = null, cap = null, capKey = null
@@ -495,6 +612,15 @@ function codexBalance(player) {
     player.tell(Text.gray('  Bulk metals: ').append(Text.green('all tiers cleared (T4), no longer minting')))
   } else {
     player.tell(Text.gray('  Bulk metals mint: ').append(Text.aqua('Tier ' + curTier + ' tokens')).append(Text.gray(' (current transition)')))
+  }
+  // The shared rows, once each: what has been submitted against the row's one cap.
+  for (const rowId in CODEX_ROWS) {
+    let row = CODEX_ROWS[rowId]
+    let done = codexRowCount(player.persistentData, rowId)
+    let rowLine = Text.gray('  ' + row.name + ': ')
+      .append((done >= row.cap ? Text.green : Text.white)(done + ' / ' + row.cap + ' submitted'))
+    if (done >= row.cap) rowLine = rowLine.append(Text.green('  ✔ row complete'))
+    player.tell(rowLine)
   }
   player.tell(Text.gold('═════════════════════'))
 
@@ -755,6 +881,6 @@ ServerEvents.tags('item', icraft.guard('gates/codex_progression_engine', 'Server
 
 console.log('[IridescentCraft] Codex progression engine loaded (/icraft codex submit [engineering|magic] | balance | exchange)')
 console.log('  Thresholds: T1→T2 500 | T2→T3 1000 | T3→T4 2000 (T4 terminal = Ender Dragon)')
-console.log('  Conversion entries (Engineering + Magic): ' + Object.keys(CODEX_CONVERSIONS).length)
+console.log('  Conversion entries (Engineering + Magic): ' + Object.keys(CODEX_CONVERSIONS).length + ' items, ' + Object.keys(CODEX_ROWS).length + ' of the rows shared by a group (one cap each)')
 console.log('  Bulk metals are CONTEXTUAL — mint the player\'s current transition tier (per-tier caps)')
 console.log('  #69 token→XP exchange (T4-gated): ' + CODEX_XP_PER_TOKEN[1] + '/' + CODEX_XP_PER_TOKEN[2] + '/' + CODEX_XP_PER_TOKEN[3] + ' XP per T1/T2/T3 token')

@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "a04b41ebe",
+    "generated_from":  "b93c8beb",
     "roots":  [
                   "kubejs",
                   "config",
@@ -3256,12 +3256,12 @@
                                                                                     "size":  1961
                                                                                 },
                   "config/heracles/quests/exploration/exp_t3_deep_dimensions.json":  {
-                                                                                         "sha256":  "3f779f2cdfa07481300dd9beb0818a39fff51b39141671eeae21349db3578d2a",
-                                                                                         "size":  2127
+                                                                                         "sha256":  "6a3f6aaa778c546f73c1618c58c367d60b8546352661d57f57e29563b2a52237",
+                                                                                         "size":  2402
                                                                                      },
                   "config/heracles/quests/exploration/exp_t4_final_frontiers.json":  {
-                                                                                         "sha256":  "3884c10ec14a6e9ca68e7f0335f90da33eea80eeb6e8b69da28391181c4e6ccf",
-                                                                                         "size":  1568
+                                                                                         "sha256":  "06187b1513cdb135936d3e1cb8db77a84a6a787c923be6d7e05f6ce284886c88",
+                                                                                         "size":  1477
                                                                                      },
                   "config/heracles/quests/groups.txt":  {
                                                             "sha256":  "c90d26651860be47ce2cd26c0817382c24e6964ac4405c8318b35350a0ba7b1a",
@@ -3296,8 +3296,8 @@
                                                                                     "size":  1762
                                                                                 },
                   "config/heracles/quests/magic/mag_submit.json":  {
-                                                                       "sha256":  "4ed24a921d2c99a8def8bb133af7d17c2523833b4cfd6ff30f3f5d1b8ceac5e3",
-                                                                       "size":  1570
+                                                                       "sha256":  "b536b39df348fb6bf437f7354f4db5c7dcbba79d3a89a29a3dff5a395ca9d1a9",
+                                                                       "size":  1648
                                                                    },
                   "config/heracles/quests/main/first_blood.json":  {
                                                                        "sha256":  "18c572ac3d03a2d752cd2357ab6acb7121e89d23a9b9c4f9510524de3fc3feb9",
@@ -3460,8 +3460,8 @@
                                                                                                   "size":  1287
                                                                                               },
                   "config/heracles/quests/overworld_foundations/ovf_botania_pool.json":  {
-                                                                                             "sha256":  "ecfd7b9787fc245f742853768f0822e7c9912dcb8d698615c1a5e6c5ff544af7",
-                                                                                             "size":  1176
+                                                                                             "sha256":  "295a6af2bce5adbcd83ed6f203227a5c85fb90f877f6a6bc4025546e011f0567",
+                                                                                             "size":  1224
                                                                                          },
                   "config/heracles/quests/overworld_foundations/ovf_botania_runic_altar.json":  {
                                                                                                     "sha256":  "095893ccc8353e68bb362401243d96a99e71379b20ce5eb5a1d649bebe205ebf",
@@ -5984,8 +5984,8 @@
                                                                        "size":  4157
                                                                    },
                   "kubejs/client_scripts/jei_hiding.js":  {
-                                                              "sha256":  "3942d05e7ab90ade12e0081c8dcf3b9b7aca73c244643ecc78dfacf01f14d7ef",
-                                                              "size":  5340
+                                                              "sha256":  "3ebebd6e6423ad654ef69db2534296704007279dafcd81efe8a1801cc1290470",
+                                                              "size":  5811
                                                           },
                   "kubejs/client_scripts/mekasuit_mk2_tooltip.js":  {
                                                                         "sha256":  "1c8bd6187ee451611be597fd48d9dab103f27bf9db6762db189ff73eabf629e8",
@@ -6012,8 +6012,8 @@
                                                           "size":  329
                                                       },
                   "kubejs/config/icraft/live/expected.json":  {
-                                                                  "sha256":  "bdf62a0e6dad7a88e75bf11c1fb944baee38c9a21c30d37759acf963f8f0e25e",
-                                                                  "size":  50581
+                                                                  "sha256":  "613d04dd0887ff1c1782df0dee6355b2f3ef2a7879ce966fdd8beeb4c9d49787",
+                                                                  "size":  50638
                                                               },
                   "kubejs/config/icraft/registry/bosses.json":  {
                                                                     "sha256":  "c39f25238fb0d45fbf838aef9c726b6b56730d7c4294a61a9096ca9d20722361",
@@ -7500,16 +7500,16 @@
                                                                       "size":  4168
                                                                   },
                   "kubejs/server_scripts/gates/astages_restrictions.js":  {
-                                                                              "sha256":  "120bdada816a01d7abbf271e629476513890a09220578d29732dee4b0c3ca876",
-                                                                              "size":  32074
+                                                                              "sha256":  "57629767c5f3bdbeb230c7feb739f15bd5188b8bc1c7eca634c5533bb405e20f",
+                                                                              "size":  32337
                                                                           },
                   "kubejs/server_scripts/gates/codex_boss_rush.js":  {
                                                                          "sha256":  "98fa463d5068213a39839599461030eb36a7c217568cf63df939f58fe5475bff",
                                                                          "size":  25231
                                                                      },
                   "kubejs/server_scripts/gates/codex_progression_engine.js":  {
-                                                                                  "sha256":  "6b15d284a39aad0e8b64da8e6a48c572aa76760466d330f06dd16ec80c49b6fe",
-                                                                                  "size":  44822
+                                                                                  "sha256":  "447e4ee4bbb60beab2bda61fd3f49148164d791f1a3f98b3a3064af229650ae6",
+                                                                                  "size":  51223
                                                                               },
                   "kubejs/server_scripts/gates/milestone_detection.js":  {
                                                                              "sha256":  "25c6f358d0196c933ca9b1e8f0afb0259ce6596f8ff5ce66b3652027a98b132e",
@@ -7780,8 +7780,8 @@
                                                                            "size":  5694
                                                                        },
                   "kubejs/server_scripts/recipes/ad_astra_gating.js":  {
-                                                                           "sha256":  "e4fd02490852e254c900e65784e9b51dd87ac40a1d33094d76e1878b894c8a2a",
-                                                                           "size":  13209
+                                                                           "sha256":  "b78ec9cd43e6536705cfa1a9612aa004b779ad96986a04d4c340b7195ecf4a67",
+                                                                           "size":  13103
                                                                        },
                   "kubejs/server_scripts/recipes/boss_material_processing.js":  {
                                                                                     "sha256":  "22f8234379e1d340de6cb1455400fc16650f34a7798aad87987cc1efb063c2b8",
@@ -7820,12 +7820,12 @@
                                                                                   "size":  2603
                                                                               },
                   "kubejs/server_scripts/recipes/recipe_audit.js":  {
-                                                                        "sha256":  "b0b5e95c4173f253edd215e067c072a5d2069041db00b4793fc94155a5edb4a8",
-                                                                        "size":  29100
+                                                                        "sha256":  "3c31c2b1f4d6a10dff99d1be7b45177bead77cd3ccc40906885e8eb889c47a54",
+                                                                        "size":  29245
                                                                     },
                   "kubejs/server_scripts/recipes/refined_storage_dualpath.js":  {
-                                                                                    "sha256":  "50955a494d66d7f28d8d6b49ba1df24c6c7003ab1b0d79c532388a5a5d286c25",
-                                                                                    "size":  16875
+                                                                                    "sha256":  "8c45289e23a5786238975e10451db4acad1b0a25f2d9c8087e26203ffea83346",
+                                                                                    "size":  17500
                                                                                 },
                   "kubejs/server_scripts/recipes/staff_wand_recipes.js":  {
                                                                               "sha256":  "41a63ee894ddd2e61e536d5c9b1284645f4419329fb8bc6a56bd0ae69f5d721d",
@@ -7840,8 +7840,8 @@
                                                                                  "size":  1676
                                                                              },
                   "kubejs/server_scripts/recipes/tier_gated_recipes.js":  {
-                                                                              "sha256":  "11274879b3212db9dd432291ebf07412486de24cabb6b4fe37dd5ebf7876c18d",
-                                                                              "size":  36238
+                                                                              "sha256":  "8117d28897ef1890efe14f5b06db1a9ddfb8da2792630f0233999fc3a7dc80b8",
+                                                                              "size":  37929
                                                                           },
                   "kubejs/server_scripts/recipes/waystone_recipes.js":  {
                                                                             "sha256":  "a4e837ed530ba2234647642baecf1321ee9f8ed5dcec2def07ffe0f5f3f3e441",
@@ -8752,7 +8752,7 @@
                                                                 "size":  353
                                                             },
                   "mods/.index/iridescent-codex.pw.toml":  {
-                                                               "sha256":  "cdbe1696d83c6bc1b895ae1842940e9c91ee954468b4586e54faba83b6f87942",
+                                                               "sha256":  "023e8e3fabe92aee5f4669cc983540b5ed46acf6f93d8a6dcabdc7edc4089ef4",
                                                                "size":  348
                                                            },
                   "mods/.index/iridescent-difficulty.pw.toml":  {

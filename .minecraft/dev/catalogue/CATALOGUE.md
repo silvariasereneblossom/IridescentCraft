@@ -10,7 +10,7 @@ How this file is made and checked: `.minecraft/dev/catalogue/README.md`.
 | Script type | Scripts | Registrations | Sections | Features |
 |---|---|---|---|---|
 | startup | 27 | 27 | 26 | 4 |
-| server | 166 | 341 | 241 | 31 |
+| server | 166 | 341 | 242 | 31 |
 | client | 15 | 10 | 0 | 1 |
 
 The counts are those of the canonical tree. Not in every distribution: `server:validate_recipe_removals.js` (not in server_distribution/kubejs, distribution/client/kubejs), `client:attribute_tooltips.js` (not in server_distribution/kubejs), `client:sync_status_warning.js` (not in server_distribution/kubejs), `client:terramity_unholy_lance_tooltip.js` (not in server_distribution/kubejs). The registrations the
@@ -2024,7 +2024,7 @@ own one-shot `global._*` flags.
 
 - place 141 of 166
 - events: `ServerEvents.recipes`
-- sections: 18
+- sections: 19
 - reads: `icraft.guard` of `00_icraft_guard.js` (load), `icraft.section` of `00_icraft_guard.js`
 
 ### `recipes/waystone_recipes.js`

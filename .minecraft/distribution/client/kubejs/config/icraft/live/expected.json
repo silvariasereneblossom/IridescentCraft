@@ -618,6 +618,7 @@
     "recipes/tier_gated_recipes/section-i.9-iss-mana-ring-t2",
     "recipes/tier_gated_recipes/section-i.10-disenchanting-disenchanter-t1",
     "recipes/tier_gated_recipes/section-i.11-torchmaster-megatorch-t1",
+    "recipes/tier_gated_recipes/section-l-abyss-key-t3",
     "recipes/tier_gated_recipes/section-j-compass-of-return"
    ],
    "recipes/waystone_recipes@ServerEvents.recipes": [

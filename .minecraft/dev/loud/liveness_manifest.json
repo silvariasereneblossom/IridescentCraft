@@ -2604,6 +2604,10 @@
      "of": "recipes/tier_gated_recipes@ServerEvents.recipes"
     },
     {
+     "name": "recipes/tier_gated_recipes/section-l-abyss-key-t3",
+     "of": "recipes/tier_gated_recipes@ServerEvents.recipes"
+    },
+    {
      "name": "recipes/tier_gated_recipes/section-j-compass-of-return",
      "of": "recipes/tier_gated_recipes@ServerEvents.recipes"
     },

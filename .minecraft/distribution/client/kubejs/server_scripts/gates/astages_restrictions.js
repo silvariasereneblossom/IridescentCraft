@@ -519,8 +519,8 @@ function registerStageRestrictions() {
   //  Aether. The Aether itself is gated at tier_4 since 2026-10-16 (registry
   //  tier 4); the Aethersteel ore and item restrictions in this file stay.)
   // The End, and the five Ad Astra planets (post-T4 endgame: all five require
-  // the tier_4 stage, belt-and-suspenders with the recipe gating on the Rocket
-  // Workbench and the rocket tiers themselves).
+  // the tier_4 stage, belt-and-suspenders with the tier-4 materials of the
+  // rocket recipes themselves).
   stageTierDimensions(4)
 
   // =========================================================================
@@ -562,6 +562,8 @@ function registerStageRestrictions() {
   //     had no source since the token currency was retired (2026-06-01), so
   //     they could not be crafted by anyone: the Ad Astra rocket workbench and
   //     the Dragon Summoning Crystal, the only way to start the dragon fight.
+  //     (The rocket workbench has no recipe at all since 2026-12-28: it builds
+  //     nothing, ruling "Hide it". Its id is off the tier_4 list below.)
   //
   // The token slot is gone from each recipe (operator decision 2026-10-10:
   // gate by tier stage); the gate is the player's stage instead. Last on
@@ -570,7 +572,9 @@ function registerStageRestrictions() {
   try {
     stageCraftingRecipes('tier_3', [
       'icraft:hephaestus_forge_t3',       // recipes/tier_gated_recipes.js B.6
-      'icraft:reforging_table_t3'         // recipes/tier_gated_recipes.js F
+      'icraft:reforging_table_t3',        // recipes/tier_gated_recipes.js F
+      'icraft:abyss_portal_activator_t3', // recipes/tier_gated_recipes.js L (the Abyss key without Loran)
+      'icraft:unstable_obsidian_t3'       // recipes/tier_gated_recipes.js L (its portal frame)
     ], 'modpack/recipe')
     stageCraftingRecipes('tier_4', [
       'icraft:netherite_ingot_t4',        // recipes/tier_gated_recipes.js A.6
@@ -579,7 +583,6 @@ function registerStageRestrictions() {
       'icraft:augmenting_table_t4',       // recipes/tier_gated_recipes.js F
       'minecraft:end_crystal',            // vanilla recipe, no longer removed (D)
       'icraft:dragon_summoning_crystal',  // end/dragon_exploration_gate.js
-      'icraft:nasa_workbench_t4',         // recipes/ad_astra_gating.js A
       'progressivebosses:corrupted_soul_sand_3' // the Ultimate Wither's block (recipes/tier_gated_recipes.js G.2; ruled 2026-10-14)
     ], 'modpack/recipe')
   } catch (e) {

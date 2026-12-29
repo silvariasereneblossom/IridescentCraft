@@ -4717,7 +4717,7 @@
       "codex-submit"
      ],
      "ownSlots": 0,
-     "names": 21,
+     "names": 25,
      "reads": [
       {
        "name": "icraft.core",
@@ -8693,7 +8693,7 @@
        "name": "recipes/tier_gated_recipes"
       }
      ],
-     "sections": 18,
+     "sections": 19,
      "ownSlots": 0,
      "names": 0,
      "reads": [

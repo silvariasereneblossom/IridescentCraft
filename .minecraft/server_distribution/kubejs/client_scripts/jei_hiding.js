@@ -49,6 +49,14 @@ JEIEvents.hideItems(icraft.guard('jei_hiding', 'JEIEvents.hideItems', event => {
   event.hide('terramity:glass_ring')
   event.hide('terramity:daemonium_glass_ring')
 
+  // Mekanism's Meka-Tool and Ad Astra's Rocket Workbench (operator rulings 4
+  // and 5, 2026-12-28: "Remove" and "Hide it"). Neither has a recipe (the
+  // Meka-Tool: recipes/recipe_audit.js J; the Workbench: recipes/ad_astra_gating.js
+  // A, its four rocket recipes went 2026-12-28) and neither is in any loot table.
+  // The rockets are crafting-table recipes; the MekaSuit is not touched.
+  event.hide('mekanism:meka_tool')
+  event.hide('ad_astra:nasa_workbench')
+
   // Mutant Monsters (2026-05-14) -- strip all crafted/drop items from
   // JEI. Drops zeroed via icraft_mm_overrides datapack; recipes removed
   // in server_scripts/recipes/strip_mutant_monsters.js. Spawn eggs kept

@@ -170,11 +170,11 @@ ServerEvents.recipes(icraft.guard('recipes/tier_gated_recipes', 'ServerEvents.re
     A:'mekanism:alloy_atomic', U:'mekanism:ultimate_control_circuit'
   }).id('icraft:mekasuit_boots_t4')
 
-  event.remove({ id: 'mekanism:meka_tool' })
-  event.shaped('mekanism:meka_tool', ['ANA','ACA',' U '], {
-    A:'mekanism:alloy_atomic', N:'minecraft:netherite_ingot',
-    C:'mekanism:configurator', U:'mekanism:ultimate_control_circuit'
-  }).id('icraft:meka_tool_t4')
+  // (No Meka-Tool recipe. Until 2026-12-28 this section put one back at tier 4,
+  //  icraft:meka_tool_t4, though recipes/recipe_audit.js section J removes the
+  //  Meka-Tool as an overpowered multi-tool. Operator ruling 2026-12-28: "Remove".
+  //  The tool cannot be crafted; it is hidden in client_scripts/jei_hiding.js.
+  //  The four MekaSuit recipes above stay.)
 
   // B.4-B.5: Ars Nouveau (T2), Occultism (T3) — natural material fit, no changes
   // B.7: Mahou Tsukai (T4) — AStages + natural material gate, no changes
@@ -674,6 +674,31 @@ ServerEvents.recipes(icraft.guard('recipes/tier_gated_recipes', 'ServerEvents.re
     R: 'minecraft:redstone_block',
     G: 'minecraft:gold_block'
   }).id('icraft:megatorch_t1')
+  })
+
+
+  // ═══ SECTION L: THE ABYSS KEY → T3 ═══
+  // The Abyss is a tier-3 dimension and Drakara, a name on the tier-3 boss rush,
+  // stands in it. Its portal takes an Abyss Portal Activator (theabyss:the_abyss)
+  // and a frame of Unstable Obsidian, and the mod's two recipes both take Loran,
+  // which is mined only in the End (tier 4) and in the Abyss itself: a tier-3
+  // player could not get in. Operator ruling 2026-12-28: "Tier 3 recipe for the
+  // key." These two are ADDED; the mod's Loran recipes stay for whoever has Loran.
+  // Ingredients (on recommendation, for the operator's review): the diamond is the
+  // tier-3 material, as in the Hephaestus Forge and the tier-3 wings; nothing here
+  // is staged above tier 3. Both are locked to tier_3 by recipe id
+  // (gates/astages_restrictions.js, STAGE-GATED RECIPES).
+  icraft.section('recipes/tier_gated_recipes/section-l-abyss-key-t3', function () {
+  // Activator: the mod's shape (4 Loran over a stick), with 3 diamonds and a
+  // crying obsidian where the Loran was.
+  event.shaped('theabyss:the_abyss', ['DCD',' S ',' D '], {
+    D:'minecraft:diamond', C:'minecraft:crying_obsidian', S:'minecraft:stick'
+  }).id('icraft:abyss_portal_activator_t3')
+  // Frame: the mod's shape and yield (2), an Ender Pearl where each Loran was.
+  // A portal frame is 10 blocks: 20 obsidian, 20 pearls, 5 crying obsidian.
+  event.shaped('2x theabyss:unstable_obsidian', ['OPO','PCP','OPO'], {
+    O:'minecraft:obsidian', P:'minecraft:ender_pearl', C:'minecraft:crying_obsidian'
+  }).id('icraft:unstable_obsidian_t3')
   })
 
 

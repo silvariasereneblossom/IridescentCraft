@@ -439,6 +439,8 @@ ServerEvents.recipes(icraft.guard('recipes/recipe_audit', 'ServerEvents.recipes'
 
   // ═══ SECTION J: MEKANISM TOOL & ARMOR REMOVAL ═══
   // Remove Atomic Disassembler and Meka-Tool (overpowered multi-tools).
+  // Neither has another recipe: the tier-4 Meka-Tool recipe that
+  // recipes/tier_gated_recipes.js added back was removed 2026-12-28 (ruling).
   // MekaSuit recipes are KEPT — they feed into MekaSuit Mk2 progression.
 
   // J.1: Multi-tools
