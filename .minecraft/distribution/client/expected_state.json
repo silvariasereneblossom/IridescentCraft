@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "87ff73b53",
+    "generated_from":  "a04b41ebe",
     "roots":  [
                   "kubejs",
                   "config",
@@ -4316,8 +4316,8 @@
                                                                            "size":  2675
                                                                        },
                   "config/paxi/datapacks/icraft_worldgen_overrides.zip":  {
-                                                                              "sha256":  "6ac443d4c010441c81667aa3ea9d3043a4b4d79bcab88b237592ab97d2a23740",
-                                                                              "size":  8487
+                                                                              "sha256":  "b353183b864d6c228c9f908333951ce697285926c6849c776d97314f12a05139",
+                                                                              "size":  8244
                                                                           },
                   "config/paxi/datapacks/keepinventory_datapack.zip":  {
                                                                            "sha256":  "b27d333d9b9e7891475ad05fd1fdd691612d4f2a0cd8e95985d7bc362ded3d68",

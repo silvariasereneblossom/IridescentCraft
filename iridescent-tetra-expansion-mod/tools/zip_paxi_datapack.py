@@ -57,7 +57,7 @@ DATAPACKS = [
     # added 2026-12-28: hand-maintained until then. Source and the three loaded
     # zips held the same 21 files that day, equal as JSON (the zips' copies had
     # CRLF line ends, the source LF). First packed for the Cherry River Valley
-    # in village_animals.json and the minecraft:village structure tag.
+    # in village_animals.json.
     "icraft_worldgen_overrides",
 ]
 

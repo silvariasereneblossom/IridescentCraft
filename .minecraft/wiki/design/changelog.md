@@ -24,7 +24,7 @@ For where systems stand today, see the [Master Design Document](master.md) and t
 - **A unique bow's bonus applies to its own arrows only**, not to snowballs, potions or spells cast while holding it.
 - **The Orechid no longer makes diamond ore, and the Orechid Ignem no ancient debris.**
 - **Four When Dungeons Arise treasure maps lead somewhere.** They were blank.
-- **Cows and chickens spawn in the Cherry River Valley**, and the pack's cherry villages count as villages for anything that looks for one.
+- **Cows and chickens spawn in the Cherry River Valley.**
 - **Derelict Towers of the Wild stand closer together in newly generated land.**
 - **Ender Displacement no longer moves you into a wall or over the void.**
 - **Onyx weapons strengthen spell summons too**, not only tamed animals.
