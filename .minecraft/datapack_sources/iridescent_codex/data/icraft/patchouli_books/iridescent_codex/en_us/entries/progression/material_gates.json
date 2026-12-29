@@ -14,7 +14,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Every Material Is Capped$()$(br2)Each material banks tokens only up to its cap, so a pure builder or cultivator reaches the threshold by working the whole tier's list instead of spamming one resource.$(br2)Run $(bold)/icraft codex balance$() to see which caps you've already filled."
+      "text": "$(bold)Every Material Is Capped$()$(br2)Each material banks tokens only up to its cap, so a pure builder or cultivator reaches the threshold by working the whole tier's list instead of spamming one resource.$(br2)Mystical Petals share one cap across all sixteen colours, and runes one cap across all sixteen kinds: $(bold)/icraft codex balance$() shows how far each is filled."
     },
     {
       "type": "patchouli:text",

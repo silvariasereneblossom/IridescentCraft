@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Role in the pack:$() Your first mana system. Petals, pools and spreaders are its Tier 1 half; Manasteel comes with Tier 2. The Orechid cannot skip tiers: it makes no Diamond Ore, and the Orechid Ignem no Ancient Debris.$(br2)$(bold)In IridescentCraft:$() Faefolk's Nature Magic racial gives Botania mana tools +15% effectiveness. Submit mana reagents and apparatus with $(bold)/icraft codex submit$() to bank Magic-lane tokens."
+      "text": "$(bold)Role in the pack:$() Your first mana system. Petals, livingrock, livingwood, pools and spreaders are its Tier 1 half; Manasteel comes with Tier 2. The Orechid cannot skip tiers: it makes no Diamond Ore, and the Orechid Ignem no Ancient Debris.$(br2)$(bold)In IridescentCraft:$() Faefolk's Nature Magic racial gives Botania mana tools +15% effectiveness. Submit mana reagents and apparatus with $(bold)/icraft codex submit$() to bank Magic-lane tokens."
     },
     {
       "type": "patchouli:text",

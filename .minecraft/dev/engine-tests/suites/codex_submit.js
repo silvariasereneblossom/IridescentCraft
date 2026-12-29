@@ -110,6 +110,132 @@ T_run('codex submit: a material pays the token of the tier that lets a player ho
   ok(cx_given(gardener) === '1 ' + CX.T1, '80 petals of a colour still pay one tier-1 token (' + cx_given(gardener) + ')')
 })
 
+// ---- shared rows (ruling "Per row", 2026-12-28) ------------------------------------
+// The petal row and the rune row have ONE lifetime cap each, counted over every member.
+// Until then each colour and each rune carried the row cap: against that script the
+// checks of the next four blocks fail (two colours paid 100 tokens, two runes 160).
+var CX_ROW_PETALS = 'icraft_codex_row_petals', CX_ROW_RUNES = 'icraft_codex_row_runes'
+var cx_count_told = function (p, part) { return String(A.told(p)).split(part).length - 1 }
+
+T_run('codex rows: petals of any colour share one cap of 4000', function () {
+  var p = T_newPlayer('Florist')
+  cx_put(p, 0, 'botania:orange_petal', 2400); cx_put(p, 1, 'botania:white_petal', 2400)
+  cx_put(p, 36, 'botania:red_petal', 64)                      // an armour slot: not counted
+  var result = Number(codexSubmit(p))
+  ok(result === 1 && cx_given(p) === '50 ' + CX.T1, '2400 white and 2400 orange petals against ONE cap of 4000: 50 tokens, not 60 (given: ' + cx_given(p) + ')')
+  ok(cx_row(p, [0, 1, 36]) === '0:800 1:0 36:64', 'taken in the table\'s order: every white petal, 1600 of the orange, the armour slot untouched (' + cx_row(p, [0, 1, 36]) + ')')
+  ok(cx_saved(p, CX_ROW_PETALS) === 4000, 'the row\'s count is 4000 (' + cx_saved(p, CX_ROW_PETALS) + ')')
+  ok(cx_saved(p, 'icraft_codex_sub_botania_white_petal') === 0 && cx_saved(p, 'icraft_codex_sub_botania_orange_petal') === 0, 'no count per colour is written any more')
+  ok(cx_count_told(p, 'Mystical Petals (any colour)') === 1 && cx_told(p, '4000× ') && cx_told(p, '+50 T1 tokens'), 'the report names the row once, with 4000 taken for 50 tokens')
+  A.clearTold(p)
+  var again = Number(codexSubmit(p))
+  ok(again === 0 && cx_n(p, 0) === 800 && cx_given(p) === '50 ' + CX.T1 && cx_told(p, 'already at its submission cap'), 'the row is at its cap: the 800 left are not taken, whatever their colour (returned ' + again + ')')
+  A.clearTold(p)
+  codexBalance(p)
+  ok(cx_count_told(p, 'Mystical Petals (any colour)') === 1 && cx_told(p, '4000 / 4000 submitted') && cx_told(p, 'row complete'), 'balance shows the petal row once, complete')
+  ok(cx_count_told(p, 'Runes (any kind)') === 1 && cx_told(p, '0 / 16 submitted'), 'and the rune row once, at 0 of 16')
+})
+
+T_run('codex rows: colours add up to a unit, and a remainder stays', function () {
+  var p = T_newPlayer('Posy')
+  cx_put(p, 0, 'botania:white_petal', 40); cx_put(p, 1, 'botania:black_petal', 39)
+  ok(Number(codexSubmit(p)) === 0 && cx_row(p, [0, 1]) === '0:40 1:39' && cx_given(p) === '', '79 petals of two colours are short of a unit of 80: nothing is taken')
+  ok(p.persistentData.contains(CX_ROW_PETALS) === false, 'and no count is saved for a row that took nothing')
+  cx_put(p, 2, 'botania:lime_petal', 90)
+  codexSubmit(p)
+  ok(cx_given(p) === '2 ' + CX.T1 && cx_row(p, [0, 1, 2]) === '0:0 1:9 2:0', '169 petals of three colours: two units, 160 taken in the table\'s order (white, lime, black), 9 stay (' + cx_given(p) + '; ' + cx_row(p, [0, 1, 2]) + ')')
+  ok(cx_saved(p, CX_ROW_PETALS) === 160, 'the row\'s count is 160 (' + cx_saved(p, CX_ROW_PETALS) + ')')
+})
+
+T_run('codex rows: runes of any kind share one cap of 16', function () {
+  var p = T_newPlayer('Scribe')
+  cx_put(p, 0, 'botania:rune_fire', 10); cx_put(p, 1, CX.RUNE, 10); cx_put(p, 2, 'botania:rune_pride', 10)
+  codexSubmit(p, 'magic')
+  ok(cx_given(p) === '80 ' + CX.T1, '30 runes of three kinds against ONE cap of 16: 80 tokens, not 150 (given: ' + cx_given(p) + ')')
+  ok(cx_row(p, [0, 1, 2]) === '0:4 1:0 2:10', 'taken in the table\'s order: the 10 water runes, 6 fire runes, no pride rune (' + cx_row(p, [0, 1, 2]) + ')')
+  ok(cx_saved(p, CX_ROW_RUNES) === 16 && cx_saved(p, 'icraft_codex_sub_botania_rune_water') === 0, 'the row\'s count is 16, none per rune')
+  codexSubmit(p, 'engineering')
+  ok(cx_given(p) === '80 ' + CX.T1 && cx_n(p, 2) === 10, 'the Engineering lane does not take a rune')
+})
+
+T_run('codex rows: what was submitted per colour and per rune before is added up, once', function () {
+  // a player of the old script: 800 white and 1600 orange petals submitted (10 + 20 tokens paid then)
+  var p = T_newPlayer('Veteran')
+  p.persistentData.putInt('icraft_codex_sub_botania_white_petal', 800)
+  p.persistentData.putInt('icraft_codex_sub_botania_orange_petal', 1600)
+  p.persistentData.putInt('icraft_codex_sub_botania_rune_water', 5)
+  cx_put(p, 10, CX.T1, 30)                                    // the tokens those paid
+  codexBalance(p)
+  ok(cx_told(p, '2400 / 4000 submitted') && cx_told(p, '5 / 16 submitted'), 'balance adds the old counts up: 2400 of 4000 petals, 5 of 16 runes')
+  ok(cx_saved(p, CX_ROW_PETALS) === 2400 && cx_saved(p, CX_ROW_RUNES) === 5, 'and saves them as the rows\' counts (' + cx_saved(p, CX_ROW_PETALS) + ', ' + cx_saved(p, CX_ROW_RUNES) + ')')
+  ok(cx_saved(p, 'icraft_codex_sub_botania_white_petal') === 800 && cx_saved(p, 'icraft_codex_sub_botania_orange_petal') === 1600, 'the old counts are left as they were')
+  ok(cx_n(p, 10) === 30 && cx_given(p) === '', 'no token is taken and none is given')
+  cx_put(p, 0, 'botania:pink_petal', 2400)
+  codexSubmit(p)
+  ok(cx_given(p) === '20 ' + CX.T1 && cx_n(p, 0) === 800, '2400 pink petals with 1600 of the cap left: 1600 taken for 20 tokens (' + cx_given(p) + ', left ' + cx_n(p, 0) + ')')
+  ok(cx_saved(p, CX_ROW_PETALS) === 4000, 'the row is at 4000')
+  // the old counts changing later (they cannot: nothing writes them) would not be added twice
+  p.persistentData.putInt('icraft_codex_sub_botania_white_petal', 4000)
+  A.clearTold(p)
+  codexBalance(p)
+  ok(cx_told(p, '4000 / 4000 submitted') && cx_saved(p, CX_ROW_PETALS) === 4000, 'the adding-up happens once: the saved row count is what is read from then on')
+
+  // over the cap already: 4000 of each of two colours, 16 of each of two runes (100 + 160 tokens paid then)
+  var rich = T_newPlayer('Magnate')
+  rich.persistentData.putInt('icraft_codex_sub_botania_white_petal', 4000)
+  rich.persistentData.putInt('icraft_codex_sub_botania_black_petal', 4000)
+  rich.persistentData.putInt('icraft_codex_sub_botania_rune_water', 16)
+  rich.persistentData.putInt('icraft_codex_sub_botania_rune_envy', 16)
+  for (var s = 20; s <= 23; s++) cx_put(rich, s, CX.T1, 64)   // 256 of the 260 tokens, still held
+  cx_put(rich, 0, 'botania:red_petal', 80); cx_put(rich, 1, 'botania:rune_mana', 2)
+  A.clearTold(rich)
+  var result = Number(codexSubmit(rich))
+  ok(result === 0 && cx_row(rich, [0, 1]) === '0:80 1:2' && cx_given(rich) === '' && cx_told(rich, 'already at its submission cap'), 'both rows are complete: a third colour and a third rune are not taken')
+  ok(cx_row(rich, [20, 21, 22, 23]) === '20:64 21:64 22:64 23:64', 'the tokens the old caps paid are not taken back (' + cx_row(rich, [20, 21, 22, 23]) + ')')
+  ok(cx_saved(rich, CX_ROW_PETALS) === 8000 && cx_saved(rich, CX_ROW_RUNES) === 32, 'the rows\' counts are the sums, 8000 and 32, above their caps')
+  A.clearTold(rich)
+  codexBalance(rich)
+  ok(cx_told(rich, '8000 / 4000 submitted') && cx_told(rich, '32 / 16 submitted') && cx_count_told(rich, 'row complete') === 2, 'balance shows both rows complete')
+  ok(!cx_has(rich, 'tier_2') && cx_n(rich, 20) === 64, '256 tokens are short of 500: no tier is bought, nothing is spent')
+})
+
+T_run('codex tables: what the Magic lane can reach, tier by tier', function () {
+  // Read from the engine's own tables. A tier-1 row made from manasteel or mana pearls (tier_2 stage) is
+  // reached after tier 2: the runes, the Runic Altar, the Alchemy Catalyst.
+  var afterTier2 = { 'botania:runic_altar': true, 'botania:alchemy_catalyst': true }
+  var afterTier2Rows = { runes: true }
+  var total = function (tier, holdableOnly) {
+    var sum = 0, seen = {}
+    for (var id in CODEX_CONVERSIONS) {
+      var c = CODEX_CONVERSIONS[id]
+      if (codexLaneOf(id) !== 'magic' || c.contextual) continue
+      if (c.row) {
+        if (seen[c.row]) continue
+        seen[c.row] = true
+        var r = CODEX_ROWS[c.row]
+        if (r.tier === tier && !(holdableOnly && afterTier2Rows[c.row])) sum += Math.floor(r.cap / r.per) * r.value
+      } else if (c.tier === tier && !(holdableOnly && afterTier2[id])) sum += Math.floor(c.cap / c.per) * c.value
+    }
+    return sum
+  }
+  ok(total(1, true) === 620, 'a tier-1 player on Magic alone reaches 620 of 500 (' + total(1, true) + ')')
+  ok(total(1, false) === 750, 'the tier-1 table is 750 with the runes, the Runic Altar and the Alchemy Catalyst (' + total(1, false) + ')')
+  ok(total(2, false) === 1540, 'tier 2: 1540 of 1000 (' + total(2, false) + ')')
+  ok(total(3, false) === 2530, 'tier 3: 2530 of 2000 (' + total(3, false) + ')')
+  ok(CODEX_ROW_MEMBERS.petals.length === 16 && CODEX_ROW_MEMBERS.runes.length === 16, 'each shared row has its 16 members')
+  // the nine tier-1 rows added 2026-12-28 pay tier-1 tokens at their rates
+  var paid = function (name, id, n) { var p = T_newPlayer(name); cx_put(p, 0, id, n); codexSubmit(p, 'magic'); return cx_given(p) + ' left ' + cx_n(p, 0) }
+  ok(paid('G1', 'botania:livingrock', 100) === '2 ' + CX.T1 + ' left 20', '100 livingrock: two tokens, 20 stay')
+  ok(paid('G2', 'botania:livingwood_log', 40) === '1 ' + CX.T1 + ' left 0', '40 livingwood logs: one token')
+  ok(paid('G3', 'botania:mana_powder', 1100) === '100 ' + CX.T1 + ' left 100', '1100 mana powder: the cap of 1000 for 100 tokens')
+  ok(paid('G4', 'botania:quartz_mana', 20) === '1 ' + CX.T1 + ' left 0', '20 mana quartz: one token')
+  ok(paid('G5', 'botania:mana_glass', 40) === '1 ' + CX.T1 + ' left 0', '40 managlass: one token')
+  ok(paid('G6', 'botania:mana_string', 10) === '1 ' + CX.T1 + ' left 0', '10 mana infused string: one token')
+  ok(paid('G7', 'botania:apothecary_default', 3) === '20 ' + CX.T1 + ' left 1', 'three Petal Apothecaries: two for 10 tokens each')
+  ok(paid('G8', 'botania:pure_daisy', 9) === '40 ' + CX.T1 + ' left 1', 'nine Pure Daisies: eight for 5 tokens each')
+  ok(paid('G9', 'botania:hydroangeas', 8) === '40 ' + CX.T1 + ' left 0', 'eight Hydroangeas for 5 tokens each')
+})
+
 T_run('codex submit: a machine block, capped at two', function () {
   var p = T_newPlayer('Tinker')
   cx_put(p, 4, CX.WHEEL, 3)

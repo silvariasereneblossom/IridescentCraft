@@ -8,7 +8,8 @@
       "stop. Plant mystical flowers, build a §aMana Pool§r and a Mana Spreader,",
       "and feed it with a generating flower to make your first mana.",
       "",
-      "§7Petals, spreaders, and pools are your early Magic submissions."
+      "§7Petals, livingrock, livingwood, Mana Powder, spreaders and pools are your",
+      "§7early Magic submissions."
     ],
     "groups": { "Overworld Foundations": { "position": [160, 80] } }
   },
