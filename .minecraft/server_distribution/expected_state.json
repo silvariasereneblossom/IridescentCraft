@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generated_from":  "94d9c26e",
+    "generated_from":  "87ff73b53",
     "roots":  [
                   "kubejs",
                   "config",
@@ -221,76 +221,76 @@
                                                                        "size":  601
                                                                    },
                   "config/adaptive_performance_tweaks/spawn.toml":  {
-                                                                        "sha256":  "a97f30d48eae8653967b1145de5b5ffda037479ba31e3c52855e43232a8da22e",
-                                                                        "size":  1832
+                                                                        "sha256":  "581adc0f085d85ccac513eaee6e92f75008936e3c1f2e4bd496e59bd99667ec7",
+                                                                        "size":  1827
                                                                     },
                   "config/adaptive_performance_tweaks/spawn/AlexsMobsSpawn.toml":  {
-                                                                                       "sha256":  "4605768b0e24d83f1f360cea0e0430a9300c9a5450d1159e7bf706241d897f8f",
-                                                                                       "size":  1948
+                                                                                       "sha256":  "5b626e456a1749872868642a0e9081fa8161d8c09c4b5570981e799d00571a6b",
+                                                                                       "size":  1949
                                                                                    },
                   "config/adaptive_performance_tweaks/spawn/AquacultureSpawn.toml":  {
-                                                                                         "sha256":  "3ed1c576f0d808d8be1ed5da16834ef5168cceec6604caf74f1997d713942038",
-                                                                                         "size":  1390
+                                                                                         "sha256":  "8c0c34b54d4bfed82f18f8280a1bdb98fe23064715717c18d3cd26e884f89c66",
+                                                                                         "size":  1391
                                                                                      },
                   "config/adaptive_performance_tweaks/spawn/BornInChaosSpawn.toml":  {
-                                                                                         "sha256":  "70878e251f81a35e38f7e18f762e4754a264b7c4be4ef7674e99ff8f54e5337f",
-                                                                                         "size":  1372
+                                                                                         "sha256":  "d5bba6a98462c18e947c639126b144e506f70e010dccfe8d7ec65de84a2781a2",
+                                                                                         "size":  1373
                                                                                      },
                   "config/adaptive_performance_tweaks/spawn/CustomSpawn.toml":  {
                                                                                     "sha256":  "0780d2b66bbe7535a89b3378d87996d3aa4902a4bae21d05757d07edc2907553",
                                                                                     "size":  856
                                                                                 },
                   "config/adaptive_performance_tweaks/spawn/ExoticBirdsSpawn.toml":  {
-                                                                                         "sha256":  "2b04d63c2dabb1b924ff7729426497454b9119b4b6e5d2b2e30061d755c6aa6e",
-                                                                                         "size":  1311
+                                                                                         "sha256":  "0804d97123cd749aa4ea2d146ffdff96ae636df1a9e2b9272596c36786694125",
+                                                                                         "size":  1312
                                                                                      },
                   "config/adaptive_performance_tweaks/spawn/FishOfThievesSpawn.toml":  {
-                                                                                           "sha256":  "eb63bec065c1ca1c594d2d8e885e1cb9a62247cbad729042ccc1ef2efb53aeaa",
-                                                                                           "size":  608
+                                                                                           "sha256":  "a70d3011f69eb7c5aa8467a663e2ab53467be8012902d608969c086c640c1a9e",
+                                                                                           "size":  609
                                                                                        },
                   "config/adaptive_performance_tweaks/spawn/FriendsAndFoesSpawn.toml":  {
-                                                                                            "sha256":  "8f28eb65c6792386bce83d6229ab42d4a05f17ea0a81f4552f76b1208bd48719",
-                                                                                            "size":  383
+                                                                                            "sha256":  "c847d7f0111a24564fd13157513dea5591579215ca8c00984721430e17096d0a",
+                                                                                            "size":  384
                                                                                         },
                   "config/adaptive_performance_tweaks/spawn/GothicSpawn.toml":  {
-                                                                                    "sha256":  "9ac7931f907048bcfde1c434474065f8b88cd24056b5e16dc6ca41d034554363",
-                                                                                    "size":  1202
+                                                                                    "sha256":  "21f3fd250fc50c2ecacfa8f1dfcecd3c659b0cf2f2822a0401dc65ba98a42ba3",
+                                                                                    "size":  1203
                                                                                 },
                   "config/adaptive_performance_tweaks/spawn/InfernalExpansionSpawn.toml":  {
-                                                                                               "sha256":  "c3dbfc8833b43317d46a0716feff83b9114c9991bf171832593bd45616d8194f",
-                                                                                               "size":  1120
+                                                                                               "sha256":  "1f17e671040d51477e0f521ef456e2285f94116c5484b9e2a136a894f23e878f",
+                                                                                               "size":  1121
                                                                                            },
                   "config/adaptive_performance_tweaks/spawn/MekanismAdditionsSpawn.toml":  {
-                                                                                               "sha256":  "9bc5c15c7555447126cf88fb2d824674017a8b8fd961d89a8debf73b8a02166a",
-                                                                                               "size":  1043
+                                                                                               "sha256":  "36cf69912c0d3d2eb769fe8b7bb7e88b6b1c8289ccc98f61adec0e441244371a",
+                                                                                               "size":  1044
                                                                                            },
                   "config/adaptive_performance_tweaks/spawn/MinecraftSpawn.toml":  {
-                                                                                       "sha256":  "e8a9980034569b1be220455621e0d4498f525e4e5a0ca5101d0853cf6071b970",
-                                                                                       "size":  3216
+                                                                                       "sha256":  "d56b92c00944ae4aeca3d9661f75c86d8c3dc2c7819b53169ae5a6e07965b803",
+                                                                                       "size":  3217
                                                                                    },
                   "config/adaptive_performance_tweaks/spawn/NetherSpawn.toml":  {
-                                                                                    "sha256":  "d72aa7d009285aeb6801dd4297b101a05d5236015e3b4a3122a48f1ba24519bb",
-                                                                                    "size":  1204
+                                                                                    "sha256":  "5e02be9703f235babb6ec1239f85a9e3e2557ec23a759f53815e15c6422d0e62",
+                                                                                    "size":  1205
                                                                                 },
                   "config/adaptive_performance_tweaks/spawn/PanthalassaSpawn.toml":  {
-                                                                                         "sha256":  "4cf854cd7512eff26d1a5b178c18d3419a8a11ee033b07c095d516d582af351d",
-                                                                                         "size":  1261
+                                                                                         "sha256":  "0b3957a10cef385adde719b695f7cdcfbb82d468c6271ba52a7b4181b5b9b1e9",
+                                                                                         "size":  1262
                                                                                      },
                   "config/adaptive_performance_tweaks/spawn/QuarkSpawn.toml":  {
-                                                                                   "sha256":  "e7e480eee659541561be7ae1ee1b274c2ae4d0ed9451c444d533a3f597c0c1c4",
-                                                                                   "size":  965
+                                                                                   "sha256":  "066bc7fc9e63824dcd861255144d96dc23de0936123bb4983eb8c6e9904460db",
+                                                                                   "size":  966
                                                                                },
                   "config/adaptive_performance_tweaks/spawn/TinkersConstructSpawn.toml":  {
-                                                                                              "sha256":  "75cec5e56b7822e024f8dc655be6f805f43a6823d9b663c37964e2f4a25285ed",
-                                                                                              "size":  442
+                                                                                              "sha256":  "060a4298034d68b9363ee285555cd386bc075676289ea4d7e59945ad59433c0a",
+                                                                                              "size":  443
                                                                                           },
                   "config/adaptive_performance_tweaks/spawn/UntamedWildsSpawn.toml":  {
-                                                                                          "sha256":  "75e48fa6e3c721db976f2c786998cd6852772ec8b5d564048aca0a4bde244f54",
-                                                                                          "size":  1621
+                                                                                          "sha256":  "9c00e9d07e47450265fba4f21f857a4eb1e05096259f93c100b1e9dce2249e07",
+                                                                                          "size":  1622
                                                                                       },
                   "config/adaptive_performance_tweaks/spawn/UntitledDuck.toml":  {
-                                                                                     "sha256":  "2323d6cf28eeec408098b1b1a9beafe1ec9cb5b062d78bf035f34640e11f5113",
-                                                                                     "size":  656
+                                                                                     "sha256":  "3578e5c2f81bdb7e8b11f2f02b06abb23678c09ae241c55f0c4260e97ec0f520",
+                                                                                     "size":  657
                                                                                  },
                   "config/addonslib-common.toml":  {
                                                        "sha256":  "6cc0653fede0a380a205e7c2b5b3790f6b3e5ac5de1d6ab970dee409220fc1c2",
@@ -3008,8 +3008,8 @@
                                                                                  "size":  1500
                                                                              },
                   "config/heracles/quests/capstones/capstone_ultimate_wither.json":  {
-                                                                                         "sha256":  "f54778637e6c1abb25995b678d20fc16619a4f50b6775fc324704d0742e12677",
-                                                                                         "size":  1743
+                                                                                         "sha256":  "daf699c79b79bab3f65f438c28cca48af5246e4a23501fc706a89875e7c43f11",
+                                                                                         "size":  1718
                                                                                      },
                   "config/heracles/quests/combat/com_apotheosis_boss.json":  {
                                                                                  "sha256":  "4541523f418988d50a425e058f0e16318b08b3f1c8b3e8cce3f9dcbbb053d981",
@@ -4296,17 +4296,9 @@
                                                        "size":  1642
                                                    },
                   "config/paxi/datapack_load_order.json":  {
-                                                               "sha256":  "238029aa3dde23977fdb02cbf4e64a23ef49c82c56179695fc9b2030ad5fda38",
-                                                               "size":  650
+                                                               "sha256":  "55b5fd399a198ed1b7701a2b702f6d804f4ef4c3ab7f3bb78b6ddae2861c4cd6",
+                                                               "size":  614
                                                            },
-                  "config/paxi/datapacks/ScalingHealth_NoCrystalDrops_AllVanilla.zip":  {
-                                                                                            "sha256":  "5739b97aee2dc9048570e09f0271480e1936606b9574c2c8ed418e03e5f14b56",
-                                                                                            "size":  15039
-                                                                                        },
-                  "config/paxi/datapacks/Towers_Of_The_Wild_Reworked.zip":  {
-                                                                                "sha256":  "a445039fa814451a535286337321c4151b9abff89da3f29c462c69d01a75a424",
-                                                                                "size":  159618
-                                                                            },
                   "config/paxi/datapacks/Towers_Of_The_Wild_Reworked_v4.2.1_Waystone.zip":  {
                                                                                                 "sha256":  "c1c5461f28a038bb0c647d4a7c16a7ae11f4fa44543a41628a2d20df519dc0e3",
                                                                                                 "size":  1401060
@@ -4319,10 +4311,6 @@
                                                                               "sha256":  "cac6f4ac7612620b45f274ee0a340c462305cdb15b67275c4c5ed9c62a2629b0",
                                                                               "size":  51874
                                                                           },
-                  "config/paxi/datapacks/icraft_botania_overrides.zip":  {
-                                                                             "sha256":  "1d48ef45f9cefd8689814f4096631dd66523a8e3f7ed8947300166483d727638",
-                                                                             "size":  2070
-                                                                         },
                   "config/paxi/datapacks/icraft_ca_overrides.zip":  {
                                                                         "sha256":  "04567e2458108fb48659c490b46c0ac902d9c24bc4ee33f1ab8da374dbcc367b",
                                                                         "size":  8627
@@ -4340,8 +4328,8 @@
                                                                          "size":  1271
                                                                      },
                   "config/paxi/datapacks/icraft_loot_overrides.zip":  {
-                                                                          "sha256":  "8dc97ca947e3c45ac42246d6408c92bbeb8b8eeb6a15ce89483f96d96150ab8b",
-                                                                          "size":  570736
+                                                                          "sha256":  "cc0292f54d0f79f180fdc9aa8f52feb6168206bc42e9a40361642234c0a5d9c2",
+                                                                          "size":  571062
                                                                       },
                   "config/paxi/datapacks/icraft_mm_overrides.zip":  {
                                                                         "sha256":  "565f1641f1d3f67d7e90a1c86701300904a80eddffcdeb19249b47f79c67cc25",
@@ -4376,12 +4364,12 @@
                                                                            "size":  8314
                                                                        },
                   "config/paxi/datapacks/icraft_tower_overrides.zip":  {
-                                                                           "sha256":  "27a697db5909f179aec70def8ee1c1f64de87ad053e75ea1495b6f0e253303e6",
-                                                                           "size":  2002
+                                                                           "sha256":  "1723a050c3087b5f20e0d6242f8c176ca1998db08daee515b56d4ee1bf504382",
+                                                                           "size":  2675
                                                                        },
                   "config/paxi/datapacks/icraft_worldgen_overrides.zip":  {
-                                                                              "sha256":  "bf7ce3599f3e19332a673b56ffd5703abb5e94dda3df6b372a1ceb170e3a1918",
-                                                                              "size":  8187
+                                                                              "sha256":  "6ac443d4c010441c81667aa3ea9d3043a4b4d79bcab88b237592ab97d2a23740",
+                                                                              "size":  8487
                                                                           },
                   "config/paxi/datapacks/keepinventory_datapack.zip":  {
                                                                            "sha256":  "b27d333d9b9e7891475ad05fd1fdd691612d4f2a0cd8e95985d7bc362ded3d68",
@@ -5976,8 +5964,8 @@
                                                                         "size":  1945
                                                                     },
                   "kubejs/client_scripts/broken_tooltip.js":  {
-                                                                  "sha256":  "8a4926fc1c36e18c49302a117115f880dae258569c1e30261aa23150f1eef645",
-                                                                  "size":  1375
+                                                                  "sha256":  "a73b61dee44a547679de607996953a30ade59208516362144c73a88e196ba661",
+                                                                  "size":  2485
                                                               },
                   "kubejs/client_scripts/dna_simple_staves_tooltip.js":  {
                                                                              "sha256":  "06e3e3cfcec2cb3a1ac51afa8afd2ee45440452b0211818406be92c25a24cc96",
@@ -6024,8 +6012,8 @@
                                                           "size":  329
                                                       },
                   "kubejs/config/icraft/live/expected.json":  {
-                                                                  "sha256":  "1c536c79f65bf3c5ba24cf927b153e82a81a60476630b73ea779e159364e8472",
-                                                                  "size":  50586
+                                                                  "sha256":  "bdf62a0e6dad7a88e75bf11c1fb944baee38c9a21c30d37759acf963f8f0e25e",
+                                                                  "size":  50581
                                                               },
                   "kubejs/config/icraft/registry/bosses.json":  {
                                                                     "sha256":  "c39f25238fb0d45fbf838aef9c726b6b56730d7c4294a61a9096ca9d20722361",
@@ -6179,26 +6167,6 @@
                                                                                             "sha256":  "a293c7eba08b8fd6ecbb3c12ca825c181a8ed07be47f2f9c6663dfb3de52c177",
                                                                                             "size":  5651
                                                                                         },
-                  "kubejs/data/botania/orechid/ancient_debris.json":  {
-                                                                          "sha256":  "abcdc638324aa95c67bcbec5c292fab839ba0d30dcc90b37cc43319687a76ab0",
-                                                                          "size":  63
-                                                                      },
-                  "kubejs/data/botania/orechid/deepslate_diamond_ore.json":  {
-                                                                                 "sha256":  "04f9dfe7a216b66f1871f8a3e88c0f112f773164bb5f25b75760b8aff9681467",
-                                                                                 "size":  70
-                                                                             },
-                  "kubejs/data/botania/orechid/deepslate_osmium_ore.json":  {
-                                                                                "sha256":  "0c41ba1f3d2be2974d1f8819f006ae23bc793f00b23782e892c1acf2814e5765",
-                                                                                "size":  68
-                                                                            },
-                  "kubejs/data/botania/orechid/diamond_ore.json":  {
-                                                                       "sha256":  "9f65407d7672ee89b883f53af5f80997354cefa06c4a59eba2066d4273a3cf89",
-                                                                       "size":  60
-                                                                   },
-                  "kubejs/data/botania/orechid/osmium_ore.json":  {
-                                                                      "sha256":  "d45e019af4262294a532ce759a25a67191541d891fd0b29c20435e086505f4e1",
-                                                                      "size":  58
-                                                                  },
                   "kubejs/data/brutalbosses/bosses/rabbitboss.json":  {
                                                                           "sha256":  "20b4e8ea85f6a8302c19bd465fe5a97a80a8b7ae7ca30b4b2916bd9554956510",
                                                                           "size":  1459
@@ -7067,6 +7035,10 @@
                                                                                              "sha256":  "b3df8c02f20c759e45b055eab37bbdfcab42de37220c6c9337cb98056df65a7a",
                                                                                              "size":  258
                                                                                          },
+                  "kubejs/data/minecraft/loot_tables/entities/ender_dragon.json":  {
+                                                                                       "sha256":  "710393deeb21db7dcba550824f83c9aef881792f96d6cf6b3c11a3afc618bf75",
+                                                                                       "size":  89
+                                                                                   },
                   "kubejs/data/minecraft/loot_tables/house_1.json":  {
                                                                          "sha256":  "a1432cfebcc395c1c135b171f7c436dbc3671ebec91a52b0214b305dac6f6fc4",
                                                                          "size":  254
@@ -7132,8 +7104,8 @@
                                                                            "size":  1461
                                                                        },
                   "kubejs/data/origins/powers/carnivore.json":  {
-                                                                    "sha256":  "79822db6df433d963d66e1e7ea348280017763d80fd475aca75536a33fd2330d",
-                                                                    "size":  575
+                                                                    "sha256":  "8c732e93805ef4cb67050ff46dc2de0fee1f287cfa590ae4c4c4a1bd33e83547",
+                                                                    "size":  577
                                                                 },
                   "kubejs/data/origins/powers/damage_from_potions.json":  {
                                                                               "sha256":  "4a433c5bee30c0ff14eae4afd4ec5e4071bc3362fcea769ff0d2e00435a1ea75",
@@ -7188,8 +7160,8 @@
                                                                             "size":  391
                                                                         },
                   "kubejs/data/origins/powers/vegetarian.json":  {
-                                                                     "sha256":  "c7f35fbe169e934e9cabd8e8fc4fcb51ad32b64b49b0a1e9b6faa9f99369931d",
-                                                                     "size":  557
+                                                                     "sha256":  "a621a75819f24c7d16d47d787f676f178b7a5f92f28e75f77f8861889f4dfeb2",
+                                                                     "size":  559
                                                                  },
                   "kubejs/data/origins/powers/water_breathing.json":  {
                                                                           "sha256":  "7f53a43531df83809537e0b7b321cf62b86f164c0d5ba9b9514c4c874139c0fd",
@@ -7204,7 +7176,7 @@
                                                                                          "size":  297
                                                                                      },
                   "kubejs/data/progressivebosses/loot_tables/entities/wither/ultimate.json":  {
-                                                                                                  "sha256":  "aa723ac812e91f64d452ce7f7b5fb89d8d8939150710396d6035ae1e41c23c25",
+                                                                                                  "sha256":  "7b84c7851451e926b75d3b90c4b576132ed1914d6e4a4decb9729f1f4f746408",
                                                                                                   "size":  1168
                                                                                               },
                   "kubejs/data/progressivebosses/progressivebosses/wither/ultimate.json":  {
@@ -7316,8 +7288,8 @@
                                                                    "size":  23771
                                                                },
                   "kubejs/server_scripts/0_lib_core.js":  {
-                                                              "sha256":  "c5a4dbd75d1d71157ff1c35cbdbbc785aba89e9b49e3fe0121069a5a308809fc",
-                                                              "size":  72618
+                                                              "sha256":  "b96f4954b1bce559b5ea92760e579c27d34a084dd075c6cc74dd66737fdd85b9",
+                                                              "size":  72983
                                                           },
                   "kubejs/server_scripts/0_lib_dupes.js":  {
                                                                "sha256":  "f53e2dfb29e61429a3190a5b4f3b0d52e41082ff210af683d640cb677884da27",
@@ -7372,8 +7344,8 @@
                                                                                  "size":  9030
                                                                              },
                   "kubejs/server_scripts/attributes/attribute_sync.js":  {
-                                                                             "sha256":  "e400f5cfcd7d01d14f39b897c4db044000600f865fef021615904a0ae480504b",
-                                                                             "size":  19818
+                                                                             "sha256":  "1afb486276c87e75650764ce135fea3be588f703b789480123f40a56e223a9a4",
+                                                                             "size":  20431
                                                                          },
                   "kubejs/server_scripts/attributes/class_attribute_bonuses.js":  {
                                                                                       "sha256":  "21e434f454378ddab81cc5da86394b7845974433940cb43d05bbba3681ad46dd",
@@ -7456,8 +7428,8 @@
                                                                                "size":  14189
                                                                            },
                   "kubejs/server_scripts/death_penalty.js":  {
-                                                                 "sha256":  "e8a0a5a95fb82fbca2cddd8fad02ca5583a13fad154baff72030a320ab1e3741",
-                                                                 "size":  30958
+                                                                 "sha256":  "9aacc03f3c939a2f8cb72dec5d5c056af377ab1ac2c92c04e59d25f24b2bbc9c",
+                                                                 "size":  32186
                                                              },
                   "kubejs/server_scripts/diag_armor_modifiers.js":  {
                                                                         "sha256":  "1f617545118aee8ea4ac0eb46652ae32022e374210fbcf8800ff25d8ee71e0a1",
@@ -7468,8 +7440,8 @@
                                                                              "size":  6342
                                                                          },
                   "kubejs/server_scripts/economy/relic_broker.js":  {
-                                                                        "sha256":  "45acaa0606ed61a0abad9d8cb82c93dd520cabfae65c4562ea0bc433cf6f57ef",
-                                                                        "size":  16939
+                                                                        "sha256":  "f32ac963bd2545c882ade79273eb16f47514f181b32dfb9bcc304c1ce15f06b2",
+                                                                        "size":  17188
                                                                     },
                   "kubejs/server_scripts/economy/relic_sink.js":  {
                                                                       "sha256":  "6ab685362ffa23c8fe8800f553d04fe179d46e112b971c35c680d6c0e8a69bcf",
@@ -7523,10 +7495,6 @@
                                                                            "sha256":  "b5e3c4323c623837a1f5479c7130f43ec291ce5a1c80627d4eae5707c79cee12",
                                                                            "size":  2089
                                                                        },
-                  "kubejs/server_scripts/food/hunger_management.js":  {
-                                                                          "sha256":  "16d036ccb7e6dba1ff362b84326bb9c4b2f3eac0c3e70ba908959419c72f5971",
-                                                                          "size":  4951
-                                                                      },
                   "kubejs/server_scripts/food_dedup_recipes.js":  {
                                                                       "sha256":  "33fa0afd0f117c361e8bb9b18eda28e961fddca5377fd7d41a233bc6061ca6e1",
                                                                       "size":  4168
@@ -7568,24 +7536,24 @@
                                                                                        "size":  4615
                                                                                    },
                   "kubejs/server_scripts/items/compass_of_return.js":  {
-                                                                           "sha256":  "5a234214818b22aa188a202168221d09b4653e5ffc25e4150d21a86acc5ad05f",
-                                                                           "size":  5511
+                                                                           "sha256":  "734c833d6fda97788e93f197d087dcf4c9293b73055849fd1682d6ea911b87ee",
+                                                                           "size":  5743
                                                                        },
                   "kubejs/server_scripts/liteminer_hunger_gate.js":  {
                                                                          "sha256":  "c3ab0c05f915f0a155f6b2953d7e1c1829141b78aab1b4ed996c2f8e3fc514ae",
                                                                          "size":  6030
                                                                      },
                   "kubejs/server_scripts/loot/0_entity_id_validator.js":  {
-                                                                              "sha256":  "9ea9ca118d480e8cb6fed3b0ed7df02a9abd4e36ee350f41da1dffbc328b4af3",
-                                                                              "size":  10529
+                                                                              "sha256":  "cd519b8862eb5491fe10a0023345518fb6fcddca36f6bf732bc03102c6209b76",
+                                                                              "size":  12623
                                                                           },
                   "kubejs/server_scripts/loot/DEPRECATED_loot_overhaul.txt":  {
                                                                                   "sha256":  "6373f15fccf0296e896e59e8052f9f90f543ca0ceb2873cf145038304f75c078",
                                                                                   "size":  397
                                                                               },
                   "kubejs/server_scripts/loot/abyss_boss_loot.js":  {
-                                                                        "sha256":  "5a4d4be72759714a5e4899f75283b4a0631014324f3242955d467805f7622e49",
-                                                                        "size":  12494
+                                                                        "sha256":  "67486c47d1d67332cc6936d6cc56664ae5861ac4136b2e8f9a78394f50ac7b53",
+                                                                        "size":  12650
                                                                     },
                   "kubejs/server_scripts/loot/aether_reward_chests.js":  {
                                                                              "sha256":  "08c2233b5e3119fec8435d47311780f5fcbc807b9dbe5262b34f1b835d8b0706",
@@ -7704,8 +7672,8 @@
                                                                                 "size":  16121
                                                                             },
                   "kubejs/server_scripts/loot/unique_tier_buff.js":  {
-                                                                         "sha256":  "2aae87c51a76524d86dbcc207d1096296501e9299fa8e837ddcf0b691a09dd21",
-                                                                         "size":  6574
+                                                                         "sha256":  "ebf4f31c125af96f6535bc664774af7a4a6914a08246ecd28eeb9f04cda1fb74",
+                                                                         "size":  7853
                                                                      },
                   "kubejs/server_scripts/loot/zz_iss_arena_enrichment.js":  {
                                                                                 "sha256":  "2264d0c442beaaf8838906fc233547a065915eeb0b393276ae461e1435dc8985",
@@ -7764,8 +7732,8 @@
                                                                                   "size":  14943
                                                                               },
                   "kubejs/server_scripts/origins/origin_effects.js":  {
-                                                                          "sha256":  "4d42d5bf6a1c689b8bae7300a43c1000bf817b853a1e3e9d6a445057b81953f1",
-                                                                          "size":  14603
+                                                                          "sha256":  "958f203a9417c74377f9d890eb5940015c650b3ec211a8549c4a015f71aaffc6",
+                                                                          "size":  14691
                                                                       },
                   "kubejs/server_scripts/origins/origin_status_commands.js":  {
                                                                                   "sha256":  "79b22fa18ff5b26548fadf6de4dbe461b58698bfa405e13e3c9c9e164f95a9f5",
@@ -7832,8 +7800,8 @@
                                                                                   "size":  1203
                                                                               },
                   "kubejs/server_scripts/recipes/if_latex_rework.js":  {
-                                                                           "sha256":  "9d0798e5ba0a9d8f0d105afa90165c88aed0b4234941c3911befcc42ce5cde39",
-                                                                           "size":  8452
+                                                                           "sha256":  "8ee8fa7c944c98684799b5e9fbe65a9be87b7bf9187c30027191d312cbcbe550",
+                                                                           "size":  8552
                                                                        },
                   "kubejs/server_scripts/recipes/magic_recipes.js":  {
                                                                          "sha256":  "539fb37e192024b74132a84311955d8eafdffb6560a91b2f6808b47677cd1eff",
@@ -7852,8 +7820,8 @@
                                                                                   "size":  2603
                                                                               },
                   "kubejs/server_scripts/recipes/recipe_audit.js":  {
-                                                                        "sha256":  "9039ef5ee8df2ebf2119a916641b55938488b2dcbbfad954c0d76a0eda4f507f",
-                                                                        "size":  28523
+                                                                        "sha256":  "b0b5e95c4173f253edd215e067c072a5d2069041db00b4793fc94155a5edb4a8",
+                                                                        "size":  29100
                                                                     },
                   "kubejs/server_scripts/recipes/refined_storage_dualpath.js":  {
                                                                                     "sha256":  "50955a494d66d7f28d8d6b49ba1df24c6c7003ab1b0d79c532388a5a5d286c25",
@@ -7872,8 +7840,8 @@
                                                                                  "size":  1676
                                                                              },
                   "kubejs/server_scripts/recipes/tier_gated_recipes.js":  {
-                                                                              "sha256":  "fc8d32029d8e204c576c93f5ce0e9ad60fe6b1843c1849673f5a7dfbf4e039eb",
-                                                                              "size":  36199
+                                                                              "sha256":  "11274879b3212db9dd432291ebf07412486de24cabb6b4fe37dd5ebf7876c18d",
+                                                                              "size":  36238
                                                                           },
                   "kubejs/server_scripts/recipes/waystone_recipes.js":  {
                                                                             "sha256":  "a4e837ed530ba2234647642baecf1321ee9f8ed5dcec2def07ffe0f5f3f3e441",
@@ -7888,8 +7856,8 @@
                                                                     "size":  10368
                                                                 },
                   "kubejs/server_scripts/respawn_hunger.js":  {
-                                                                  "sha256":  "a02212e9f878769c45582ecb88c2c50fe245adec092f92af628fdbab5405e894",
-                                                                  "size":  1997
+                                                                  "sha256":  "2732788794e391a6e2184e34411ecc35f00767818346e1c85a51b3d1b10c2cd5",
+                                                                  "size":  2291
                                                               },
                   "kubejs/server_scripts/respec/class_respec.js":  {
                                                                        "sha256":  "79ef80de1c7278294c2d64b00d5d5e0fe4c3751c198f40b02aacfb3adfad5bde",
@@ -7904,12 +7872,12 @@
                                                                             "size":  10908
                                                                         },
                   "kubejs/server_scripts/scaling/dimension_mechanics.js":  {
-                                                                               "sha256":  "43fbdf9de4406538fce4d1d1a129a9b635ea2f5c9e52c0db3e7f0cc6ea8e483b",
-                                                                               "size":  27812
+                                                                               "sha256":  "fdfb21e2897e184a848cbff196159b7b6e32ee974dd025f35a93891ebe94ac38",
+                                                                               "size":  28085
                                                                            },
                   "kubejs/server_scripts/scaling/mob_equipment.js":  {
-                                                                         "sha256":  "e27a4b84a78a36e2bcc2965a312d6e09fec9949f4261d737ab44c4ffa46bb67d",
-                                                                         "size":  10766
+                                                                         "sha256":  "4d9445fbef1b892e30b996d1b17ec82cad41545cb9070d6122534de35a84bda4",
+                                                                         "size":  11138
                                                                      },
                   "kubejs/server_scripts/scaling/mob_scaling_unified.js":  {
                                                                                "sha256":  "8e807a70fefb6de475d68ee38c38a81456157b5111e452ccccd3053bc863b6d9",
@@ -7924,8 +7892,8 @@
                                                                              "size":  13907
                                                                          },
                   "kubejs/server_scripts/skills/justleveling_skills.js":  {
-                                                                              "sha256":  "71fe8bba3d7f1e04c3f2004a6fefcc047d0ca78bda8bada5ee791a49813d13e7",
-                                                                              "size":  59852
+                                                                              "sha256":  "3b0884e887d5b7f8df79e2416b2898aa19cb06fe6b7f9b930267cbef73f68d85",
+                                                                              "size":  60059
                                                                           },
                   "kubejs/server_scripts/skills/mastery_tax.js":  {
                                                                       "sha256":  "2258c4b9331ee0819048a349ffc64ed49bb5f8a5e9bd8ee4995d86557d72504d",
@@ -7948,8 +7916,8 @@
                                                                             "size":  6694
                                                                         },
                   "kubejs/server_scripts/strip_anomalous_drops.js":  {
-                                                                         "sha256":  "529e0c4dddbf7492751a5addd8f53a4c7d1d5220d6f33acf8c4d3f26d85c7043",
-                                                                         "size":  6881
+                                                                         "sha256":  "4434af1c1ca73ce643888e260ec67890e6c4ca5905bfa1415999b2f7e0714d89",
+                                                                         "size":  9344
                                                                      },
                   "kubejs/server_scripts/strip_infinity_ham.js":  {
                                                                       "sha256":  "1d6fc0286f4df49f254a52d5dca087c46b8c23e6d530d6db39f3c8b28fa15014",
@@ -7960,8 +7928,8 @@
                                                                   "size":  5384
                                                               },
                   "kubejs/server_scripts/tetra_terramity_perks.js":  {
-                                                                         "sha256":  "d1e14b476b8bce37d87b52516e9c6d7fe899e3581881cdfe763b118a38686fed",
-                                                                         "size":  7141
+                                                                         "sha256":  "18b4372f170fecfe21bce6e54eaf23bdf1e18ec1875a0c7456a16044b90bd505",
+                                                                         "size":  7644
                                                                      },
                   "kubejs/server_scripts/ultris_randomizer_janitor.js":  {
                                                                              "sha256":  "ae4591824be04a7b6dac7abd011b4ee109622b99aa6d47fe787d16791978f12f",
@@ -7978,6 +7946,10 @@
                   "kubejs/startup_scripts/boss_compass_item.js":  {
                                                                       "sha256":  "b751ae82dc560e10a04311b6fe05fc46b50c808dfddc8a680e82d0b5fd3911b7",
                                                                       "size":  1892
+                                                                  },
+                  "kubejs/startup_scripts/broken_item_inert.js":  {
+                                                                      "sha256":  "ce9d80802c4c5461a9021b63be0f2f4531bbbb30d8068cfed81adac252ab46e4",
+                                                                      "size":  3879
                                                                   },
                   "kubejs/startup_scripts/cap_player_knockback.js":  {
                                                                          "sha256":  "5ce38319b55e979480e1794ee949cb943389d5dd20137187e08eb4b6da194bc2",
@@ -8780,7 +8752,7 @@
                                                                 "size":  353
                                                             },
                   "mods/.index/iridescent-codex.pw.toml":  {
-                                                               "sha256":  "832e9ee4648405e0ca351bdac25912ef6b1a755b39b2b1691762e4b4a0a1dc0b",
+                                                               "sha256":  "cdbe1696d83c6bc1b895ae1842940e9c91ee954468b4586e54faba83b6f87942",
                                                                "size":  348
                                                            },
                   "mods/.index/iridescent-difficulty.pw.toml":  {
